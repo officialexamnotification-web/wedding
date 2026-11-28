@@ -24,7 +24,6 @@ import {
   MapPin,
   Search,
   Navigation,
-  WifiOff,
   ExternalLink,
 } from 'lucide-react';
 import { InviteTheme } from '../data/studioData';
@@ -237,7 +236,6 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     customization?.cardLangMode === 'hi' ? 'hi' : 'en'
   );
   const [inputLang, setInputLang] = useState<Language>(customization?.editorInputLang || 'en');
-  const [translateStatus, setTranslateStatus] = useState<'idle' | 'offline'>('idle');
   const [mobileShowPreview, setMobileShowPreview] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [shareUrlPreview, setShareUrlPreview] = useState<string | null>(null);
@@ -274,7 +272,6 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     setShareUrlPreview(null);
     setMediaNotice(null);
     setTestingSong(false);
-    setTranslateStatus('idle');
     setLocationQuery('');
     setLocationSuggestions([]);
     setLocationFeedback(null);
@@ -502,7 +499,6 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
 
     const converted = offlineTranslateInviteFields({ sourceLang: source, targetLang: target, fields: batch });
     applyTranslatedMap(target, converted, sentSnapshot);
-    setTranslateStatus('offline');
   };
 
   const queueAutoTranslate = (key: string, sourceLang: Language, value: string) => {
@@ -515,7 +511,6 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
       return;
     }
     pendingFieldsRef.current.set(key, { sourceLang, value });
-    setTranslateStatus('idle');
     if (debounceTimerRef.current) {
       window.clearTimeout(debounceTimerRef.current);
     }
@@ -543,7 +538,6 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     });
     applyTranslatedMap(target, converted, sentSnapshot);
     pendingFieldsRef.current.clear();
-    setTranslateStatus('offline');
   };
 
   const applyResolvedLocation = (loc: ResolvedLocationResult) => {
@@ -1297,26 +1291,14 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#EFE5D3]">
-                      <div className="flex items-center gap-2 text-[11px] text-[#5C4B3D] min-w-0">
-                        {translateStatus === 'offline' ? (
-                          <span className="inline-flex items-center gap-1 font-medium text-amber-800">
-                            <WifiOff className="h-3.5 w-3.5 shrink-0" />
-                            <span>Other-language text created locally. Review names and wording before sharing.</span>
-                          </span>
-                        ) : (
-                          <span>Fill in English or हिन्दी. Basic conversion runs on this device without an API.</span>
-                        )}
-                      </div>
-
                       <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                         {cardLangMode !== inputLang && (
                           <button
                             type="button"
                             onClick={() => handleConvertOfflineNow(inputLang)}
-                            title="Instant local offline conversion without an API"
+                            title="Convert details to the other language"
                             className="inline-flex items-center gap-1 rounded-md border border-[#D8C8AA] bg-[#FAF6EE] px-2 py-1 text-[10.5px] font-medium text-[#5C4B3D] hover:bg-[#EDE2CE] cursor-pointer whitespace-nowrap"
                           >
-                            <WifiOff className="h-3 w-3" />
                             <span>Convert other language</span>
                           </button>
                         )}
