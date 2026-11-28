@@ -1,3 +1,5 @@
+import { parseGoogleMapsUrlLocally } from '../src/utils/locationParser.ts';
+
 type ApiRequest = {
   method?: string;
   body?: unknown;
@@ -29,34 +31,12 @@ function getSafeGoogleUrl(raw: string, base?: string): URL | null {
   }
 }
 
-function decodePlace(value: string): string {
-  try {
-    return decodeURIComponent(value.replace(/\+/g, ' ')).trim();
-  } catch {
-    return value.replace(/\+/g, ' ').trim();
-  }
-}
-
 function readLocation(url: URL) {
-  const pathMatch = /\/maps\/(?:place|search)\/([^/@?]+)/i.exec(url.pathname);
-  const rawPlace = pathMatch?.[1]
-    ? decodePlace(pathMatch[1])
-    : decodePlace(url.searchParams.get('query') || url.searchParams.get('q') || url.searchParams.get('destination') || '');
-  const coordinateMatch =
-    /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/.exec(url.href) ||
-    /@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/.exec(url.href);
-  const lat = coordinateMatch ? Number(coordinateMatch[1]) : undefined;
-  const lng = coordinateMatch ? Number(coordinateMatch[2]) : undefined;
-  const parts = rawPlace.split(',').map((part) => part.trim()).filter(Boolean);
-  const fullAddress = rawPlace || '';
-  return {
-    label: fullAddress || (lat != null && lng != null ? `${lat}, ${lng}` : url.href),
-    venueName: parts[0] || '',
-    cityLabel: parts.length > 2 ? parts.slice(-2).join(', ') : parts[1] || '',
-    fullAddress,
-    mapUrl: url.href,
-    ...(lat != null && lng != null ? { lat, lng } : {}),
-  };
+  const parsed = parseGoogleMapsUrlLocally(url.href);
+  if (!parsed) return null;
+  const hasCoordinates = parsed.lat != null && parsed.lng != null;
+  if (!parsed.venueName && !parsed.fullAddress && !hasCoordinates) return null;
+  return parsed;
 }
 
 export default async function handler(req: ApiRequest, res: ApiResponse) {
@@ -86,7 +66,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       }
       if (!response.ok) return res.status(502).json({ error: 'Google Maps could not resolve that link.' });
       const location = readLocation(current);
-      if (!location.venueName && !location.fullAddress && location.lat == null) {
+      if (!location) {
         return res.status(422).json({ error: 'No venue details were found in that Maps link.' });
       }
       return res.status(200).json({ location });
