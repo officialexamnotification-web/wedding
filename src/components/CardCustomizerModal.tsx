@@ -1296,10 +1296,10 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                           <button
                             type="button"
                             onClick={() => handleConvertOfflineNow(inputLang)}
-                            title="Convert details to the other language"
+                            title="Language conversion"
                             className="inline-flex items-center gap-1 rounded-md border border-[#D8C8AA] bg-[#FAF6EE] px-2 py-1 text-[10.5px] font-medium text-[#5C4B3D] hover:bg-[#EDE2CE] cursor-pointer whitespace-nowrap"
                           >
-                            <span>Convert other language</span>
+                            <span>Language conversion</span>
                           </button>
                         )}
                       </div>
