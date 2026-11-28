@@ -20,9 +20,7 @@ import {
   Upload,
   Share2,
   Languages,
-  RefreshCw,
   Loader2,
-  AlertCircle,
   MapPin,
   Search,
   Navigation,
@@ -52,11 +50,7 @@ import {
   loadCustomAudioUrl,
   storeCustomAudio,
 } from '../utils/mediaUpload';
-import {
-  isBrowserOffline,
-  offlineTranslateInviteFields,
-  translateInviteFields,
-} from '../utils/translateInvite';
+import { offlineTranslateInviteFields } from '../utils/offlineTranslate';
 import {
   buildDirectGoogleMapsUrl,
   isLikelyMapUrl,
@@ -243,10 +237,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     customization?.cardLangMode === 'hi' ? 'hi' : 'en'
   );
   const [inputLang, setInputLang] = useState<Language>(customization?.editorInputLang || 'en');
-  const [showBothManual, setShowBothManual] = useState(false);
-  const [translating, setTranslating] = useState(false);
-  const [translateStatus, setTranslateStatus] = useState<'idle' | 'synced' | 'offline' | 'error'>('idle');
-  const [translateError, setTranslateError] = useState<string | null>(null);
+  const [translateStatus, setTranslateStatus] = useState<'idle' | 'offline'>('idle');
   const [mobileShowPreview, setMobileShowPreview] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [shareUrlPreview, setShareUrlPreview] = useState<string | null>(null);
@@ -270,7 +261,6 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
   const latestThemeRef = useRef<InviteTheme | null>(theme);
   const pendingFieldsRef = useRef<Map<string, { sourceLang: Language; value: string }>>(new Map());
   const debounceTimerRef = useRef<number | null>(null);
-  const abortControllerRef = useRef<AbortController | null>(null);
   const locationTimerRef = useRef<number | null>(null);
   const locationAbortRef = useRef<AbortController | null>(null);
 
@@ -285,7 +275,6 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     setMediaNotice(null);
     setTestingSong(false);
     setTranslateStatus('idle');
-    setTranslateError(null);
     setLocationQuery('');
     setLocationSuggestions([]);
     setLocationFeedback(null);
@@ -298,10 +287,6 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     if (debounceTimerRef.current) {
       window.clearTimeout(debounceTimerRef.current);
       debounceTimerRef.current = null;
-    }
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-      abortControllerRef.current = null;
     }
     if (locationTimerRef.current) {
       window.clearTimeout(locationTimerRef.current);
@@ -322,9 +307,6 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     return () => {
       if (debounceTimerRef.current) {
         window.clearTimeout(debounceTimerRef.current);
-      }
-      if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
       }
       if (locationTimerRef.current) {
         window.clearTimeout(locationTimerRef.current);
@@ -352,7 +334,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
   const isBoyHindu = theme.birthdayFlavor === 'hindu' && theme.birthdayGender === 'boy';
   const isBaby = theme.birthdayFlavor === 'baby';
   const cardLangMode: CardLanguageMode = customization.cardLangMode || 'both';
-  const otherLang: Language = inputLang === 'en' ? 'hi' : 'en';
+  const showBothManual = false;
 
   const primaryNameLabelEn = isGirlHindu
     ? "Girl's Name"
@@ -495,8 +477,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     }
 
     const current = latestCustomRef.current;
-    const currentTheme = latestThemeRef.current;
-    if (!current || !currentTheme) return;
+    if (!current) return;
 
     const mode = current.cardLangMode || 'both';
     const source = explicitSource || inputLang;
@@ -519,49 +500,9 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
 
     if (Object.keys(batch).length === 0) return;
 
-    // Instant deterministic local converter when browser is offline
-    if (isBrowserOffline()) {
-      const localConverted = offlineTranslateInviteFields({
-        sourceLang: source,
-        targetLang: target,
-        fields: batch,
-      });
-      applyTranslatedMap(target, localConverted, sentSnapshot);
-      setTranslateStatus('offline');
-      setTranslateError(null);
-      return;
-    }
-
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-    }
-    const controller = new AbortController();
-    abortControllerRef.current = controller;
-
-    setTranslating(true);
-    setTranslateError(null);
-    try {
-      const translated = await translateInviteFields({
-        sourceLang: source,
-        targetLang: target,
-        isBirthday: currentTheme.celebrationType === 'birthday',
-        fields: batch,
-        signal: controller.signal,
-      });
-      if (controller.signal.aborted) return;
-      applyTranslatedMap(target, translated, sentSnapshot);
-      setTranslateStatus('synced');
-    } catch (err) {
-      if (controller.signal.aborted) return;
-      setTranslateStatus('error');
-      setTranslateError(
-        err instanceof Error ? err.message : 'Auto-conversion failed. Retry online or use Convert Offline.'
-      );
-    } finally {
-      if (!controller.signal.aborted) {
-        setTranslating(false);
-      }
-    }
+    const converted = offlineTranslateInviteFields({ sourceLang: source, targetLang: target, fields: batch });
+    applyTranslatedMap(target, converted, sentSnapshot);
+    setTranslateStatus('offline');
   };
 
   const queueAutoTranslate = (key: string, sourceLang: Language, value: string) => {
@@ -575,13 +516,12 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     }
     pendingFieldsRef.current.set(key, { sourceLang, value });
     setTranslateStatus('idle');
-    setTranslateError(null);
     if (debounceTimerRef.current) {
       window.clearTimeout(debounceTimerRef.current);
     }
     debounceTimerRef.current = window.setTimeout(() => {
       void flushPendingTranslations(sourceLang);
-    }, isBrowserOffline() ? 350 : 900);
+    }, 180);
   };
 
   const handleConvertOfflineNow = (sourceOverride?: Language) => {
@@ -596,10 +536,6 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
       window.clearTimeout(debounceTimerRef.current);
       debounceTimerRef.current = null;
     }
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-      abortControllerRef.current = null;
-    }
     const converted = offlineTranslateInviteFields({
       sourceLang: source,
       targetLang: target,
@@ -607,64 +543,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     });
     applyTranslatedMap(target, converted, sentSnapshot);
     pendingFieldsRef.current.clear();
-    setTranslating(false);
-    setTranslateError(null);
     setTranslateStatus('offline');
-  };
-
-  const handleSyncAllNow = async (sourceOverride?: Language) => {
-    const current = latestCustomRef.current;
-    const currentTheme = latestThemeRef.current;
-    if (!current || !currentTheme) return;
-
-    const source = sourceOverride || inputLang;
-    const target: Language = source === 'en' ? 'hi' : 'en';
-    const { fieldsToConvert, sentSnapshot } = collectAllFieldsForSync(current, source);
-
-    if (Object.keys(fieldsToConvert).length === 0) return;
-
-    if (isBrowserOffline()) {
-      handleConvertOfflineNow(source);
-      return;
-    }
-
-    if (debounceTimerRef.current) {
-      window.clearTimeout(debounceTimerRef.current);
-      debounceTimerRef.current = null;
-    }
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-    }
-    const controller = new AbortController();
-    abortControllerRef.current = controller;
-
-    setTranslating(true);
-    setTranslateError(null);
-    try {
-      const translated = await translateInviteFields({
-        sourceLang: source,
-        targetLang: target,
-        isBirthday: currentTheme.celebrationType === 'birthday',
-        fields: fieldsToConvert,
-        signal: controller.signal,
-      });
-      if (controller.signal.aborted) return;
-      applyTranslatedMap(target, translated, sentSnapshot);
-      pendingFieldsRef.current.clear();
-      setTranslateStatus('synced');
-    } catch (err) {
-      if (controller.signal.aborted) return;
-      setTranslateStatus('error');
-      setTranslateError(
-        err instanceof Error
-          ? err.message
-          : 'Online sync failed. Click Retry Online or Convert Offline Now.'
-      );
-    } finally {
-      if (!controller.signal.aborted) {
-        setTranslating(false);
-      }
-    }
   };
 
   const applyResolvedLocation = (loc: ResolvedLocationResult) => {
@@ -677,17 +556,15 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     const nextDirections = loc.fullAddress?.trim() || current.directionsNote;
     const nextMapUrl = loc.mapUrl?.trim() || current.venueMapUrl || '';
 
-    const nextFields: Record<string, string> = {};
-    if (nextVenue) nextFields.venueName = nextVenue;
-    if (nextCity) nextFields.cityLabel = nextCity;
-    if (nextDirections) nextFields.directionsNote = nextDirections;
-
-    // Immediately convert Hindi counterparts locally so Hindi card updates without delay,
-    // then also queue online refinement if online and bilingual/Hindi mode is active.
+    // Keep Hindi venue details available using the offline converter only.
     const localHi = offlineTranslateInviteFields({
       sourceLang: 'en',
       targetLang: 'hi',
-      fields: nextFields,
+      fields: {
+        venueName: nextVenue,
+        cityLabel: nextCity,
+        directionsNote: nextDirections,
+      },
     });
 
     const nextCustom: CardCustomization = {
@@ -710,17 +587,6 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
       text: `Auto-filled Venue${nextCity ? ', City' : ''}${nextDirections ? ', Address' : ''} & Map Pin!`,
     });
 
-    if (!isBrowserOffline() && (current.cardLangMode || 'both') !== 'en') {
-      Object.entries(nextFields).forEach(([k, v]) => {
-        pendingFieldsRef.current.set(k, { sourceLang: 'en', value: v });
-      });
-      if (debounceTimerRef.current) {
-        window.clearTimeout(debounceTimerRef.current);
-      }
-      debounceTimerRef.current = window.setTimeout(() => {
-        void flushPendingTranslations('en');
-      }, 450);
-    }
   };
 
   const handleSelectLocationSuggestion = (item: ResolvedLocationResult) => {
@@ -1432,110 +1298,32 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
 
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#EFE5D3]">
                       <div className="flex items-center gap-2 text-[11px] text-[#5C4B3D] min-w-0">
-                        {translating ? (
-                          <span className="inline-flex items-center gap-1.5 font-medium text-[#9E2A2B]">
-                            <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0" />
-                            <span>
-                              {otherLang === 'hi'
-                                ? 'Converting details to शुद्ध हिन्दी...'
-                                : 'Converting details to English...'}
-                            </span>
-                          </span>
-                        ) : translateStatus === 'synced' ? (
-                          <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
-                            <Check className="h-3.5 w-3.5 shrink-0" />
-                            <span>
-                              {otherLang === 'hi'
-                                ? 'शुद्ध हिन्दी auto-synced across names, dates, venue & events'
-                                : 'English auto-synced across names, dates, venue & events'}
-                            </span>
-                          </span>
-                        ) : translateStatus === 'offline' ? (
+                        {translateStatus === 'offline' ? (
                           <span className="inline-flex items-center gap-1 font-medium text-amber-800">
                             <WifiOff className="h-3.5 w-3.5 shrink-0" />
-                            <span>
-                              {otherLang === 'hi'
-                                ? 'Converted offline locally to शुद्ध हिन्दी (works without internet)'
-                                : 'Converted offline locally to English (works without internet)'}
-                            </span>
+                            <span>Other-language text created locally. Review names and wording before sharing.</span>
                           </span>
                         ) : (
-                          <span>
-                            {cardLangMode === inputLang
-                              ? inputLang === 'en'
-                                ? 'Card locked to English Only — single-language editing active.'
-                                : 'कार्ड केवल हिन्दी मोड में है — सीधे हिन्दी में भरें।'
-                              : inputLang === 'en'
-                                ? 'Type once in English — शुद्ध हिन्दी auto-converts automatically (works online & offline).'
-                                : 'सिर्फ़ हिन्दी में लिखें — English अपने-आप तैयार हो जाएगी (ऑनलाइन व ऑफलाइन दोनों में)।'}
-                          </span>
+                          <span>Fill in English or हिन्दी. Basic conversion runs on this device without an API.</span>
                         )}
                       </div>
 
                       <div className="flex flex-wrap items-center gap-1.5 shrink-0">
                         {cardLangMode !== inputLang && (
-                          <>
-                            <button
-                              type="button"
-                              disabled={translating}
-                              onClick={() => void handleSyncAllNow(inputLang)}
-                              className="inline-flex items-center gap-1 rounded-md border border-[#C88A2B]/60 bg-[#FDF5E4] px-2.5 py-1 text-[11px] font-semibold text-[#7A4C10] hover:bg-[#F7E7C6] disabled:opacity-60 cursor-pointer whitespace-nowrap"
-                            >
-                              <RefreshCw className={`h-3 w-3 ${translating ? 'animate-spin' : ''}`} />
-                              <span>
-                                {otherLang === 'hi' ? 'Sync to हिन्दी' : 'Sync to English'}
-                              </span>
-                            </button>
-                            <button
-                              type="button"
-                              disabled={translating}
-                              onClick={() => handleConvertOfflineNow(inputLang)}
-                              title="Instant local offline conversion without internet"
-                              className="inline-flex items-center gap-1 rounded-md border border-[#D8C8AA] bg-[#FAF6EE] px-2 py-1 text-[10.5px] font-medium text-[#5C4B3D] hover:bg-[#EDE2CE] disabled:opacity-60 cursor-pointer whitespace-nowrap"
-                            >
-                              <WifiOff className="h-3 w-3" />
-                              <span>Offline Convert</span>
-                            </button>
-                          </>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => setShowBothManual((v) => !v)}
-                          className={`rounded-md border px-2.5 py-1 text-[11px] font-medium cursor-pointer whitespace-nowrap transition-colors ${
-                            showBothManual
-                              ? 'border-[#9E2A2B] bg-[#FBE7EB] text-[#9E2A2B]'
-                              : 'border-[#D8C8AA] bg-white text-[#4A3B2F] hover:bg-[#F5EFE2]'
-                          }`}
-                        >
-                          {showBothManual ? 'Single-Language View' : 'Review / Edit Both'}
-                        </button>
-                      </div>
-                    </div>
-
-                    {translateError && (
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-[11px] text-red-800">
-                        <span className="inline-flex items-center gap-1.5">
-                          <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                          <span>{translateError}</span>
-                        </span>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <button
-                            type="button"
-                            onClick={() => void handleSyncAllNow(inputLang)}
-                            className="font-semibold text-red-900 underline cursor-pointer"
-                          >
-                            Retry Online
-                          </button>
                           <button
                             type="button"
                             onClick={() => handleConvertOfflineNow(inputLang)}
-                            className="rounded-md bg-[#9E2A2B] px-2 py-0.5 text-[10.5px] font-semibold text-white hover:bg-[#7f2021] cursor-pointer"
+                            title="Instant local offline conversion without an API"
+                            className="inline-flex items-center gap-1 rounded-md border border-[#D8C8AA] bg-[#FAF6EE] px-2 py-1 text-[10.5px] font-medium text-[#5C4B3D] hover:bg-[#EDE2CE] cursor-pointer whitespace-nowrap"
                           >
-                            Convert Offline Now
+                            <WifiOff className="h-3 w-3" />
+                            <span>Convert other language</span>
                           </button>
-                        </div>
+                        )}
                       </div>
-                    )}
+                    </div>
+
+
                   </div>
                 )}
 
