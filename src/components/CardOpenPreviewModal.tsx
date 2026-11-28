@@ -80,11 +80,13 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Close card preview"
-          className={`fixed top-3.5 sm:top-5 z-[110] grid size-9 sm:size-10 place-items-center rounded-full bg-[#160E0A]/75 sm:bg-white/10 text-[#F5D68A] sm:text-white/90 border border-[#E6B86A]/35 sm:border-white/15 backdrop-blur-md hover:bg-[#9E2A2B] hover:text-white transition-colors cursor-pointer shadow-lg ${
+          className={`fixed z-[110] grid place-items-center rounded-full bg-[#160E0A]/75 sm:bg-white/10 text-[#F5D68A] sm:text-white/90 border border-[#E6B86A]/35 sm:border-white/15 backdrop-blur-md hover:bg-[#9E2A2B] hover:text-white transition-colors cursor-pointer shadow-lg ${
+            fullScreenOnMobile ? 'top-9 sm:top-4 size-8' : 'top-3.5 sm:top-5 size-9 sm:size-10'
+          } ${
             fullScreenOnMobile ? 'left-3.5 sm:left-auto sm:right-5' : 'right-3.5 sm:right-5'
           }`}
         >
-          <X className="h-4 w-4" />
+          <X className={fullScreenOnMobile ? 'h-3.5 w-3.5' : 'h-4 w-4'} />
         </button>
 
         {/* Use the same 300px mobile / 380px desktop phone chassis as the template page. */}
