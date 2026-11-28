@@ -9,6 +9,7 @@ import adminLoginHandler from './api/admin/login.js';
 import adminLogoutHandler from './api/admin/logout.js';
 import adminSessionHandler from './api/admin/session.js';
 import adminUploadHandler from './api/admin/upload.js';
+import resolveMapLinkHandler from './api/resolve-map-link.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -28,6 +29,7 @@ async function startServer() {
   app.all('/api/admin/logout', async (req, res) => { await adminLogoutHandler(req, res); });
   app.all('/api/admin/session', async (req, res) => { await adminSessionHandler(req, res); });
   app.all('/api/admin/upload', async (req, res) => { await adminUploadHandler(req, res); });
+  app.all('/api/resolve-map-link', async (req, res) => { await resolveMapLinkHandler(req, res); });
 
   if (IS_PROD) {
     const distDir = path.resolve(__dirname, 'dist');
