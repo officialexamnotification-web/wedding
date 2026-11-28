@@ -8,9 +8,6 @@ importers:
 
   .:
     dependencies:
-      '@google/genai':
-        specifier: ^3.6.1
-        version: 3.6.1
       '@huggingface/transformers':
         specifier: 3.8.1
         version: 3.8.1
