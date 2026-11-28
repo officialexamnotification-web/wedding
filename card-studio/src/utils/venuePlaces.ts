@@ -64,24 +64,46 @@ export async function searchVenuePlaces(query: string, signal?: AbortSignal): Pr
   const term = query.trim();
   if (term.length < 3) return [];
 
-  const url = new URL('https://photon.komoot.io/api/');
-  url.searchParams.set('q', term);
-  url.searchParams.set('limit', '8');
-  url.searchParams.set('lang', 'en');
-  // India bias matches the primary audience while still returning global results.
-  url.searchParams.set('lat', '22.5');
-  url.searchParams.set('lon', '79');
-  url.searchParams.set('zoom', '5');
+  const withoutPlusCode = term.replace(/\b[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3}\b/gi, ' ');
+  const withoutPinAndCountry = withoutPlusCode
+    .replace(/\b\d{5,6}\b/g, ' ')
+    .replace(/\bIndia\b/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .join(', ')
+    .trim();
+  const addressParts = withoutPinAndCountry.split(',').map((part) => part.trim()).filter(Boolean);
+  const venueName = addressParts[0] || '';
+  const shortVenueQuery = addressParts.length > 1
+    ? [...new Set([venueName, ...addressParts.slice(-3)].filter(Boolean))].join(', ')
+    : '';
+  const queries = [...new Set([term, withoutPinAndCountry, shortVenueQuery].filter((value) => value.length >= 3))];
 
-  const response = await fetch(url.toString(), { headers: { Accept: 'application/json' }, signal });
-  if (!response.ok) throw new Error('Address search is temporarily unavailable. You can still paste a Google Maps link.');
-  const payload = await response.json() as { features?: PhotonFeature[] };
-  return (payload.features || []).flatMap((feature) => {
-    const place = toVenuePlace(feature);
-    return place ? [place] : [];
-  }).filter((place, index, places) => places.findIndex((candidate) =>
-    candidate.address.toLocaleLowerCase() === place.address.toLocaleLowerCase(),
-  ) === index);
+  for (const searchTerm of queries) {
+    if (signal?.aborted) return [];
+    const url = new URL('https://photon.komoot.io/api/');
+    url.searchParams.set('q', searchTerm);
+    url.searchParams.set('limit', '8');
+    url.searchParams.set('lang', 'en');
+    // India bias matches the primary audience while still returning global results.
+    url.searchParams.set('lat', '22.5');
+    url.searchParams.set('lon', '79');
+    url.searchParams.set('zoom', '5');
+
+    const response = await fetch(url.toString(), { headers: { Accept: 'application/json' }, signal });
+    if (!response.ok) throw new Error('Address search is temporarily unavailable. You can still paste a Google Maps link.');
+    const payload = await response.json() as { features?: PhotonFeature[] };
+    const places = (payload.features || []).flatMap((feature) => {
+      const place = toVenuePlace(feature);
+      return place ? [place] : [];
+    }).filter((place, index, allPlaces) => allPlaces.findIndex((candidate) =>
+      candidate.address.toLocaleLowerCase() === place.address.toLocaleLowerCase(),
+    ) === index);
+    if (places.length) return places;
+  }
+  return [];
 }
 
 export async function reverseVenuePlace(latitude: number, longitude: number, signal?: AbortSignal): Promise<VenuePlaceSuggestion | null> {

@@ -678,6 +678,27 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     try {
       let resolved = await resolveLocationZeroApi(targetUrl, controller.signal);
       if (controller.signal.aborted) return;
+      if (resolved.lat == null && resolved.lng == null && resolved.fullAddress) {
+        try {
+          const places = await searchVenuePlaces(resolved.fullAddress, controller.signal);
+          if (controller.signal.aborted) return;
+          const place = places[0];
+          if (place) {
+            resolved = {
+              ...resolved,
+              label: place.address,
+              venueName: place.venueName || resolved.venueName,
+              cityLabel: place.cityLabel || resolved.cityLabel,
+              fullAddress: place.address,
+              mapUrl: makeGoogleMapsTarget(place),
+              lat: place.latitude,
+              lng: place.longitude,
+            };
+          }
+        } catch {
+          // Keep the entered address and direct Maps link if free geocoding is unavailable.
+        }
+      }
       if (resolved.lat != null && resolved.lng != null && !resolved.fullAddress) {
         try {
           const reverse = await reverseVenuePlace(resolved.lat, resolved.lng, controller.signal);

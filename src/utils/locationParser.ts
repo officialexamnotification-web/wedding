@@ -149,9 +149,7 @@ export function parseRawAddressOrPlusCodeLocally(rawText: string): ResolvedLocat
       .filter((p, idx, arr) => Boolean(p) && arr.indexOf(p) === idx)
       .join(', ');
     const leading = nonCodeParts.slice(0, nonCodeParts.length - 2);
-    venueName = PLUS_CODE_REGEX.test(trimmed)
-      ? leading.slice(0, 2).join(', ')
-      : leading[0] || nonCodeParts[0];
+    venueName = leading[0] || nonCodeParts[0];
   } else if (nonCodeParts.length === 3) {
     venueName = nonCodeParts[0];
     const cityPart = normalizeStateToken(nonCodeParts[1]);
@@ -184,6 +182,48 @@ function cleanDecodedPlace(raw: string): string {
   }
 }
 
+function titleCasePlaceHint(raw: string): string {
+  return raw.replace(/\b[a-z]/g, (letter) => letter.toLocaleUpperCase());
+}
+
+/**
+ * Google Maps search-result links sometimes keep the actual query in compact
+ * protobuf/base64 metadata (`lqi` or `pvq`) instead of the usual `q` field.
+ * Extract the readable query text without depending on a Google API.
+ */
+function readGoogleSearchMetadata(params: URLSearchParams, keys: string[] = ['lqi', 'pvq']): string {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  for (const key of keys) {
+    const encoded = params.get(key)?.replace(/-/g, '+').replace(/_/g, '/').replace(/=+$/, '');
+    if (!encoded || !/^[A-Za-z0-9+/]+$/.test(encoded)) continue;
+
+    let buffer = 0;
+    let bits = 0;
+    const bytes: number[] = [];
+    for (const char of encoded) {
+      const value = alphabet.indexOf(char);
+      if (value < 0) continue;
+      buffer = (buffer << 6) | value;
+      bits += 6;
+      if (bits >= 8) {
+        bits -= 8;
+        bytes.push((buffer >> bits) & 0xff);
+      }
+    }
+
+    // Google packs text inside binary fields. Keep only readable ASCII runs;
+    // a trailing protobuf tag can appear as one uppercase letter.
+    const readable = bytes.map((byte) => (byte >= 32 && byte <= 126 ? String.fromCharCode(byte) : ' ')).join('');
+    const candidates = readable.match(/[a-z][a-z ]{4,}/gi) || [];
+    const placeHint = candidates
+      .map((value) => value.trim().replace(/\s+[A-Z]$/, '').replace(/[A-Z]$/, '').trim())
+      .filter((value) => value.split(/\s+/).length >= 2)
+      .sort((a, b) => b.length - a.length)[0];
+    if (placeHint) return placeHint;
+  }
+  return '';
+}
+
 export function parseGoogleMapsUrlLocally(rawUrl: string): ResolvedLocationResult | null {
   const trimmed = rawUrl.trim();
   if (!trimmed) return null;
@@ -198,6 +238,8 @@ export function parseGoogleMapsUrlLocally(rawUrl: string): ResolvedLocationResul
     const fullStr = `${parsed.pathname}${parsed.search}${parsed.hash}`;
 
     let rawPlace = '';
+    const metadataQuery = readGoogleSearchMetadata(parsed.searchParams, ['lqi']);
+    const metadataVenue = readGoogleSearchMetadata(parsed.searchParams, ['pvq']);
     const placeMatch =
       /\/maps\/place\/([^/@?]+)/i.exec(parsed.pathname) ||
       /\/maps\/search\/([^/@?]+)/i.exec(parsed.pathname);
@@ -209,7 +251,10 @@ export function parseGoogleMapsUrlLocally(rawUrl: string): ResolvedLocationResul
       const qParam =
         parsed.searchParams.get('q') ||
         parsed.searchParams.get('query') ||
-        parsed.searchParams.get('destination');
+        parsed.searchParams.get('destination') ||
+        parsed.searchParams.get('daddr') ||
+        metadataQuery ||
+        metadataVenue;
       if (qParam && !/^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/.test(qParam.trim())) {
         rawPlace = cleanDecodedPlace(qParam);
       }
@@ -236,8 +281,17 @@ export function parseGoogleMapsUrlLocally(rawUrl: string): ResolvedLocationResul
     if (rawPlace) {
       const parsedAddr = parseRawAddressOrPlusCodeLocally(rawPlace);
       if (parsedAddr) {
+        const queryAddress = titleCasePlaceHint(metadataQuery || rawPlace);
+        const venueName = metadataVenue ? titleCasePlaceHint(metadataVenue) : parsedAddr.venueName;
+        const querySuffix = metadataVenue && queryAddress.toLocaleLowerCase().startsWith(metadataVenue.toLocaleLowerCase())
+          ? queryAddress.slice(metadataVenue.length).replace(/^[\s,·-]+/, '').trim()
+          : '';
         return {
           ...parsedAddr,
+          label: queryAddress,
+          venueName,
+          cityLabel: querySuffix ? titleCasePlaceHint(querySuffix) : parsedAddr.cityLabel,
+          fullAddress: queryAddress,
           mapUrl: normalizedUrl,
           lat,
           lng,
