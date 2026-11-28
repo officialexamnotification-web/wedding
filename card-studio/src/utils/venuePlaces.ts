@@ -2,6 +2,8 @@ export interface VenuePlaceSuggestion {
   address: string;
   latitude: number;
   longitude: number;
+  venueName?: string;
+  cityLabel?: string;
 }
 
 type PhotonFeature = {
@@ -35,6 +37,29 @@ function formatAddress(properties: Record<string, unknown>): string {
   return unique.join(', ');
 }
 
+function toVenuePlace(feature: PhotonFeature | undefined): VenuePlaceSuggestion | null {
+  if (!feature) return null;
+  const [longitude, latitude] = feature.geometry?.coordinates || [];
+  const properties = feature.properties || {};
+  const address = formatAddress(properties);
+  if (!address || !Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
+  const cityParts = [
+    asText(properties, 'city') || asText(properties, 'town') || asText(properties, 'village'),
+    asText(properties, 'state'),
+    asText(properties, 'country'),
+  ].filter(Boolean);
+  const uniqueCityParts = cityParts.filter(
+    (part, index) => cityParts.findIndex((candidate) => candidate.toLocaleLowerCase() === part.toLocaleLowerCase()) === index,
+  );
+  return {
+    address,
+    latitude: latitude as number,
+    longitude: longitude as number,
+    venueName: asText(properties, 'name') || asText(properties, 'street') || address.split(',')[0]?.trim(),
+    cityLabel: uniqueCityParts.join(', '),
+  };
+}
+
 export async function searchVenuePlaces(query: string, signal?: AbortSignal): Promise<VenuePlaceSuggestion[]> {
   const term = query.trim();
   if (term.length < 3) return [];
@@ -52,14 +77,23 @@ export async function searchVenuePlaces(query: string, signal?: AbortSignal): Pr
   if (!response.ok) throw new Error('Address search is temporarily unavailable. You can still paste a Google Maps link.');
   const payload = await response.json() as { features?: PhotonFeature[] };
   return (payload.features || []).flatMap((feature) => {
-    const [longitude, latitude] = feature.geometry?.coordinates || [];
-    const properties = feature.properties || {};
-    const address = formatAddress(properties);
-    if (!address || !Number.isFinite(latitude) || !Number.isFinite(longitude)) return [];
-    return [{ address, latitude: latitude as number, longitude: longitude as number }];
+    const place = toVenuePlace(feature);
+    return place ? [place] : [];
   }).filter((place, index, places) => places.findIndex((candidate) =>
     candidate.address.toLocaleLowerCase() === place.address.toLocaleLowerCase(),
   ) === index);
+}
+
+export async function reverseVenuePlace(latitude: number, longitude: number, signal?: AbortSignal): Promise<VenuePlaceSuggestion | null> {
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null;
+  const url = new URL('https://photon.komoot.io/reverse');
+  url.searchParams.set('lat', String(latitude));
+  url.searchParams.set('lon', String(longitude));
+  url.searchParams.set('lang', 'en');
+  const response = await fetch(url.toString(), { headers: { Accept: 'application/json' }, signal });
+  if (!response.ok) throw new Error('Address lookup is temporarily unavailable.');
+  const payload = await response.json() as { features?: PhotonFeature[] };
+  return toVenuePlace(payload.features?.[0]);
 }
 
 export function makeGoogleMapsTarget(place: VenuePlaceSuggestion): string {

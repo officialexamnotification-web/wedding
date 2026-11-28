@@ -50,6 +50,7 @@ import {
   storeCustomAudio,
 } from '../utils/mediaUpload';
 import { offlineTranslateInviteFields } from '../utils/offlineTranslate';
+import { makeGoogleMapsTarget, reverseVenuePlace, searchVenuePlaces } from '../../card-studio/src/utils/venuePlaces';
 import {
   buildDirectGoogleMapsUrl,
   isLikelyMapUrl,
@@ -612,18 +613,49 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     }
 
     const localItem = parseRawAddressOrPlusCodeLocally(trimmed);
-    setSearchingLocations(false);
-    if (localItem) {
-      setLocationSuggestions([localItem]);
-      setShowLocationDropdown(true);
-      setLocationFeedback(null);
-    } else {
-      setLocationSuggestions([]);
-      setShowLocationDropdown(false);
-      setLocationFeedback({
-        kind: 'error',
-        text: 'Enter a venue name, colony/city address, Plus Code, or paste a Google Maps share link.',
+    const controller = new AbortController();
+    locationAbortRef.current = controller;
+    setSearchingLocations(true);
+    setLocationFeedback(null);
+    try {
+      const places = await searchVenuePlaces(trimmed, controller.signal);
+      if (controller.signal.aborted) return;
+      const resolvedPlaces: ResolvedLocationResult[] = places.map((place) => {
+        const parsed = parseRawAddressOrPlusCodeLocally(place.address);
+        return {
+          label: place.address,
+          venueName: place.venueName || parsed?.venueName || place.address.split(',')[0]?.trim() || place.address,
+          cityLabel: place.cityLabel || parsed?.cityLabel || '',
+          fullAddress: place.address,
+          mapUrl: makeGoogleMapsTarget(place),
+          lat: place.latitude,
+          lng: place.longitude,
+        };
       });
+      const results = resolvedPlaces.length > 0 ? resolvedPlaces : localItem ? [localItem] : [];
+      setLocationSuggestions(results);
+      setShowLocationDropdown(results.length > 0);
+      if (results.length === 0) {
+        setLocationFeedback({
+          kind: 'error',
+          text: 'No matching place found. Try the full venue name with its city, or paste a Google Maps link.',
+        });
+      }
+    } catch {
+      if (controller.signal.aborted) return;
+      const fallback = localItem ? [localItem] : [];
+      setLocationSuggestions(fallback);
+      setShowLocationDropdown(fallback.length > 0);
+      setLocationFeedback(
+        fallback.length > 0
+          ? { kind: 'success', text: 'Place search is unavailable; using the address you entered.' }
+          : { kind: 'error', text: 'Place search is unavailable. Paste a Google Maps link or full address.' }
+      );
+    } finally {
+      if (locationAbortRef.current === controller) {
+        locationAbortRef.current = null;
+        setSearchingLocations(false);
+      }
     }
   };
 
@@ -644,7 +676,24 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     setResolvingMapLink(true);
     setLocationFeedback(null);
     try {
-      const resolved = await resolveLocationZeroApi(targetUrl, controller.signal);
+      let resolved = await resolveLocationZeroApi(targetUrl, controller.signal);
+      if (controller.signal.aborted) return;
+      if (resolved.lat != null && resolved.lng != null && !resolved.fullAddress) {
+        try {
+          const reverse = await reverseVenuePlace(resolved.lat, resolved.lng, controller.signal);
+          if (controller.signal.aborted) return;
+          if (reverse) {
+            resolved = {
+              ...resolved,
+              venueName: reverse.venueName || resolved.venueName,
+              cityLabel: reverse.cityLabel || resolved.cityLabel,
+              fullAddress: reverse.address,
+            };
+          }
+        } catch {
+          // Keep the Google Maps pin if reverse address lookup is unavailable.
+        }
+      }
       if (controller.signal.aborted) return;
       applyResolvedLocation(resolved);
     } catch (err) {
@@ -686,6 +735,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
 
     if (isLikelyMapUrl(trimmed)) {
       setShowLocationDropdown(false);
+      setSearchingLocations(false);
       updateField('venueMapUrl', trimmed);
       void handleResolveMapLink(trimmed);
       return;
@@ -698,10 +748,20 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
       return;
     }
 
-    const localItem = parseRawAddressOrPlusCodeLocally(trimmed);
-    setLocationSuggestions(localItem ? [localItem] : []);
-    setShowLocationDropdown(Boolean(localItem));
-    setSearchingLocations(false);
+    if (trimmed.length < 3) {
+      setLocationSuggestions([]);
+      setShowLocationDropdown(false);
+      setSearchingLocations(false);
+      return;
+    }
+
+    setLocationSuggestions([]);
+    setShowLocationDropdown(false);
+    setSearchingLocations(true);
+    locationTimerRef.current = window.setTimeout(() => {
+      locationTimerRef.current = null;
+      void runLocationSearchNow(trimmed);
+    }, 350);
   };
 
   const handleApplyVenueToAllEvents = () => {
@@ -1620,6 +1680,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                                     key={`${item.label}-${idx}`}
                                     type="button"
                                     onClick={() => handleSelectLocationSuggestion(item)}
+                                    title={item.fullAddress || item.label}
                                     className="flex w-full items-start gap-2 px-3 py-2 text-left hover:bg-[#FDF5E4] transition-colors cursor-pointer"
                                   >
                                     <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#9E2A2B]" />
@@ -1628,7 +1689,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                                         {`Use address: ${item.venueName}`}
                                       </p>
                                       <p className="text-[11px] text-[#6D5A49] line-clamp-1">
-                                        {`${item.cityLabel ? `${item.cityLabel} · ` : ''}Opens directly in Google Maps`}
+                                        {item.fullAddress || item.cityLabel || 'Opens directly in Google Maps'}
                                       </p>
                                     </div>
                                   </button>
