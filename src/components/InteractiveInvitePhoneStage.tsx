@@ -141,6 +141,8 @@ interface InteractiveInvitePhoneStageProps {
   mobileWebViewScroll?: boolean;
   onOpenFullPreview?: () => void;
   onCloseInline?: () => void;
+  soundEnabledOverride?: boolean;
+  onSoundEnabledChange?: (enabled: boolean) => void;
   externalOpenSignal?: number;
   customization?: CardCustomization;
   onOpenCustomizer?: () => void;
@@ -865,6 +867,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
   mobileWebViewScroll = false,
   onOpenFullPreview,
   onCloseInline,
+  soundEnabledOverride,
+  onSoundEnabledChange,
   externalOpenSignal = 0,
   customization,
   onOpenCustomizer,
@@ -950,7 +954,16 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
   const [isOpened, setIsOpened] = useState(false);
   const [bodyOpen, setBodyOpen] = useState(false);
   const [sheeshVideoFinished, setSheeshVideoFinished] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [localSoundEnabled, setLocalSoundEnabled] = useState(true);
+  const soundEnabled = soundEnabledOverride ?? localSoundEnabled;
+  const setSoundEnabled = useCallback<React.Dispatch<React.SetStateAction<boolean>>>(
+    (nextValue) => {
+      const next = typeof nextValue === 'function' ? nextValue(soundEnabled) : nextValue;
+      setLocalSoundEnabled(next);
+      onSoundEnabledChange?.(next);
+    },
+    [soundEnabled, onSoundEnabledChange],
+  );
   const [songPlaying, setSongPlaying] = useState(false);
   const [resolvedAudioUrl, setResolvedAudioUrl] = useState<string>('');
   const [mapExpanded, setMapExpanded] = useState(false);

@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* Shared card links keep sound beside the viewport-level close control. */
+.share-link-invite-stage button[aria-label*="sound" i],
+.share-link-invite-stage button[aria-label*="chime" i] {
+  display: none !important;
+}
+
 @theme {
   --color-paper: #fbf6f3;
   --color-paper-2: #f3eae3;
