@@ -80,7 +80,17 @@ function restoreMissingTemplateArtwork(base: CardTemplate, override: CardTemplat
     const baseArtwork = basePage.elements.filter((element) => element.type === 'image');
     if (baseArtwork.length === 0) return page;
 
-    const elements = [...page.elements];
+    const elements = page.elements.map((element) => {
+      if (element.type === 'image' && element.src) {
+        const repairedSrc = canonicalizeLegacyFirstPartyArtworkPath(element.src);
+        return repairedSrc === element.src ? element : { ...element, src: repairedSrc };
+      }
+      if (element.type === 'frame' && element.imageSrc) {
+        const repairedSrc = canonicalizeLegacyFirstPartyArtworkPath(element.imageSrc);
+        return repairedSrc === element.imageSrc ? element : { ...element, imageSrc: repairedSrc };
+      }
+      return element;
+    });
     for (const artwork of baseArtwork) {
       const existingIndex = elements.findIndex((element) => element.id === artwork.id);
       if (existingIndex < 0) {
@@ -108,6 +118,14 @@ function restoreMissingTemplateArtwork(base: CardTemplate, override: CardTemplat
 function isLegacyFirstPartyArtworkPath(src: string): boolean {
   const path = src.trim().replace(/^https?:\/\/(?:www\.)?invitationcards\.site/i, '');
   return /^\/(?:wedding|templates|images)\//i.test(path);
+}
+
+function canonicalizeLegacyFirstPartyArtworkPath(src: string): string {
+  const path = src.trim().replace(/^https?:\/\/(?:www\.)?invitationcards\.site/i, '');
+  if (path.startsWith('/images/')) return `/card-studio-assets${path}`;
+  if (path.startsWith('/templates/')) return `/card-studio-assets${path}`;
+  if (path.startsWith('/wedding/')) return `/card-studio-assets${path}`;
+  return src;
 }
 
 export function mergeTemplateCatalog(base: CardTemplate[], saved: Partial<SavedTemplateCatalog> | null | undefined): CardTemplate[] {
