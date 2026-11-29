@@ -973,24 +973,32 @@ export const Homepage: React.FC<HomepageProps> = ({
                 <div className="tpl-stage relative aspect-[472/720] w-full overflow-hidden rounded-2xl bg-gradient-to-b from-[#fbf4ee] to-[#f2e5da]">
 
                   {/* Top Floating Suite Badges */}
-                  <div className="absolute top-3.5 left-4 right-4 flex items-center justify-between gap-2 z-20 px-1">
-                    <span className="inline-flex max-w-[58%] items-center gap-1 px-2.5 py-1 rounded-full bg-white/90 border border-[#e5ddd6] text-[9px] font-semibold text-[#5c4649] tracking-wide uppercase shadow-sm truncate">
-                      <Crown className="w-2.5 h-2.5 text-[#c89b4f]" />
+                  <div className="absolute top-2 left-4 right-4 flex items-center justify-between gap-2 z-20 px-1">
+                    <span className="inline-flex max-w-[58%] items-center gap-1 px-2.5 py-1 rounded-full border border-[#D8C8AA] bg-[#9E2A2B]/95 text-[9px] font-semibold text-[#FAF6EE] tracking-wide uppercase shadow-[0_4px_12px_rgba(35,27,21,0.16)] truncate">
+                      <Crown className="w-2.5 h-2.5 text-[#F2D899]" />
                       <span>{meta.editionTag}</span>
                     </span>
 
                     <span className="flex items-center gap-1.5">
                       {audioClipCount > 0 && (
-                        <span className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white/90 border border-[#eadfd8] text-[9px] font-medium text-[#5c4649] shadow-sm">
+                        <span className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-full border border-[#D8C8AA] bg-[#FAF6EE]/95 text-[9px] font-medium text-[#231B15] shadow-[0_4px_12px_rgba(35,27,21,0.12)]">
                           <Music className="w-2.5 h-2.5 text-[#8f1d21]" />
                           <span>{audioClipCount} original cues</span>
                         </span>
                       )}
                       {hasQr && (
-                        <span className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-full bg-white/90 border border-[#eadfd8] text-[9px] font-medium text-[#5c4649] shadow-sm">
-                          <QrCode className="w-2.5 h-2.5 text-[#c89b4f]" />
-                          <span>Live GPS QR</span>
-                        </span>
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setPreviewTemplate(template);
+                            setPreviewSlideIdx(activeSlideIdx);
+                          }}
+                          className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#D8C8AA] bg-[#FAF6EE]/95 px-2.5 py-1 text-[9px] font-medium text-[#231B15] shadow-[0_4px_12px_rgba(35,27,21,0.12)] transition-colors hover:bg-[#F2EAD9]"
+                        >
+                          <Play className="h-2.5 w-2.5 fill-current text-[#9E2A2B]" />
+                          <span>Live Demo</span>
+                        </button>
                       )}
                     </span>
                   </div>
