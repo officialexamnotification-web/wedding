@@ -89,7 +89,12 @@ function restoreMissingTemplateArtwork(base: CardTemplate, override: CardTemplat
         elements.push(artwork);
       } else {
         const existing = elements[existingIndex];
-        if (existing.type === 'image' && !existing.src?.trim()) {
+        if (existing.type === 'image' && (
+          !existing.src?.trim() || isLegacyFirstPartyArtworkPath(existing.src)
+        )) {
+          // Some previously saved catalog entries point to old public paths
+          // such as /wedding/... or /images/... which are no longer deployed.
+          // The bundled template is the canonical source for these layers.
           elements[existingIndex] = { ...existing, src: artwork.src, alt: artwork.alt };
         }
       }
@@ -98,6 +103,11 @@ function restoreMissingTemplateArtwork(base: CardTemplate, override: CardTemplat
   });
 
   return { ...override, pages };
+}
+
+function isLegacyFirstPartyArtworkPath(src: string): boolean {
+  const path = src.trim().replace(/^https?:\/\/(?:www\.)?invitationcards\.site/i, '');
+  return /^\/(?:wedding|templates|images)\//i.test(path);
 }
 
 export function mergeTemplateCatalog(base: CardTemplate[], saved: Partial<SavedTemplateCatalog> | null | undefined): CardTemplate[] {
