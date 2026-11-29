@@ -44,6 +44,33 @@ export function removeOpeningCoverVideos(templates: CardTemplate[]): CardTemplat
   });
 }
 
+function pageHasVisibleContent(page: CardTemplate['pages'][number] | undefined): boolean {
+  return Boolean(
+    page &&
+    Array.isArray(page.elements) &&
+    page.elements.some((element) => !element.hidden && (element.opacity ?? 1) > 0),
+  );
+}
+
+function restoreMissingTemplatePages(base: CardTemplate, override: CardTemplate): CardTemplate {
+  const savedPages = Array.isArray(override.pages) ? override.pages : [];
+  const basePagesById = new Map(base.pages.map((page) => [page.id, page]));
+  const restoredPages = savedPages.flatMap((savedPage, index) => {
+    const basePage = basePagesById.get(savedPage?.id) || base.pages[index];
+    const page = pageHasVisibleContent(savedPage) ? savedPage : basePage;
+    return page ? [page] : [];
+  });
+  const restoredIds = new Set(restoredPages.map((page) => page.id));
+  for (const basePage of base.pages) {
+    if (!restoredIds.has(basePage.id)) restoredPages.push(basePage);
+  }
+
+  return {
+    ...override,
+    pages: restoredPages.length > 0 ? restoredPages : base.pages,
+  };
+}
+
 export function mergeTemplateCatalog(base: CardTemplate[], saved: Partial<SavedTemplateCatalog> | null | undefined): CardTemplate[] {
   if (!saved) return base;
   const hidden = new Set(saved.hiddenIds || []);
@@ -54,13 +81,14 @@ export function mergeTemplateCatalog(base: CardTemplate[], saved: Partial<SavedT
     .map((template) => {
       const override = overrides[template.id];
       if (!override) return template;
-      if (template.id !== 'sage-green-birthday-invitation') return override;
+      const completeOverride = restoreMissingTemplatePages(template, override);
+      if (template.id !== 'sage-green-birthday-invitation') return completeOverride;
 
       // Older saved catalogs can still contain the pre-public-folder artwork URLs.
       // Keep user text edits, while restoring any missing Sage Green page artwork.
       return {
-        ...override,
-        pages: override.pages.map((page, index) => {
+        ...completeOverride,
+        pages: completeOverride.pages.map((page, index) => {
           const basePage = template.pages.find((candidate) => candidate.id === page.id) || template.pages[index];
           if (!basePage) return page;
           const baseArtwork = basePage.elements.filter((element) =>
@@ -86,7 +114,13 @@ export function mergeTemplateCatalog(base: CardTemplate[], saved: Partial<SavedT
         }),
       };
     });
-  const added = (saved.added || []).filter((template) => !hidden.has(template.id) && !baseIds.has(template.id));
+  const added = (saved.added || []).filter((template) =>
+    !hidden.has(template.id) &&
+    !baseIds.has(template.id) &&
+    Array.isArray(template.pages) &&
+    template.pages.length > 0 &&
+    template.pages.some(pageHasVisibleContent),
+  );
   return [...mergedBase, ...added];
 }
 
