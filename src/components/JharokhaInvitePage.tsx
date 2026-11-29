@@ -712,6 +712,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
                         weddingDateLabel={effectiveDateLabel}
                         cityLabel={effectiveCityLabel}
                         compact={true}
+                        mobileWebViewScroll={true}
                         customization={customization}
                         guestFamilyGreeting={guestFamilyGreeting}
                         allowedEventIds={allowedEventIds}
