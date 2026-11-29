@@ -77,9 +77,6 @@ function restoreMissingTemplateArtwork(base: CardTemplate, override: CardTemplat
     const basePage = basePagesById.get(page.id) || base.pages[index];
     if (!basePage) return page;
 
-    const baseArtwork = basePage.elements.filter((element) => element.type === 'image');
-    if (baseArtwork.length === 0) return page;
-
     const elements = page.elements.map((element) => {
       if (element.type === 'image' && element.src) {
         const repairedSrc = canonicalizeLegacyFirstPartyArtworkPath(element.src);
@@ -91,6 +88,9 @@ function restoreMissingTemplateArtwork(base: CardTemplate, override: CardTemplat
       }
       return element;
     });
+    const baseArtwork = basePage.elements.filter((element) => element.type === 'image');
+    if (baseArtwork.length === 0) return { ...page, elements };
+
     for (const artwork of baseArtwork) {
       const existingIndex = elements.findIndex((element) => element.id === artwork.id);
       if (existingIndex < 0) {
