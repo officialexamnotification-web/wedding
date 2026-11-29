@@ -71,6 +71,35 @@ function restoreMissingTemplatePages(base: CardTemplate, override: CardTemplate)
   };
 }
 
+function restoreMissingTemplateArtwork(base: CardTemplate, override: CardTemplate): CardTemplate {
+  const basePagesById = new Map(base.pages.map((page) => [page.id, page]));
+  const pages = override.pages.map((page, index) => {
+    const basePage = basePagesById.get(page.id) || base.pages[index];
+    if (!basePage) return page;
+
+    const baseArtwork = basePage.elements.filter((element) => element.type === 'image');
+    if (baseArtwork.length === 0) return page;
+
+    const elements = [...page.elements];
+    for (const artwork of baseArtwork) {
+      const existingIndex = elements.findIndex((element) => element.id === artwork.id);
+      if (existingIndex < 0) {
+        // Older saved catalog entries sometimes retained the page text but lost
+        // the image layers. Restore those layers from the bundled template.
+        elements.push(artwork);
+      } else {
+        const existing = elements[existingIndex];
+        if (existing.type === 'image' && !existing.src?.trim()) {
+          elements[existingIndex] = { ...existing, src: artwork.src, alt: artwork.alt };
+        }
+      }
+    }
+    return { ...page, elements };
+  });
+
+  return { ...override, pages };
+}
+
 export function mergeTemplateCatalog(base: CardTemplate[], saved: Partial<SavedTemplateCatalog> | null | undefined): CardTemplate[] {
   if (!saved) return base;
   const hidden = new Set(saved.hiddenIds || []);
@@ -81,7 +110,10 @@ export function mergeTemplateCatalog(base: CardTemplate[], saved: Partial<SavedT
     .map((template) => {
       const override = overrides[template.id];
       if (!override) return template;
-      const completeOverride = restoreMissingTemplatePages(template, override);
+      const completeOverride = restoreMissingTemplateArtwork(
+        template,
+        restoreMissingTemplatePages(template, override),
+      );
       if (template.id !== 'sage-green-birthday-invitation') return completeOverride;
 
       // Older saved catalogs can still contain the pre-public-folder artwork URLs.
