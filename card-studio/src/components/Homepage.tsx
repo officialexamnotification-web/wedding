@@ -970,10 +970,10 @@ export const Homepage: React.FC<HomepageProps> = ({
                 className="group relative overflow-hidden rounded-3xl border border-[#eaeaea] bg-gradient-to-b from-[#f5f5f5] to-[#ececec] p-3.5 pb-5 shadow-[0_14px_30px_-24px_rgba(0,0,0,0.38)] transition-all duration-300 hover:-translate-y-1 hover:border-[#c89b4f]/60 hover:shadow-[0_18px_34px_-22px_rgba(35,20,22,0.24)] flex flex-col justify-between"
               >
                 {/* Same soft phone stage and card proportions as the NIMANTRAN gallery. */}
-                <div className="tpl-stage relative aspect-[472/720] w-full overflow-hidden rounded-2xl bg-gradient-to-b from-[#fbf4ee] to-[#f2e5da]">
+                <div className="tpl-stage relative aspect-[230/335] w-full overflow-hidden rounded-2xl bg-gradient-to-b from-[#fbf4ee] to-[#f2e5da]">
 
                   {/* Top Floating Suite Badges */}
-                  <div className="absolute top-2 left-4 right-4 flex items-center justify-between gap-2 z-20 px-1">
+                  <div className="absolute top-1 left-4 right-4 flex items-center justify-between gap-2 z-20 px-1">
                     <span className="inline-flex max-w-[58%] items-center gap-1 px-2.5 py-1 rounded-full border border-[#D8C8AA] bg-[#9E2A2B]/95 text-[9px] font-semibold text-[#FAF6EE] tracking-wide uppercase shadow-[0_4px_12px_rgba(35,27,21,0.16)] truncate">
                       <Crown className="w-2.5 h-2.5 text-[#F2D899]" />
                       <span>{meta.editionTag}</span>
@@ -1003,8 +1003,9 @@ export const Homepage: React.FC<HomepageProps> = ({
                     </span>
                   </div>
 
-                  {/* Authentic Miniature Invitation Frame */}
-                  <div
+                  {/* Center the miniature phone in the stage at the main gallery scale. */}
+                  <div className="absolute inset-x-0 top-[13%] z-10 flex justify-center">
+                    <div
                     onClick={() => {
                       // On phones, tapping a template should enter the editor directly.
                       // The explicit “Play cover preview” control remains available for video.
@@ -1016,7 +1017,7 @@ export const Homepage: React.FC<HomepageProps> = ({
                       }
                       onOpenEditorWithTemplate(template, displayedSlideIdx);
                     }}
-                    className={`${INVITATION_PHONE_FRAME_CLASS} !absolute !inset-x-0 !left-0 !right-0 !top-[8%] z-10 !mx-auto !translate-x-0 cursor-pointer transition-transform duration-300 group-hover:scale-[1.02]`} style={{ position: "absolute", left: 0, right: 0, top: "8%", marginLeft: "auto", marginRight: "auto", transform: "none" }}
+                    className={`${INVITATION_PHONE_FRAME_CLASS} !relative !mx-0 !w-[53%] !aspect-[9/19] cursor-pointer transition-transform duration-300 group-hover:scale-[1.02]`}
                     title={coverVideo && (activeSlideIdx === 0 || isVideoStoryPreviewing) ? 'Tap to play or pause the cover and slide preview' : 'Click to personalize this slide in Studio'}
                   >
                     <div className={`${INVITATION_PHONE_SCREEN_CLASS} flex items-center justify-center`}>
@@ -1089,12 +1090,13 @@ export const Homepage: React.FC<HomepageProps> = ({
                         <span>Inspect Full Size</span>
                       </button>
                     </div>
+                    </div>
                   </div>
 
                   {/* Interactive Multi-Slide Story Switcher Bar (for 5-Slide & 6-Slide Suites) */}
                   {isMultiSlide ? (
-                    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-white/95 px-2.5 py-1.5 rounded-full border border-[#eadfd8] shadow-sm z-20">
-                      <span className="text-[9px] font-semibold text-[#5c4649] uppercase tracking-wider mr-1">
+                    <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 flex items-center gap-0.5 bg-white/95 px-2 py-1 rounded-full border border-[#eadfd8] shadow-sm z-20">
+                      <span className="mr-0.5 text-[8px] font-semibold text-[#5c4649] uppercase tracking-wider">
                         Slides:
                       </span>
                       {template.pages.map((pg, sIdx) => {
@@ -1110,7 +1112,7 @@ export const Homepage: React.FC<HomepageProps> = ({
                               }));
                               stopCoverStoryPreview(template.id);
                             }}
-                            className={`w-6 h-6 rounded-full text-[10px] font-bold transition-all cursor-pointer flex items-center justify-center ${
+                            className={`h-[22px] w-[22px] rounded-full text-[9px] font-bold transition-all cursor-pointer flex items-center justify-center ${
                               isSlideActive
                                 ? 'bg-[#8f1d21] text-white shadow-sm scale-105'
                                 : 'bg-[#f3eae3] text-[#5c4649] hover:text-[#8f1d21] border border-[#eadfd8]'
