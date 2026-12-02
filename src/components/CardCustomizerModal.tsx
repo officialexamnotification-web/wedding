@@ -50,6 +50,7 @@ import {
   storeCustomAudio,
 } from '../utils/mediaUpload';
 import { offlineTranslateInviteFields } from '../utils/offlineTranslate';
+import { createShortInviteUrl } from '../utils/shareLinks';
 import { makeGoogleMapsTarget, reverseVenuePlace, searchVenuePlaces } from '../../card-studio/src/utils/venuePlaces';
 import {
   buildDirectGoogleMapsUrl,
@@ -1005,7 +1006,14 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     if (pendingFieldsRef.current.size > 0) {
       await flushPendingTranslations(inputLang);
     }
-    const url = encodeShareUrl(theme, latestCustomRef.current || customization);
+    const longUrl = encodeShareUrl(theme, latestCustomRef.current || customization);
+    let url = longUrl;
+    try {
+      url = await createShortInviteUrl(longUrl);
+      setMediaNotice(null);
+    } catch {
+      setMediaNotice('Short link could not be created; copied the full invite link instead.');
+    }
     setShareUrlPreview(url);
     try {
       await navigator.clipboard.writeText(url);
@@ -1164,7 +1172,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
           role="dialog"
           aria-modal="true"
           aria-labelledby="customizer-modal-title"
-          className="relative flex h-[92dvh] max-h-[820px] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#C88A2B]/45 bg-[#FAF6EE] text-[#231B15] shadow-[0_32px_90px_rgba(0,0,0,0.65)]"
+          className="relative flex h-[calc(100dvh-16px)] max-h-[820px] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#C88A2B]/45 bg-[#FAF6EE] text-[#231B15] shadow-[0_32px_90px_rgba(0,0,0,0.65)] sm:h-[92dvh]"
         >
           {/* Top Modal Header */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D8C8AA] bg-[#F2EAD9] px-4 py-3 sm:px-6">
@@ -2931,11 +2939,11 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
           </div>
 
           {/* Bottom Action Footer */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D8C8AA] bg-[#F2EAD9] px-4 py-3 sm:px-6">
-            <p className="text-xs text-[#5C4B3D]">
+          <div className="flex flex-col items-stretch gap-2 border-t border-[#D8C8AA] bg-[#F2EAD9] px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3">
+            <p className="text-center text-[11px] leading-snug text-[#5C4B3D] sm:text-left sm:text-xs">
               Changes save automatically per card and stay isolated from other themes.
             </p>
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0 sm:gap-2.5">
               <button
                 type="button"
                 onClick={async () => {
@@ -2944,7 +2952,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                   }
                   onClose();
                 }}
-                className="min-h-10 rounded-lg border border-[#C8B493] bg-[#FAF6EE] px-4 py-2 text-xs font-medium text-[#231B15] hover:bg-[#EDE2CE] cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-10 w-full rounded-lg border border-[#C8B493] bg-[#FAF6EE] px-2 py-2 text-[11px] font-medium text-[#231B15] hover:bg-[#EDE2CE] cursor-pointer whitespace-nowrap sm:w-auto sm:px-4 sm:text-xs"
               >
                 Done Editing
               </button>
@@ -2957,7 +2965,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                     }
                     onOpenShareSuite(theme);
                   }}
-                  className="inline-flex items-center gap-1.5 min-h-10 rounded-lg bg-[#1F6E4A] px-4 py-2 text-xs font-medium text-white hover:bg-[#18593c] cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-[#1F6E4A] px-2 py-2 text-[11px] font-medium text-white hover:bg-[#18593c] cursor-pointer whitespace-nowrap sm:w-auto sm:px-4 sm:text-xs"
                 >
                   <Share2 className="h-3.5 w-3.5" />
                   <span>Publish &amp; Share Free</span>
@@ -2971,7 +2979,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                   }
                   onSaveAndPreview(theme);
                 }}
-                className="inline-flex items-center gap-1.5 min-h-10 rounded-lg bg-[#9E2A2B] px-4 py-2 text-xs font-medium text-[#FAF6EE] hover:bg-[#822021] cursor-pointer whitespace-nowrap shrink-0"
+                className="col-span-2 inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-[#9E2A2B] px-2 py-2 text-[11px] font-medium text-[#FAF6EE] hover:bg-[#822021] cursor-pointer whitespace-nowrap sm:col-auto sm:w-auto sm:px-4 sm:text-xs"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
                 <span>Done &amp; Preview Full Card</span>

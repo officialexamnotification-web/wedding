@@ -57,6 +57,7 @@ import {
 import { InteractiveInvitePhoneStage } from './InteractiveInvitePhoneStage';
 import { JharokhaCrest } from './JharokhaMotifs';
 import { getMonogramMeta } from './TemplateMonograms';
+import { createShortInviteUrl } from '../utils/shareLinks';
 
 interface InviteShareSuitePageProps {
   theme: InviteTheme;
@@ -94,6 +95,8 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
   const [applyParivarToPhone, setApplyParivarToPhone] = useState(false);
 
   const [copiedTarget, setCopiedTarget] = useState<string | null>(null);
+  const [shortUrls, setShortUrls] = useState<Record<string, string>>({});
+  const [shareLinkError, setShareLinkError] = useState<string | null>(null);
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [exportingAsset, setExportingAsset] = useState<string | null>(null);
   const [showUrlDirectory, setShowUrlDirectory] = useState(false);
@@ -187,10 +190,12 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
     ]
   );
 
-  // Scannable QR Code synced to current canonical/personalized URL
+  const qrInviteUrl = shortUrls[personalizedMainUrl] || personalizedMainUrl;
+
+  // Keep the printed/scannable QR as short as the WhatsApp link.
   useEffect(() => {
     let active = true;
-    generateInviteQrDataUrl(personalizedMainUrl, '#2A1316', '#FFFFFF')
+    generateInviteQrDataUrl(qrInviteUrl, '#2A1316', '#FFFFFF')
       .then((dataUrl) => {
         if (active) setQrDataUrl(dataUrl);
       })
@@ -198,7 +203,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
     return () => {
       active = false;
     };
-  }, [personalizedMainUrl]);
+  }, [qrInviteUrl]);
 
   const effectivePhoneCustomization = useMemo<CardCustomization>(() => {
     return {
@@ -210,8 +215,18 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
   const firstEvent = customization.events[0];
 
   const handleCopy = async (text: string, targetId: string) => {
+    let copyText = text;
+    if (text.startsWith('https://www.invitationcards.site/invites/')) {
+      try {
+        copyText = await createShortInviteUrl(text);
+        setShortUrls((current) => ({ ...current, [text]: copyText }));
+        setShareLinkError(null);
+      } catch {
+        setShareLinkError('Short link could not be created; copied the full invite link instead.');
+      }
+    }
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(copyText);
     } catch {
       // Fallback ignored if clipboard permissions are tight
     }
@@ -231,7 +246,30 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
     return `https://wa.me/?text=${encodeURIComponent(`${line1}${line2}${line3}${line4}`)}`;
   };
 
+  const openWhatsappShare = async (url: string, headerLabel: string, guestNote?: string) => {
+    const popup = window.open('about:blank', '_blank');
+    let shareUrl = url;
+    try {
+      shareUrl = await createShortInviteUrl(url);
+      setShortUrls((current) => ({ ...current, [url]: shareUrl }));
+      setShareLinkError(null);
+    } catch {
+      setShareLinkError('Short link could not be created; WhatsApp will use the full invite link.');
+    }
+    const whatsappUrl = buildWhatsappHref(shareUrl, headerLabel, guestNote);
+    if (popup && !popup.closed) popup.location.href = whatsappUrl;
+    else window.location.assign(whatsappUrl);
+  };
+
   const handleNativeShare = async () => {
+    let shareUrl = personalizedMainUrl;
+    try {
+      shareUrl = await createShortInviteUrl(personalizedMainUrl);
+      setShortUrls((current) => ({ ...current, [personalizedMainUrl]: shareUrl }));
+      setShareLinkError(null);
+    } catch {
+      setShareLinkError('Short link could not be created; sharing the full invite link instead.');
+    }
     if (navigator.share) {
       try {
         await navigator.share({
@@ -239,14 +277,21 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
           text: isBirthday
             ? `You're invited to ${rawGroom}'s celebration on ${customization.dateLabel}`
             : `You're warmly invited to the wedding of ${groomFirstLabel} (${customization.dateLabel})`,
-          url: personalizedMainUrl,
+          url: shareUrl,
         });
         return;
       } catch {
         // User dismissed native share or unsupported; fall back to copy
       }
     }
-    handleCopy(personalizedMainUrl, 'main-link');
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedTarget('main-link');
+      window.setTimeout(() => setCopiedTarget((curr) => curr === 'main-link' ? null : curr), 2200);
+    } catch {
+      setCopiedTarget('main-link');
+      window.setTimeout(() => setCopiedTarget((curr) => curr === 'main-link' ? null : curr), 2200);
+    }
   };
 
   const toggleParivarEvent = (eventId: string) => {
@@ -267,7 +312,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
       const payload = {
         theme,
         custom: effectivePhoneCustomization,
-        shareUrl: personalizedMainUrl,
+        shareUrl: shortUrls[personalizedMainUrl] || personalizedMainUrl,
         primaryName: previewSide === 'bride' && !isBirthday ? rawBride : rawGroom,
         partnerName: previewSide === 'bride' && !isBirthday ? rawGroom : rawBride,
         isBirthday,
@@ -635,13 +680,18 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
 
               {/* Personalized card-only guest URL */}
               <div className="space-y-2.5">
+                {shareLinkError && (
+                  <p role="status" className="rounded-lg bg-[#FFF4E5] px-3 py-2 text-xs text-[#8A4B08]">
+                    {shareLinkError}
+                  </p>
+                )}
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 rounded-xl border border-[#EADFD8] bg-[#FAF6EE] px-3.5 py-2.5">
                   <div className="min-w-0 flex-1">
                     <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#896B6F]">
                       Your personalized card link ({theme.name})
                     </span>
                     <p className="font-mono text-[13px] text-[#2A1316] truncate">
-                      {personalizedMainUrl}
+                      {shortUrls[personalizedMainUrl] || personalizedMainUrl}
                     </p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
@@ -675,18 +725,17 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
 
                 {/* Primary Share CTAs */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <a
-                    href={buildWhatsappHref(
+                  <button
+                    type="button"
+                    onClick={() => void openWhatsappShare(
                       personalizedMainUrl,
                       previewSide === 'bride' ? brideFirstLabel : groomFirstLabel
                     )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F6E4A] px-4 py-3 text-sm font-semibold text-white hover:bg-[#18593c] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1F6E4A] px-4 py-3 text-sm font-semibold text-white hover:bg-[#18593c] transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>Share on WhatsApp</span>
-                  </a>
+                  </button>
 
                   <button
                     type="button"
@@ -1289,15 +1338,14 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                         )}
                         <span>{copiedTarget === 'groom-side' ? 'Copied' : 'Copy Link'}</span>
                       </button>
-                      <a
-                        href={buildWhatsappHref(groomSideUrl, groomFirstLabel)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#1F6E4A] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#18593c]"
+                      <button
+                        type="button"
+                        onClick={() => void openWhatsappShare(groomSideUrl, groomFirstLabel)}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#1F6E4A] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#18593c] cursor-pointer"
                       >
                         <MessageCircle className="h-3.5 w-3.5" />
                         <span>WhatsApp</span>
-                      </a>
+                      </button>
                     </div>
                   </div>
 
@@ -1337,15 +1385,14 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                         )}
                         <span>{copiedTarget === 'bride-side' ? 'Copied' : 'Copy Link'}</span>
                       </button>
-                      <a
-                        href={buildWhatsappHref(brideSideUrl, brideFirstLabel)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#1F6E4A] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#18593c]"
+                      <button
+                        type="button"
+                        onClick={() => void openWhatsappShare(brideSideUrl, brideFirstLabel)}
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#1F6E4A] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#18593c] cursor-pointer"
                       >
                         <MessageCircle className="h-3.5 w-3.5" />
                         <span>WhatsApp</span>
-                      </a>
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -1407,19 +1454,18 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                       </>
                     )}
                   </button>
-                  <a
-                    href={buildWhatsappHref(
+                  <button
+                    type="button"
+                    onClick={() => void openWhatsappShare(
                       parivarUrl,
                       previewSide === 'bride' ? brideFirstLabel : groomFirstLabel,
                       guestFamilyInput.trim()
                     )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#1F6E4A] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#18593c] whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#1F6E4A] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#18593c] whitespace-nowrap cursor-pointer"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
                     <span>WhatsApp Family</span>
-                  </a>
+                  </button>
                 </div>
               </div>
 
@@ -1524,7 +1570,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                     {qrDataUrl ? (
                       <img
                         src={qrDataUrl}
-                        alt={`QR Code for ${personalizedMainUrl}`}
+                        alt={`QR Code for ${qrInviteUrl}`}
                         className="size-20 rounded-lg bg-white p-1 shrink-0"
                       />
                     ) : (
