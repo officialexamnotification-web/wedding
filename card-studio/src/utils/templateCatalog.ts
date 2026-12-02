@@ -6,6 +6,7 @@ export interface SavedTemplateCatalog {
   overrides: Record<string, CardTemplate>;
   added: CardTemplate[];
   hiddenIds: string[];
+  removedArtworkIds: Record<string, Record<string, string[]>>;
   customAudioTracks: AudioTrack[];
 }
 
@@ -15,6 +16,7 @@ export const EMPTY_SAVED_CATALOG: SavedTemplateCatalog = {
   overrides: {},
   added: [],
   hiddenIds: [],
+  removedArtworkIds: {},
   customAudioTracks: [],
 };
 
@@ -71,7 +73,11 @@ function restoreMissingTemplatePages(base: CardTemplate, override: CardTemplate)
   };
 }
 
-function restoreMissingTemplateArtwork(base: CardTemplate, override: CardTemplate): CardTemplate {
+function restoreMissingTemplateArtwork(
+  base: CardTemplate,
+  override: CardTemplate,
+  removedArtworkIds: Record<string, string[]> = {},
+): CardTemplate {
   const basePagesById = new Map(base.pages.map((page) => [page.id, page]));
   const pages = override.pages.map((page, index) => {
     const basePage = basePagesById.get(page.id) || base.pages[index];
@@ -92,6 +98,7 @@ function restoreMissingTemplateArtwork(base: CardTemplate, override: CardTemplat
     if (baseArtwork.length === 0) return { ...page, elements };
 
     for (const artwork of baseArtwork) {
+      if (removedArtworkIds[page.id]?.includes(artwork.id)) continue;
       const existingIndex = elements.findIndex((element) => element.id === artwork.id);
       if (existingIndex < 0) {
         // Older saved catalog entries sometimes retained the page text but lost
@@ -141,6 +148,7 @@ export function mergeTemplateCatalog(base: CardTemplate[], saved: Partial<SavedT
       const completeOverride = restoreMissingTemplateArtwork(
         template,
         restoreMissingTemplatePages(template, override),
+        saved.removedArtworkIds?.[template.id],
       );
       if (template.id !== 'sage-green-birthday-invitation') return completeOverride;
 
@@ -199,6 +207,22 @@ export function buildSavedCatalog(
     else if (JSON.stringify(original) !== JSON.stringify(template)) overrides[template.id] = template;
   }
   const visibleIds = new Set(effective.map((template) => template.id));
+  const removedArtworkIds: Record<string, Record<string, string[]>> = {};
+  for (const original of base) {
+    const current = effectiveMap.get(original.id);
+    if (!current) continue;
+    const removedByPage: Record<string, string[]> = {};
+    for (const originalPage of original.pages) {
+      const currentPage = current.pages.find((page) => page.id === originalPage.id);
+      if (!currentPage) continue;
+      const removed = originalPage.elements
+        .filter((element) => element.type === 'image')
+        .filter((artwork) => !currentPage.elements.some((element) => element.id === artwork.id && element.type === 'image'))
+        .map((artwork) => artwork.id);
+      if (removed.length > 0) removedByPage[originalPage.id] = removed;
+    }
+    if (Object.keys(removedByPage).length > 0) removedArtworkIds[original.id] = removedByPage;
+  }
   const hiddenIds = [...new Set([
     ...(previous.hiddenIds || []),
     ...base.filter((template) => !visibleIds.has(template.id)).map((template) => template.id),
@@ -208,6 +232,7 @@ export function buildSavedCatalog(
     overrides,
     added,
     hiddenIds,
+    removedArtworkIds,
     customAudioTracks: previous.customAudioTracks || [],
   };
 }

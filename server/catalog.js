@@ -1,7 +1,24 @@
 import { BlobPreconditionFailedError, get, head, put } from '@vercel/blob';
 
 const CATALOG_PATH = 'nimantran/admin/catalog-v1.json';
-const emptyCatalog = () => ({ version: 1, revision: 0, overrides: {}, added: [], hiddenIds: [], customAudioTracks: [] });
+const emptyCatalog = () => ({ version: 1, revision: 0, overrides: {}, added: [], hiddenIds: [], removedArtworkIds: {}, customAudioTracks: [] });
+const useLocalMemoryCatalog = process.env.NODE_ENV !== 'production' && process.env.LOCAL_ADMIN_CATALOG === 'memory';
+let localMemoryCatalog = emptyCatalog();
+
+function validRemovedArtworkIds(value) {
+  return Boolean(
+    value && typeof value === 'object' && !Array.isArray(value) &&
+    Object.keys(value).length <= 1000 &&
+    Object.entries(value).every(([templateId, pages]) =>
+      Boolean(templateId) && pages && typeof pages === 'object' && !Array.isArray(pages) &&
+      Object.keys(pages).length <= 1000 &&
+      Object.values(pages).every((ids) =>
+        Array.isArray(ids) && ids.length <= 1000 &&
+        ids.every((id) => typeof id === 'string' && id.length > 0 && id.length <= 256),
+      ),
+    ),
+  );
+}
 
 async function readText(stream) {
   const chunks = [];
@@ -10,6 +27,9 @@ async function readText(stream) {
 }
 
 export async function readCatalog() {
+  if (useLocalMemoryCatalog) {
+    return { catalog: structuredClone(localMemoryCatalog), etag: `local-${localMemoryCatalog.revision}` };
+  }
   // Admin writes use the returned ETag as an optimistic concurrency guard.
   // Reading through the Blob CDN cache can pair old JSON/revision data with an
   // ETag that no longer matches the origin, making every save look conflicted.
@@ -30,6 +50,7 @@ export async function readCatalog() {
         overrides: parsed.overrides && typeof parsed.overrides === 'object' && !Array.isArray(parsed.overrides) ? parsed.overrides : {},
         added: Array.isArray(parsed.added) ? parsed.added : [],
         hiddenIds: Array.isArray(parsed.hiddenIds) ? parsed.hiddenIds : [],
+        removedArtworkIds: validRemovedArtworkIds(parsed.removedArtworkIds) ? parsed.removedArtworkIds : {},
         customAudioTracks: Array.isArray(parsed.customAudioTracks) ? parsed.customAudioTracks : [],
       },
       etag: metadata.etag,
@@ -44,6 +65,7 @@ export function validCatalog(value) {
     value && typeof value === 'object' &&
     value.overrides && typeof value.overrides === 'object' && !Array.isArray(value.overrides) &&
     Array.isArray(value.added) && Array.isArray(value.hiddenIds) && Array.isArray(value.customAudioTracks) &&
+    (value.removedArtworkIds === undefined || validRemovedArtworkIds(value.removedArtworkIds)) &&
     value.added.length <= 1000 && Object.keys(value.overrides).length <= 1000 &&
     value.hiddenIds.length <= 1000 && value.customAudioTracks.length <= 500
   );
@@ -60,8 +82,13 @@ export async function writeCatalog(next, expectedRevision) {
     overrides: next.overrides,
     added: next.added,
     hiddenIds: next.hiddenIds,
+    removedArtworkIds: next.removedArtworkIds || {},
     customAudioTracks: next.customAudioTracks,
   };
+  if (useLocalMemoryCatalog) {
+    localMemoryCatalog = saved;
+    return { conflict: false, catalog: structuredClone(saved) };
+  }
   try {
     await put(CATALOG_PATH, JSON.stringify(saved), {
       access: 'private',
