@@ -481,7 +481,7 @@ img {
 }
 
 /* Card Studio uses the same paper, wine and soft-gold palette as NIMANTRAN. */
-body.nimantran-clean:not(.nimantran-admin) {
+body.nimantran-clean {
   --studio-paper: #fcf9f4;
   --studio-surface: #fffdfb;
   --studio-soft: #f3eae3;
@@ -494,78 +494,78 @@ body.nimantran-clean:not(.nimantran-admin) {
   background: var(--studio-paper);
   font-family: 'Plus Jakarta Sans', 'Noto Serif Devanagari', system-ui, sans-serif;
 }
-body.nimantran-clean:not(.nimantran-admin) #root { min-height: 100vh; background: var(--studio-paper); }
-body.nimantran-clean:not(.nimantran-admin) #main-content { background: var(--studio-paper); }
-body.nimantran-clean:not(.nimantran-admin) #main-content > section h1,
-body.nimantran-clean:not(.nimantran-admin) #main-content > section h2 {
+body.nimantran-clean #root { min-height: 100vh; background: var(--studio-paper); }
+body.nimantran-clean #main-content { background: var(--studio-paper); }
+body.nimantran-clean #main-content > section h1,
+body.nimantran-clean #main-content > section h2 {
   color: #231416 !important;
   font-family: 'Plus Jakarta Sans', 'Noto Serif Devanagari', system-ui, sans-serif !important;
   letter-spacing: -.025em;
 }
-body.nimantran-clean:not(.nimantran-admin) ::selection { background: #f2d9db; color: #5e161c; }
-body.nimantran-clean:not(.nimantran-admin) ::-webkit-scrollbar-track { background: var(--studio-soft); }
-body.nimantran-clean:not(.nimantran-admin) ::-webkit-scrollbar-thumb { background: #d6c5bb; border-radius: 4px; }
-body.nimantran-clean:not(.nimantran-admin) ::-webkit-scrollbar-thumb:hover { background: #b9a397; }
+body.nimantran-clean ::selection { background: #f2d9db; color: #5e161c; }
+body.nimantran-clean ::-webkit-scrollbar-track { background: var(--studio-soft); }
+body.nimantran-clean ::-webkit-scrollbar-thumb { background: #d6c5bb; border-radius: 4px; }
+body.nimantran-clean ::-webkit-scrollbar-thumb:hover { background: #b9a397; }
 
 /* Lighten dark utility surfaces and dark arbitrary color backgrounds. */
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-neutral-950"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-neutral-900"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-neutral-800"],
-body.nimantran-clean:not(.nimantran-admin) [class*="bg-neutral-950/"],
-body.nimantran-clean:not(.nimantran-admin) [class*="bg-neutral-900/"],
-body.nimantran-clean:not(.nimantran-admin) [class*="bg-neutral-800/"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#080608]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#080708]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#090709]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#0b080b]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#0b0809]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#0b090a]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#0d080b]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#100c0d]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#100d10]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#11080c]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#12070a]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#12080c]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#12090d]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#13090e]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#131011]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#14070b]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#150a0f]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#17090e]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#10090b]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#100d0e]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#110e10]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#120e0f]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#141312]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#191918]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#20201e]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#111110]"] {
+body.nimantran-clean [class~="bg-neutral-950"],
+body.nimantran-clean [class~="bg-neutral-900"],
+body.nimantran-clean [class~="bg-neutral-800"],
+body.nimantran-clean [class*="bg-neutral-950/"],
+body.nimantran-clean [class*="bg-neutral-900/"],
+body.nimantran-clean [class*="bg-neutral-800/"],
+body.nimantran-clean [class~="bg-[#080608]"],
+body.nimantran-clean [class~="bg-[#080708]"],
+body.nimantran-clean [class~="bg-[#090709]"],
+body.nimantran-clean [class~="bg-[#0b080b]"],
+body.nimantran-clean [class~="bg-[#0b0809]"],
+body.nimantran-clean [class~="bg-[#0b090a]"],
+body.nimantran-clean [class~="bg-[#0d080b]"],
+body.nimantran-clean [class~="bg-[#100c0d]"],
+body.nimantran-clean [class~="bg-[#100d10]"],
+body.nimantran-clean [class~="bg-[#11080c]"],
+body.nimantran-clean [class~="bg-[#12070a]"],
+body.nimantran-clean [class~="bg-[#12080c]"],
+body.nimantran-clean [class~="bg-[#12090d]"],
+body.nimantran-clean [class~="bg-[#13090e]"],
+body.nimantran-clean [class~="bg-[#131011]"],
+body.nimantran-clean [class~="bg-[#14070b]"],
+body.nimantran-clean [class~="bg-[#150a0f]"],
+body.nimantran-clean [class~="bg-[#17090e]"],
+body.nimantran-clean [class~="bg-[#10090b]"],
+body.nimantran-clean [class~="bg-[#100d0e]"],
+body.nimantran-clean [class~="bg-[#110e10]"],
+body.nimantran-clean [class~="bg-[#120e0f]"],
+body.nimantran-clean [class~="bg-[#141312]"],
+body.nimantran-clean [class~="bg-[#191918]"],
+body.nimantran-clean [class~="bg-[#20201e]"],
+body.nimantran-clean [class~="bg-[#111110]"] {
   background-color: var(--studio-surface) !important;
 }
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-neutral-950"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#080608]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#080708]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#090709]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#0b080b]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#0b0809]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#0b090a]"],
-body.nimantran-clean:not(.nimantran-admin) [class~="bg-[#0d080b]"] { background-color: var(--studio-paper) !important; }
-body.nimantran-clean:not(.nimantran-admin) [class*="from-[#0"],
-body.nimantran-clean:not(.nimantran-admin) [class*="from-[#1"],
-body.nimantran-clean:not(.nimantran-admin) [class*="via-[#0"],
-body.nimantran-clean:not(.nimantran-admin) [class*="via-[#1"],
-body.nimantran-clean:not(.nimantran-admin) [class*="to-[#0"],
-body.nimantran-clean:not(.nimantran-admin) [class*="to-[#1"] {
+body.nimantran-clean [class~="bg-neutral-950"],
+body.nimantran-clean [class~="bg-[#080608]"],
+body.nimantran-clean [class~="bg-[#080708]"],
+body.nimantran-clean [class~="bg-[#090709]"],
+body.nimantran-clean [class~="bg-[#0b080b]"],
+body.nimantran-clean [class~="bg-[#0b0809]"],
+body.nimantran-clean [class~="bg-[#0b090a]"],
+body.nimantran-clean [class~="bg-[#0d080b]"] { background-color: var(--studio-paper) !important; }
+body.nimantran-clean [class*="from-[#0"],
+body.nimantran-clean [class*="from-[#1"],
+body.nimantran-clean [class*="via-[#0"],
+body.nimantran-clean [class*="via-[#1"],
+body.nimantran-clean [class*="to-[#0"],
+body.nimantran-clean [class*="to-[#1"] {
   background-image: none !important;
   background-color: var(--studio-paper) !important;
 }
-body.nimantran-clean:not(.nimantran-admin) [class*="from-amber-"][class*="bg-gradient-to-r"] {
+body.nimantran-clean [class*="from-amber-"][class*="bg-gradient-to-r"] {
   background-image: none !important;
   background-color: var(--studio-wine) !important;
   color: #fffaf5 !important;
 }
-body.nimantran-clean:not(.nimantran-admin) [class*="from-amber-"][class*="bg-gradient-to-r"] svg { color: #fffaf5 !important; }
-body.nimantran-clean:not(.nimantran-admin) header.sticky {
+body.nimantran-clean [class*="from-amber-"][class*="bg-gradient-to-r"] svg { color: #fffaf5 !important; }
+body.nimantran-clean header.sticky {
   background: rgb(252 249 244 / .96) !important;
   border-color: var(--studio-line) !important;
   box-shadow: 0 6px 24px rgb(35 20 22 / .05);
@@ -573,109 +573,105 @@ body.nimantran-clean:not(.nimantran-admin) header.sticky {
 }
 
 /* Keep text readable when the source components used dark-theme utilities. */
-body.nimantran-clean:not(.nimantran-admin) [class*="text-neutral-100"],
-body.nimantran-clean:not(.nimantran-admin) [class*="text-neutral-200"],
-body.nimantran-clean:not(.nimantran-admin) [class*="text-neutral-300"],
-body.nimantran-clean:not(.nimantran-admin) [class*="text-white"] { color: var(--studio-ink) !important; }
-body.nimantran-clean:not(.nimantran-admin) [class*="text-neutral-400"],
-body.nimantran-clean:not(.nimantran-admin) [class*="text-neutral-500"],
-body.nimantran-clean:not(.nimantran-admin) [class*="text-neutral-600"] { color: var(--studio-muted) !important; }
-body.nimantran-clean:not(.nimantran-admin) [class*="text-amber-"] { color: var(--studio-wine) !important; }
-body.nimantran-clean:not(.nimantran-admin) [class*="border-amber-"],
-body.nimantran-clean:not(.nimantran-admin) [class*="border-neutral-"],
-body.nimantran-clean:not(.nimantran-admin) [class*="border-white/"] { border-color: var(--studio-line) !important; }
-body.nimantran-clean:not(.nimantran-admin) [class*="bg-amber-500/"],
-body.nimantran-clean:not(.nimantran-admin) [class*="bg-amber-400/"] { background-color: var(--studio-soft) !important; }
-body.nimantran-clean:not(.nimantran-admin) [class*="hover:bg-neutral-"]:hover { background-color: var(--studio-soft) !important; }
-body.nimantran-clean:not(.nimantran-admin) [class*="hover:text-white"]:hover { color: var(--studio-wine) !important; }
-body.nimantran-clean:not(.nimantran-admin) .gold-text-gradient {
+body.nimantran-clean [class*="text-neutral-100"],
+body.nimantran-clean [class*="text-neutral-200"],
+body.nimantran-clean [class*="text-neutral-300"],
+body.nimantran-clean [class*="text-white"] { color: var(--studio-ink) !important; }
+body.nimantran-clean [class*="text-neutral-400"],
+body.nimantran-clean [class*="text-neutral-500"],
+body.nimantran-clean [class*="text-neutral-600"] { color: var(--studio-muted) !important; }
+body.nimantran-clean [class*="text-amber-"] { color: var(--studio-wine) !important; }
+body.nimantran-clean [class*="border-amber-"],
+body.nimantran-clean [class*="border-neutral-"],
+body.nimantran-clean [class*="border-white/"] { border-color: var(--studio-line) !important; }
+body.nimantran-clean [class*="bg-amber-500/"],
+body.nimantran-clean [class*="bg-amber-400/"] { background-color: var(--studio-soft) !important; }
+body.nimantran-clean [class*="hover:bg-neutral-"]:hover { background-color: var(--studio-soft) !important; }
+body.nimantran-clean [class*="hover:text-white"]:hover { color: var(--studio-wine) !important; }
+body.nimantran-clean .gold-text-gradient {
   background: none !important;
   color: var(--studio-wine) !important;
   -webkit-text-fill-color: var(--studio-wine) !important;
 }
 
 /* Form controls and keyboard focus use the same calm theme. */
-body.nimantran-clean:not(.nimantran-admin) input:not([type="color"]),
-body.nimantran-clean:not(.nimantran-admin) select,
-body.nimantran-clean:not(.nimantran-admin) textarea {
+body.nimantran-clean input:not([type="color"]),
+body.nimantran-clean select,
+body.nimantran-clean textarea {
   color: var(--studio-ink);
   border-color: var(--studio-line);
   background-color: var(--studio-surface);
 }
-body.nimantran-clean:not(.nimantran-admin) input::placeholder,
-body.nimantran-clean:not(.nimantran-admin) textarea::placeholder { color: #9a8285; }
-body.nimantran-clean:not(.nimantran-admin) button:focus-visible,
-body.nimantran-clean:not(.nimantran-admin) a:focus-visible,
-body.nimantran-clean:not(.nimantran-admin) input:focus-visible,
-body.nimantran-clean:not(.nimantran-admin) select:focus-visible,
-body.nimantran-clean:not(.nimantran-admin) textarea:focus-visible { outline: 2px solid var(--studio-gold); outline-offset: 2px; }
-body.nimantran-clean:not(.nimantran-admin) button,
-body.nimantran-clean:not(.nimantran-admin) a { -webkit-tap-highlight-color: rgb(200 155 79 / .18); }
+body.nimantran-clean input::placeholder,
+body.nimantran-clean textarea::placeholder { color: #9a8285; }
+body.nimantran-clean button:focus-visible,
+body.nimantran-clean a:focus-visible,
+body.nimantran-clean input:focus-visible,
+body.nimantran-clean select:focus-visible,
+body.nimantran-clean textarea:focus-visible { outline: 2px solid var(--studio-gold); outline-offset: 2px; }
+body.nimantran-clean button,
+body.nimantran-clean a { -webkit-tap-highlight-color: rgb(200 155 79 / .18); }
 
 /* Preserve the dark hero text while the forms use strong ink on the light Card Studio surface. */
-body.nimantran-clean:not(.nimantran-admin) .jyotish-hero [class*="text-neutral-100"],
-body.nimantran-clean:not(.nimantran-admin) .jyotish-hero [class*="text-neutral-200"],
-body.nimantran-clean:not(.nimantran-admin) .jyotish-hero [class*="text-white"] { color: #f6eee3 !important; }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-hero [class*="text-neutral-300"],
-body.nimantran-clean:not(.nimantran-admin) .jyotish-hero-description { color: #f0e7dc !important; }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio > div > section:not(.jyotish-hero) [class*="text-"][class*="#fff"] { color: #231416 !important; }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio > div > section:not(.jyotish-hero) [class*="text-rose-"] { color: #991b1b !important; }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio > div > section:not(.jyotish-hero) [class*="text-emerald-"] { color: #166534 !important; }
+body.nimantran-clean .jyotish-hero [class*="text-neutral-100"],
+body.nimantran-clean .jyotish-hero [class*="text-neutral-200"],
+body.nimantran-clean .jyotish-hero [class*="text-white"] { color: #f6eee3 !important; }
+body.nimantran-clean .jyotish-hero [class*="text-neutral-300"],
+body.nimantran-clean .jyotish-hero-description { color: #f0e7dc !important; }
+body.nimantran-clean .jyotish-studio > div > section:not(.jyotish-hero) [class*="text-"][class*="#fff"] { color: #231416 !important; }
+body.nimantran-clean .jyotish-studio > div > section:not(.jyotish-hero) [class*="text-rose-"] { color: #991b1b !important; }
+body.nimantran-clean .jyotish-studio > div > section:not(.jyotish-hero) [class*="text-emerald-"] { color: #166534 !important; }
 
 /* Jyotish result charts use the same warm paper, wine and gold palette as the site. */
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="Rashi chart"],
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="राशि कुंडली"] {
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="Rashi chart"],
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="राशि कुंडली"] {
   background: #fffaf4 !important;
   color: #8d2028 !important;
   border-color: #e4cfc3 !important;
 }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="Rashi chart"] path,
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="राशि कुंडली"] path { stroke: #9a3036 !important; }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="Rashi chart"] text:nth-of-type(1),
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="राशि कुंडली"] text:nth-of-type(1) { fill: #a77a32 !important; }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="Rashi chart"] text:nth-of-type(2),
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="राशि कुंडली"] text:nth-of-type(2) { fill: #7c2028 !important; }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="Rashi chart"] text:nth-of-type(3),
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="राशि कुंडली"] text:nth-of-type(3) { fill: #302323 !important; }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="South Indian Rashi chart"] > div,
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="दक्षिण भारतीय राशि कुंडली"] > div {
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="Rashi chart"] path,
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="राशि कुंडली"] path { stroke: #9a3036 !important; }
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="Rashi chart"] text:nth-of-type(1),
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="राशि कुंडली"] text:nth-of-type(1) { fill: #a77a32 !important; }
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="Rashi chart"] text:nth-of-type(2),
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="राशि कुंडली"] text:nth-of-type(2) { fill: #7c2028 !important; }
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="Rashi chart"] text:nth-of-type(3),
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="राशि कुंडली"] text:nth-of-type(3) { fill: #302323 !important; }
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="South Indian Rashi chart"] > div,
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="दक्षिण भारतीय राशि कुंडली"] > div {
   background: #fffaf4 !important;
   border-color: #ead8cb !important;
 }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="South Indian Rashi chart"] > div:nth-child(6),
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="दक्षिण भारतीय राशि कुंडली"] > div:nth-child(6) { background: #f8ece5 !important; }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="South Indian Rashi chart"] > div > span:first-child,
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="दक्षिण भारतीय राशि कुंडली"] > div > span:first-child { color: #a77a32 !important; }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="South Indian Rashi chart"] > div > span:nth-child(2),
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="दक्षिण भारतीय राशि कुंडली"] > div > span:nth-child(2) { color: #7c2028 !important; }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="South Indian Rashi chart"] > div > span:nth-child(3),
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [role="img"][aria-label*="दक्षिण भारतीय राशि कुंडली"] > div > span:nth-child(3) { color: #443735 !important; }
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="South Indian Rashi chart"] > div:nth-child(6),
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="दक्षिण भारतीय राशि कुंडली"] > div:nth-child(6) { background: #f8ece5 !important; }
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="South Indian Rashi chart"] > div > span:first-child,
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="दक्षिण भारतीय राशि कुंडली"] > div > span:first-child { color: #a77a32 !important; }
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="South Indian Rashi chart"] > div > span:nth-child(2),
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="दक्षिण भारतीय राशि कुंडली"] > div > span:nth-child(2) { color: #7c2028 !important; }
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="South Indian Rashi chart"] > div > span:nth-child(3),
+body.nimantran-clean .jyotish-studio [role="img"][aria-label*="दक्षिण भारतीय राशि कुंडली"] > div > span:nth-child(3) { color: #443735 !important; }
 
 /* Matching result cards stay readable in both English and Hindi. */
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [aria-label="Partner birth chart summaries"] > article,
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [aria-label="दोनों की जन्म कुंडली"] > article {
+body.nimantran-clean .jyotish-studio [aria-label="Partner birth chart summaries"] > article,
+body.nimantran-clean .jyotish-studio [aria-label="दोनों की जन्म कुंडली"] > article {
   background: #fffaf4 !important;
   border-color: #e4cfc3 !important;
   color: #302323 !important;
 }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [aria-label="Partner birth chart summaries"] > article h3,
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [aria-label="दोनों की जन्म कुंडली"] > article h3 { color: #8d2028 !important; }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [aria-label="Partner birth chart summaries"] > article p,
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [aria-label="दोनों की जन्म कुंडली"] > article p { color: #443735 !important; }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [aria-label="Partner birth chart summaries"] > article p span,
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [aria-label="दोनों की जन्म कुंडली"] > article p span,
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [aria-label="Partner birth chart summaries"] > article > div:first-child > span,
-body.nimantran-clean:not(.nimantran-admin) .jyotish-studio [aria-label="दोनों की जन्म कुंडली"] > article > div:first-child > span { color: #806e64 !important; }
+body.nimantran-clean .jyotish-studio [aria-label="Partner birth chart summaries"] > article h3,
+body.nimantran-clean .jyotish-studio [aria-label="दोनों की जन्म कुंडली"] > article h3 { color: #8d2028 !important; }
+body.nimantran-clean .jyotish-studio [aria-label="Partner birth chart summaries"] > article p,
+body.nimantran-clean .jyotish-studio [aria-label="दोनों की जन्म कुंडली"] > article p { color: #443735 !important; }
+body.nimantran-clean .jyotish-studio [aria-label="Partner birth chart summaries"] > article p span,
+body.nimantran-clean .jyotish-studio [aria-label="दोनों की जन्म कुंडली"] > article p span,
+body.nimantran-clean .jyotish-studio [aria-label="Partner birth chart summaries"] > article > div:first-child > span,
+body.nimantran-clean .jyotish-studio [aria-label="दोनों की जन्म कुंडली"] > article > div:first-child > span { color: #806e64 !important; }
 
 /* Keep place-search suggestions readable despite the light-theme text overrides. */
-body.nimantran-clean:not(.nimantran-admin) .jyotish-place-list { z-index: 80; background: #21191b !important; border-color: #6b5146 !important; }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-place-list button { color: #fff8ee !important; border-color: rgb(255 248 238 / 14%) !important; }
-body.nimantran-clean:not(.nimantran-admin) .jyotish-place-list button:hover,
-body.nimantran-clean:not(.nimantran-admin) .jyotish-place-list button:focus-visible { color: #fff !important; background: #49302d !important; }
-
-/* Admin labels use lighter muted tones so they remain readable on the dark editor. */
-body.nimantran-admin [class*="text-stone-500"] { color: #c4bbb4 !important; }
-body.nimantran-admin [class*="text-stone-600"] { color: #aea39a !important; }
+body.nimantran-clean .jyotish-place-list { z-index: 80; background: #21191b !important; border-color: #6b5146 !important; }
+body.nimantran-clean .jyotish-place-list button { color: #fff8ee !important; border-color: rgb(255 248 238 / 14%) !important; }
+body.nimantran-clean .jyotish-place-list button:hover,
+body.nimantran-clean .jyotish-place-list button:focus-visible { color: #fff !important; background: #49302d !important; }
 
 /* Jyotish hero solar illustration */
 .jyotish-cosmos { position:absolute; z-index:0; inset:0; overflow:hidden; pointer-events:none; }
