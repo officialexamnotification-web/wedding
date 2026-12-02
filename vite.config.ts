@@ -1,10 +1,76 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'path';
 import { fileURLToPath } from 'node:url';
 import {defineConfig, type Plugin} from 'vite';
+import { STUDIO_THEMES } from './src/data/studioData.ts';
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
+const siteOrigin = 'https://www.invitationcards.site';
+const seoPagesDir = path.resolve(projectRoot, 'card-studio/public/card-studio-assets');
+
+function escapeXml(value: string) {
+  return value.replace(/[<>&"']/g, (character) => ({
+    '<': '&lt;',
+    '>': '&gt;',
+    '&': '&amp;',
+    '"': '&quot;',
+    "'": '&apos;',
+  })[character]!);
+}
+
+const siteSeoFiles: Plugin = {
+  name: 'site-seo-files',
+  generateBundle() {
+    const staticPages = readdirSync(seoPagesDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => {
+        const sourcePath = path.join(seoPagesDir, entry.name, 'index.html');
+        try {
+          const html = readFileSync(sourcePath, 'utf8');
+          const canonical = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']+)["']/i)?.[1];
+          const robots = html.match(/<meta\b[^>]*\bname=["']robots["'][^>]*\bcontent=["']([^"']+)["']/i)?.[1] || '';
+          if (!canonical || /noindex/i.test(robots)) return null;
+          if (new URL(canonical).origin !== siteOrigin) {
+            throw new Error(`SEO page canonical must use ${siteOrigin}: ${sourcePath}`);
+          }
+          this.emitFile({ type: 'asset', fileName: `${entry.name}/index.html`, source: html });
+          return canonical;
+        } catch (error) {
+          if ((error as { code?: string }).code === 'ENOENT') return null;
+          throw error;
+        }
+      })
+      .filter((url): url is string => Boolean(url));
+
+    const themePages = STUDIO_THEMES.map((theme) => `${siteOrigin}/${theme.slug.replace(/^\/+/, '')}`);
+    const urls = [...new Set([`${siteOrigin}/`, ...staticPages, ...themePages])];
+    const sitemap = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      ...urls.map((url) => `  <url><loc>${escapeXml(url)}</loc></url>`),
+      '</urlset>',
+      '',
+    ].join('\n');
+    const robots = [
+      'User-agent: *',
+      'Allow: /',
+      'Disallow: /admin',
+      '',
+      `Sitemap: ${siteOrigin}/sitemap.xml`,
+      '',
+    ].join('\n');
+
+    this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap });
+    this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots });
+    this.emitFile({
+      type: 'asset',
+      fileName: 'site-pages.css',
+      source: readFileSync(path.join(seoPagesDir, 'site-pages.css'), 'utf8'),
+    });
+  },
+};
 
 const cardStudioRouteFallback: Plugin = {
   name: 'card-studio-route-fallback',
@@ -25,7 +91,7 @@ const cardStudioRouteFallback: Plugin = {
 
 export default defineConfig(() => {
   return {
-    plugins: [cardStudioRouteFallback, react(), tailwindcss()],
+    plugins: [cardStudioRouteFallback, siteSeoFiles, react(), tailwindcss()],
     publicDir: path.resolve(projectRoot, 'card-studio/public'),
     resolve: {
       alias: {
