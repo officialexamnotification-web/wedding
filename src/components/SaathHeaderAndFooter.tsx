@@ -584,6 +584,12 @@ export const SaathFooter: React.FC<SaathFooterProps> = ({
               </button>
             </>
           )}
+          <a href="/about/" className="hover:text-[#111315] transition-colors">
+            About
+          </a>
+          <a href="/contact/" className="hover:text-[#111315] transition-colors">
+            Contact
+          </a>
           <a href="/privacy/" className="hover:text-[#111315] transition-colors">
             Privacy
           </a>
