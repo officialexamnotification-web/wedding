@@ -566,20 +566,30 @@ export const SaathFooter: React.FC<SaathFooterProps> = ({
           >
             {isCardStudio ? 'How It Works' : 'FAQ'}
           </button>
-          <button
-            type="button"
-            onClick={() => isCardStudio ? handleJumpSection('features') : onNavigateStudioHome()}
-            className="hover:text-[#111315] transition-colors cursor-pointer"
-          >
-            {isCardStudio ? 'Studio Features' : 'Privacy'}
-          </button>
-          <button
-            type="button"
-            onClick={() => isCardStudio ? handleJumpSection('faq') : onNavigateStudioHome()}
-            className="hover:text-[#111315] transition-colors cursor-pointer"
-          >
-            {isCardStudio ? 'FAQs' : 'Terms'}
-          </button>
+          {isCardStudio && (
+            <>
+              <button
+                type="button"
+                onClick={() => handleJumpSection('features')}
+                className="hover:text-[#111315] transition-colors cursor-pointer"
+              >
+                Studio Features
+              </button>
+              <button
+                type="button"
+                onClick={() => handleJumpSection('faq')}
+                className="hover:text-[#111315] transition-colors cursor-pointer"
+              >
+                FAQs
+              </button>
+            </>
+          )}
+          <a href="/privacy/" className="hover:text-[#111315] transition-colors">
+            Privacy
+          </a>
+          <a href="/terms/" className="hover:text-[#111315] transition-colors">
+            Terms
+          </a>
         </div>
       </div>
     </footer>

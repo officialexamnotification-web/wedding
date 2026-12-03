@@ -1245,6 +1245,11 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
             </div>
           </div>
 
+          <div className="border-b border-[#D8C8AA] bg-[#F7F1E5] px-4 py-1.5 text-[10px] leading-snug text-[#6D5A49] sm:px-6 sm:text-[11px]">
+            Sharing creates a short-link record for this invite; anyone with the link can open it.{' '}
+            <a href="/privacy/" className="font-medium underline underline-offset-2 hover:text-[#9E2A2B]">Privacy</a>
+          </div>
+
           {shareUrlPreview && copiedLink && (
             <div className="border-b border-[#D8C8AA] bg-emerald-50 px-4 py-2 text-xs text-emerald-900 flex items-center justify-between gap-3">
               <span className="truncate">
