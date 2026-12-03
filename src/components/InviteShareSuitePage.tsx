@@ -693,6 +693,10 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                     <p className="font-mono text-[13px] text-[#2A1316] truncate">
                       {shortUrls[personalizedMainUrl] || personalizedMainUrl}
                     </p>
+                    <p className="mt-1 text-[10px] leading-snug text-[#6D5A49]">
+                      Short links save a private redirect record; anyone with the link can view the invite.{' '}
+                      <a href="/privacy/" className="underline underline-offset-2 hover:text-[#9E2A2B]">Privacy</a>
+                    </p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <button
