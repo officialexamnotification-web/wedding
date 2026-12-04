@@ -109,7 +109,7 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
           </button>
         )}
 
-        {/* Use the same 300px mobile / 380px desktop phone chassis as the template page. */}
+        {/* Mobile previews can use the shared full-screen card stage; desktop keeps the phone chassis. */}
         <motion.div
           initial={{ scale: 0.96, opacity: 0, y: 14 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
