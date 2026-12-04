@@ -43,6 +43,7 @@ import {
   CardTemplate,
 } from '../types/editor';
 import { evaluateSheetCell } from './Canvas';
+import { fitTextToBox } from '../utils/templatePresentation';
 import { generateQrDataUrl } from '../utils/qrHelper';
 
 interface ExportModalProps {
@@ -315,11 +316,29 @@ export const ExportModal: React.FC<ExportModalProps> = ({
           ctx.fillStyle = t.backgroundColor;
           ctx.fillRect(t.x, t.y, t.width, t.height);
         }
-        const fontName = t.fontFamily.split(',')[0].replace(/['"]/g, '').trim();
         const fontWeight = t.fontWeight === 'bold' ? 'bold' : t.fontWeight || '500';
-        ctx.font = `${fontWeight} ${
-          t.fontStyle === 'italic' ? 'italic ' : ''
-        }${t.fontSize}px "${fontName}", serif`;
+        const rawText =
+          t.textTransform === 'uppercase'
+            ? (t.text || '').toUpperCase()
+            : t.textTransform === 'lowercase'
+            ? (t.text || '').toLowerCase()
+            : t.text || '';
+        const fittedText = fitTextToBox(
+          rawText,
+          t.fontFamily,
+          fontWeight,
+          t.fontStyle,
+          t.fontSize,
+          t.width - (t.backgroundPadding || 0) * 2,
+          t.height - (t.backgroundPadding || 0) * 2,
+          t.lineHeight || 1.3,
+          t.letterSpacing,
+          (line, font) => {
+            ctx.font = font;
+            return ctx.measureText(line).width;
+          },
+        );
+        ctx.font = `${t.fontStyle === 'italic' ? 'italic ' : ''}${fontWeight} ${fittedText.fontSize}px ${t.fontFamily}`;
         ctx.fillStyle = t.effectType === 'hollow' ? 'transparent' : t.color || '#FFF';
         ctx.textAlign =
           t.textAlign === 'justify' ? 'center' : (t.textAlign as CanvasTextAlign) || 'center';
@@ -331,17 +350,10 @@ export const ExportModal: React.FC<ExportModalProps> = ({
           ctx.shadowOffsetY = t.shadow.offsetY || 2;
         }
 
-        const rawText =
-          t.textTransform === 'uppercase'
-            ? (t.text || '').toUpperCase()
-            : t.textTransform === 'lowercase'
-            ? (t.text || '').toLowerCase()
-            : t.text || '';
-
-        const lines = rawText.split('\n');
-        const lineHeight = t.fontSize * (t.lineHeight || 1.3);
+        const lines = fittedText.lines;
+        const lineHeight = fittedText.fontSize * (t.lineHeight || 1.3);
         const totalTextH = lines.length * lineHeight;
-        const startY = t.y + (t.height - totalTextH) / 2 + t.fontSize * 0.85;
+        const startY = t.y + (t.height - totalTextH) / 2 + fittedText.fontSize * 0.85;
         const xPos =
           t.textAlign === 'center' || t.textAlign === 'justify'
             ? t.x + t.width / 2

@@ -44,6 +44,7 @@ import {
   Link2,
 } from 'lucide-react';
 import { QrCodeImage } from './QrCodeImage';
+import { fitTextToBox } from '../utils/templatePresentation';
 
 const RealisticModel3D = React.lazy(() => import('./RealisticModel3D'));
 
@@ -714,13 +715,39 @@ export function renderShapeVisual(elem: ShapeElement) {
   }
 }
 
+let textMeasureContext: CanvasRenderingContext2D | null = null;
+
+function measureCanvasText(text: string, font: string): number {
+  if (typeof document === 'undefined') return text.length * 8;
+  textMeasureContext ??= document.createElement('canvas').getContext('2d');
+  if (!textMeasureContext) return text.length * 8;
+  textMeasureContext.font = font;
+  return textMeasureContext.measureText(text).width;
+}
+
 export function renderTextVisual(t: TextElement) {
   const isHollow = t.effectType === 'hollow';
   const curve = t.curveRadius || 0;
-  // The toolbar's font size is an explicit user choice. Auto-fitting here was
-  // shrinking multiple different sizes to the same value, making size changes
-  // appear to have no effect in the canvas preview.
-  const renderedFontSize = Math.max(7, t.fontSize);
+  const sourceText = t.textTransform === 'uppercase'
+    ? t.text.toUpperCase()
+    : t.textTransform === 'lowercase'
+      ? t.text.toLowerCase()
+      : t.text;
+  const fitted = fitTextToBox(
+    sourceText,
+    t.fontFamily,
+    t.fontWeight,
+    t.fontStyle,
+    t.fontSize,
+    t.width - (t.backgroundPadding || 0) * 2,
+    t.height - (t.backgroundPadding || 0) * 2,
+    t.lineHeight,
+    t.letterSpacing,
+    measureCanvasText,
+  );
+  const renderedFontSize = fitted.fontSize;
+  const renderedLetterSpacing = t.letterSpacing * (renderedFontSize / Math.max(1, t.fontSize));
+  const renderedText = curve ? fitted.lines.join(' ') : fitted.lines.join('\n');
 
   // If Curved Text is active, render clean SVG textPath
   if (curve !== 0) {
@@ -746,12 +773,12 @@ export function renderTextVisual(t: TextElement) {
             fontSize: `${renderedFontSize}px`,
             fontWeight: t.fontWeight,
             fontStyle: t.fontStyle,
-            letterSpacing: `${t.letterSpacing}px`,
+            letterSpacing: `${renderedLetterSpacing}px`,
             textTransform: t.textTransform || 'none',
           }}
         >
           <textPath href={`#${pathId}`} startOffset="50%" textAnchor="middle">
-            {t.text.replace(/\n/g, ' ')}
+            {renderedText.replace(/\n/g, ' ')}
           </textPath>
         </text>
       </svg>
@@ -771,7 +798,7 @@ export function renderTextVisual(t: TextElement) {
         fontWeight: t.fontWeight,
         fontStyle: t.fontStyle,
         textDecoration: t.textDecoration || 'none',
-        letterSpacing: `${t.letterSpacing}px`,
+        letterSpacing: `${renderedLetterSpacing}px`,
         lineHeight: t.lineHeight,
         textTransform: t.textTransform || 'none',
         backgroundColor: t.backgroundColor || undefined,
@@ -786,7 +813,7 @@ export function renderTextVisual(t: TextElement) {
           : undefined,
       }}
     >
-      {t.text}
+      {renderedText}
     </div>
   );
 }

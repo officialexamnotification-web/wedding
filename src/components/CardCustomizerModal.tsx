@@ -41,6 +41,7 @@ import {
   CustomEventItem,
   encodeShareUrl,
   getDefaultCustomization,
+  getLocalMediaShareNotice,
   SECTION_META,
 } from '../data/cardCustomization';
 import {
@@ -50,8 +51,6 @@ import {
   storeCustomAudio,
 } from '../utils/mediaUpload';
 import { offlineTranslateInviteFields } from '../utils/offlineTranslate';
-import { createShortInviteUrl } from '../utils/shareLinks';
-import { prepareCustomizationMediaForShare } from '../utils/shareMedia';
 import { isValidTargetDateTime, shiftCustomizationDates } from '../utils/ceremonyDates';
 import { makeGoogleMapsTarget, reverseVenuePlace, searchVenuePlaces } from '../../card-studio/src/utils/venuePlaces';
 import {
@@ -1060,31 +1059,11 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     if (pendingFieldsRef.current.size > 0) {
       await flushPendingTranslations(inputLang);
     }
-    setMediaNotice('Preparing uploaded photos and music for the share link…');
-    let shareCustomization: CardCustomization;
-    try {
-      shareCustomization = await prepareCustomizationMediaForShare(
-        latestCustomRef.current || customization
-      );
-      if (shareCustomization !== (latestCustomRef.current || customization)) {
-        onUpdate(theme.id, shareCustomization);
-      }
-    } catch (error) {
-      setMediaNotice(
-        error instanceof Error ? error.message : 'Could not prepare uploaded media for sharing.'
-      );
-      return;
-    }
-    const longUrl = encodeShareUrl(theme, shareCustomization, {
+    const shareCustomization = latestCustomRef.current || customization;
+    const url = encodeShareUrl(theme, shareCustomization, {
       useProductionOrigin: !import.meta.env.DEV,
     });
-    let url = longUrl;
-    try {
-      url = await createShortInviteUrl(longUrl);
-      setMediaNotice(null);
-    } catch {
-      setMediaNotice('Short link could not be created; copied the full invite link instead.');
-    }
+    setMediaNotice(getLocalMediaShareNotice(shareCustomization));
     setShareUrlPreview(url);
     try {
       await navigator.clipboard.writeText(url);
@@ -1317,14 +1296,14 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
           </div>
 
           <div className="border-b border-[#D8C8AA] bg-[#F7F1E5] px-4 py-1.5 text-[10px] leading-snug text-[#6D5A49] sm:px-6 sm:text-[11px]">
-            Sharing creates a short-link record for this invite; anyone with the link can open it.{' '}
+            The full invite details are encoded in this URL, not encrypted. Anyone with the link can open it.{' '}
             <a href="/privacy/" className="font-medium underline underline-offset-2 hover:text-[#9E2A2B]">Privacy</a>
           </div>
 
           {shareUrlPreview && copiedLink && (
             <div className="border-b border-[#D8C8AA] bg-emerald-50 px-4 py-2 text-xs text-emerald-900 flex items-center justify-between gap-3">
               <span className="truncate">
-                Compact shareable URL copied:{' '}
+                Invite URL copied:{' '}
                 <span className="font-mono text-[11px] underline">{shareUrlPreview}</span>
               </span>
             </div>
@@ -1394,7 +1373,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                   </div>
                 )}
                 <p className="rounded-lg border border-[#D8C8AA] bg-[#FDF8EC] px-3 py-2 text-[11px] leading-snug text-[#6D5A49]">
-                  Uploaded photos and music stay on this device while editing. When you create a share link, they are uploaded to Vercel Blob; anyone with the media URL can view or play them.{' '}
+                  Uploaded photos and music stay on this device and are not included in shared invites. To share media, enter a public media URL.{' '}
                   <a href="/privacy/" target="_blank" rel="noreferrer" className="font-medium underline underline-offset-2 text-[#9E2A2B]">Privacy details</a>
                 </p>
 

@@ -114,7 +114,7 @@ export default function App() {
     window.location.replace('about:blank');
   };
 
-  // Hydrate shared card link (?custom=..., ?guest=..., ?events=..., /invites/<slug>) on mount
+  // Hydrate shared card links (new #fragment payloads and legacy query payloads) on mount
   useEffect(() => {
     const loc = initialLocation.current;
     if (!loc) return;

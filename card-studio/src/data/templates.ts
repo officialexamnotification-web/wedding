@@ -8,6 +8,7 @@ import { FLORAL_WEDDING_TEMPLATES } from './floralWeddingTemplates';
 import { IMPORTED_WEDDING_TEMPLATES } from './importedWeddingTemplates';
 import { NEW_GANESHA_WEDDING_TEMPLATES } from './newWeddingTemplates';
 import { BIRTHDAY_TEMPLATES } from './birthdayTemplates';
+import { applyTemplatePresentation } from '../utils/templatePresentation';
 
 const soundscapeText = (
   id: string,
@@ -293,7 +294,7 @@ export const TEMPLATE_CATEGORIES = [
   { id: 'gold-velvet', label: '24K Gold Foil & Velvet' },
 ] as const;
 
-export const INITIAL_TEMPLATES: CardTemplate[] = [
+const BASE_TEMPLATES: CardTemplate[] = [
   // 0. Royal Lakeside Wedding Invitation (5-Page Sequence)
   {
     id: 'royal-lakeside-wedding',
@@ -4188,3 +4189,5 @@ export const INITIAL_TEMPLATES: CardTemplate[] = [
   ...IMPORTED_WEDDING_TEMPLATES,
   ...NEW_GANESHA_WEDDING_TEMPLATES,
 ];
+
+export const INITIAL_TEMPLATES: CardTemplate[] = BASE_TEMPLATES.map(applyTemplatePresentation);
