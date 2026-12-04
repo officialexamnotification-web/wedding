@@ -6434,16 +6434,6 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               <RotateCcw className="h-3 w-3" />
               <span>{stageLang === 'en' ? 'Replay' : 'दोबारा'}</span>
             </button>
-            <span className="h-3 w-px bg-white/20" aria-hidden="true" />
-            <button
-              type="button"
-              onClick={() => setSoundEnabled((enabled) => !enabled)}
-              aria-label={soundEnabled ? 'Mute invitation sound' : 'Enable invitation sound'}
-              title={soundEnabled ? 'Mute invitation sound' : 'Enable invitation sound'}
-              className="grid size-6 shrink-0 place-items-center rounded-full text-[#F5D68A] hover:bg-white/10 cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
             {cardLangMode === 'both' && (
               <>
                 <span className="h-3 w-px bg-white/20" aria-hidden="true" />
@@ -6497,6 +6487,23 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
             )}
           </div>
         </div>
+      )}
+
+      {/* Keep sound control visible after the opening and while the card is scrolled. */}
+      {bodyOpen && !onSoundEnabledChange && (
+        <button
+          type="button"
+          onClick={(event) => {
+            event.stopPropagation();
+            setSoundEnabled((enabled) => !enabled);
+          }}
+          aria-label={soundEnabled ? 'Mute invitation sound' : 'Enable invitation sound'}
+          title={soundEnabled ? 'Mute invitation sound' : 'Enable invitation sound'}
+          aria-pressed={soundEnabled}
+          className="pointer-events-auto absolute right-3 top-3 z-40 grid size-8 place-items-center rounded-full border border-[#C2933F]/55 bg-[#1B120E]/85 text-[#F5D68A] shadow-lg backdrop-blur-md hover:bg-[#2C211A] cursor-pointer"
+        >
+          {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+        </button>
       )}
 
       {/* ==================== STAGE 1: AUTHENTIC THEME-SPECIFIC OPENING MECHANISMS ==================== */}
