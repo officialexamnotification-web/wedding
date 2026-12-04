@@ -6,6 +6,7 @@ import { Language } from '../data/weddingData';
 import { CardCustomization } from '../data/cardCustomization';
 import { InteractiveInvitePhoneStage } from './InteractiveInvitePhoneStage';
 import { RsvpRecord, RsvpSubmissionInput } from '../utils/rsvpStore';
+import { setActiveInviteAudioOwner } from '../utils/inviteAudioCoordinator';
 
 interface CardOpenPreviewModalProps {
   theme: InviteTheme | null;
@@ -46,6 +47,10 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
   useEffect(() => {
     setLang(initialLang);
   }, [theme?.id, initialLang]);
+
+  useEffect(() => {
+    if (theme) setActiveInviteAudioOwner(null);
+  }, [theme?.id]);
 
   useEffect(() => {
     if (!theme) return;

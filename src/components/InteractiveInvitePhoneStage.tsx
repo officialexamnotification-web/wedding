@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useId } from 'react';
 import {
   RotateCcw,
   Sparkles,
@@ -119,6 +119,7 @@ import {
 } from '../utils/rsvpValidation';
 import { CardCustomization, CardSectionKey } from '../data/cardCustomization';
 import { loadCustomAudioUrl } from '../utils/mediaUpload';
+import { setActiveInviteAudioOwner, subscribeToInviteAudioFocus } from '../utils/inviteAudioCoordinator';
 import { getThemeMusicUrl } from '../data/themeMusic';
 import {
   AttendanceStatus,
@@ -952,6 +953,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
     cardLangMode === 'hi' ? 'hi' : cardLangMode === 'en' ? 'en' : lang
   );
   const [isOpened, setIsOpened] = useState(false);
+  const audioInstanceId = useId();
   const [bodyOpen, setBodyOpen] = useState(false);
   const [sheeshVideoFinished, setSheeshVideoFinished] = useState(false);
   const [localSoundEnabled, setLocalSoundEnabled] = useState(true);
@@ -999,6 +1001,27 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
   const sealNudgeTimerRef = useRef<number | null>(null);
   const [sealNudge, setSealNudge] = useState(false);
   const [ivoryCardExtracted, setIvoryCardExtracted] = useState(false);
+
+  const pauseStageAudio = useCallback(() => {
+    setSongPlaying(false);
+    if (customAudioElRef.current) {
+      customAudioElRef.current.pause();
+      try {
+        customAudioElRef.current.currentTime = 0;
+      } catch {
+        // Ignore if the audio source is not seekable yet.
+      }
+    }
+    const audioContext = audioCtxRef.current;
+    if (audioContext && audioContext.state !== 'closed' && audioContext.state !== 'suspended') {
+      void audioContext.suspend().catch(() => undefined);
+    }
+  }, []);
+
+  useEffect(
+    () => subscribeToInviteAudioFocus(audioInstanceId, pauseStageAudio),
+    [audioInstanceId, pauseStageAudio],
+  );
 
   useEffect(() => {
     if (cardLangMode === 'hi') {
@@ -1159,6 +1182,9 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
       if (customAudioElRef.current) {
         customAudioElRef.current.pause();
       }
+      if (!soundEnabled && audioCtxRef.current?.state === 'running') {
+        void audioCtxRef.current.suspend().catch(() => undefined);
+      }
       return;
     }
 
@@ -1202,6 +1228,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
   const triggerOpenGate = useCallback(
     (_clickEvent?: React.MouseEvent<HTMLElement>) => {
       if (isOpened) return;
+      setActiveInviteAudioOwner(audioInstanceId);
       setIsOpened(true);
       setSealNudge(false);
       if (resolvedAudioUrl && soundEnabled) {
@@ -1392,7 +1419,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
       const t = window.setTimeout(() => setBodyOpen(true), 1300);
       openTimerRef.current.push(t);
     },
-    [isOpened, playTempleChime, resolvedAudioUrl, soundEnabled, theme.id, theme.coverVideoUrl]
+    [audioInstanceId, isOpened, playTempleChime, resolvedAudioUrl, soundEnabled, theme.id, theme.coverVideoUrl]
   );
 
   const handleReplay = useCallback(() => {
@@ -6394,7 +6421,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
       {bodyOpen && (
         <div
           className={`pointer-events-none absolute inset-x-0 bottom-3 z-30 flex justify-center transition-all duration-300 ${
-            hideFloatingBar ? 'opacity-0 translate-y-2' : 'opacity-100 translate-y-0'
+            hideFloatingBar && !songPlaying ? 'opacity-0 translate-y-2' : 'opacity-100 translate-y-0'
           }`}
         >
           <div className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-[#C2933F]/50 bg-[#1B120E]/88 px-2 py-1 text-[10.5px] font-medium text-[#FAF0DE] shadow-xl backdrop-blur-md">
@@ -6406,6 +6433,16 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
             >
               <RotateCcw className="h-3 w-3" />
               <span>{stageLang === 'en' ? 'Replay' : 'दोबारा'}</span>
+            </button>
+            <span className="h-3 w-px bg-white/20" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={() => setSoundEnabled((enabled) => !enabled)}
+              aria-label={soundEnabled ? 'Mute invitation sound' : 'Enable invitation sound'}
+              title={soundEnabled ? 'Mute invitation sound' : 'Enable invitation sound'}
+              className="grid size-6 shrink-0 place-items-center rounded-full text-[#F5D68A] hover:bg-white/10 cursor-pointer"
+            >
+              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
             </button>
             {cardLangMode === 'both' && (
               <>
