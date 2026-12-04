@@ -58,6 +58,7 @@ import { InteractiveInvitePhoneStage } from './InteractiveInvitePhoneStage';
 import { JharokhaCrest } from './JharokhaMotifs';
 import { getMonogramMeta } from './TemplateMonograms';
 import { createShortInviteUrl } from '../utils/shareLinks';
+import { prepareCustomizationMediaForShare } from '../utils/shareMedia';
 
 interface InviteShareSuitePageProps {
   theme: InviteTheme;
@@ -71,6 +72,14 @@ interface InviteShareSuitePageProps {
   onSubmitRsvp?: (input: RsvpSubmissionInput) => Promise<RsvpRecord>;
   onDeleteRsvp?: (rsvpId: string) => Promise<void>;
 }
+
+const isInviteLink = (value: string): boolean => {
+  try {
+    return new URL(value).pathname.startsWith('/invites/');
+  } catch {
+    return false;
+  }
+};
 
 export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
   theme,
@@ -149,7 +158,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
     () =>
       encodeShareUrl(theme, customization, {
         side: isBirthday ? undefined : previewSide,
-        useProductionOrigin: true,
+        useProductionOrigin: !import.meta.env.DEV,
       }),
     [theme, customization, previewSide, isBirthday]
   );
@@ -158,7 +167,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
     () =>
       encodeShareUrl(theme, customization, {
         side: 'groom',
-        useProductionOrigin: true,
+        useProductionOrigin: !import.meta.env.DEV,
       }),
     [theme, customization]
   );
@@ -167,7 +176,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
     () =>
       encodeShareUrl(theme, customization, {
         side: 'bride',
-        useProductionOrigin: true,
+        useProductionOrigin: !import.meta.env.DEV,
       }),
     [theme, customization]
   );
@@ -178,7 +187,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
         side: isBirthday ? undefined : previewSide,
         guestFamily: guestFamilyInput.trim() || undefined,
         allowedEventIds: selectedEventIds,
-        useProductionOrigin: true,
+        useProductionOrigin: !import.meta.env.DEV,
       }),
     [
       theme,
@@ -214,14 +223,41 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
 
   const firstEvent = customization.events[0];
 
+  const prepareInviteUrl = async (url: string) => {
+    const preparedCustomization = await prepareCustomizationMediaForShare(customization);
+    if (preparedCustomization !== customization) {
+      onUpdateCustomization(theme.id, preparedCustomization);
+    }
+    const parsed = new URL(url);
+    const sideValue = parsed.searchParams.get('side');
+    const side = sideValue === 'groom' || sideValue === 'bride' ? sideValue : undefined;
+    const guestFamily = parsed.searchParams.get('guest') || undefined;
+    const allowedEventIds = parsed.searchParams.get('events')?.split(',').filter(Boolean);
+    return encodeShareUrl(theme, preparedCustomization, {
+      side,
+      guestFamily,
+      allowedEventIds,
+      useProductionOrigin: !import.meta.env.DEV,
+      isSharePage: parsed.pathname.endsWith('/share'),
+    });
+  };
+
   const handleCopy = async (text: string, targetId: string) => {
     let copyText = text;
-    if (text.startsWith('https://www.invitationcards.site/invites/')) {
+    if (isInviteLink(text)) {
+      let preparedUrl: string;
       try {
-        copyText = await createShortInviteUrl(text);
-        setShortUrls((current) => ({ ...current, [text]: copyText }));
+        preparedUrl = await prepareInviteUrl(text);
+      } catch (error) {
+        setShareLinkError(error instanceof Error ? error.message : 'Could not prepare uploaded media for sharing.');
+        return;
+      }
+      try {
+        copyText = await createShortInviteUrl(preparedUrl);
+        setShortUrls((current) => ({ ...current, [preparedUrl]: copyText }));
         setShareLinkError(null);
       } catch {
+        copyText = preparedUrl;
         setShareLinkError('Short link could not be created; copied the full invite link instead.');
       }
     }
@@ -248,10 +284,18 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
 
   const openWhatsappShare = async (url: string, headerLabel: string, guestNote?: string) => {
     const popup = window.open('about:blank', '_blank');
-    let shareUrl = url;
+    let shareUrl: string;
     try {
-      shareUrl = await createShortInviteUrl(url);
-      setShortUrls((current) => ({ ...current, [url]: shareUrl }));
+      shareUrl = await prepareInviteUrl(url);
+    } catch (error) {
+      popup?.close();
+      setShareLinkError(error instanceof Error ? error.message : 'Could not prepare uploaded media for sharing.');
+      return;
+    }
+    try {
+      const longUrl = shareUrl;
+      shareUrl = await createShortInviteUrl(longUrl);
+      setShortUrls((current) => ({ ...current, [longUrl]: shareUrl }));
       setShareLinkError(null);
     } catch {
       setShareLinkError('Short link could not be created; WhatsApp will use the full invite link.');
@@ -262,10 +306,17 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
   };
 
   const handleNativeShare = async () => {
-    let shareUrl = personalizedMainUrl;
+    let shareUrl: string;
     try {
-      shareUrl = await createShortInviteUrl(personalizedMainUrl);
-      setShortUrls((current) => ({ ...current, [personalizedMainUrl]: shareUrl }));
+      shareUrl = await prepareInviteUrl(personalizedMainUrl);
+    } catch (error) {
+      setShareLinkError(error instanceof Error ? error.message : 'Could not prepare uploaded media for sharing.');
+      return;
+    }
+    try {
+      const longUrl = shareUrl;
+      shareUrl = await createShortInviteUrl(longUrl);
+      setShortUrls((current) => ({ ...current, [longUrl]: shareUrl }));
       setShareLinkError(null);
     } catch {
       setShareLinkError('Short link could not be created; sharing the full invite link instead.');
@@ -309,10 +360,20 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
   ) => {
     setExportingAsset(kind);
     try {
+      let shareUrl = shortUrls[personalizedMainUrl] || personalizedMainUrl;
+      if (kind === 'qr-card') {
+        const preparedUrl = await prepareInviteUrl(personalizedMainUrl);
+        try {
+          shareUrl = await createShortInviteUrl(preparedUrl);
+          setShortUrls((current) => ({ ...current, [preparedUrl]: shareUrl }));
+        } catch {
+          shareUrl = preparedUrl;
+        }
+      }
       const payload = {
         theme,
         custom: effectivePhoneCustomization,
-        shareUrl: shortUrls[personalizedMainUrl] || personalizedMainUrl,
+        shareUrl,
         primaryName: previewSide === 'bride' && !isBirthday ? rawBride : rawGroom,
         partnerName: previewSide === 'bride' && !isBirthday ? rawGroom : rawBride,
         isBirthday,
@@ -326,6 +387,8 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
       } else {
         await downloadWelcomeBoardPng(payload);
       }
+    } catch (error) {
+      setShareLinkError(error instanceof Error ? error.message : 'Could not prepare this share asset.');
     } finally {
       setExportingAsset(null);
     }

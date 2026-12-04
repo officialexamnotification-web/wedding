@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { InviteTheme } from '../data/studioData';
 import { buildDirectGoogleMapsUrl } from '../utils/locationParser';
+import { buildCeremonyIcs } from '../utils/calendarExport';
 import {
   CEREMONIES,
   BIRTHDAY_CEREMONIES,
@@ -760,59 +761,6 @@ const LiveCountdownGrid: React.FC<{
   );
 });
 
-function parseCeremonyIcsWindow(
-  ceremonyId: string,
-  dateStr?: string,
-  timeStr?: string
-): { start: string; end: string } {
-  const formatLocalCompact = (d: Date) => {
-    const pad = (n: number) => String(n).padStart(2, '0');
-    return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
-  };
-
-  if (dateStr) {
-    const cleanedDate = dateStr
-      .replace(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s*/i, '')
-      .trim();
-    const parsedDay = new Date(cleanedDate);
-    if (!Number.isNaN(parsedDay.getTime())) {
-      let hours = 18;
-      let mins = 0;
-      if (timeStr) {
-        const m = /(\d{1,2}):(\d{2})\s*(AM|PM)?/i.exec(timeStr);
-        if (m) {
-          hours = Number(m[1]);
-          mins = Number(m[2]);
-          const mer = (m[3] || '').toUpperCase();
-          if (mer === 'PM' && hours < 12) hours += 12;
-          if (mer === 'AM' && hours === 12) hours = 0;
-        }
-      }
-      const startDt = new Date(
-        parsedDay.getFullYear(),
-        parsedDay.getMonth(),
-        parsedDay.getDate(),
-        hours,
-        mins,
-        0
-      );
-      const endDt = new Date(startDt.getTime() + 3 * 60 * 60 * 1000);
-      return {
-        start: formatLocalCompact(startDt),
-        end: formatLocalCompact(endDt),
-      };
-    }
-  }
-
-  const dateMap: Record<string, { start: string; end: string }> = {
-    haldi: { start: '20270212T103000', end: '20270212T133000' },
-    mehendi: { start: '20270212T163000', end: '20270212T193000' },
-    sangeet: { start: '20270213T193000', end: '20270213T233000' },
-    pheras: { start: '20270214T160000', end: '20270214T220000' },
-  };
-  return dateMap[ceremonyId] || { start: '20270214T170000', end: '20270214T210000' };
-}
-
 function downloadCeremonyIcs(
   ceremony: {
     id: string;
@@ -825,25 +773,10 @@ function downloadCeremonyIcs(
   },
   groom: string,
   bride: string,
-  cityFallback = 'Udaipur'
-) {
-  const slot = parseCeremonyIcsWindow(ceremony.id, ceremony.date?.en, ceremony.time);
-  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
-  const ics = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//NIMANTRAN//Sacred Invite//EN',
-    'BEGIN:VEVENT',
-    `UID:${ceremony.id}-nimantran@invite`,
-    `DTSTAMP:${stamp}`,
-    `DTSTART:${slot.start}`,
-    `DTEND:${slot.end}`,
-    `SUMMARY:${groom}${bride ? ` & ${bride}` : ''} — ${ceremony.title.en}`,
-    `DESCRIPTION:${ceremony.subtitle.en}. Attire: ${ceremony.attire.en}`,
-    `LOCATION:${ceremony.venue.en}, ${cityFallback}`,
-    'END:VEVENT',
-    'END:VCALENDAR',
-  ].join('\r\n');
+  cityFallback = ''
+): boolean {
+  const ics = buildCeremonyIcs(ceremony, groom, bride, cityFallback);
+  if (!ics) return false;
 
   const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
   const url = URL.createObjectURL(blob);
@@ -854,6 +787,7 @@ function downloadCeremonyIcs(
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
+  return true;
 }
 
 export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStageProps> = ({
@@ -969,6 +903,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
   const [songPlaying, setSongPlaying] = useState(false);
   const [resolvedAudioUrl, setResolvedAudioUrl] = useState<string>('');
   const [mapExpanded, setMapExpanded] = useState(false);
+  const [calendarNotice, setCalendarNotice] = useState<string | null>(null);
   const [hideFloatingBar, setHideFloatingBar] = useState(false);
   const [copiedUpi, setCopiedUpi] = useState(false);
 
@@ -1750,7 +1685,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
     customization?.venueMapUrl?.trim() ||
     buildDirectGoogleMapsUrl(
       customization?.venueName?.trim() || venueDisplay,
-      customization?.directionsNote?.trim() || directionsDisplay,
+      undefined,
       customization?.cityLabel?.trim() || cityDisplay
     );
   const activeBirthdayName = stageLang === 'hi' ? celebrantHi : celebrantEn;
@@ -2350,10 +2285,19 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
                     ? stageLang === 'en'
                       ? 'Courtyard Festivities'
                       : 'आँगन के उत्सव'
-                    : stageLang === 'en'
-                      ? 'Three Days in Mewar'
-                      : 'मेवाड़ के तीन उत्सव दिवस'}
+                    : customization?.cityLabel?.toLowerCase().includes('udaipur')
+                      ? stageLang === 'en'
+                        ? 'Three Days in Mewar'
+                        : 'मेवाड़ के तीन उत्सव दिवस'
+                      : stageLang === 'en'
+                        ? `Wedding Celebrations · ${(cityDisplay || 'your city').split(',')[0]}`
+                        : `विवाह उत्सव · ${(cityDisplay || 'आपका शहर').split(',')[0]}`}
           </h3>
+          {calendarNotice && (
+            <p role="status" className="mt-1 text-center text-xs" style={{ color: skin.mutedInkHex }}>
+              {calendarNotice}
+            </p>
+          )}
         </div>
 
         <div className="relative">
@@ -2437,7 +2381,21 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
                     <button
                       type="button"
                       title="Add to Phone Calendar (.ics)"
-                      onClick={() => downloadCeremonyIcs(ceremony, cleanGroom, isBirthday ? '' : cleanBride, cityDisplay)}
+                      onClick={() => {
+                        const saved = downloadCeremonyIcs(
+                          ceremony,
+                          cleanGroom,
+                          isBirthday ? '' : cleanBride,
+                          cityDisplay
+                        );
+                        setCalendarNotice(
+                          saved
+                            ? null
+                            : stageLang === 'en'
+                              ? 'This event needs a valid date before it can be added to your calendar. Edit its date in Card Studio.'
+                              : 'कैलेंडर में जोड़ने से पहले इस कार्यक्रम की सही तारीख़ भरें। Card Studio में तारीख़ संपादित करें।'
+                        );
+                      }}
                       style={{
                         color: rowAccent,
                         borderColor: `${skin.goldHex}66`,
@@ -2987,6 +2945,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
         <button
           type="button"
           onClick={() => {
+            setActiveInviteAudioOwner(audioInstanceId);
             if (!soundEnabled) setSoundEnabled(true);
             setSongPlaying((p) => !p);
           }}
