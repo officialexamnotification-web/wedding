@@ -425,6 +425,7 @@ export default function App() {
             onOpenShareSuite={handleOpenShareSuite}
             guestFamilyGreeting={guestFamilyGreeting}
             allowedEventIds={allowedEventIds}
+            fullScreenOnMobile
             onSubmitRsvp={(input) => handleSubmitRsvp(modalCardTheme.id, input)}
           />
         </Suspense>

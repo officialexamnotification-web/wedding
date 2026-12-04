@@ -1449,9 +1449,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
     };
   }, [bodyOpen, stageLang, theme.id]);
 
-  // WhatsApp's in-app browser can swallow native scrolling inside a fixed
-  // full-screen invite. Use a small, inertial drag scroller only on shared-card
-  // links; regular website previews continue to use the browser's native scroll.
+  // Fixed full-screen card stages can swallow native scrolling in mobile
+  // browsers. Use an inertial drag scroller for share links and mobile previews.
   useEffect(() => {
     if (!mobileWebViewScroll || !bodyOpen) return;
     const rootEl = scrollContainerRef.current;
