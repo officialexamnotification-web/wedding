@@ -1,24 +1,92 @@
 import type { Language } from '../data/weddingData';
 import type { CardCustomization } from '../data/cardCustomization';
 
-const ENGLISH_WEEKDAY_PREFIX =
-  /^(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s*/i;
+const WEEKDAY_PREFIX =
+  /^(?:(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|रविवार|सोमवार|मंगलवार|बुधवार|गुरुवार|शुक्रवार|शनिवार)),?\s*/iu;
+
+const MONTH_INDEX = new Map<string, number>();
+for (const locale of ['en-GB', 'hi-IN-u-nu-latn']) {
+  for (let month = 0; month < 12; month += 1) {
+    const date = new Date(2020, month, 1, 12);
+    for (const width of ['long', 'short'] as const) {
+      const label = new Intl.DateTimeFormat(locale, { month: width }).format(date);
+      MONTH_INDEX.set(label.trim().replace(/\.$/, '').toLocaleLowerCase(), month);
+    }
+  }
+}
+
+function monthIndex(name: string): number | null {
+  return MONTH_INDEX.get(name.trim().replace(/\.$/, '').toLocaleLowerCase()) ?? null;
+}
+
+function makeLocalDate(year: number, month: number, day: number): Date | null {
+  const date = new Date(0);
+  date.setHours(12, 0, 0, 0);
+  date.setFullYear(year, month, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) return null;
+  return date;
+}
+
+function cleanDateLabel(value: string): string {
+  return value
+    .trim()
+    .replace(WEEKDAY_PREFIX, '')
+    .replace(/\b(\d{1,2})(?:st|nd|rd|th)\b/gi, '$1');
+}
+
+function parseSingleCeremonyDate(value: string): Date | null {
+  const cleaned = cleanDateLabel(value);
+  const dayMonth = /^(\d{1,2})\s+([\p{L}.]+)\s+(\d{4})$/u.exec(cleaned);
+  if (dayMonth) {
+    const month = monthIndex(dayMonth[2]);
+    return month === null ? null : makeLocalDate(Number(dayMonth[3]), month, Number(dayMonth[1]));
+  }
+
+  const monthDay = /^([\p{L}.]+)\s+(\d{1,2}),?\s+(\d{4})$/u.exec(cleaned);
+  if (monthDay) {
+    const month = monthIndex(monthDay[1]);
+    return month === null ? null : makeLocalDate(Number(monthDay[3]), month, Number(monthDay[2]));
+  }
+  return null;
+}
+
+interface ParsedDateRange {
+  start: Date;
+  end: Date;
+  separator: string;
+}
+
+function parseCeremonyDateRange(value: string): ParsedDateRange | null {
+  const cleaned = cleanDateLabel(value);
+  const sameMonth = /^(\d{1,2})(\s*[–—-]\s*)(\d{1,2})\s+(.+)$/u.exec(cleaned);
+  if (sameMonth) {
+    const start = parseSingleCeremonyDate(`${sameMonth[1]} ${sameMonth[4]}`);
+    if (!start) return null;
+    const end = makeLocalDate(start.getFullYear(), start.getMonth(), Number(sameMonth[3]));
+    if (!end || end < start) return null;
+    return { start, end, separator: sameMonth[2] };
+  }
+
+  const crossMonth =
+    /^(\d{1,2})\s+([\p{L}.]+)(?:\s+(\d{4}))?(\s*[–—-]\s*)(\d{1,2})\s+([\p{L}.]+)\s+(\d{4})$/u.exec(
+      cleaned
+    );
+  if (!crossMonth) return null;
+
+  const startMonth = monthIndex(crossMonth[2]);
+  const endMonth = monthIndex(crossMonth[6]);
+  if (startMonth === null || endMonth === null) return null;
+  const endYear = Number(crossMonth[7]);
+  const start = makeLocalDate(Number(crossMonth[3] || endYear), startMonth, Number(crossMonth[1]));
+  const end = makeLocalDate(endYear, endMonth, Number(crossMonth[5]));
+  if (!start || !end || end < start) return null;
+  return { start, end, separator: crossMonth[4] };
+}
 
 export function parseCeremonyDateLabel(value: string): Date | null {
-  const cleaned = value
-    .trim()
-    .replace(ENGLISH_WEEKDAY_PREFIX, '')
-    .replace(/\b(\d{1,2})(?:st|nd|rd|th)\b/gi, '$1');
+  const cleaned = cleanDateLabel(value);
   if (!cleaned) return null;
-
-  const range = /^(\d{1,2})\s*[–—-]\s*\d{1,2}\s+(.+)$/.exec(cleaned);
-  const dayMonth = /^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/.exec(range ? `${range[1]} ${range[2]}` : cleaned);
-  const monthDay = /^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$/.exec(cleaned);
-  const expectedDay = dayMonth ? Number(dayMonth[1]) : monthDay ? Number(monthDay[2]) : null;
-  const parsed = new Date(range ? `${range[1]} ${range[2]}` : cleaned);
-  if (Number.isNaN(parsed.getTime())) return null;
-  if (expectedDay !== null && parsed.getDate() !== expectedDay) return null;
-  return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate(), 12);
+  return parseCeremonyDateRange(cleaned)?.start || parseSingleCeremonyDate(cleaned);
 }
 
 export function formatCeremonyDateLabel(
@@ -26,7 +94,7 @@ export function formatCeremonyDateLabel(
   language: Language,
   includeWeekday = true
 ): string {
-  const safeDate = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 12);
+  const safeDate = makeLocalDate(date.getFullYear(), date.getMonth(), date.getDate()) || date;
   const options: Intl.DateTimeFormatOptions = {
     day: includeWeekday ? 'numeric' : '2-digit',
     month: includeWeekday || language === 'hi' ? 'long' : 'short',
@@ -42,20 +110,40 @@ export function getCalendarDayDelta(fromDateTime: string, toDateTime: string): n
     const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value.trim());
     if (!match) return null;
     const [, year, month, day] = match;
-    const parsedDay = Date.UTC(Number(year), Number(month) - 1, Number(day));
-    const check = new Date(parsedDay);
+    const parsedDay = new Date(0);
+    parsedDay.setUTCHours(0, 0, 0, 0);
+    parsedDay.setUTCFullYear(Number(year), Number(month) - 1, Number(day));
     if (
-      check.getUTCFullYear() !== Number(year) ||
-      check.getUTCMonth() !== Number(month) - 1 ||
-      check.getUTCDate() !== Number(day)
+      parsedDay.getUTCFullYear() !== Number(year) ||
+      parsedDay.getUTCMonth() !== Number(month) - 1 ||
+      parsedDay.getUTCDate() !== Number(day)
     ) return null;
-    return parsedDay;
+    return parsedDay.getTime();
   };
 
   const fromDay = parseDay(fromDateTime);
   const toDay = parseDay(toDateTime);
   if (fromDay === null || toDay === null) return null;
   return Math.round((toDay - fromDay) / 86_400_000);
+}
+
+export function isValidTargetDateTime(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,3}))?)?$/.exec(
+    value
+  );
+  if (!match) return false;
+  const year = Number(match[1]);
+  const hour = Number(match[4]);
+  const minute = Number(match[5]);
+  const second = Number(match[6] || '0');
+  return (
+    year >= 1900 &&
+    year <= 2200 &&
+    hour <= 23 &&
+    minute <= 59 &&
+    second <= 59 &&
+    getCalendarDayDelta(value, value) !== null
+  );
 }
 
 export function shiftCeremonyDateLabel(
@@ -66,29 +154,30 @@ export function shiftCeremonyDateLabel(
   const trimmed = value.trim();
   if (!trimmed) return null;
 
-  // Preserve the common invitation range format, for example “12 – 14 February 2027”.
-  const range = /^(\s*)(\d{1,2})(\s*[–—-]\s*)(\d{1,2})(\s+)(.+?)\s*$/.exec(trimmed);
+  const range = parseCeremonyDateRange(trimmed);
   if (range) {
-    const [, leading, firstDay, separator, lastDay, spacing, monthYear] = range;
-    const start = parseCeremonyDateLabel(`${firstDay} ${monthYear}`);
-    const endDay = Number(lastDay);
-    const firstDayNumber = Number(firstDay);
-    if (start && endDay >= firstDayNumber && endDay <= 31) {
-      start.setDate(start.getDate() + dayDelta);
-      const end = new Date(start.getFullYear(), start.getMonth(), endDay - firstDayNumber + start.getDate(), 12);
-      const locale = language === 'hi' ? 'hi-IN-u-nu-latn' : 'en-GB';
-      const shiftedMonthYear = new Intl.DateTimeFormat(locale, {
-        month: 'long',
-        year: 'numeric',
-      }).format(start);
-      return `${leading}${start.getDate()}${separator}${end.getDate()}${spacing}${shiftedMonthYear}`;
-    }
+    const start = new Date(range.start);
+    const end = new Date(range.end);
+    start.setDate(start.getDate() + dayDelta);
+    end.setDate(end.getDate() + dayDelta);
+    const locale = language === 'hi' ? 'hi-IN-u-nu-latn' : 'en-GB';
+    const monthYear = (date: Date) =>
+      new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(date);
+    const monthOnly = (date: Date) => new Intl.DateTimeFormat(locale, { month: 'long' }).format(date);
+    const sameMonth = start.getMonth() === end.getMonth() && start.getFullYear() === end.getFullYear();
+    if (sameMonth) return `${start.getDate()}${range.separator}${end.getDate()} ${monthYear(start)}`;
+
+    const startText =
+      start.getFullYear() === end.getFullYear()
+        ? `${start.getDate()} ${monthOnly(start)}`
+        : `${start.getDate()} ${monthYear(start)}`;
+    return `${startText}${range.separator}${end.getDate()} ${monthYear(end)}`;
   }
 
   const parsed = parseCeremonyDateLabel(trimmed);
   if (!parsed) return null;
   parsed.setDate(parsed.getDate() + dayDelta);
-  return formatCeremonyDateLabel(parsed, language, ENGLISH_WEEKDAY_PREFIX.test(trimmed));
+  return formatCeremonyDateLabel(parsed, language, WEEKDAY_PREFIX.test(trimmed));
 }
 
 export function shiftCeremonyDateRange(
