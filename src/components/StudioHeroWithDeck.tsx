@@ -77,7 +77,7 @@ export const StudioHeroWithDeck: React.FC<StudioHeroWithDeckProps> = ({
             <div className="rounded-xl border border-[#D8C8AA] bg-[#F2EAD9]/65 p-4 sm:p-5 max-w-xl">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#6D5A49]">
-                  Preview all 31+ live cards with your names
+                  Preview all {themes.length} live cards with your names
                 </p>
                 <span className="text-xs tabular-nums">
                   <span className="line-through text-[#6D5A49] mr-1.5">{activeTheme.originalPrice}</span>
@@ -149,7 +149,7 @@ export const StudioHeroWithDeck: React.FC<StudioHeroWithDeckProps> = ({
                 href="#themes"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[#C8B493] bg-[#FAF6EE] px-3.5 py-3 text-sm font-medium text-[#231B15] transition-colors hover:bg-[#F2EAD9] whitespace-nowrap shrink-0"
               >
-                <span>All 31+ Cards</span>
+                <span>All {themes.length} Cards</span>
                 <ArrowDown className="h-4 w-4 text-[#9E2A2B]" />
               </a>
             </div>

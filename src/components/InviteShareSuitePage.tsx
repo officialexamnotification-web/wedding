@@ -1857,7 +1857,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
               </div>
             </section>
 
-            {/* 6. Dedicated URL Directory for All 31 Templates on invitationcards.site */}
+            {/* 6. Dedicated URL Directory for All Templates on invitationcards.site */}
             <section className="rounded-2xl border border-[#EADFD8] bg-white p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>

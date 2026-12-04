@@ -206,7 +206,7 @@ const BLOG_POSTS = [
 
 const FAQ_ITEMS: [string, string][] = [
   [
-    'Are all 31+ NIMANTRAN templates really 100% Free (₹0) right now?',
+    'Are all NIMANTRAN templates really 100% Free (₹0) right now?',
     'Yes! Every single template — from our simple & birthday designs (<s>₹499–₹899</s>) and mid-tier floral suites (<s>₹949–₹1,499</s>) up to our flagship 3D royal editions Antarpat Mangalam (<s>₹2,000</s>) & Rajwada Aagman (<s>₹1,999</s>) — has its price crossed out and is 100% FREE (₹0) forever with no watermark.',
   ],
   [
@@ -704,7 +704,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                   Pick a template
                 </h3>
                 <p className="mt-2.5 text-[#767676] text-[14.5px] leading-[1.6]">
-                  Browse our collection of 31+ handcrafted wedding &amp; celebration invite
+                  Browse our collection of {themes.length} handcrafted wedding &amp; celebration invite
                   templates — all unlocked 100% Free.
                 </p>
               </div>
@@ -874,7 +874,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                 </h2>
                 <p className="mt-3.5 text-[15px] sm:text-[16px] leading-[1.62] text-[#cfc3b2] max-w-[560px]">
                   Hand your clients a link with their names on it, as part of your package or under
-                  your own studio name — all 31+ templates unlocked for ₹0.
+                  your own studio name — all {themes.length} templates unlocked for ₹0.
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3">
@@ -1216,7 +1216,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
             />
             <div className="relative z-10 max-w-[640px] mx-auto">
               <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3.5 py-1 text-[12px] font-medium text-[#4ade80] mb-4">
-                <span>All 31+ Templates Unlocked</span>
+                <span>All {themes.length} Templates Unlocked</span>
                 <span>·</span>
                 <s className="text-white/60">₹499–₹2,000</s>
                 <span className="font-bold">FREE (₹0)</span>

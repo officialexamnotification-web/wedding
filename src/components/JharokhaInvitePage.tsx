@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Infinity as InfinityIcon,
   Maximize2,
@@ -103,6 +103,8 @@ const MATCHING_PIECES: StationeryPiece[] = [
   },
 ];
 
+const STANDARD_CTA_BOX_CLASS = 'invite-cta-box';
+
 export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
   activeTheme,
   onSelectTheme,
@@ -120,12 +122,32 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
   allowedEventIds,
   onSubmitRsvp,
 }) => {
+  const defaultWeddingDateLabel =
+    customization?.dateLabel ||
+    (activeTheme.celebrationType === 'birthday'
+      ? 'Sunday, 28 February 2027'
+      : COUPLE_DEFAULTS.weddingDates.en);
   const [phoneLang, setPhoneLang] = useState<Language>('en');
-  const [weddingDateLabel, setWeddingDateLabel] = useState(COUPLE_DEFAULTS.weddingDates.en);
+  const [weddingDateLabel, setWeddingDateLabel] = useState(defaultWeddingDateLabel);
   const [cityLabel, setCityLabel] = useState(COUPLE_DEFAULTS.city.en);
   const [showCreateCustomizer, setShowCreateCustomizer] = useState(false);
+  const customizerPanelRef = useRef<HTMLDivElement>(null);
+  const scrollToCustomizerAfterOpenRef = useRef(false);
   const [activePiece, setActivePiece] = useState<StationeryPiece | null>(null);
   const [savedToast, setSavedToast] = useState(false);
+
+  useEffect(() => {
+    setWeddingDateLabel(defaultWeddingDateLabel);
+  }, [activeTheme.id, defaultWeddingDateLabel]);
+
+  useEffect(() => {
+    if (!showCreateCustomizer || !scrollToCustomizerAfterOpenRef.current) return;
+    const frameId = window.requestAnimationFrame(() => {
+      customizerPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      scrollToCustomizerAfterOpenRef.current = false;
+    });
+    return () => window.cancelAnimationFrame(frameId);
+  }, [showCreateCustomizer]);
 
   // Jharokha India-First RSVP Form state & validation
   const [rsvpName, setRsvpName] = useState(guestFamilyGreeting || '');
@@ -202,7 +224,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
     : isGirlHindu
       ? cleanBride
       : cleanGroom;
-  const effectiveDateLabel = customization?.dateLabel || weddingDateLabel;
+  const effectiveDateLabel = weddingDateLabel;
   const effectiveCityLabel = customization?.cityLabel || cityLabel;
   const groomInitial = cleanGroom[0].toUpperCase();
   const brideInitial = cleanBride[0].toUpperCase();
@@ -309,11 +331,12 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
   );
 
   const handleCreateInviteClick = () => {
-    setShowCreateCustomizer(true);
     setSavedToast(false);
-    const el = document.getElementById('customizer-panel');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (showCreateCustomizer) {
+      customizerPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      scrollToCustomizerAfterOpenRef.current = true;
+      setShowCreateCustomizer(true);
     }
   };
 
@@ -376,11 +399,11 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
 
       {/* Main Hero Grid: Left Details + Right Sticky iPhone Mockup */}
       <section
-        className="mt-3 grid gap-7 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-0"
+        className="mt-3 grid w-full min-w-0 gap-7 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-0"
         aria-labelledby="c-title"
       >
         {/* LEFT COLUMN ROW 1: Title, Tagline, Crossed-Out -> FREE Pricing Card, CTA */}
-        <div className="max-w-[600px] lg:col-start-1 lg:row-start-1 lg:pt-6">
+        <div className="w-full min-w-0 max-w-[600px] lg:col-start-1 lg:row-start-1 lg:pt-6">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#896B6F] mb-2">
             <span>{activeTheme.indexLabel} · {activeTheme.regionLabel}</span>
             <span aria-hidden="true">·</span>
@@ -397,14 +420,14 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
             </span>
           </div>
 
-          <p className="mt-2 text-[17px] leading-[1.55] text-[#5B3E42] sm:mt-3 sm:text-[19px]">
+          <p className="mt-2 break-words text-[17px] leading-[1.55] text-[#5B3E42] sm:mt-3 sm:text-[19px]">
             {activeTheme.id === 'jharokha'
               ? 'Carved haveli doors swing open at dusk, onto a courtyard glowing with diyas and marigolds. Pure Rajasthani royalty.'
               : activeTheme.tagline}
           </p>
 
           {/* Crossed-Out Original Price -> FREE Lifetime Card */}
-          <div className="mt-5 max-w-[30rem] rounded-[20px] bg-white p-4 shadow-[0_0_0_1.5px_#15803D,0_12px_28px_rgba(42,19,22,0.08)] sm:p-5">
+          <div className="mt-5 w-full min-w-0 max-w-[30rem] rounded-[20px] bg-white p-4 shadow-[0_0_0_1.5px_#15803D,0_12px_28px_rgba(42,19,22,0.08)] sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#15803D]">
                 <InfinityIcon className="h-4 w-4" strokeWidth={2} />
@@ -445,11 +468,11 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
             </ul>
           </div>
 
-          <div className="mt-6 hidden lg:flex flex-wrap items-center gap-3">
+          <div className="mt-6 hidden w-full max-w-[440px] grid-cols-2 gap-2 lg:grid">
             <button
               type="button"
               onClick={handleCreateInviteClick}
-              className="btn btn-primary whitespace-nowrap shrink-0"
+              className={`btn btn-primary ${STANDARD_CTA_BOX_CLASS}`}
             >
               Create Free Invite (₹0)
             </button>
@@ -457,9 +480,9 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenShareSuite(activeTheme)}
-                className="chip gap-1.5 !bg-[#1F6E4A] !text-white hover:!bg-[#18593c] whitespace-nowrap shrink-0"
+                className={`chip gap-1.5 !bg-[#1F6E4A] !text-white hover:!bg-[#18593c] ${STANDARD_CTA_BOX_CLASS}`}
               >
-                <Share2 className="h-3.5 w-3.5" />
+                <Share2 className="h-3.5 w-3.5 shrink-0" />
                 <span>Publish &amp; Share Free →</span>
               </button>
             )}
@@ -467,18 +490,18 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenCustomizer(activeTheme)}
-                className="chip gap-1.5 whitespace-nowrap shrink-0"
+                className={`chip gap-1.5 ${STANDARD_CTA_BOX_CLASS}`}
               >
-                <SlidersHorizontal className="h-3.5 w-3.5 text-[#A3122F]" />
+                <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 text-[#A3122F]" />
                 <span>Customize Sections &amp; Events</span>
               </button>
             )}
             <button
               type="button"
               onClick={() => setShowCreateCustomizer((v) => !v)}
-              className="chip gap-1.5 whitespace-nowrap shrink-0"
+              className={`chip gap-1.5 ${STANDARD_CTA_BOX_CLASS}`}
             >
-              <Pencil className="h-3.5 w-3.5 text-[#A3122F]" />
+              <Pencil className="h-3.5 w-3.5 shrink-0 text-[#A3122F]" />
               <span>Quick Edit Names</span>
             </button>
           </div>
@@ -487,6 +510,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
           {showCreateCustomizer && (
             <div
               id="customizer-panel"
+              ref={customizerPanelRef}
               className="mt-5 max-w-[30rem] rounded-[18px] border border-[#EADFD8] bg-white p-4 shadow-sm"
             >
               <div className="flex items-center justify-between">
@@ -553,7 +577,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
                     type="text"
                     value={weddingDateLabel}
                     onChange={(e) => setWeddingDateLabel(e.target.value)}
-                    placeholder={isBirthday ? '22 November 2026' : '12 – 14 November 2026'}
+                    placeholder={defaultWeddingDateLabel}
                     className="w-full rounded-lg border border-[#EADFD8] bg-[#FBF6F3] px-3 py-2 text-sm text-[#2A1316] focus:border-[#A3122F] focus:outline-none"
                   />
                 </div>
@@ -1560,11 +1584,11 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
 
       {/* Fixed Mobile Bottom Create & Share Invite Bar */}
       <div className="fixed inset-x-0 bottom-0 z-30 bg-gradient-to-t from-[#FBF6F3] via-[#FBF6F3]/95 to-transparent px-4 pt-3 pb-safe lg:hidden">
-        <div className="mx-auto max-w-[560px] flex items-center gap-2">
+        <div className="mx-auto grid max-w-[560px] grid-cols-2 gap-3">
           <button
             type="button"
             onClick={handleCreateInviteClick}
-            className="btn btn-primary flex-1 shadow-[0_10px_30px_rgba(163,18,47,0.3)]"
+            className={`btn btn-primary ${STANDARD_CTA_BOX_CLASS} shadow-[0_10px_30px_rgba(163,18,47,0.3)]`}
           >
             Create Free Invite (₹0)
           </button>
@@ -1573,9 +1597,9 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
               type="button"
               onClick={() => onOpenShareSuite(activeTheme)}
               aria-label="Publish and Share Invite"
-              className="inline-flex h-[52px] items-center gap-1.5 rounded-full bg-[#1F6E4A] px-4 text-sm font-semibold text-white shadow-lg cursor-pointer shrink-0"
+              className={`inline-flex items-center justify-center gap-1.5 rounded-full bg-[#1F6E4A] text-white shadow-lg cursor-pointer ${STANDARD_CTA_BOX_CLASS}`}
             >
-              <Share2 className="h-4 w-4" />
+              <Share2 className="h-4 w-4 shrink-0" />
               <span>Share</span>
             </button>
           )}

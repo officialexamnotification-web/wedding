@@ -1304,7 +1304,7 @@ export interface PricingPlan {
 export const STUDIO_PLANS: PricingPlan[] = [
   {
     id: 'trial',
-    name: 'All 31+ Interactive Websites',
+    name: `All ${STUDIO_THEMES.length} Interactive Websites`,
     badge: '100% Free Access',
     originalPrice: '₹1,499',
     price: 'FREE',
