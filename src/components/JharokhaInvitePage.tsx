@@ -722,11 +722,17 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
 
                 {/* Black Inner Bezel */}
                 <div className="rounded-[14.95cqw] bg-black p-[1.75cqw] shadow-[inset_0_0_0_0.15cqw_rgba(255,255,255,0.07)]">
-                  <div className="relative overflow-hidden rounded-[13.2cqw] bg-black">
+                  <div
+                    className="relative isolate overflow-hidden rounded-[13.2cqw] bg-black"
+                    style={{
+                      borderRadius: '13.2cqw',
+                      clipPath: 'inset(0 round 13.2cqw)',
+                    }}
+                  >
                     {/* 390:844 Live Interactive Card Stage */}
                     <div
-                      className="relative overflow-hidden bg-[#F3EAE3]"
-                      style={{ aspectRatio: '390 / 844' }}
+                      className="relative isolate overflow-hidden bg-[#F3EAE3]"
+                      style={{ aspectRatio: '390 / 844', minHeight: 0 }}
                     >
                       <InteractiveInvitePhoneStage
                         theme={activeTheme}
