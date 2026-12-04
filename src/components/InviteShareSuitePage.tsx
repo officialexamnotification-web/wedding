@@ -601,7 +601,13 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                 }}
               >
                 <div className="rounded-[14.95cqw] bg-black p-[1.75cqw]">
-                  <div className="relative overflow-hidden rounded-[13.2cqw] bg-[#140F0B]">
+                  <div
+                    className="relative isolate overflow-hidden rounded-[13.2cqw] bg-[#140F0B]"
+                    style={{
+                      borderRadius: '13.2cqw',
+                      clipPath: 'inset(0 round 13.2cqw)',
+                    }}
+                  >
                     {/* Announcement Strip matching Screenshot ("Today: Haldi at 10:30 am") */}
                     <div className="relative z-30 bg-[#92763A] px-4 pt-10 pb-1.5 text-center text-[10px] font-medium text-white truncate">
                       {firstEvent
@@ -609,7 +615,10 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                         : `${customization.dateLabel} · ${customization.cityLabel}`}
                     </div>
 
-                    <div className="relative overflow-hidden" style={{ aspectRatio: '390 / 790' }}>
+                    <div
+                      className="relative isolate overflow-hidden"
+                      style={{ aspectRatio: '390 / 790', minHeight: 0 }}
+                    >
                       <InteractiveInvitePhoneStage
                         theme={theme}
                         lang={phoneLang}

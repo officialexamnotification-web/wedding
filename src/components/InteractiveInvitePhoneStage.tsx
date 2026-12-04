@@ -5136,10 +5136,16 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
       {/* ==================== STAGE 2: REVEALED SCROLLABLE THEME INVITATION ==================== */}
       <div
         ref={scrollContainerRef}
-        className={`relative h-full w-full overflow-y-auto overflow-x-hidden overscroll-y-contain touch-pan-y no-scrollbar ${
+        className={`absolute inset-0 h-full min-h-0 w-full overflow-y-auto overflow-x-hidden overscroll-y-contain no-scrollbar ${
+          mobileWebViewScroll ? 'touch-pan-x' : 'touch-pan-y'
+        } ${
           bodyOpen ? 'pointer-events-auto' : 'pointer-events-none'
         } ${skin.paperClass}`}
-        style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-y' }}
+        style={{
+          WebkitOverflowScrolling: 'touch',
+          overscrollBehaviorY: 'contain',
+          touchAction: mobileWebViewScroll ? 'pan-x' : 'pan-y',
+        }}
       >
         {/* 0. WALK-IN HERO */}
         <section
