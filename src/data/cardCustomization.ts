@@ -1,4 +1,5 @@
 import { InviteTheme, STUDIO_THEMES } from './studioData';
+import { deflateSync, inflateSync } from 'fflate';
 import {
   BABY_BIRTHDAY_CEREMONIES,
   BIRTHDAY_CEREMONIES,
@@ -621,6 +622,38 @@ export interface ShareUrlOptions {
   isSharePage?: boolean;
 }
 
+const MAX_SHARE_PAYLOAD_BYTES = 1_000_000;
+const MAX_ENCODED_SHARE_PAYLOAD_CHARS = 1_400_000;
+
+function encodeShareBytes(bytes: Uint8Array): string {
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + chunkSize));
+  }
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function decodeShareBytes(value: string): Uint8Array {
+  if (!value || value.length > MAX_ENCODED_SHARE_PAYLOAD_CHARS || !/^[A-Za-z0-9_-]+$/.test(value)) {
+    throw new Error('Invalid invite link payload.');
+  }
+  const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
+  const binary = atob(base64 + '='.repeat((4 - (base64.length % 4)) % 4));
+  return Uint8Array.from(binary, (character) => character.charCodeAt(0));
+}
+
+function decodeShareJson(value: string, compressed: boolean): Record<string, any> {
+  const encodedBytes = decodeShareBytes(value);
+  const jsonBytes = compressed
+    ? inflateSync(encodedBytes, { out: new Uint8Array(MAX_SHARE_PAYLOAD_BYTES + 1) })
+    : encodedBytes;
+  if (jsonBytes.length > MAX_SHARE_PAYLOAD_BYTES) {
+    throw new Error('Invite link data is too large.');
+  }
+  return JSON.parse(new TextDecoder().decode(jsonBytes)) as Record<string, any>;
+}
+
 function shareableMediaValue(value: string | undefined): string {
   const trimmed = value?.trim() || '';
   if (!trimmed || /^(?:data|blob):/i.test(trimmed)) return '';
@@ -781,12 +814,17 @@ export function encodeShareUrl(
       if (Object.keys(diff).length > 0) {
         const json = JSON.stringify(diff);
         const bytes = new TextEncoder().encode(json);
-        let bin = '';
-        bytes.forEach((b) => {
-          bin += String.fromCharCode(b);
-        });
-        const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-        shareParams.set('d', b64);
+        let compressed: Uint8Array | null = null;
+        try {
+          compressed = deflateSync(bytes);
+        } catch {
+          // Keep the uncompressed link usable if compression fails unexpectedly.
+        }
+        if (compressed && compressed.length < bytes.length) {
+          shareParams.set('z', encodeShareBytes(compressed));
+        } else {
+          shareParams.set('d', encodeShareBytes(bytes));
+        }
       }
     }
 
@@ -860,6 +898,7 @@ export function resolveLocationState(): DecodedLocationState | null {
       route = params.get('mode') === 'share' ? 'share-suite' : 'jharokha-page';
     }
 
+    const compressed = shareParam('z');
     const encoded = shareParam('d') || shareParam('custom');
     const sideParam = shareParam('side');
     const side = sideParam === 'bride' ? 'bride' : sideParam === 'groom' ? 'groom' : undefined;
@@ -870,12 +909,8 @@ export function resolveLocationState(): DecodedLocationState | null {
       : undefined;
 
     let custom: Partial<CardCustomization> | null = null;
-    if (encoded) {
-      const pad = encoded.replace(/-/g, '+').replace(/_/g, '/');
-      const bin = atob(pad);
-      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-      const json = new TextDecoder().decode(bytes);
-      const data = JSON.parse(json);
+    if (compressed || encoded) {
+      const data = decodeShareJson(compressed || encoded || '', Boolean(compressed));
       const base = getDefaultCustomization(resolvedTheme, COUPLE_DEFAULTS.groomEn, COUPLE_DEFAULTS.brideEn);
       const baseEvById = new Map(base.events.map((ev) => [ev.id, ev]));
 
@@ -972,12 +1007,12 @@ export function resolveLocationState(): DecodedLocationState | null {
       route,
       theme: resolvedTheme,
       custom,
-      hasExplicitCustomPayload: Boolean(encoded),
+      hasExplicitCustomPayload: Boolean(compressed || encoded),
       cardOnlyView: params.get('view') === 'card',
       side,
       guestFamily,
       allowedEventIds,
-      openPreviewModal: Boolean(encoded || guestFamily),
+      openPreviewModal: Boolean(compressed || encoded || guestFamily),
     };
   } catch {
     return null;

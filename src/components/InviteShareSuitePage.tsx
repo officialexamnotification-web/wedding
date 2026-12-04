@@ -263,13 +263,14 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
   };
 
   const buildWhatsappHref = (url: string, headerLabel: string, guestNote?: string) => {
-    const line1 = isBirthday
-      ? `Namaste! You are warmly invited to ${rawGroom}'s celebration (${theme.name}).`
-      : `Namaste! You are warmly invited to the wedding of ${headerLabel}.`;
-    const line2 = guestNote ? `\nPersonal invitation for: ${guestNote}` : '';
-    const line3 = `\nDates: ${customization.dateLabel} · ${customization.cityLabel}`;
-    const line4 = `\nTap to open your interactive NIMANTRAN invite:\n${url}`;
-    return `https://wa.me/?text=${encodeURIComponent(`${line1}${line2}${line3}${line4}`)}`;
+    const occasion = isBirthday ? `${rawGroom}'s celebration` : `the wedding of ${headerLabel}`;
+    const lines = [
+      `You're invited to ${occasion}.`,
+      guestNote ? `For: ${guestNote}` : '',
+      `${customization.dateLabel} · ${customization.cityLabel}`,
+      `Open invite: ${url}`,
+    ].filter(Boolean);
+    return `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
   };
 
   const openWhatsappShare = async (url: string, headerLabel: string, guestNote?: string) => {
@@ -734,7 +735,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                       {personalizedMainUrl}
                     </p>
                     <p className="mt-1 text-[10px] leading-snug text-[#6D5A49]">
-                      Invite details in this long URL are encoded, not encrypted. Anyone with the link can view them. Local uploads stay on your device.{' '}
+                      Invite details are compressed into this URL, not encrypted. Anyone with the link can view them. Local uploads stay on your device.{' '}
                       <a href="/privacy/" className="underline underline-offset-2 hover:text-[#9E2A2B]">Privacy</a>
                     </p>
                   </div>

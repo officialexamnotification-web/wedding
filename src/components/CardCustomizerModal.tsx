@@ -1296,7 +1296,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
           </div>
 
           <div className="border-b border-[#D8C8AA] bg-[#F7F1E5] px-4 py-1.5 text-[10px] leading-snug text-[#6D5A49] sm:px-6 sm:text-[11px]">
-            The full invite details are encoded in this URL, not encrypted. Anyone with the link can open it.{' '}
+            Invite details are compressed into this URL, not encrypted. Anyone with the link can open it.{' '}
             <a href="/privacy/" className="font-medium underline underline-offset-2 hover:text-[#9E2A2B]">Privacy</a>
           </div>
 
