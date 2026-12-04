@@ -46,7 +46,7 @@ export const StudioFeaturesSection: React.FC = () => {
     {
       num: '04.',
       title: 'WhatsApp-Native RSVP & Catering Headcount',
-      desc: 'No app downloads for relatives. Guests tap RSVP, pick functions, and their headcount comes straight to your WhatsApp while updating your function-wise tally.',
+      desc: 'No app download is needed. Guests can prepare an RSVP with their choices, then send it themselves in WhatsApp. Replies stay in that browser until shared and do not sync to a host tally automatically.',
     },
   ];
 
@@ -55,7 +55,7 @@ export const StudioFeaturesSection: React.FC = () => {
     .join(', ');
 
   const whatsappInviteUrl = `https://wa.me/?text=${encodeURIComponent(
-    `Namaste ${effectiveGuestName}! You are warmly invited to celebrate with us (${invitedTitles}). Open your personal invitation here: ${window.location.origin}/?guest=${encodeURIComponent(effectiveGuestName)}`
+    `Namaste ${effectiveGuestName}! You are warmly invited to celebrate with us (${invitedTitles}). Open your personal invitation here: ${window.location.origin}/#guest=${encodeURIComponent(effectiveGuestName)}`
   )}`;
 
   return (
@@ -158,7 +158,7 @@ export const StudioFeaturesSection: React.FC = () => {
             <div className="mt-4 rounded-lg border border-[#D8C8AA] bg-[#FAF6EE] p-4 space-y-3">
               <div className="flex items-center justify-between text-xs text-[#6D5A49]">
                 <span className="font-mono truncate max-w-[205px]">
-                  invitationcards.site/?guest={effectiveGuestName.toLowerCase().replace(/\s+/g, '-')}
+                  invitationcards.site/#guest={effectiveGuestName.toLowerCase().replace(/\s+/g, '-')}
                 </span>
                 <span className="text-[#15803D] font-semibold tabular-nums">
                   {effectiveCeremonies.length} of {CEREMONIES.length} functions visible

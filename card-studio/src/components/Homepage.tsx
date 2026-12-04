@@ -330,7 +330,13 @@ const MiniCardArtwork: React.FC<{
                 }}
               >
                 {elem.type === 'text' && (
-                  <div className="w-full h-full flex flex-col justify-center">
+                  <div className={`w-full h-full flex flex-col ${
+                    (elem as TextElement).verticalAlign === 'top'
+                      ? 'justify-start'
+                      : (elem as TextElement).verticalAlign === 'bottom'
+                        ? 'justify-end'
+                        : 'justify-center'
+                  }`}>
                     {renderTextVisual(elem as TextElement)}
                   </div>
                 )}

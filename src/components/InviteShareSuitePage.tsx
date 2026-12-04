@@ -33,6 +33,7 @@ import {
 import {
   CardCustomization,
   encodeShareUrl,
+  getLocalMediaShareNotice,
   getTemplateCanonicalUrl,
   SITE_DOMAIN,
 } from '../data/cardCustomization';
@@ -57,8 +58,6 @@ import {
 import { InteractiveInvitePhoneStage } from './InteractiveInvitePhoneStage';
 import { JharokhaCrest } from './JharokhaMotifs';
 import { getMonogramMeta } from './TemplateMonograms';
-import { createShortInviteUrl } from '../utils/shareLinks';
-import { prepareCustomizationMediaForShare } from '../utils/shareMedia';
 
 interface InviteShareSuitePageProps {
   theme: InviteTheme;
@@ -104,7 +103,6 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
   const [applyParivarToPhone, setApplyParivarToPhone] = useState(false);
 
   const [copiedTarget, setCopiedTarget] = useState<string | null>(null);
-  const [shortUrls, setShortUrls] = useState<Record<string, string>>({});
   const [shareLinkError, setShareLinkError] = useState<string | null>(null);
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [exportingAsset, setExportingAsset] = useState<string | null>(null);
@@ -199,7 +197,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
     ]
   );
 
-  const qrInviteUrl = shortUrls[personalizedMainUrl] || personalizedMainUrl;
+  const qrInviteUrl = personalizedMainUrl;
 
   // Keep the printed/scannable QR as short as the WhatsApp link.
   useEffect(() => {
@@ -224,16 +222,15 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
   const firstEvent = customization.events[0];
 
   const prepareInviteUrl = async (url: string) => {
-    const preparedCustomization = await prepareCustomizationMediaForShare(customization);
-    if (preparedCustomization !== customization) {
-      onUpdateCustomization(theme.id, preparedCustomization);
-    }
+    setShareLinkError(getLocalMediaShareNotice(customization));
     const parsed = new URL(url);
-    const sideValue = parsed.searchParams.get('side');
+    const fragmentParams = new URLSearchParams(parsed.hash.replace(/^#/, ''));
+    const readShareParam = (key: string) => fragmentParams.get(key) ?? parsed.searchParams.get(key);
+    const sideValue = readShareParam('side');
     const side = sideValue === 'groom' || sideValue === 'bride' ? sideValue : undefined;
-    const guestFamily = parsed.searchParams.get('guest') || undefined;
-    const allowedEventIds = parsed.searchParams.get('events')?.split(',').filter(Boolean);
-    return encodeShareUrl(theme, preparedCustomization, {
+    const guestFamily = readShareParam('guest') || undefined;
+    const allowedEventIds = readShareParam('events')?.split(',').filter(Boolean);
+    return encodeShareUrl(theme, customization, {
       side,
       guestFamily,
       allowedEventIds,
@@ -249,17 +246,10 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
       try {
         preparedUrl = await prepareInviteUrl(text);
       } catch (error) {
-        setShareLinkError(error instanceof Error ? error.message : 'Could not prepare uploaded media for sharing.');
+        setShareLinkError(error instanceof Error ? error.message : 'Could not prepare this invite link.');
         return;
       }
-      try {
-        copyText = await createShortInviteUrl(preparedUrl);
-        setShortUrls((current) => ({ ...current, [preparedUrl]: copyText }));
-        setShareLinkError(null);
-      } catch {
-        copyText = preparedUrl;
-        setShareLinkError('Short link could not be created; copied the full invite link instead.');
-      }
+      copyText = preparedUrl;
     }
     try {
       await navigator.clipboard.writeText(copyText);
@@ -289,16 +279,8 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
       shareUrl = await prepareInviteUrl(url);
     } catch (error) {
       popup?.close();
-      setShareLinkError(error instanceof Error ? error.message : 'Could not prepare uploaded media for sharing.');
+      setShareLinkError(error instanceof Error ? error.message : 'Could not prepare this invite link.');
       return;
-    }
-    try {
-      const longUrl = shareUrl;
-      shareUrl = await createShortInviteUrl(longUrl);
-      setShortUrls((current) => ({ ...current, [longUrl]: shareUrl }));
-      setShareLinkError(null);
-    } catch {
-      setShareLinkError('Short link could not be created; WhatsApp will use the full invite link.');
     }
     const whatsappUrl = buildWhatsappHref(shareUrl, headerLabel, guestNote);
     if (popup && !popup.closed) popup.location.href = whatsappUrl;
@@ -310,16 +292,8 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
     try {
       shareUrl = await prepareInviteUrl(personalizedMainUrl);
     } catch (error) {
-      setShareLinkError(error instanceof Error ? error.message : 'Could not prepare uploaded media for sharing.');
+      setShareLinkError(error instanceof Error ? error.message : 'Could not prepare this invite link.');
       return;
-    }
-    try {
-      const longUrl = shareUrl;
-      shareUrl = await createShortInviteUrl(longUrl);
-      setShortUrls((current) => ({ ...current, [longUrl]: shareUrl }));
-      setShareLinkError(null);
-    } catch {
-      setShareLinkError('Short link could not be created; sharing the full invite link instead.');
     }
     if (navigator.share) {
       try {
@@ -360,15 +334,9 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
   ) => {
     setExportingAsset(kind);
     try {
-      let shareUrl = shortUrls[personalizedMainUrl] || personalizedMainUrl;
+      let shareUrl = personalizedMainUrl;
       if (kind === 'qr-card') {
-        const preparedUrl = await prepareInviteUrl(personalizedMainUrl);
-        try {
-          shareUrl = await createShortInviteUrl(preparedUrl);
-          setShortUrls((current) => ({ ...current, [preparedUrl]: shareUrl }));
-        } catch {
-          shareUrl = preparedUrl;
-        }
+        shareUrl = await prepareInviteUrl(personalizedMainUrl);
       }
       const payload = {
         theme,
@@ -763,10 +731,10 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                       Your personalized card link ({theme.name})
                     </span>
                     <p className="font-mono text-[13px] text-[#2A1316] truncate">
-                      {shortUrls[personalizedMainUrl] || personalizedMainUrl}
+                      {personalizedMainUrl}
                     </p>
                     <p className="mt-1 text-[10px] leading-snug text-[#6D5A49]">
-                      Short links save a private redirect record; anyone with the link can view the invite.{' '}
+                      Invite details in this long URL are encoded, not encrypted. Anyone with the link can view them. Local uploads stay on your device.{' '}
                       <a href="/privacy/" className="underline underline-offset-2 hover:text-[#9E2A2B]">Privacy</a>
                     </p>
                   </div>

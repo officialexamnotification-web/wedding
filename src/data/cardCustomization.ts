@@ -621,6 +621,24 @@ export interface ShareUrlOptions {
   isSharePage?: boolean;
 }
 
+function shareableMediaValue(value: string | undefined): string {
+  const trimmed = value?.trim() || '';
+  if (!trimmed || /^(?:data|blob):/i.test(trimmed)) return '';
+  if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed) && !/^https?:\/\//i.test(trimmed)) return '';
+  return trimmed;
+}
+
+export function getLocalMediaShareNotice(custom: CardCustomization): string | null {
+  const hasLocalImage =
+    /^(?:data|blob):/i.test(custom.couplePhotoUrl?.trim() || '') ||
+    custom.events.some((event) => /^(?:data|blob):/i.test(event.image.trim()));
+  const hasLocalAudio =
+    Boolean(custom.songAudioKey) || /^(?:data|blob):/i.test(custom.songUrl?.trim() || '');
+  return hasLocalImage || hasLocalAudio
+    ? 'Photos and music uploaded from this device stay on this device and are omitted from the shared invite. Add a public media URL if guests need to see or hear them.'
+    : null;
+}
+
 export function encodeShareUrl(
   theme: InviteTheme,
   custom: CardCustomization,
@@ -639,6 +657,7 @@ export function encodeShareUrl(
     const origin = useProductionOrigin ? SITE_ORIGIN : window.location.origin;
     const basePath = `/${theme.slug.replace(/^\/+/, '')}${isSharePage ? '/share' : ''}`;
     const url = new URL(`${origin}${basePath}`);
+    const shareParams = new URLSearchParams();
 
     if (includeCustomData) {
       const base = getDefaultCustomization(theme, COUPLE_DEFAULTS.groomEn, COUPLE_DEFAULTS.brideEn);
@@ -652,10 +671,12 @@ export function encodeShareUrl(
         }
       };
 
-      const safeCouplePhoto =
-        custom.couplePhotoUrl && !custom.couplePhotoUrl.startsWith('data:')
-          ? custom.couplePhotoUrl
-          : '';
+      const safeCouplePhoto = shareableMediaValue(custom.couplePhotoUrl);
+      const localAudio =
+        Boolean(custom.songAudioKey) || /^(?:data|blob):/i.test(custom.songUrl?.trim() || '');
+      const safeSongUrl = localAudio
+        ? base.songUrl
+        : shareableMediaValue(custom.songUrl);
 
       assignIfChanged('p', custom.primaryName, base.primaryName);
       assignIfChanged('phn', custom.primaryNameHi, base.primaryNameHi);
@@ -687,9 +708,9 @@ export function encodeShareUrl(
       assignIfChanged('k2e', custom.littleOnesNamesEn, base.littleOnesNamesEn);
       assignIfChanged('k2h', custom.littleOnesNamesHi, base.littleOnesNamesHi);
       assignIfChanged('cp', safeCouplePhoto, base.couplePhotoUrl);
-      assignIfChanged('sg', custom.songTitle, base.songTitle);
-      assignIfChanged('sgu', custom.songUrl, base.songUrl);
-      assignIfChanged('sgp', custom.songPresetId, base.songPresetId);
+      assignIfChanged('sg', localAudio ? base.songTitle : custom.songTitle, base.songTitle);
+      assignIfChanged('sgu', safeSongUrl, base.songUrl);
+      assignIfChanged('sgp', localAudio ? base.songPresetId : custom.songPresetId, base.songPresetId);
       assignIfChanged('rd', custom.rsvpDeadline, base.rsvpDeadline);
       assignIfChanged('rdh', custom.rsvpDeadlineHi, base.rsvpDeadlineHi);
       assignIfChanged('wa', custom.rsvpWhatsapp, base.rsvpWhatsapp);
@@ -714,7 +735,7 @@ export function encodeShareUrl(
         custom.events.some((ev, idx) => {
           const b = base.events[idx];
           if (!b) return true;
-          const safeImg = ev.image.startsWith('data:') ? '' : ev.image;
+          const safeImg = shareableMediaValue(ev.image);
           return (
             ev.id !== b.id ||
             ev.titleEn !== b.titleEn ||
@@ -737,7 +758,7 @@ export function encodeShareUrl(
         diff.ev = custom.events.map((ev) => {
           const b = baseEvById.get(ev.id);
           const patch: Record<string, unknown> = { id: ev.id };
-          const safeImg = ev.image.startsWith('data:') ? '' : ev.image;
+          const safeImg = shareableMediaValue(ev.image);
           if (!b || ev.titleEn !== b.titleEn) patch.te = ev.titleEn;
           if (!b || ev.titleHi !== b.titleHi) patch.th = ev.titleHi;
           if (!b || ev.subtitleEn !== b.subtitleEn) patch.se = ev.subtitleEn;
@@ -765,24 +786,28 @@ export function encodeShareUrl(
           bin += String.fromCharCode(b);
         });
         const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-        url.searchParams.set('d', b64);
+        shareParams.set('d', b64);
       }
     }
 
     if (side === 'bride') {
-      url.searchParams.set('side', 'bride');
+      shareParams.set('side', 'bride');
     } else if (side === 'groom') {
-      url.searchParams.set('side', 'groom');
+      shareParams.set('side', 'groom');
     }
     if (guestFamily?.trim()) {
-      url.searchParams.set('guest', guestFamily.trim());
+      shareParams.set('guest', guestFamily.trim());
     }
     if (allowedEventIds && allowedEventIds.length > 0 && allowedEventIds.length < custom.events.length) {
-      url.searchParams.set('events', allowedEventIds.join(','));
+      shareParams.set('events', allowedEventIds.join(','));
     }
     // Guest-facing share links land on the invitation only, without the site
     // header, footer, or Card Studio catalog.
     url.searchParams.set('view', 'card');
+    // Fragments are available to the client app but are not sent with the
+    // HTTP request, so personal invite details stay out of request URLs/logs.
+    const shareFragment = shareParams.toString();
+    if (shareFragment) url.hash = shareFragment;
     return url.toString();
   } catch {
     const fallbackUrl = getTemplateCanonicalUrl(theme, isSharePage);
@@ -806,6 +831,8 @@ export function resolveLocationState(): DecodedLocationState | null {
   try {
     const pathname = window.location.pathname || '/';
     const params = new URLSearchParams(window.location.search);
+    const fragmentParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const shareParam = (key: string) => fragmentParams.get(key) ?? params.get(key);
 
     let route: 'studio-home' | 'jharokha-page' | 'share-suite' = 'studio-home';
     let pathTheme: InviteTheme | null = null;
@@ -833,11 +860,11 @@ export function resolveLocationState(): DecodedLocationState | null {
       route = params.get('mode') === 'share' ? 'share-suite' : 'jharokha-page';
     }
 
-    const encoded = params.get('d') || params.get('custom');
-    const sideParam = params.get('side');
+    const encoded = shareParam('d') || shareParam('custom');
+    const sideParam = shareParam('side');
     const side = sideParam === 'bride' ? 'bride' : sideParam === 'groom' ? 'groom' : undefined;
-    const guestFamily = params.get('guest')?.trim() || undefined;
-    const eventsRaw = params.get('events')?.trim();
+    const guestFamily = shareParam('guest')?.trim() || undefined;
+    const eventsRaw = shareParam('events')?.trim();
     const allowedEventIds = eventsRaw
       ? eventsRaw.split(',').map((s) => s.trim()).filter(Boolean)
       : undefined;

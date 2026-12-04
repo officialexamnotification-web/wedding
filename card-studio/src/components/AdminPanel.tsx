@@ -598,8 +598,15 @@ export const AdminPanel: React.FC = () => {
         method: 'PUT', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ baseRevision: savedCatalog.revision, catalog: payload }),
       });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || 'Could not save changes.');
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('Admin API is unavailable on the plain Vite preview. Run `pnpm dev` or `vercel dev` with admin credentials and Blob storage configured.');
+      }
+      const data = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(data?.error || 'Could not save changes.');
+      if (!data || !Number.isInteger(data.revision) || !data.overrides || !Array.isArray(data.added)) {
+        throw new Error('The server response did not confirm a catalog save. Your changes are still in this draft.');
+      }
       const normalized = { ...EMPTY_SAVED_CATALOG, ...data };
       const savedTemplates = mergeTemplateCatalog(INITIAL_TEMPLATES, normalized);
       setSavedCatalog(normalized);

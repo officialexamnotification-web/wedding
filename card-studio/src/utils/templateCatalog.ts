@@ -1,4 +1,5 @@
 import type { AudioTrack, CardTemplate } from '../types/editor';
+import { applyTemplatePresentation } from './templatePresentation';
 
 export interface SavedTemplateCatalog {
   version: 1;
@@ -154,6 +155,9 @@ export function mergeTemplateCatalog(base: CardTemplate[], saved: Partial<SavedT
 
       // Older saved catalogs can still contain the pre-public-folder artwork URLs.
       // Keep user text edits, while restoring any missing Sage Green page artwork.
+      const savedBirthdayPhoto = completeOverride.pages
+        .flatMap((page) => page.elements)
+        .find((element) => element.id === 'sage-green-birthday-photo' && element.type === 'image');
       return {
         ...completeOverride,
         pages: completeOverride.pages.map((page, index) => {
@@ -162,21 +166,45 @@ export function mergeTemplateCatalog(base: CardTemplate[], saved: Partial<SavedT
           const baseArtwork = basePage.elements.filter((element) =>
             element.type === 'image' && element.id.startsWith('sage-birthday-'),
           );
-          const birthdayBarcode = basePage.elements.find((element) => element.id === 'sage-green-birthday-barcode');
+          const basePhoto = basePage.elements.find((element) => element.id === 'sage-green-birthday-photo');
+          const baseQr = basePage.elements.find((element) => element.id === 'sage-green-birthday-location-qr');
+          const baseQrLabel = basePage.elements.find((element) => element.id === 'sage-birthday-location-qr-label');
           const elements = page.elements.filter((element) =>
-            page.id !== 'sage-birthday-thank-you' || element.id !== 'sage-green-birthday-photo',
+            element.id !== 'sage-green-birthday-barcode' &&
+            !(page.id === 'sage-birthday-thank-you' && element.id === 'sage-green-birthday-photo'),
           ).map((element) => {
-            if (element.type !== 'image' || !element.id.startsWith('sage-birthday-')) return element;
-            const canonicalArtwork = baseArtwork.find((artwork) => artwork.id === element.id);
-            return canonicalArtwork ? { ...element, src: canonicalArtwork.src, alt: canonicalArtwork.alt } : element;
+            if (element.type === 'text') {
+              const canonicalText = basePage.elements.find((candidate) => candidate.type === 'text' && candidate.id === element.id);
+              if (canonicalText?.type === 'text') return { ...element, ...canonicalText };
+            }
+            if (element.type === 'image' && element.id === basePhoto?.id && page.id === 'sage-birthday-invitation' && basePhoto.type === 'image') {
+              return { ...element, ...basePhoto, src: element.src };
+            }
+            if (element.type === 'qr' && element.id === baseQr?.id && page.id === 'sage-birthday-thank-you' && baseQr.type === 'qr') {
+              return { ...element, ...baseQr };
+            }
+            if (element.type === 'image' && element.id.startsWith('sage-birthday-')) {
+              const canonicalArtwork = baseArtwork.find((artwork) => artwork.id === element.id);
+              return canonicalArtwork?.type === 'image'
+                ? { ...element, src: canonicalArtwork.src, alt: canonicalArtwork.alt }
+                : element;
+            }
+            return element;
           });
           for (const artwork of baseArtwork) {
             if (!elements.some((element) => element.id === artwork.id)) elements.push(artwork);
           }
-          if (page.id === 'sage-birthday-thank-you' && birthdayBarcode) {
-            const barcodeIndex = elements.findIndex((element) => element.id === birthdayBarcode.id);
-            if (barcodeIndex >= 0) elements[barcodeIndex] = birthdayBarcode;
-            else elements.push(birthdayBarcode);
+          if (page.id === 'sage-birthday-invitation' && basePhoto?.type === 'image' && !elements.some((element) => element.id === basePhoto.id)) {
+            const personalizedPhoto = savedBirthdayPhoto?.type === 'image'
+              ? { ...basePhoto, src: savedBirthdayPhoto.src }
+              : basePhoto;
+            elements.push(personalizedPhoto);
+          }
+          if (page.id === 'sage-birthday-thank-you' && baseQr && !elements.some((element) => element.id === baseQr.id)) {
+            elements.push(baseQr);
+          }
+          if (page.id === 'sage-birthday-thank-you' && baseQrLabel && !elements.some((element) => element.id === baseQrLabel.id)) {
+            elements.push(baseQrLabel);
           }
           return { ...page, elements };
         }),
@@ -189,7 +217,7 @@ export function mergeTemplateCatalog(base: CardTemplate[], saved: Partial<SavedT
     template.pages.length > 0 &&
     template.pages.some(pageHasVisibleContent),
   );
-  return [...mergedBase, ...added];
+  return [...mergedBase, ...added].map(applyTemplatePresentation);
 }
 
 export function buildSavedCatalog(

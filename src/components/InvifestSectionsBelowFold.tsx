@@ -332,12 +332,14 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
   };
 
   const copyAanganLink = () => {
-    const url = `${window.location.origin}${window.location.pathname}?card=${
-      themes[0].id
-    }&guest=${encodeURIComponent(aanganGuestFamily)}&events=${encodeURIComponent(
-      aanganSelectedEvents.join(',')
-    )}`;
-    navigator.clipboard?.writeText(url);
+    const url = new URL(`${window.location.origin}${window.location.pathname}`);
+    url.searchParams.set('card', themes[0].id);
+    const inviteState = new URLSearchParams({
+      guest: aanganGuestFamily,
+      events: aanganSelectedEvents.join(','),
+    });
+    url.hash = inviteState.toString();
+    navigator.clipboard?.writeText(url.toString());
     setCopiedAangan(true);
     setTimeout(() => setCopiedAangan(false), 2400);
   };
