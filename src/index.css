@@ -114,6 +114,21 @@
   background-color: #e9dcd2;
 }
 
+.invite-cta-box {
+  display: inline-flex;
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.15;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .pb-safe {
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
 }

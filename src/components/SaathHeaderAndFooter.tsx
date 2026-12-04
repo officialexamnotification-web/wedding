@@ -463,7 +463,7 @@ export const SaathFooter: React.FC<SaathFooterProps> = ({
                   { label: 'Print & Export', section: 'features' },
                 ]
               : [
-              { label: 'All 31+ Templates', section: 'templates' },
+              { label: `All ${STUDIO_THEMES.length} Templates`, section: 'templates' },
               { label: 'Parivar Family Links', section: 'what-we-make' },
               { label: 'Why Nimantran', section: 'features' },
               { label: 'How It Works', section: 'how-it-works' },
