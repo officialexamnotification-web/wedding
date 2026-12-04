@@ -1023,11 +1023,13 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         throw new Error('Video export is not supported in this browser. Please use the latest Chrome or Edge.');
       }
 
-      // Keep 1080p as the share-friendly default. 4K keeps the original ratio
-      // and uses a 3x source render to avoid allocating a full 4K bitmap for
-      // every animated text layer before encoding the final 4K frames.
+      // Supersample the card artwork before encoding so thin borders and small
+      // type stay crisp after video compression. Keep 4K source rendering below
+      // full output size to limit memory use on devices exporting long suites.
       const outputScale = videoOutputScale;
-      const renderScale = videoQuality === '4k' ? Math.min(outputScale, 3) : outputScale;
+      const renderScale = videoQuality === '4k'
+        ? Math.min(outputScale, 4)
+        : Math.min(outputScale * 1.5, 3.6);
       const outputWidth = videoOutputWidth;
       const outputHeight = videoOutputHeight;
       const loadRender = async (page: CardPage, mode: 'all' | 'page' | 'transparent') => {
@@ -1100,6 +1102,8 @@ export const ExportModal: React.FC<ExportModalProps> = ({
       }
       const context = canvas.getContext('2d');
       if (!context) throw new Error('Could not initialize the video renderer. Try 1080p / 60 FPS on this device.');
+      context.imageSmoothingEnabled = true;
+      context.imageSmoothingQuality = 'high';
 
       const videoStream = canvas.captureStream(videoFrameRate);
       stream = videoStream;
@@ -1189,13 +1193,13 @@ export const ExportModal: React.FC<ExportModalProps> = ({
       const chunks: BlobPart[] = [];
       recorder = new MediaRecorder(videoStream, {
         mimeType,
-        videoBitsPerSecond: videoQuality === '4k' ? 24_000_000 : 12_000_000,
+        videoBitsPerSecond: videoQuality === '4k' ? 36_000_000 : 20_000_000,
         audioBitsPerSecond: 192_000,
       });
       const recording = new Promise<Blob>((resolve, reject) => {
         recorder!.ondataavailable = (event) => { if (event.data.size > 0) chunks.push(event.data); };
         recorder!.onerror = () => reject(new Error(videoQuality === '4k'
-          ? '4K / 60 FPS encoding failed on this device. Switch to 1080p / 60 FPS and try again.'
+          ? '4K / 30 FPS encoding failed on this device. Switch to 1080p / 60 FPS and try again.'
           : 'Video recording failed. Please try again.'));
         recorder!.onstop = () => resolve(new Blob(chunks, { type: mimeType }));
       });
@@ -1224,6 +1228,8 @@ export const ExportModal: React.FC<ExportModalProps> = ({
       frameCanvas.height = canvas.height;
       const frameContext = frameCanvas.getContext('2d');
       if (!frameContext) throw new Error('Could not initialize the animation renderer.');
+      frameContext.imageSmoothingEnabled = true;
+      frameContext.imageSmoothingQuality = 'high';
 
       const drawPage = (target: CanvasRenderingContext2D, index: number, elapsedSec: number) => {
         const rendered = renderedPages[index];
@@ -1533,7 +1539,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
       console.error('Video export failed', error);
       const message = error instanceof Error ? error.message : 'Video export failed. Please try again.';
       setExportError(videoQuality === '4k' && !message.includes('1080p / 60 FPS')
-        ? `${message} If this device cannot finish 4K encoding, switch to 1080p / 60 FPS.`
+        ? `${message} If this device cannot finish 4K / 30 FPS encoding, switch to 1080p / 60 FPS.`
         : message);
     } finally {
       if (recorder?.state === 'recording') recorder.stop();
