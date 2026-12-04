@@ -80,10 +80,10 @@ export const SaathHeader: React.FC<SaathHeaderProps> = ({
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full border-b transition-all duration-200 ${
+      className={`sticky top-0 z-50 w-full border-b transition-all duration-200 ${
         scrolled
-          ? 'bg-[#FCF9F4]/95 backdrop-blur-md border-[#E4D5BE] shadow-[0_10px_30px_-20px_rgba(36,20,22,0.22)]'
-          : 'bg-[#FCF9F4]/90 backdrop-blur-sm border-[#EAE0D0]'
+          ? 'bg-[#FCF9F4] backdrop-blur-md border-[#E4D5BE] shadow-[0_10px_30px_-20px_rgba(36,20,22,0.22)]'
+          : 'bg-[#FCF9F4] backdrop-blur-sm border-[#EAE0D0]'
       }`}
     >
       {/* Subtle heritage antique-gold top hairline */}
