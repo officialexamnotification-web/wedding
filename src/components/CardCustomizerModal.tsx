@@ -51,6 +51,8 @@ import {
 } from '../utils/mediaUpload';
 import { offlineTranslateInviteFields } from '../utils/offlineTranslate';
 import { createShortInviteUrl } from '../utils/shareLinks';
+import { prepareCustomizationMediaForShare } from '../utils/shareMedia';
+import { shiftCustomizationDates } from '../utils/ceremonyDates';
 import { makeGoogleMapsTarget, reverseVenuePlace, searchVenuePlaces } from '../../card-studio/src/utils/venuePlaces';
 import {
   buildDirectGoogleMapsUrl,
@@ -243,6 +245,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
   const [shareUrlPreview, setShareUrlPreview] = useState<string | null>(null);
   const [expandedEventId, setExpandedEventId] = useState<string | null>(null);
   const [mediaNotice, setMediaNotice] = useState<string | null>(null);
+  const [dateSyncNotice, setDateSyncNotice] = useState<string | null>(null);
   const [uploadingCover, setUploadingCover] = useState(false);
   const [uploadingEventIdx, setUploadingEventIdx] = useState<number | null>(null);
   const [uploadingSong, setUploadingSong] = useState(false);
@@ -273,6 +276,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     setCopiedLink(false);
     setShareUrlPreview(null);
     setMediaNotice(null);
+    setDateSyncNotice(null);
     setTestingSong(false);
     setLocationQuery('');
     setLocationSuggestions([]);
@@ -789,8 +793,18 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
   const handleApplyVenueToAllEvents = () => {
     const current = latestCustomRef.current;
     if (!current || current.events.length === 0) return;
-    const vEn = current.venueName.trim() || current.cityLabel.trim();
-    const vHi = current.venueNameHi?.trim() || current.cityLabelHi?.trim() || vEn;
+    const joinVenueAndCity = (venue: string, city: string) => {
+      const cleanVenue = venue.trim();
+      const cleanCity = city.trim();
+      if (!cleanVenue) return cleanCity;
+      const cityName = cleanCity.split(',')[0].trim();
+      if (!cleanCity || cleanVenue.toLocaleLowerCase().includes(cityName.toLocaleLowerCase())) {
+        return cleanVenue;
+      }
+      return `${cleanVenue}, ${cleanCity}`;
+    };
+    const vEn = joinVenueAndCity(current.venueName, current.cityLabel);
+    const vHi = joinVenueAndCity(current.venueNameHi || '', current.cityLabelHi || '') || vEn;
     if (!vEn) return;
     const nextEvents = current.events.map((ev) => ({
       ...ev,
@@ -800,8 +814,31 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     updateField('events', nextEvents);
     setLocationFeedback({
       kind: 'success',
-      text: `Applied "${vEn}" to all ${nextEvents.length} events!`,
+      text: `Applied "${vEn}" to all ${nextEvents.length} events.`,
     });
+  };
+
+  const handleTargetDateChange = (nextValue: string) => {
+    const current = latestCustomRef.current;
+    if (!current) return;
+    const result = shiftCustomizationDates(current, nextValue);
+    if (result.dayDelta === null) {
+      onUpdate(theme.id, result.next);
+      setDateSyncNotice('Countdown date saved. Check ceremony dates and RSVP deadline manually.');
+      return;
+    }
+
+    if (result.dayDelta === 0) {
+      onUpdate(theme.id, result.next);
+      setDateSyncNotice(null);
+      return;
+    }
+    onUpdate(theme.id, result.next);
+    setDateSyncNotice(
+      result.skippedDateFields > 0
+        ? `Shifted ${result.shiftedEventCount} ceremony dates by ${result.dayDelta} days. ${result.skippedDateFields} custom date field${result.skippedDateFields === 1 ? ' was' : 's were'} left unchanged because the format could not be read.`
+        : `Shifted ceremony dates, the displayed date range, and RSVP deadline by ${result.dayDelta} days.`
+    );
   };
 
   const updateField = <K extends keyof CardCustomization>(
@@ -1006,7 +1043,24 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     if (pendingFieldsRef.current.size > 0) {
       await flushPendingTranslations(inputLang);
     }
-    const longUrl = encodeShareUrl(theme, latestCustomRef.current || customization);
+    setMediaNotice('Preparing uploaded photos and music for the share link…');
+    let shareCustomization: CardCustomization;
+    try {
+      shareCustomization = await prepareCustomizationMediaForShare(
+        latestCustomRef.current || customization
+      );
+      if (shareCustomization !== (latestCustomRef.current || customization)) {
+        onUpdate(theme.id, shareCustomization);
+      }
+    } catch (error) {
+      setMediaNotice(
+        error instanceof Error ? error.message : 'Could not prepare uploaded media for sharing.'
+      );
+      return;
+    }
+    const longUrl = encodeShareUrl(theme, shareCustomization, {
+      useProductionOrigin: !import.meta.env.DEV,
+    });
     let url = longUrl;
     try {
       url = await createShortInviteUrl(longUrl);
@@ -1322,6 +1376,10 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                     </button>
                   </div>
                 )}
+                <p className="rounded-lg border border-[#D8C8AA] bg-[#FDF8EC] px-3 py-2 text-[11px] leading-snug text-[#6D5A49]">
+                  Uploaded photos and music stay on this device while editing. When you create a share link, they are uploaded to Vercel Blob; anyone with the media URL can view or play them.{' '}
+                  <a href="/privacy/" target="_blank" rel="noreferrer" className="font-medium underline underline-offset-2 text-[#9E2A2B]">Privacy details</a>
+                </p>
 
                 {(activeTab === 'details' || activeTab === 'events') && (
                   <div className="rounded-xl border border-[#C88A2B]/55 bg-[#FFFDF8] p-3.5 space-y-2.5 shadow-2xs">
@@ -1655,9 +1713,17 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                           <input
                             type="datetime-local"
                             value={customization.targetIsoDate}
-                            onChange={(e) => updateField('targetIsoDate', e.target.value)}
+                            onChange={(e) => handleTargetDateChange(e.target.value)}
                             className="w-full rounded-lg border border-[#C8B493] bg-[#FAF6EE] px-3 py-2 text-sm text-[#231B15] focus:border-[#9E2A2B] focus:outline-none"
                           />
+                          <p className="mt-1 text-[10.5px] leading-snug text-[#6D5A49]">
+                            Changing this date shifts ceremony dates, the displayed date range and RSVP deadline together. Event venues can be updated with the button below.
+                          </p>
+                          {dateSyncNotice && (
+                            <p role="status" className="mt-1 text-[10.5px] leading-snug text-[#7A4C10]">
+                              {dateSyncNotice}
+                            </p>
+                          )}
                         </div>
 
                         {/* Smart Venue & Google Maps Link Auto-Fill */}
@@ -1674,10 +1740,13 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                                 className="inline-flex items-center gap-1 rounded-md border border-[#C88A2B]/60 bg-white px-2.5 py-1 text-[10.5px] font-semibold text-[#7A4C10] hover:bg-[#F7E7C6] cursor-pointer whitespace-nowrap"
                               >
                                 <Navigation className="h-3 w-3" />
-                                <span>Apply venue to all {customization.events.length} events</span>
+                                <span>Apply venue + city to all {customization.events.length} events</span>
                               </button>
                             )}
                           </div>
+                          <p className="text-[10.5px] leading-snug text-[#6D5A49]">
+                            Ceremony venues are kept separate so each function can have its own place. Use the button above to replace them all with this venue and city.
+                          </p>
 
                           <div className="relative">
                             <div className="relative flex items-center">
@@ -1771,7 +1840,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                               customization.venueMapUrl?.trim() ||
                               buildDirectGoogleMapsUrl(
                                 customization.venueName,
-                                customization.directionsNote,
+                                undefined,
                                 customization.cityLabel
                               );
                             if (!previewMapHref) return null;
