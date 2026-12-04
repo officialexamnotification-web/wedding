@@ -52,7 +52,7 @@ import {
 import { offlineTranslateInviteFields } from '../utils/offlineTranslate';
 import { createShortInviteUrl } from '../utils/shareLinks';
 import { prepareCustomizationMediaForShare } from '../utils/shareMedia';
-import { shiftCustomizationDates } from '../utils/ceremonyDates';
+import { isValidTargetDateTime, shiftCustomizationDates } from '../utils/ceremonyDates';
 import { makeGoogleMapsTarget, reverseVenuePlace, searchVenuePlaces } from '../../card-studio/src/utils/venuePlaces';
 import {
   buildDirectGoogleMapsUrl,
@@ -246,6 +246,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
   const [expandedEventId, setExpandedEventId] = useState<string | null>(null);
   const [mediaNotice, setMediaNotice] = useState<string | null>(null);
   const [dateSyncNotice, setDateSyncNotice] = useState<string | null>(null);
+  const [targetDateDraft, setTargetDateDraft] = useState(customization?.targetIsoDate || '');
   const [uploadingCover, setUploadingCover] = useState(false);
   const [uploadingEventIdx, setUploadingEventIdx] = useState<number | null>(null);
   const [uploadingSong, setUploadingSong] = useState(false);
@@ -269,6 +270,10 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
 
   latestCustomRef.current = customization;
   latestThemeRef.current = theme;
+
+  useEffect(() => {
+    setTargetDateDraft(customization?.targetIsoDate || '');
+  }, [theme?.id, customization?.targetIsoDate]);
 
   useEffect(() => {
     setActiveTab('details');
@@ -819,9 +824,21 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
   };
 
   const handleTargetDateChange = (nextValue: string) => {
+    setTargetDateDraft(nextValue);
+    setDateSyncNotice(null);
+  };
+
+  const handleTargetDateBlur = () => {
     const current = latestCustomRef.current;
     if (!current) return;
-    const result = shiftCustomizationDates(current, nextValue);
+    if (targetDateDraft === current.targetIsoDate) return;
+    if (!isValidTargetDateTime(targetDateDraft)) {
+      setTargetDateDraft(current.targetIsoDate);
+      setDateSyncNotice('Enter a complete date and time from 1900 to 2200. The saved dates were left unchanged.');
+      return;
+    }
+
+    const result = shiftCustomizationDates(current, targetDateDraft);
     if (result.dayDelta === null) {
       onUpdate(theme.id, result.next);
       setDateSyncNotice('Countdown date saved. Check ceremony dates and RSVP deadline manually.');
@@ -1712,12 +1729,15 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                           </label>
                           <input
                             type="datetime-local"
-                            value={customization.targetIsoDate}
+                            min="1900-01-01T00:00"
+                            max="2200-12-31T23:59"
+                            value={targetDateDraft}
                             onChange={(e) => handleTargetDateChange(e.target.value)}
+                            onBlur={handleTargetDateBlur}
                             className="w-full rounded-lg border border-[#C8B493] bg-[#FAF6EE] px-3 py-2 text-sm text-[#231B15] focus:border-[#9E2A2B] focus:outline-none"
                           />
                           <p className="mt-1 text-[10.5px] leading-snug text-[#6D5A49]">
-                            Changing this date shifts ceremony dates, the displayed date range and RSVP deadline together. Event venues can be updated with the button below.
+                            After you leave this field, a valid date shifts ceremony dates, the displayed range and RSVP deadline together. Event venues can be updated below.
                           </p>
                           {dateSyncNotice && (
                             <p role="status" className="mt-1 text-[10.5px] leading-snug text-[#7A4C10]">

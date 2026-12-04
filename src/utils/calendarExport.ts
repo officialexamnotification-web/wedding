@@ -10,6 +10,31 @@ export interface CeremonyCalendarEntry {
   time?: string;
 }
 
+function escapeIcsText(value: string): string {
+  return value
+    .replace(/\\/g, '\\\\')
+    .replace(/\r\n|\r|\n/g, '\\n')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
+}
+
+function foldIcsLine(line: string): string {
+  const encoder = new TextEncoder();
+  let folded = '';
+  let lineBytes = 0;
+  for (const character of line) {
+    const characterBytes = encoder.encode(character).length;
+    if (lineBytes + characterBytes > 75) {
+      folded += '\r\n ';
+      lineBytes = 1;
+    }
+    folded += character;
+    lineBytes += characterBytes;
+  }
+  return folded;
+}
+
 export function parseCeremonyIcsWindow(
   dateStr?: string,
   timeStr?: string
@@ -60,7 +85,7 @@ export function buildCeremonyIcs(
   const slot = parseCeremonyIcsWindow(ceremony.date?.en, ceremony.time);
   if (!slot) return null;
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
-  return [
+  const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'PRODID:-//NIMANTRAN//Sacred Invite//EN',
@@ -69,10 +94,11 @@ export function buildCeremonyIcs(
     `DTSTAMP:${stamp}`,
     `DTSTART:${slot.start}`,
     `DTEND:${slot.end}`,
-    `SUMMARY:${groom}${bride ? ` & ${bride}` : ''} — ${ceremony.title.en}`,
-    `DESCRIPTION:${ceremony.subtitle.en}. Attire: ${ceremony.attire.en}`,
-    `LOCATION:${ceremony.venue.en?.trim() || cityFallback.trim()}`,
+    `SUMMARY:${escapeIcsText(`${groom}${bride ? ` & ${bride}` : ''} — ${ceremony.title.en}`)}`,
+    `DESCRIPTION:${escapeIcsText(`${ceremony.subtitle.en}. Attire: ${ceremony.attire.en}`)}`,
+    `LOCATION:${escapeIcsText(ceremony.venue.en?.trim() || cityFallback.trim())}`,
     'END:VEVENT',
     'END:VCALENDAR',
-  ].join('\r\n');
+  ];
+  return `${lines.map(foldIcsLine).join('\r\n')}\r\n`;
 }

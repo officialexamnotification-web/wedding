@@ -26,6 +26,16 @@ const localMedia = new Map();
 const uploadAttempts = new Map();
 const MEDIA_CODE_PATTERN = /^([a-f0-9]{32})\.(webp|jpg|png|avif|mp3|m4a|aac|wav|ogg|webm)$/i;
 
+function blobStoreId() {
+  return process.env.MEDIA_BLOB_STORE_ID || process.env.BLOB_STORE_ID || '';
+}
+
+function hasBlobCredentials() {
+  return Boolean(
+    (blobStoreId() && process.env.VERCEL_OIDC_TOKEN) || process.env.BLOB_READ_WRITE_TOKEN
+  );
+}
+
 function mediaCode(req) {
   const value = req.query?.code || req.params?.code;
   return typeof value === 'string' ? value : '';
@@ -76,8 +86,15 @@ async function localUpload(req, res, code, kind) {
 }
 
 async function authorizeUpload(req, res, code, kind, extension) {
-  if (!process.env.MEDIA_BLOB_STORE_ID) {
-    return sendJson(res, 503, { error: 'Vercel Blob media storage is not connected to this project.' });
+  if (!hasBlobCredentials()) {
+    return sendJson(res, 503, {
+      error: 'Connect Vercel Blob with BLOB_STORE_ID and OIDC, or configure a Blob read-write token.',
+    });
+  }
+  if (!process.env.BLOB_WEBHOOK_PUBLIC_KEY) {
+    return sendJson(res, 503, {
+      error: 'Vercel Blob upload verification is not configured for this project.',
+    });
   }
   if (!isSameOriginRequest(req)) {
     return sendJson(res, 403, { error: 'Upload origin is not allowed.' });
@@ -101,13 +118,22 @@ async function authorizeUpload(req, res, code, kind, extension) {
           throw new Error('Invalid media upload path.');
         }
         const token = await issueSignedToken({
-          storeId: process.env.MEDIA_BLOB_STORE_ID,
+          ...(blobStoreId() ? { storeId: blobStoreId() } : {}),
           pathname,
           operations: ['put'],
           allowedContentTypes: allowedContentTypes[kind],
           maximumSizeInBytes: maximumSizes[kind],
         });
-        return { token, urlOptions: { tokenPayload: JSON.stringify({ kind }) } };
+        return {
+          token,
+          urlOptions: {
+            allowedContentTypes: allowedContentTypes[kind],
+            maximumSizeInBytes: maximumSizes[kind],
+            addRandomSuffix: false,
+            allowOverwrite: false,
+            tokenPayload: JSON.stringify({ kind }),
+          },
+        };
       },
     });
     return sendJson(res, 200, result);
@@ -134,8 +160,10 @@ async function serveMedia(req, res, code) {
     return res.end(local.body);
   }
 
-  if (!process.env.MEDIA_BLOB_STORE_ID) {
-    return sendJson(res, 503, { error: 'Vercel Blob media storage is not connected to this project.' });
+  if (!hasBlobCredentials()) {
+    return sendJson(res, 503, {
+      error: 'Connect Vercel Blob with BLOB_STORE_ID and OIDC, or configure a Blob read-write token.',
+    });
   }
   try {
     const pathname = `${MEDIA_PREFIX}${code}`;

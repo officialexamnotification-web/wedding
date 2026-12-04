@@ -1,4 +1,4 @@
-import { upload } from '@vercel/blob/client';
+import { uploadPresigned } from '@vercel/blob/client';
 import type { CardCustomization } from '../data/cardCustomization';
 import { loadCustomAudioUrl } from './mediaUpload';
 
@@ -70,7 +70,7 @@ async function uploadInviteMedia(blob: Blob, kind: ShareMediaKind, filenameHint 
     return shareUrl;
   }
 
-  const stored = await upload(`nimantran-invites/${filename}`, uploadBlob, {
+  const stored = await uploadPresigned(`nimantran-invites/${filename}`, uploadBlob, {
     access: 'public',
     handleUploadUrl: '/api/share-media',
     clientPayload: JSON.stringify({ kind, id, extension }),
