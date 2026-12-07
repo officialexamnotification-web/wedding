@@ -120,6 +120,44 @@ const INVIFEST_CATEGORIES: CategoryStyle[] = [
   },
 ];
 
+const GateOpeningThumbnail: React.FC<{ src: string; alt: string }> = ({ src, alt }) => (
+  <div
+    role="img"
+    aria-label={alt}
+    className="absolute inset-0 overflow-hidden bg-[#07194F]"
+  >
+    {/* Sapphire-and-gold gate placeholder stays visible until the video reaches its closed frame. */}
+    <div className="absolute inset-[4%] rounded-[18px] border border-[#E2B23C]/80">
+      <div className="absolute inset-2 rounded-[14px] border border-[#E2B23C]/35" />
+      <span className="absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#E2B23C]/80 bg-[#0B285E] shadow-[0_0_24px_rgba(226,178,60,0.35)]" />
+    </div>
+    <video
+      src={src}
+      muted
+      playsInline
+      preload="metadata"
+      aria-hidden="true"
+      onLoadedMetadata={(event) => {
+        const video = event.currentTarget;
+        const closedGateFrameTime = Number.isFinite(video.duration)
+          ? Math.min(0.4, Math.max(0, video.duration - 0.05))
+          : 0.4;
+        video.currentTime = closedGateFrameTime;
+      }}
+      onSeeked={(event) => {
+        const video = event.currentTarget;
+        video.pause();
+        video.style.opacity = '1';
+      }}
+      onError={(event) => {
+        event.currentTarget.style.display = 'none';
+      }}
+      className="absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-200"
+      style={{ opacity: 0 }}
+    />
+  </div>
+);
+
 export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> = ({
   themes,
   groomName,
@@ -705,14 +743,21 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
                         {/* Center Smartphone Chassis */}
                         <div className="absolute left-1/2 top-[13%] z-10 w-[53%] aspect-[9/19] -translate-x-1/2 rounded-[26px] bg-[#141416] p-[5px] shadow-[0_24px_48px_-14px_rgba(20,14,10,0.58)] ring-1 ring-black/15 transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.02]">
                           <div className="relative h-full w-full overflow-hidden rounded-[21px] bg-[#1a1210]">
-                            <img
-                              src={coverSrc}
-                              alt={`${theme.name} — ${catLabel} invitation website template`}
-                              loading="lazy"
-                              decoding="async"
-                              referrerPolicy="no-referrer"
-                              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                            />
+                            {theme.id === 'neelam-meenakari' && theme.coverVideoUrl ? (
+                              <GateOpeningThumbnail
+                                src={theme.coverVideoUrl}
+                                alt={`${theme.name} closed Meenakari gate preview`}
+                              />
+                            ) : (
+                              <img
+                                src={coverSrc}
+                                alt={`${theme.name} — ${catLabel} invitation website template`}
+                                loading="lazy"
+                                decoding="async"
+                                referrerPolicy="no-referrer"
+                                className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                              />
+                            )}
                             {/* Dynamic Island */}
                             <span
                               aria-hidden="true"
