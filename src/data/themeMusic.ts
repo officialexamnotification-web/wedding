@@ -13,6 +13,7 @@ const THEME_MUSIC_TRACK_IDS: Record<string, string> = {
   'sindoori-rajhans': 'under-the-marigold-arch',
   'rajsi-baingani': 'the-heirloom-waltz',
   'neel-chandani': 'morning-of-our-promise',
+  'neelam-meenakari': 'the-gilded-threshold',
   jharokha: 'at-the-palace-gates',
   paithani: 'saffron-and-silk',
   'mehndi-jhoola': 'marigold-and-saffron',

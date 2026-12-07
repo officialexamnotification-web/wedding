@@ -242,6 +242,12 @@ function defaultSwatchForIndex(idx: number, accentHex: string): string[] {
 }
 
 function getDefaultNote(theme: InviteTheme): { en: string; hi: string } {
+  if (theme.id === 'neelam-meenakari') {
+    return {
+      en: 'Beneath a sapphire-blue meenakari mandap adorned with golden peacocks and marigolds, our families warmly invite you to celebrate our wedding.',
+      hi: 'नीलम-नीले मीनाकारी मंडप, स्वर्ण मयूर और गेंदे की सजावट के बीच, हमारे विवाहोत्सव में सपरिवार पधारकर हमें अपना आशीर्वाद दें।',
+    };
+  }
   if (theme.id === 'paithani') {
     return {
       en: 'As Mangalashtak chants rise and white mogra & akshata shower across the wada courtyard, our families welcome your blessings on our Goraj Muhurat.',
@@ -339,6 +345,7 @@ function getDefaultNote(theme: InviteTheme): { en: string; hi: string } {
 }
 
 function getDefaultSongTitle(theme: InviteTheme): string {
+  if (theme.id === 'neelam-meenakari') return 'Royal Shehnai & Santoor Chime';
   if (theme.id === 'paithani') return 'Sanai Choughada & Mangalashtak Chime';
   if (theme.id === 'kohinoor') return 'Royal Darbar Shehnai & Santoor Chime';
   if (theme.id === 'vrindavan') return 'Vrindavan Bansuri & Temple Bell Chime';
@@ -367,6 +374,7 @@ export function getDefaultCustomization(
   globalBride = COUPLE_DEFAULTS.brideEn
 ): CardCustomization {
   const isBirthday = theme.celebrationType === 'birthday';
+  const isNeelamMeenakari = theme.id === 'neelam-meenakari';
   const isGirlHindu = theme.birthdayFlavor === 'hindu' && theme.birthdayGender === 'girl';
   const isBaby = theme.birthdayFlavor === 'baby';
   const isHindu = theme.birthdayFlavor === 'hindu';
@@ -435,17 +443,29 @@ export function getDefaultCustomization(
     dateLabel,
     dateLabelHi,
     targetIsoDate: isBirthday ? '2027-02-28T17:30' : '2027-02-12T16:30',
-    cityLabel: COUPLE_DEFAULTS.city.en,
-    cityLabelHi: COUPLE_DEFAULTS.city.hi,
-    venueName: isBirthday ? 'Kamal Heritage Courtyard, Udaipur' : COUPLE_DEFAULTS.palaceName.en,
-    venueNameHi: isBirthday ? 'कमल हेरिटेज प्रांगण, उदयपुर' : COUPLE_DEFAULTS.palaceName.hi,
+    cityLabel: isNeelamMeenakari ? 'Jaipur' : COUPLE_DEFAULTS.city.en,
+    cityLabelHi: isNeelamMeenakari ? 'जयपुर' : COUPLE_DEFAULTS.city.hi,
+    venueName: isNeelamMeenakari
+      ? 'Royal Wedding Courtyard'
+      : isBirthday
+        ? 'Kamal Heritage Courtyard, Udaipur'
+        : COUPLE_DEFAULTS.palaceName.en,
+    venueNameHi: isNeelamMeenakari
+      ? 'शाही विवाह प्रांगण'
+      : isBirthday
+        ? 'कमल हेरिटेज प्रांगण, उदयपुर'
+        : COUPLE_DEFAULTS.palaceName.hi,
     venueMapUrl: '',
-    directionsNote: isBirthday
-      ? 'Valet parking available at Main Courtyard Gate. 30 mins from Udaipur Airport.'
-      : 'Maharana Pratap Airport (UDR), 35 mins by dedicated palace shuttle.',
-    directionsNoteHi: isBirthday
-      ? 'मुख्य प्रांगण द्वार पर वैलेट पार्किंग उपलब्ध। उदयपुर हवाई अड्डे से 30 मिनट।'
-      : 'महाराणा प्रताप हवाई अड्डा (UDR), विशेष हवेली शटल द्वारा 35 मिनट।',
+    directionsNote: isNeelamMeenakari
+      ? ''
+      : isBirthday
+        ? 'Valet parking available at Main Courtyard Gate. 30 mins from Udaipur Airport.'
+        : 'Maharana Pratap Airport (UDR), 35 mins by dedicated palace shuttle.',
+    directionsNoteHi: isNeelamMeenakari
+      ? ''
+      : isBirthday
+        ? 'मुख्य प्रांगण द्वार पर वैलेट पार्किंग उपलब्ध। उदयपुर हवाई अड्डे से 30 मिनट।'
+        : 'महाराणा प्रताप हवाई अड्डा (UDR), विशेष हवेली शटल द्वारा 35 मिनट।',
     personalNoteEn: note.en,
     personalNoteHi: note.hi,
     parentsBlessingEn: isBirthday
@@ -505,8 +525,8 @@ export function getDefaultCustomization(
       dateEn: c.date.en,
       dateHi: c.date.hi,
       time: c.time,
-      venueEn: c.venue.en,
-      venueHi: c.venue.hi,
+      venueEn: isNeelamMeenakari ? 'Royal Wedding Courtyard, Jaipur' : c.venue.en,
+      venueHi: isNeelamMeenakari ? 'शाही विवाह प्रांगण, जयपुर' : c.venue.hi,
       attireEn: c.attire.en,
       attireHi: c.attire.hi,
       accentHex: c.accentHex,

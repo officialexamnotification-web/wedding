@@ -51,7 +51,8 @@ export interface MonogramStyleMeta {
     | 'kolam'
     | 'rub-el-hizb'
     | 'kalgi-oval'
-    | 'olive-arch';
+    | 'olive-arch'
+    | 'meenakari-medallion';
 }
 
 export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
@@ -419,6 +420,19 @@ export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
     darkAccent: '#6EE7B7',
     geometryKind: 'kalgi-oval',
   },
+  'neelam-meenakari': {
+    themeId: 'neelam-meenakari',
+    styleName: 'Neelam Peacock-Eye Enamel Medallion',
+    motifSummary: 'A fine gold medallion with a sapphire rosette and mirrored peacock scrolls',
+    layout: 'interlocked',
+    fontClass: 'font-cinzel',
+    canvasFont: '"Cinzel", Georgia, serif',
+    lightStroke: '#0B285E',
+    lightAccent: '#C89B3C',
+    darkStroke: '#E4BC59',
+    darkAccent: '#FFF4D8',
+    geometryKind: 'meenakari-medallion',
+  },
   'shahi-badami': {
     themeId: 'shahi-badami',
     styleName: 'Kashmiri Badami Crown Seal',
@@ -551,6 +565,13 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
     secondaryAccent = meta.lightAccent;
     letterColor = meta.lightStroke;
     ampersandColor = meta.lightAccent;
+  }
+
+  if (meta.geometryKind === 'meenakari-medallion') {
+    primaryStroke = '#B99142';
+    secondaryAccent = '#1D7886';
+    letterColor = '#102A58';
+    ampersandColor = '#B99142';
   }
 
   const renderFrameSvg = () => {
@@ -734,6 +755,66 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
               strokeOpacity="0.8"
             />
             <path d="M44 128H96" stroke={primaryStroke} strokeWidth="1.2" strokeLinecap="round" />
+          </>
+        );
+
+      case 'meenakari-medallion':
+        return (
+          <>
+            {/* A slim, cusped medallion frame in the same heirloom style as the collection. */}
+            <path
+              d="M70 10C96 18 119 39 119 68C119 96 99 118 70 130C41 118 21 96 21 68C21 39 44 18 70 10Z"
+              stroke={primaryStroke}
+              strokeWidth="1.8"
+            />
+            <path
+              d="M70 17C92 24 112 42 112 68C112 91 94 110 70 122C46 110 28 91 28 68C28 42 48 24 70 17Z"
+              stroke={secondaryAccent}
+              strokeWidth="0.85"
+              strokeOpacity="0.82"
+            />
+
+            {/* Mirrored peacock-eye scrolls distinguish this from the other crests. */}
+            <path
+              d="M48 89C37 80 32 69 36 57C39 48 48 43 55 48C61 53 58 62 52 64C47 66 43 62 45 58C46 56 49 55 51 57M92 89C103 80 108 69 104 57C101 48 92 43 85 48C79 53 82 62 88 64C93 66 97 62 95 58C94 56 91 55 89 57"
+              stroke={primaryStroke}
+              strokeWidth="1.25"
+              strokeLinecap="round"
+            />
+            <path d="M42 53C46 49 51 50 53 54C51 58 46 59 42 53ZM98 53C94 49 89 50 87 54C89 58 94 59 98 53Z" fill={secondaryAccent} />
+            <circle cx="48" cy="54" r="1.4" fill="#F6E6C2" />
+            <circle cx="92" cy="54" r="1.4" fill="#F6E6C2" />
+
+            {/* Small sapphire rosette crowns the initials without crowding them. */}
+            <path
+              d="M70 21L74 29L82 27L79 35L87 39L79 43L82 51L74 49L70 57L66 49L58 51L61 43L53 39L61 35L58 27L66 29Z"
+              stroke={primaryStroke}
+              strokeWidth="1.15"
+              strokeLinejoin="round"
+            />
+            <circle cx="70" cy="39" r="2.1" fill="#0B285E" stroke={secondaryAccent} strokeWidth="0.8" />
+
+            {/* Clean center bezel gives A & M the same clear focus as the other monograms. */}
+            <ellipse cx="70" cy="76" rx="27" ry="31" stroke={primaryStroke} strokeWidth="1.35" />
+            <ellipse cx="70" cy="76" rx="23" ry="27" stroke={secondaryAccent} strokeWidth="0.7" strokeOpacity="0.9" />
+
+            {/* Delicate crown and lotus-tip finish the custom medallion. */}
+            <path
+              d="M50 17C57 11 64 12 70 18C76 12 83 11 90 17M70 8C73 12 74 15 70 18C66 15 67 12 70 8Z"
+              stroke={secondaryAccent}
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
+            <path d="M70 96C74 102 78 105 84 107C79 113 75 116 70 121C65 116 61 113 56 107C62 105 66 102 70 96Z" stroke={primaryStroke} strokeWidth="1.05" strokeLinejoin="round" />
+            <path d="M63 112H77M66 117H74" stroke={secondaryAccent} strokeWidth="0.8" strokeLinecap="round" />
+
+            {/* Tiny enamel studs add a restrained jewel finish. */}
+            {[36, 52, 100, 116].map((y) => (
+              <g key={y}>
+                <circle cx="30" cy={y} r="1.2" fill={primaryStroke} />
+                <circle cx="110" cy={y} r="1.2" fill={primaryStroke} />
+              </g>
+            ))}
           </>
         );
 

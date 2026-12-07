@@ -1286,6 +1286,49 @@ export const STUDIO_THEMES: InviteTheme[] = [
     ],
     featured: true,
   },
+  {
+    id: 'neelam-meenakari',
+    slug: 'invites/neelam-meenakari',
+    indexLabel: '31',
+    name: 'Neelam Meenakari',
+    nameHi: 'नीलम मीनाकारी',
+    regionLabel: 'Sapphire Enamel & Peacock Mandap · Jaipur',
+    category: 'royal',
+    tradition: 'hindu',
+    tier: 'Royal Studio',
+    originalPrice: '₹1,799',
+    priceNote: 'FREE · 100% Free Forever',
+    gestureLabel: 'Tap the Meenakari Gate · Golden mandap reveal',
+    tagline:
+      'Sapphire-blue enamel, gold filigree and peacocks frame a marigold wedding mandap.',
+    description:
+      'A portrait video reveal introduces this royal blue-and-gold wedding invitation, with peacock details, marigold garlands and bilingual ceremony cards.',
+    accentHex: '#DDAA2F',
+    panoramicBgHex: '#07194F',
+    panoramicBorderHex: '#E2B23C',
+    panoramicLightText: true,
+    image: '/assets/covers/neelam-meenakari-cover-poster.jpg',
+    imageAlt:
+      'Sapphire-blue Indian wedding invitation with gold enamelwork, marigold garlands, peacocks, and a bride and groom beneath a mandap',
+    coverVideoUrl: '/assets/videos/neelam-meenakari-cover.mp4',
+    sealConfig: {
+      leftPercent: 50,
+      topPercent: 51,
+      sizePercent: 20,
+      pauseAtSec: 0.05,
+      openDurationMs: 8000,
+      sealNameEn: 'Meenakari Gate',
+      sealNameHi: 'मीनाकारी द्वार',
+    },
+    deliverables: [
+      'Tap-to-Open Meenakari Gate Video Reveal',
+      'Sapphire Enamel, Peacock & Marigold Wedding Artwork',
+      'Editable Wedding Events, Venue & Couple Names',
+      'English and हिन्दी Invitation Details',
+      'Shareable Invite, Maps & WhatsApp RSVP',
+    ],
+    featured: true,
+  },
 ];
 
 export interface PricingPlan {

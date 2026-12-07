@@ -590,6 +590,21 @@ const THEME_SKINS: Record<string, ThemeStageSkin> = {
     displayClass: 'font-playfair',
     heroGreeting: { en: 'Anand Karaj · Golden Sarovar', hi: 'आनंद कारज · स्वर्ण सरोवर' },
   },
+  'neelam-meenakari': {
+    paperClass: 'vrindavan-braj-paper',
+    paperHex: '#0C1D59',
+    cardHex: '#102567',
+    altCardHex: '#1A3478',
+    inkHex: '#FFF8E8',
+    mutedInkHex: '#D7C9A6',
+    accentHex: '#D53B3E',
+    goldHex: '#E7B53D',
+    heroBgHex: '#061238',
+    isDark: true,
+    scriptClass: 'font-corinthia',
+    displayClass: 'font-cinzel',
+    heroGreeting: { en: 'Neelam Meenakari · Shubh Vivah', hi: 'नीलम मीनाकारी · शुभ विवाह' },
+  },
   'shahi-badami': {
     paperClass: 'shahi-badami-paper',
     paperHex: '#2B080E',
@@ -1222,6 +1237,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               theme.id === 'baal-gopal' ||
               theme.id === 'kesariya' ||
               theme.id === 'kalgi' ||
+              theme.id === 'neelam-meenakari' ||
               theme.id === 'deepotsav'
                 ? 1.0
                 : 1.05;
@@ -9507,8 +9523,9 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
             }`}
           />
 
-          {/* Frame-Locked Resting Envelope Poster while closed so the Wax Seal is 100% aligned before video seek */}
-          {!isOpened && (
+          {/* Keep the video gate visible while closed for this tap-to-open reveal.
+              Other templates use their resting poster to align a physical seal. */}
+          {!isOpened && theme.id !== 'neelam-meenakari' && (
             <img
               src={theme.image}
               alt={theme.imageAlt}
@@ -9945,6 +9962,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
                 aria-label={
                   theme.id === 'deepotsav'
                     ? 'Tap to light the hanging lamp and open invitation'
+                    : theme.id === 'neelam-meenakari'
+                      ? `Tap the ${theme.sealConfig.sealNameEn} to open invitation`
                     : `Tap ${theme.sealConfig.sealNameEn} to unseal and open invitation`
                 }
                 className={`group/seal relative h-full w-full rounded-full cursor-pointer focus:outline-none transition-transform duration-200 hover:scale-105 active:scale-95 ${
@@ -10011,6 +10030,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
                                                             ? 'border-[#F5C156]/90 bg-[#8F1E14]/95 text-[#FFF8EB]'
                                                             : theme.id === 'kalgi'
                                                               ? 'border-[#F5D08A]/90 bg-[#8C2F0A]/95 text-[#FFF8EB]'
+                                        : theme.id === 'neelam-meenakari'
+                                          ? 'border-[#E7B53D]/90 bg-[#061238]/95 text-[#FFF8E8]'
                                                               : theme.id === 'deepotsav'
                                                                 ? 'border-[#F4B41A]/90 bg-[#11182F]/95 text-[#FFF8EB]'
                                                                 : theme.id === 'neel-chandani'
