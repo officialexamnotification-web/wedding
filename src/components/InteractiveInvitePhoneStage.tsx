@@ -9456,7 +9456,11 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
           <video
             ref={videoCoverRef}
             src={theme.coverVideoUrl}
-            poster={theme.image}
+            poster={
+              theme.id === 'ram-janaki-swayamvar' || theme.id === 'neelam-meenakari'
+                ? undefined
+                : theme.image
+            }
             muted
             playsInline
             preload="auto"
@@ -9525,7 +9529,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
 
           {/* Keep the video gate visible while closed for this tap-to-open reveal.
               Other templates use their resting poster to align a physical seal. */}
-          {!isOpened && theme.id !== 'neelam-meenakari' && (
+          {!isOpened && theme.id !== 'neelam-meenakari' && theme.id !== 'ram-janaki-swayamvar' && (
             <img
               src={theme.image}
               alt={theme.imageAlt}
@@ -9533,6 +9537,15 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               className={`pointer-events-none absolute inset-0 h-full w-full object-cover select-none ${
                 theme.id === 'deepotsav' ? 'object-[10.5%_50%]' : 'object-center'
               }`}
+            />
+          )}
+
+          {theme.id === 'ram-janaki-swayamvar' && isOpened && bodyOpen && (
+            <img
+              src={theme.image}
+              alt={theme.imageAlt}
+              draggable={false}
+              className="pointer-events-none absolute inset-0 z-10 h-full w-full object-cover select-none"
             />
           )}
 

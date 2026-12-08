@@ -391,15 +391,22 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
                         title={`Click to open ${theme.name} live interactive demo (FREE)`}
                         className="hero-wall-card group"
                       >
-                        <img
-                          src={theme.image}
-                          alt={theme.name}
-                          loading={cardIdx < 3 ? 'eager' : 'lazy'}
-                          decoding="async"
-                          draggable={false}
-                          referrerPolicy="no-referrer"
-                          className="absolute inset-0 h-full w-full object-cover object-center select-none pointer-events-none"
-                        />
+                        {(theme.id === 'ram-janaki-swayamvar' || theme.id === 'neelam-meenakari') && theme.coverVideoUrl ? (
+                          <GateOpeningThumbnail
+                            src={theme.coverVideoUrl}
+                            alt={`${theme.name} cover video preview`}
+                          />
+                        ) : (
+                          <img
+                            src={theme.image}
+                            alt={theme.name}
+                            loading={cardIdx < 3 ? 'eager' : 'lazy'}
+                            decoding="async"
+                            draggable={false}
+                            referrerPolicy="no-referrer"
+                            className="absolute inset-0 h-full w-full object-cover object-center select-none pointer-events-none"
+                          />
+                        )}
                         {/* Subtle Bottom Vignette with Title + Crossed-Out Price -> FREE */}
                         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/88 via-black/45 to-transparent p-3 pt-8 flex items-end justify-between text-white">
                           <div className="min-w-0 pr-1">
@@ -743,10 +750,10 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
                         {/* Center Smartphone Chassis */}
                         <div className="absolute left-1/2 top-[13%] z-10 w-[53%] aspect-[9/19] -translate-x-1/2 rounded-[26px] bg-[#141416] p-[5px] shadow-[0_24px_48px_-14px_rgba(20,14,10,0.58)] ring-1 ring-black/15 transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.02]">
                           <div className="relative h-full w-full overflow-hidden rounded-[21px] bg-[#1a1210]">
-                            {theme.id === 'neelam-meenakari' && theme.coverVideoUrl ? (
+                            {(theme.id === 'neelam-meenakari' || theme.id === 'ram-janaki-swayamvar') && theme.coverVideoUrl ? (
                               <GateOpeningThumbnail
                                 src={theme.coverVideoUrl}
-                                alt={`${theme.name} closed Meenakari gate preview`}
+                                alt={`${theme.name} opening-video cover preview`}
                               />
                             ) : (
                               <img

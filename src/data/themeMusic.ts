@@ -33,6 +33,7 @@ const THEME_MUSIC_TRACK_IDS: Record<string, string> = {
   'pattu-zari': 'saffron-and-silk',
   mehr: 'the-heirloom-waltz',
   kalgi: 'at-the-palace-gates',
+  'ram-janaki-swayamvar': 'saffron-and-silk',
 };
 
 export const getThemeMusicUrl = (themeId: string): string => {

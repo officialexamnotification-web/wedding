@@ -378,7 +378,9 @@ export default function App() {
         <div className="min-h-screen bg-[#fbfbfb] text-[#111315]">
           <main>
             <InvifestHeroAndTemplates
-              themes={STUDIO_THEMES}
+              themes={[...STUDIO_THEMES].sort((a, b) =>
+                a.id === 'ram-janaki-swayamvar' ? -1 : b.id === 'ram-janaki-swayamvar' ? 1 : 0
+              )}
               groomName={groomName}
               brideName={brideName}
               onChangeGroomName={setGroomName}

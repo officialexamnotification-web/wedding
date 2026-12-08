@@ -52,7 +52,8 @@ export interface MonogramStyleMeta {
     | 'rub-el-hizb'
     | 'kalgi-oval'
     | 'olive-arch'
-    | 'meenakari-medallion';
+    | 'meenakari-medallion'
+    | 'ram-bow-lotus';
 }
 
 export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
@@ -498,6 +499,19 @@ export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
     darkAccent: '#93C5FD',
     geometryKind: 'diamond-deco',
   },
+  'ram-janaki-swayamvar': {
+    themeId: 'ram-janaki-swayamvar',
+    styleName: 'Janaki Dhanush & Lotus Seal',
+    motifSummary: 'A Mithila vermilion lotus crest framed by a ceremonial bow with refined gold lettering',
+    layout: 'stacked',
+    fontClass: 'font-cinzel',
+    canvasFont: '"Cinzel", "Cormorant Garamond", Georgia, serif',
+    lightStroke: '#A83224',
+    lightAccent: '#D49A32',
+    darkStroke: '#F2C66D',
+    darkAccent: '#FFF4DF',
+    geometryKind: 'ram-bow-lotus',
+  },
 };
 
 export function getMonogramMeta(themeId?: string): MonogramStyleMeta {
@@ -576,6 +590,18 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
 
   const renderFrameSvg = () => {
     switch (meta.geometryKind) {
+      case 'ram-bow-lotus':
+        return (
+          <>
+            <path d="M38 26C15 43 15 105 38 122M102 26C125 43 125 105 102 122" stroke={primaryStroke} strokeWidth="2" fill="none" />
+            <path d="M38 26Q70 74 38 122M102 26Q70 74 102 122" stroke={secondaryAccent} strokeWidth="1.2" fill="none" />
+            <path d="M70 12C76 22 82 28 78 36C74 32 70 30 70 30C70 30 66 32 62 36C58 28 64 22 70 12Z" stroke={primaryStroke} strokeWidth="1.6" fill={secondaryAccent} fillOpacity="0.16" />
+            <circle cx="70" cy="74" r="31" stroke={primaryStroke} strokeWidth="1.5" />
+            <circle cx="70" cy="74" r="26" stroke={secondaryAccent} strokeWidth="0.9" strokeDasharray="2 3" />
+            <path d="M42 110Q70 132 98 110M52 119Q70 130 88 119" stroke={primaryStroke} strokeWidth="1.4" fill="none" />
+          </>
+        );
+
       case 'lotus':
         return (
           <>
