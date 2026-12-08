@@ -574,7 +574,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                       }`}
                     >
                       <img
-                        src={tLeft.image}
+                        src={tLeft.coverPosterUrl || tLeft.image}
                         alt=""
                         loading="lazy"
                         decoding="async"
@@ -591,7 +591,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                       }`}
                     >
                       <img
-                        src={tRight.image}
+                        src={tRight.coverPosterUrl || tRight.image}
                         alt=""
                         loading="lazy"
                         decoding="async"
@@ -607,7 +607,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                     >
                       <div className="relative h-full w-full overflow-hidden rounded-[6px] bg-[#FAF4EC]">
                         <img
-                          src={tCenter.image}
+                          src={tCenter.coverPosterUrl || tCenter.image}
                           alt={feat.title}
                           loading="lazy"
                           decoding="async"
@@ -684,7 +684,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                         <div className="w-[98px] h-[192px] rounded-[20px] bg-[#161618] p-[4px] shadow-[0_18px_36px_-12px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover/sphone:-translate-y-1.5">
                           <div className="w-full h-full rounded-[16px] overflow-hidden relative bg-[#FAF4EC]">
                             <img
-                              src={phoneTheme.image}
+                              src={phoneTheme.coverPosterUrl || phoneTheme.image}
                               alt={phoneTheme.imageAlt}
                               loading="lazy"
                               decoding="async"
@@ -787,7 +787,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                   <div className="rounded-2xl rounded-tl-sm bg-[#e7f8ee] border border-[#c9ecd6] p-2.5 shadow-sm">
                     <div className="rounded-xl bg-white overflow-hidden border border-[#e6e6e6] flex items-center gap-2.5 p-2">
                       <img
-                        src={themes[0].image}
+                        src={themes[0].coverPosterUrl || themes[0].image}
                         alt={themes[0].imageAlt}
                         loading="lazy"
                         decoding="async"
@@ -853,7 +853,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
         <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
           <div className="relative overflow-hidden rounded-[28px] border border-[#2a221b] text-[#fbf5ec] shadow-[0_32px_70px_-34px_rgba(18,13,9,0.65)] [background:radial-gradient(120%_75%_at_75%_0%,#2c2219_0%,#16110d_55%,#0d0a08_100%)]">
             <img
-              src={themes[0].image}
+              src={themes[0].coverPosterUrl || themes[0].image}
               alt=""
               aria-hidden="true"
               loading="lazy"
@@ -953,7 +953,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                       >
                         <span className="absolute w-4 aspect-[9/19] -translate-x-1.5 -rotate-8 rounded-[4px] bg-[#161618] p-[1px] overflow-hidden">
                           <img
-                            src={rowThemeAlt.image}
+                            src={rowThemeAlt.coverPosterUrl || rowThemeAlt.image}
                             alt=""
                             loading="lazy"
                             decoding="async"
@@ -963,7 +963,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                         </span>
                         <span className="relative z-10 w-[18px] aspect-[9/19] translate-x-1 rotate-3 rounded-[4px] bg-[#161618] p-[1px] overflow-hidden shadow-xs">
                           <img
-                            src={rowTheme.image}
+                            src={rowTheme.coverPosterUrl || rowTheme.image}
                             alt=""
                             loading="lazy"
                             decoding="async"

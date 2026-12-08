@@ -519,7 +519,7 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
                     >
                       <div className="relative h-full w-full overflow-hidden rounded-[26.5px] bg-[#FAF4EC]">
                         <img
-                          src={fanTheme.image}
+                          src={fanTheme.coverPosterUrl || fanTheme.image}
                           alt={fanTheme.imageAlt}
                           loading="lazy"
                           decoding="async"
