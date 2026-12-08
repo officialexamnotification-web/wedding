@@ -903,6 +903,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
   );
   const [isOpened, setIsOpened] = useState(false);
   const audioInstanceId = useId();
+  const [coverVideoStarted, setCoverVideoStarted] = useState(false);
   const [bodyOpen, setBodyOpen] = useState(false);
   const [sheeshVideoFinished, setSheeshVideoFinished] = useState(false);
   const [localSoundEnabled, setLocalSoundEnabled] = useState(true);
@@ -1020,6 +1021,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
     openTimerRef.current.forEach((id) => window.clearTimeout(id));
     openTimerRef.current = [];
     setIsOpened(false);
+    setCoverVideoStarted(false);
     setBodyOpen(false);
     setSongPlaying(false);
     setMapExpanded(false);
@@ -1180,6 +1182,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
       if (isOpened) return;
       setActiveInviteAudioOwner(audioInstanceId);
       setIsOpened(true);
+      setCoverVideoStarted(false);
       setSealNudge(false);
       if (resolvedAudioUrl && soundEnabled) {
         setSongPlaying(true);
@@ -1379,6 +1382,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
     setSongPlaying(false);
     setBodyOpen(false);
     setIsOpened(false);
+    setCoverVideoStarted(false);
     setHideFloatingBar(false);
     setSealNudge(false);
     setIvoryCardExtracted(false);
@@ -9471,6 +9475,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
                 }
               }
             }}
+            onPlaying={() => setCoverVideoStarted(true)}
             onTimeUpdate={(e) => {
               const vid = e.currentTarget;
               if (!isOpened && theme.sealConfig && vid.currentTime >= theme.sealConfig.pauseAtSec) {
@@ -9522,6 +9527,18 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               theme.id === 'deepotsav' ? 'object-[10.5%_50%]' : 'object-center'
             }`}
           />
+
+          {(theme.id === 'neelam-meenakari' || theme.id === 'ram-janaki-swayamvar') && (
+            <img
+              src={theme.coverPosterUrl || theme.image}
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className={`pointer-events-none absolute inset-0 z-[5] h-full w-full object-cover select-none transition-opacity duration-200 ${
+                isOpened && coverVideoStarted ? 'opacity-0' : 'opacity-100'
+              }`}
+            />
+          )}
 
           {/* Keep the video gate visible while closed for this tap-to-open reveal.
               Other templates use their resting poster to align a physical seal. */}
