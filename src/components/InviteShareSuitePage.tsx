@@ -1646,7 +1646,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                 <div className="rounded-2xl border border-[#EADFD8] bg-white p-4 flex flex-col justify-between">
                   <div className="aspect-[4/3] rounded-xl overflow-hidden relative border border-[#EADFD8] bg-[#FBF6F3] flex items-center justify-center p-3">
                     <img
-                      src={theme.image}
+                      src={theme.coverPosterUrl || theme.image}
                       alt="Welcome board preview"
                       className="absolute inset-0 h-full w-full object-cover opacity-25"
                     />
@@ -1714,7 +1714,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                 <div className="rounded-2xl border border-[#EADFD8] bg-white p-4 flex flex-col justify-between">
                   <div className="aspect-[4/3] rounded-xl bg-[#19130E] text-[#FAF6EE] p-3 flex flex-col items-center justify-center text-center relative overflow-hidden">
                     <img
-                      src={theme.image}
+                      src={theme.coverPosterUrl || theme.image}
                       alt=""
                       className="absolute inset-0 h-full w-full object-cover opacity-35"
                     />

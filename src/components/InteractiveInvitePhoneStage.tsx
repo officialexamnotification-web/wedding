@@ -9456,11 +9456,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
           <video
             ref={videoCoverRef}
             src={theme.coverVideoUrl}
-            poster={
-              theme.id === 'ram-janaki-swayamvar' || theme.id === 'neelam-meenakari'
-                ? undefined
-                : theme.image
-            }
+            poster={theme.coverPosterUrl || theme.image}
             muted
             playsInline
             preload="auto"

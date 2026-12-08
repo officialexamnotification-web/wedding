@@ -53,6 +53,7 @@ export interface InviteTheme {
   image: string;
   imageAlt: string;
   coverVideoUrl?: string;
+  coverPosterUrl?: string;
   sealConfig?: WaxSealConfig;
   deliverables: string[];
   featured?: boolean;
@@ -81,6 +82,7 @@ export const STUDIO_THEMES: InviteTheme[] = [
     panoramicBorderHex: '#E2B23C',
     panoramicLightText: true,
     image: '/assets/covers/neelam-meenakari-cover-poster.jpg',
+    coverPosterUrl: '/assets/covers/neelam-meenakari-cover-poster.jpg',
     imageAlt:
       'Sapphire-blue Indian wedding invitation with gold enamelwork, marigold garlands, peacocks, and a bride and groom beneath a mandap',
     coverVideoUrl: '/assets/videos/neelam-meenakari-cover.mp4',
@@ -1308,6 +1310,7 @@ export const STUDIO_THEMES: InviteTheme[] = [
     panoramicBorderHex: '#D49A32',
     panoramicLightText: false,
     image: '/assets/covers/ram-janaki-swayamvar-cover.png',
+    coverPosterUrl: '/assets/covers/ram-janaki-swayamvar-gate-cover.jpg',
     imageAlt: 'Ram and Sita exchanging flower garlands in a grand golden palace courtyard beneath a shower of rose petals',
     coverVideoUrl: '/assets/videos/ram-janaki-swayamvar-cover.mp4',
     sealConfig: {

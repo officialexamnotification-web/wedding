@@ -479,7 +479,7 @@ const ThemeShowcaseCardInner: React.FC<ThemeShowcaseCardProps> = ({
   const [isPlayingInline, setIsPlayingInline] = useState(false);
 
   const profile = COVER_PROFILES[theme.id] || COVER_PROFILES.jharokha;
-  const coverPhotoSrc = theme.image;
+  const coverPhotoSrc = theme.coverPosterUrl || theme.image;
 
   useEffect(() => {
     setImgError(false);
