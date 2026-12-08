@@ -1067,7 +1067,7 @@
 .hero-wall-card {
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 9 / 16;
   margin-bottom: 26px;
   border-radius: 16px;
   background-color: #1c1614;
