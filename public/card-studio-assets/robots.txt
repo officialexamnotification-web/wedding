@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Sitemap: https://www.invitationcards.site/sitemap.xml
+Sitemap: https://nimantrancards.in/sitemap.xml

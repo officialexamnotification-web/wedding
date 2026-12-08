@@ -7,7 +7,7 @@ import {defineConfig, type Plugin} from 'vite';
 import { STUDIO_THEMES } from './src/data/studioData.ts';
 
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
-const siteOrigin = 'https://www.invitationcards.site';
+const siteOrigin = 'https://nimantrancards.in';
 const seoPagesDir = path.resolve(projectRoot, 'card-studio/public/card-studio-assets');
 
 function escapeXml(value: string) {

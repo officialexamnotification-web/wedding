@@ -859,7 +859,7 @@ const ThemeShowcaseCardInner: React.FC<ThemeShowcaseCardProps> = ({
                 style={{ color: profile.mutedColor }}
                 className="flex items-center justify-between text-[11px] tracking-[0.16em] uppercase"
               >
-                <span>invitationcards.site/{theme.slug}</span>
+                <span>nimantrancards.in/{theme.slug}</span>
                 <button
                   type="button"
                   onClick={(e) => {

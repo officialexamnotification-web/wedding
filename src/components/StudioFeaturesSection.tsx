@@ -158,7 +158,7 @@ export const StudioFeaturesSection: React.FC = () => {
             <div className="mt-4 rounded-lg border border-[#D8C8AA] bg-[#FAF6EE] p-4 space-y-3">
               <div className="flex items-center justify-between text-xs text-[#6D5A49]">
                 <span className="font-mono truncate max-w-[205px]">
-                  invitationcards.site/#guest={effectiveGuestName.toLowerCase().replace(/\s+/g, '-')}
+                  nimantrancards.in/#guest={effectiveGuestName.toLowerCase().replace(/\s+/g, '-')}
                 </span>
                 <span className="text-[#15803D] font-semibold tabular-nums">
                   {effectiveCeremonies.length} of {CEREMONIES.length} functions visible

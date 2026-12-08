@@ -604,8 +604,8 @@ export function saveStoredCustomizations(map: Record<string, Partial<CardCustomi
   }
 }
 
-export const SITE_ORIGIN = 'https://www.invitationcards.site';
-export const SITE_DOMAIN = 'invitationcards.site';
+export const SITE_ORIGIN = 'https://nimantrancards.in';
+export const SITE_DOMAIN = 'nimantrancards.in';
 
 export function getTemplateSlugKey(theme: InviteTheme): string {
   return theme.slug.replace(/^\/?invites\//, '').replace(/\/$/, '');

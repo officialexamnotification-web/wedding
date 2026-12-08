@@ -298,7 +298,7 @@ export async function downloadPrintedQrCardPng(input: StationeryExportInput) {
 
   ctx.fillStyle = '#9E2A2B';
   ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(`invitationcards.site/${theme.slug}`, w / 2, 1418);
+  ctx.fillText(`nimantrancards.in/${theme.slug}`, w / 2, 1418);
 
   const safeSlug = theme.slug.replace('invites/', '');
   triggerCanvasDownload(canvas, `nimantran-${safeSlug}-qr-invite.png`);
@@ -358,7 +358,7 @@ export async function downloadSaveTheDatePng(input: StationeryExportInput) {
 
   ctx.fillStyle = '#C8B493';
   ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(`Formal Invitation at invitationcards.site/${theme.slug}`, w / 2, 1230);
+  ctx.fillText(`Formal Invitation at nimantrancards.in/${theme.slug}`, w / 2, 1230);
 
   const safeSlug = theme.slug.replace('invites/', '');
   triggerCanvasDownload(canvas, `nimantran-${safeSlug}-save-the-date.png`);
@@ -434,7 +434,7 @@ export async function downloadWelcomeBoardPng(input: StationeryExportInput) {
 
   ctx.fillStyle = '#2A1316';
   ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(`Scan for Live Schedule & Map · invitationcards.site/${theme.slug}`, w / 2, 1480);
+  ctx.fillText(`Scan for Live Schedule & Map · nimantrancards.in/${theme.slug}`, w / 2, 1480);
 
   const safeSlug = theme.slug.replace('invites/', '');
   triggerCanvasDownload(canvas, `nimantran-${safeSlug}-welcome-board.png`);

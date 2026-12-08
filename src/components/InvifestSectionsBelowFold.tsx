@@ -796,7 +796,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                       />
                       <div className="min-w-0 flex-1">
                         <div className="text-[10px] text-[#1f7a4c] font-semibold truncate">
-                          invitationcards.site/invites/
+                          nimantrancards.in/invites/
                           {(groomName || 'aarav').toLowerCase()}-
                           {(brideName || 'ananya').toLowerCase()}
                         </div>

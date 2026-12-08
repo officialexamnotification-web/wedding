@@ -669,7 +669,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
               <p className="mt-2.5 text-[15.5px] leading-relaxed text-[#5B3E42] max-w-[540px]">
                 Every card, WhatsApp invite, scannable QR card, and RSVP manager is live in{' '}
                 <span className="font-semibold text-[#2A1316]">{theme.name}</span> on{' '}
-                <span className="font-mono text-[13.5px] text-[#9E2A2B]">invitationcards.site</span>.
+                <span className="font-mono text-[13.5px] text-[#9E2A2B]">nimantrancards.in</span>.
               </p>
 
               {/* Subtle Overlapping Theme Avatars + 4.9 Rating */}
@@ -1898,7 +1898,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
               </div>
             </section>
 
-            {/* 6. Dedicated URL Directory for All Templates on invitationcards.site */}
+            {/* 6. Dedicated URL Directory for All Templates on nimantrancards.in */}
             <section className="rounded-2xl border border-[#EADFD8] bg-white p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
