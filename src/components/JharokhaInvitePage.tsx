@@ -1559,7 +1559,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
             >
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[16px] shadow-[0_10px_28px_rgba(42,19,22,0.14)]">
                 <img
-                  src={t.image}
+                  src={t.coverPosterUrl || t.image}
                   alt={t.name}
                   loading="lazy"
                   referrerPolicy="no-referrer"
