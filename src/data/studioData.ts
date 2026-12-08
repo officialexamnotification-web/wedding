@@ -82,7 +82,7 @@ export const STUDIO_THEMES: InviteTheme[] = [
     panoramicBorderHex: '#E2B23C',
     panoramicLightText: true,
     image: '/assets/covers/neelam-meenakari-cover-poster.jpg',
-    coverPosterUrl: '/assets/covers/neelam-meenakari-cover-poster.jpg',
+    coverPosterUrl: '/assets/covers/neelam-meenakari-gate-cover.jpg',
     imageAlt:
       'Sapphire-blue Indian wedding invitation with gold enamelwork, marigold garlands, peacocks, and a bride and groom beneath a mandap',
     coverVideoUrl: '/assets/videos/neelam-meenakari-cover.mp4',
