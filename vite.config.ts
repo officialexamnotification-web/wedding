@@ -22,6 +22,24 @@ function escapeXml(value: string) {
 
 const siteSeoFiles: Plugin = {
   name: 'site-seo-files',
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      const pathname = new URL(req.url || '/', 'http://localhost').pathname;
+      const pageSlug = pathname.replace(/^\/+|\/+$/g, '');
+      if (!/^[a-z0-9-]+$/i.test(pageSlug)) return next();
+
+      const sourcePath = path.join(seoPagesDir, pageSlug, 'index.html');
+      try {
+        const html = readFileSync(sourcePath, 'utf8');
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        res.end(html);
+      } catch (error) {
+        if ((error as { code?: string }).code === 'ENOENT') return next();
+        throw error;
+      }
+    });
+  },
   generateBundle() {
     const staticPages = readdirSync(seoPagesDir, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
