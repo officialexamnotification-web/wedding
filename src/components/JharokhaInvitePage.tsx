@@ -28,6 +28,7 @@ import {
   Language,
 } from '../data/weddingData';
 import { InteractiveInvitePhoneStage } from './InteractiveInvitePhoneStage';
+import { getStandaloneCardPreviewSrc, syncStandaloneCardCustomization } from '../utils/standaloneCardPreview';
 import { StationeryPiece, StationeryPieceModal } from './StationeryPieceModal';
 import { JharokhaCrest } from './JharokhaMotifs';
 import { getMonogramMeta } from './TemplateMonograms';
@@ -132,6 +133,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
   const [cityLabel, setCityLabel] = useState(COUPLE_DEFAULTS.city.en);
   const [showCreateCustomizer, setShowCreateCustomizer] = useState(false);
   const customizerPanelRef = useRef<HTMLDivElement>(null);
+  const standaloneFrameRef = useRef<HTMLIFrameElement>(null);
   const scrollToCustomizerAfterOpenRef = useRef(false);
   const [activePiece, setActivePiece] = useState<StationeryPiece | null>(null);
   const [savedToast, setSavedToast] = useState(false);
@@ -139,6 +141,38 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
   useEffect(() => {
     setWeddingDateLabel(defaultWeddingDateLabel);
   }, [activeTheme.id, defaultWeddingDateLabel]);
+
+  useEffect(() => {
+    if (!activeTheme.standalonePagePath) return;
+    const handleStandaloneCardAction = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      switch (event.data?.type) {
+        case 'nimantran:close-card-preview':
+          // Keep the current template detail page underneath the full preview.
+          // CardOpenPreviewModal listens to the same message and closes its own
+          // overlay; navigating to the catalog here incorrectly discarded the
+          // selected template page.
+          if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+          break;
+        case 'nimantran:open-customizer':
+          onOpenCustomizer?.(activeTheme);
+          break;
+        case 'nimantran:open-share-suite':
+          onOpenShareSuite?.(activeTheme);
+          break;
+        case 'nimantran:toggle-language':
+          setPhoneLang((current) => (current === 'en' ? 'hi' : 'en'));
+          break;
+        case 'nimantran:continue-page-scroll': {
+          const deltaY = Number(event.data?.deltaY);
+          if (Number.isFinite(deltaY) && deltaY !== 0) window.scrollBy({ top: deltaY, behavior: 'auto' });
+          break;
+        }
+      }
+    };
+    window.addEventListener('message', handleStandaloneCardAction);
+    return () => window.removeEventListener('message', handleStandaloneCardAction);
+  }, [activeTheme, onNavigateInvitesCatalog, onOpenCustomizer, onOpenShareSuite]);
 
   useEffect(() => {
     if (!showCreateCustomizer || !scrollToCustomizerAfterOpenRef.current) return;
@@ -226,6 +260,17 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
       : cleanGroom;
   const effectiveDateLabel = weddingDateLabel;
   const effectiveCityLabel = customization?.cityLabel || cityLabel;
+  const standalonePreviewSrc = getStandaloneCardPreviewSrc(
+    activeTheme,
+    cleanGroom,
+    cleanBride,
+    effectiveDateLabel,
+    effectiveCityLabel,
+    phoneLang,
+  );
+  useEffect(() => {
+    syncStandaloneCardCustomization(standaloneFrameRef.current, customization);
+  }, [customization, standalonePreviewSrc]);
   const groomInitial = cleanGroom[0].toUpperCase();
   const brideInitial = cleanBride[0].toUpperCase();
   const crestFirstInitial = isBirthday ? (celebrantName[0] || 'A').toUpperCase() : groomInitial;
@@ -734,7 +779,17 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
                       className="relative isolate overflow-hidden bg-[#F3EAE3]"
                       style={{ aspectRatio: '390 / 844', minHeight: 0 }}
                     >
-                      <InteractiveInvitePhoneStage
+                      {standalonePreviewSrc ? (
+                        <iframe
+                          ref={standaloneFrameRef}
+                          key={standalonePreviewSrc}
+                          title={`${activeTheme.name} interactive card preview`}
+                          src={standalonePreviewSrc}
+                          allow="autoplay; fullscreen"
+                          onLoad={() => syncStandaloneCardCustomization(standaloneFrameRef.current, customization)}
+                          className="absolute inset-0 h-full w-full border-0 bg-black"
+                        />
+                      ) : <InteractiveInvitePhoneStage
                         theme={activeTheme}
                         lang={phoneLang}
                         groomName={cleanGroom}
@@ -751,7 +806,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
                           onOpenCustomizer ? () => onOpenCustomizer(activeTheme) : undefined
                         }
                         onOpenFullPreview={() => onOpenFullPreview(phoneLang)}
-                      />
+                      />}
                     </div>
 
                     {/* Dynamic Island Notch */}
@@ -850,6 +905,32 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
                   <p>
                     Made for couples who want their celebration to feel like a welcoming palace
                     from the very first tap.
+                  </p>
+                </>
+              ) : activeTheme.id === 'vrindavan-mandir-walk-in' ? (
+                <>
+                  <p>
+                    This invitation follows a candlelit walk through Vrindavan: a temple entrance
+                    opens into darshan, then the family story moves through Mehendi, Sangeet and
+                    the wedding by the Yamuna. Braj blue, diya gold and quiet jasmine details carry
+                    the devotional mood from the first frame to the final ghat.
+                  </p>
+                  <p>
+                    The Vrindavan Deep-Shikhar monogram pairs the couple’s initials with a temple
+                    silhouette and warm diya-gold accents, made for this sacred walk-in design.
+                  </p>
+                </>
+              ) : activeTheme.id === 'tides-of-love-goa' ? (
+                <>
+                  <p>
+                    Tides of Love is a coastal save-the-date: a palm-lined drive leads into beach
+                    and ocean scenes, with a drifting dupatta and a relaxed sunset palette of deep
+                    sea green, warm sand and pearl ivory. Its story is about the journey to Goa and
+                    the date the couple wants everyone to hold.
+                  </p>
+                  <p>
+                    The Goa Tidepool Pearl monogram gives the couple’s initials their own seal,
+                    surrounded by rolling wave lines and sea-glass details created for this card.
                   </p>
                 </>
               ) : activeTheme.id === 'paithani' ? (
@@ -1543,7 +1624,11 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
           Mix and match across your functions (All 100% Free)
         </h2>
         <p className="mt-2 max-w-[36rem] text-[16px] leading-[1.55] text-[#5B3E42]">
-          A sunny Pichwai haldi, a Sheesh Mahal sangeet and a Jharokha wedding—every card has its price crossed out and is unlocked for ₹0.
+          {activeTheme.id === 'vrindavan-mandir-walk-in'
+            ? 'Pair the temple walk-in with Braj-inspired ceremony cards for Darshan, Mehendi, Sangeet and the wedding day—all unlocked for ₹0.'
+            : activeTheme.id === 'tides-of-love-goa'
+              ? 'Pair this coastal save-the-date with breezy beach celebration cards, travel details and a matching wedding-day invite—all unlocked for ₹0.'
+              : 'A sunny Pichwai haldi, a Sheesh Mahal sangeet and a Jharokha wedding—every card has its price crossed out and is unlocked for ₹0.'}
         </p>
 
         <div className="no-scrollbar -mx-4 mt-5 flex snap-x gap-4 overflow-x-auto px-4 pb-2">

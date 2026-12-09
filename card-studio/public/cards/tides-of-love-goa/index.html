@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tides of Love — Goa Beach Save the Date | Nimantran</title>
+  <meta name="description" content="A Goa beach wedding save-the-date with a palm-lined drive, moving ocean scenes and a personalized couple story." />
+  <link rel="canonical" href="https://nimantrancards.in/cards/tides-of-love-goa" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tides of Love — Goa Beach Save the Date" />
+  <meta property="og:description" content="A coastal wedding story with live ocean scenes, a moving dupatta and personalized details." />
+  <meta property="og:url" content="https://nimantrancards.in/cards/tides-of-love-goa" />
+  <meta property="og:image" content="https://nimantrancards.in/cards/tides-of-love-goa/assets/img_beach_tile_2.webp" />
+  <style>
+    /* The export did not include its README-listed font files; use the local editorial fallback. */
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+    html, body {
+      width: 100%; min-height: 100%; background: #03191e; color: #f6f1e5;
+      font-family: 'EditorialSerif', Georgia, serif;
+      display: block; overflow-x: hidden; overflow-y: auto;
+    }
+    .viewport {
+      position: relative;
+      width: min(100vw, 480px);
+      margin: 0 auto;
+      height: 100dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      /* Keep wheel/touch scrolling inside the invitation until our explicit
+         handoff moves the guest from the cover story to the details page. */
+      overscroll-behavior-y: contain;
+      touch-action: pan-y;
+      background: #03191e;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.65);
+    }
+    .viewport::-webkit-scrollbar { display: none; }
+    .world { position: relative; width: 100%; }
+    .page-scroll-cue {
+      /* Keep the handoff control in document flow so it never covers the sign-off copy. */
+      position: relative; bottom: auto; left: auto; z-index: 80;
+      display: flex; flex-direction: column; align-items: center; gap: 1px;
+      width: max-content; max-width: calc(100% - 24px); margin: 14px auto 18px; padding: 3px 12px;
+      border: 0; background: transparent; color: #f6f1e5;
+      font-family: 'EditorialSerif', Georgia, serif; font-size: clamp(15px, 4.8vw, 19px); font-style: italic; line-height: 1.05;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.9); opacity: 0; visibility: hidden;
+      pointer-events: none; transition: opacity .25s ease, visibility .25s ease;
+      cursor: pointer;
+    }
+    .page-scroll-cue.visible { opacity: 1; visibility: visible; pointer-events: auto; }
+    .page-scroll-cue span:last-child { color: #a7ded4; animation: cue-bob 1.4s ease-in-out infinite; }
+    @keyframes cue-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
+    /* Seamless Drone Tiles */
+    .tile {
+      position: relative; width: 100%; aspect-ratio: 720 / 1167;
+      overflow: hidden; display: block;
+    }
+    .tile img, .tile video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; display: block;
+    }
+    .tile.mirrored img { transform: scaleY(-1); }
+    .deep-ext {
+      width: 100%; aspect-ratio: 720 / 840;
+      background: linear-gradient(180deg, #072b31 0%, #06252b 45%, #03191e 100%);
+    }
+
+    /* Sticky-to-Parked Car + Live Moving-Only Dupatta */
+    .car-layer {
+      position: absolute; top: 0; left: 50%; z-index: 20;
+      width: 19.5%; aspect-ratio: 352 / 766;
+      transform: translateX(-50%);
+      pointer-events: none; will-change: transform;
+    }
+    .car-layer img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    #dupattaCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+    }
+
+    /* Full-bleed Edge-to-Edge Foreground Tropical Leaves Canopy (ABOVE car!) */
+    .canopy-layer {
+      position: absolute; left: 0; width: 100%; z-index: 25;
+      pointer-events: none; will-change: transform;
+    }
+    .canopy-layer img {
+      width: 100%; display: block; transform: scale(1.16, 1.12); transform-origin: center;
+    }
+
+    /* Floating Top Bar */
+    .top-bar {
+      position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+      width: min(100vw, 480px); z-index: 40;
+      padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+      display: flex; justify-content: flex-end; gap: 8px; pointer-events: none;
+    }
+    .glass-btn {
+      pointer-events: auto; cursor: pointer;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(6,26,30,0.52); backdrop-filter: blur(8px);
+      border: 1px solid rgba(246,241,229,0.45); color: #f6f1e5;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+    @media (max-width: 540px) {
+      .top-bar { padding: 0; height: 46px; justify-content: initial; gap: 0; }
+      .top-bar .glass-btn { position: fixed; top: max(10px, env(safe-area-inset-top)); width: 28px; height: 28px; }
+      #btnCloseCard { left: 8px; }
+      #btnLang { left: 40px; }
+      #btnAudio { left: 72px; }
+      #btnCustomize { right: 38px; }
+      #btnShare { right: 6px; }
+      #btnAudio { right: 72px; left: auto; }
+    }
+
+    /* Sections */
+    .section {
+      position: absolute; left: 0; right: 0; z-index: 15;
+      text-align: center; padding: 0 24px;
+    }
+    /* Keep long dates and action labels inside the narrow phone canvas. */
+    #tDateLong {
+      max-width: 100%; font-size: clamp(24px, 8vw, 42px) !important;
+      line-height: 1.08; overflow-wrap: anywhere; text-wrap: balance;
+    }
+    #tVenueNote { max-width: 100%; font-size: clamp(13px, 3.8vw, 17px) !important; line-height: 1.35; text-wrap: balance; }
+    #btnCalendar, #btnMaps { width: min(100%, 280px); min-width: 0 !important; max-width: 100%; padding-inline: 12px; font-size: clamp(9px, 2.7vw, 11.5px); letter-spacing: clamp(.7px, .45vw, 2.1px); white-space: normal; line-height: 1.25; }
+    #secClose .pearl-wrap { margin: 0 auto 14px; }
+    #tWithLove { font-size: clamp(27px, 8vw, 38px) !important; line-height: 1.1; text-wrap: balance; }
+    #tFamilies { max-width: 100%; font-size: clamp(14px, 4vw, 17px) !important; line-height: 1.35; text-wrap: balance; }
+    .caps { font-family: 'EditorialCaps', serif; }
+    .j-shadow { text-shadow: 0 3px 12px rgba(6,17,8,0.85); }
+    .o-shadow { text-shadow: 0 2px 10px rgba(2,22,27,0.75); }
+
+    .cream-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: #f6f1e5; color: #16241b; border: none; border-radius: 28px;
+      padding: 13px 26px; font-family: 'EditorialCaps', serif; font-size: 11.5px;
+      font-weight: 600; letter-spacing: 2.1px; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.32);
+    }
+    .outline-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: rgba(2,20,26,0.35); color: #f6f1e5;
+      border: 1px solid rgba(246,241,229,0.58); border-radius: 28px;
+      padding: 13px 26px; font-family: 'EditorialCaps', serif; font-size: 11.5px;
+      letter-spacing: 2.1px; cursor: pointer; min-width: 240px;
+    }
+    .story-veil {
+      background: radial-gradient(circle, rgba(11,26,13,0.56), rgba(11,26,13,0.25) 58%, transparent 80%);
+      padding: 26px 26px;
+    }
+    .final-invite-section {
+      position: relative; width: min(100vw, 480px); min-height: 100dvh; margin: 0 auto; left: auto; right: auto; top: auto; transform: none;
+      padding: max(38px, env(safe-area-inset-top)) 20px max(40px, env(safe-area-inset-bottom)); color: #3d3527; text-shadow: none;
+      background: linear-gradient(155deg, rgba(250,247,235,.98), rgba(231,235,219,.98));
+      border-top: 1px solid rgba(189,151,90,.92); border-bottom: 1px solid rgba(189,151,90,.92); border-radius:0;
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,.4);
+    }
+    .final-invite-section .invite-person { font-style: italic; font-size: clamp(25px,7vw,34px); line-height: 1.12; color: #9c543f; }
+    .final-invite-section .invite-family { font-size: 12px; line-height: 1.4; color: #655742; }
+    .final-invite-section .invite-parent { font-family:'EditorialCaps',serif; font-size:9px; line-height:1.45; letter-spacing:1.25px; color:#655742; }
+    .final-invite-section .invite-rule { height: 1px; width: 72px; margin: 12px auto; background: linear-gradient(90deg,transparent,#bd975a,transparent); }
+    .final-invite-monogram { display:block; width:60px; height:60px; margin:0 auto 10px; }
+    .final-invite-monogram svg { display:block; width:100%; height:100%; overflow:visible; }
+    .tides-crest-ring { fill:none; stroke:#286b68; stroke-width:1.45; }
+    .tides-crest-gold { fill:none; stroke:#d4a56a; stroke-width:1; stroke-linecap:round; stroke-linejoin:round; }
+    .tides-crest-wave { fill:none; stroke:#286b68; stroke-width:1.45; stroke-linecap:round; }
+    .tides-crest-pearl { fill:url(#tidesPearlGradient); stroke:#d4a56a; stroke-width:1; }
+    .tides-crest-initials { fill:#285f5d; font:italic 6px 'EditorialCaps',serif; letter-spacing:.25px; }
+    .invite-detail-kicker { margin:20px 0 7px; color:#8d7045; font:9px 'EditorialCaps',serif; letter-spacing:2px; text-transform:uppercase; }
+    .invite-detail-title { margin-bottom:8px; color:#285f5d; font-size:21px; font-style:italic; line-height:1.15; }
+    .invite-detail-copy { color:#655742; font-size:12px; line-height:1.55; }
+    .invite-detail-photo { display:block; width:100%; max-height:205px; margin:10px auto 8px; object-fit:cover; border:5px solid rgba(255,255,255,.8); border-radius:16px; box-shadow:0 8px 20px rgba(45,73,65,.15); }
+    .invite-event { margin:9px 0; padding:11px 12px; text-align:left; background:rgba(255,255,255,.58); border:1px solid rgba(74,125,109,.3); border-radius:13px; }
+    .invite-event-photo { display:block; width:100%; height:112px; margin:0 0 9px; object-fit:cover; border-radius:9px; }
+    .invite-event strong { display:block; color:#8e4d3e; font-size:13px; }
+    .invite-event span { display:block; margin-top:3px; color:#655742; font-size:11px; line-height:1.4; }
+    .invite-detail-action { margin-top:9px; padding:9px 13px; border:1px solid #4a7d6d; border-radius:20px; color:#285f5d; background:rgba(255,255,255,.62); font:11px 'EditorialSerif',serif; cursor:pointer; }
+    .invite-date-foil { display:flex; justify-content:center; gap:7px; margin:10px 0; }
+    .invite-date-foil span { min-width:56px; padding:10px 6px; border:1px solid #bd975a; border-radius:10px; background:linear-gradient(145deg,#fff1c8,#dbb66e); color:#594323; font:10px 'EditorialCaps',serif; letter-spacing:1px; }
+    .scratch-date { position:relative; width:min(100%,280px); margin:10px auto 2px; padding:8px; border:1px solid #bd975a; border-radius:14px; background:#fffaf0; }
+    .scratch-date .invite-date-foil { margin:0; }
+    .scratch-date .invite-date-foil span { flex:1; }
+    .scratch-foil { position:absolute; inset:0; width:100%; height:100%; border-radius:13px; touch-action:none; cursor:crosshair; }
+    .scratch-hint { margin-top:5px; color:#806846; font-size:10px; }
+    .invite-palette { display:flex; justify-content:center; gap:9px; margin:10px 0 4px; }
+    .invite-palette span { width:23px; height:23px; border:2px solid #fffaf0; border-radius:50%; box-shadow:0 0 0 1px rgba(95,66,36,.25); }
+    .invite-countdown { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin:10px 0; }
+    .invite-countdown span { padding:8px 3px; border:1px solid rgba(74,125,109,.28); border-radius:10px; background:rgba(255,255,255,.52); color:#285f5d; font-size:16px; }
+    .invite-countdown small { display:block; margin-top:3px; color:#655742; font:8px 'EditorialCaps',serif; letter-spacing:1px; }
+    .tides-rsvp { margin-top:14px; padding:14px 12px; border:1px solid rgba(142,77,62,.3); border-radius:16px; background:rgba(255,255,255,.55); }
+    .tides-rsvp input { width:100%; margin:8px 0; padding:9px 10px; border:1px solid #d7c9aa; border-radius:9px; background:#fffdf7; color:#3d3527; font:12px 'EditorialSerif',serif; }
+    .tides-rsvp-options { display:flex; gap:7px; }
+    .tides-rsvp-options button { flex:1; padding:8px 5px; border:1px solid #4a7d6d; border-radius:18px; background:#fffaf0; color:#285f5d; font:10px 'EditorialSerif',serif; cursor:pointer; }
+    .tides-rsvp-options button[aria-pressed="true"] { background:#285f5d; color:#fffaf0; }
+    .countdown-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 22px 0; }
+    .cd-unit { width: 62px; }
+    .cd-val { font-size: 36px; line-height: 1.05; }
+    .cd-lbl { font-family: 'EditorialCaps', serif; font-size: 9px; letter-spacing: 1.8px; opacity: 0.82; margin-top: 4px; }
+    .cd-div { width: 1px; height: 34px; background: rgba(246,241,229,0.42); margin-bottom: 14px; }
+
+    /* Expanding Ocean Pearl Ripples */
+    .pearl-wrap {
+      position: relative; width: 132px; height: 132px; margin: 0 auto 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pearl-wrap img { width: 44px; height: 44px; object-fit: contain; position: relative; z-index: 2; }
+    .ring {
+      position: absolute; border-radius: 50%; border: 1px solid rgba(246,241,229,0.32);
+      inset: 16px;
+    }
+    .ring.pulse { animation: ripple 4s linear infinite; }
+    .ring.pulse2 { animation: ripple 4s linear 2s infinite; }
+    @keyframes ripple {
+      0% { transform: scale(0.42); opacity: 0.45; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+    .monogram-circle {
+      width: 66px; height: 66px; border-radius: 50%; margin: 20px auto 14px;
+      border: 1px solid rgba(246,241,229,0.52);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; letter-spacing: 1.4px;
+    }
+
+    /* Edit Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 60;
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: min(100vw, 460px); background: #f6f1e5; color: #4f3824;
+      border-radius: 22px 22px 0 0; padding: 20px;
+    }
+    .modal-sheet h3 { font-size: 23px; color: #155d63; margin-bottom: 12px; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; margin-bottom: 10px; }
+    .field label { font-size: 12px; color: #6b523b; margin-bottom: 4px; }
+    .field input { border: 1px solid #4a7d6d; border-radius: 10px; padding: 9px 11px; font-size: 14px; }
+    .apply-btn {
+      width: 100%; border: none; border-radius: 24px; background: #155d63; color: #fff;
+      padding: 13px; font-size: 15px; font-weight: 600; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <button class="glass-btn" id="btnCloseCard" type="button" onclick="closeCard()" aria-label="Back to templates" title="Back to templates">×</button>
+    <button class="glass-btn" id="btnLang" onclick="toggleLang()" aria-label="Switch language" title="Switch language">हिं</button>
+    <button class="glass-btn" id="btnAudio" onclick="toggleAudio()" title="Toggle Ocean Audio">🔊</button>
+    <button class="glass-btn" id="btnCustomize" onclick="openEdit()" title="Customize">✎</button>
+    <button class="glass-btn" id="btnShare" onclick="shareInvite()" title="Share">⤴</button>
+  </div>
+
+  <div class="viewport" id="viewport">
+    <div class="world" id="world">
+      <!-- Z-Layer 1: Static Highway Tiles 0 & 1 + Live Looping Beach & Ocean Videos 2 & 3 -->
+      <div class="tile mirrored"><img src="/cards/tides-of-love-goa/assets/img_beach_tile_1.webp" alt="" /></div>
+      <div class="tile"><img src="/cards/tides-of-love-goa/assets/img_beach_tile_1.webp" alt="" /></div>
+      <div class="tile">
+        <img src="/cards/tides-of-love-goa/assets/img_beach_tile_2.webp" alt="" />
+        <video id="vidBeach" src="/cards/tides-of-love-goa/assets/beach_tile_2_loop.mp4" loop muted playsinline preload="auto"></video>
+      </div>
+      <div class="tile">
+        <img src="/cards/tides-of-love-goa/assets/img_beach_tile_3.webp" alt="" />
+        <video id="vidOcean" src="/cards/tides-of-love-goa/assets/beach_tile_3_loop.mp4" loop muted playsinline preload="auto"></video>
+      </div>
+      <div class="deep-ext"></div>
+
+      <!-- Section 1: Save the Date Hero -->
+      <div class="section j-shadow" id="secHero">
+        <div id="tCoupleHero" style="font-style:italic;font-size:21px">Kabir &amp; Meera</div>
+        <div id="tSaveDate" style="font-size:48px;font-weight:500;line-height:1.06;margin:4px 0 10px">Save the Date</div>
+        <div class="caps" style="font-size:11.5px;letter-spacing:2.5px">
+          <span id="tDateDigits">06 · 02 · 2027</span>
+          <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#d06a4c;vertical-align:middle;margin:0 8px"></span>
+          <span id="tDestCaps">GOA</span>
+        </div>
+        <div style="margin-top:22px">
+          <button class="cream-pill" id="btnDrive" onclick="beginDrive()">BEGIN THE DRIVE ∨</button>
+        </div>
+      </div>
+
+      <!-- Section 2: The Road So Far -->
+      <div class="section j-shadow story-veil" id="secStory">
+        <div class="caps" id="tRoadLabel" style="font-size:10.5px;letter-spacing:3px;margin-bottom:14px">— THE ROAD SO FAR —</div>
+        <div id="tRoadTitle" style="font-style:italic;font-size:36px;line-height:1.12;margin-bottom:16px">Every road<br/>has led us here</div>
+        <div id="tRoadCopy" style="font-size:18px;line-height:1.45;max-width:330px;margin:0 auto">
+          Six years, two cities and more road trips than we can count. Now we are taking the most beautiful turn of all, and we would love you beside us when we reach the sea.
+        </div>
+      </div>
+
+      <!-- Section 3: Beach Sand Arrival -->
+      <div class="section" id="secSand" style="color:#4f3824">
+        <img src="/cards/tides-of-love-goa/assets/img_beach_pearl.webp" alt="" style="width:38px;height:38px;object-fit:contain;margin-bottom:6px" />
+        <div id="tGroomSand" style="font-size:38px;font-weight:500;line-height:1.05">Kabir</div>
+        <div style="font-style:italic;font-size:17px;color:#6b523b">and</div>
+        <div id="tBrideSand" style="font-size:38px;font-weight:500;line-height:1.05">Meera</div>
+        <div id="tGettingMarried" style="font-size:16px;color:#6b523b;margin:4px 0 8px">are getting married</div>
+        <div id="tDateCaps" class="caps" style="font-size:12px;font-weight:600;letter-spacing:2.4px">6 FEBRUARY 2027</div>
+        <div id="tDestItalic" style="font-style:italic;font-size:18px;margin-bottom:6px">Goa</div>
+        <div style="height:1.5px;width:66px;margin:6px auto;background:#4a7d6d;border-radius:2px"></div>
+        <div id="tFormalNote" style="font-size:13.5px;color:#6b523b;line-height:1.35">Regards,<br/>Formal invitation to follow</div>
+      </div>
+
+      <!-- Section 4: Turquoise Ocean Countdown -->
+      <div class="section o-shadow" id="secCountdown">
+        <div id="tCountdownTitle" style="font-style:italic;font-size:36px">Until we say yes</div>
+        <div class="countdown-row">
+          <div class="cd-unit"><div class="cd-val" id="cdDays">00</div><div class="cd-lbl">DAYS</div></div>
+          <div class="cd-div"></div>
+          <div class="cd-unit"><div class="cd-val" id="cdHrs">00</div><div class="cd-lbl">HOURS</div></div>
+          <div class="cd-div"></div>
+          <div class="cd-unit"><div class="cd-val" id="cdMin">00</div><div class="cd-lbl">MINUTES</div></div>
+          <div class="cd-div"></div>
+          <div class="cd-unit"><div class="cd-val" id="cdSec">00</div><div class="cd-lbl">SECONDS</div></div>
+        </div>
+        <div id="tCountdownNote" style="font-style:italic;font-size:16px;opacity:0.92">Pack something breezy. We'll see you by the sea.</div>
+      </div>
+
+      <!-- Section 5: Hold the Date -->
+      <div class="section o-shadow" id="secHold">
+        <div class="caps" id="tHoldLabel" style="font-size:10.5px;letter-spacing:3.2px;opacity:0.9">— HOLD THE DATE —</div>
+        <div id="tDateLong" style="font-size:42px;margin:10px 0">6 February 2027</div>
+        <div style="height:1px;width:84px;margin:10px auto;background:rgba(246,241,229,0.65)"></div>
+        <div id="tDestCaps2" class="caps" style="font-size:12px;letter-spacing:3px;margin-top:10px">GOA</div>
+        <div id="tVenueNote" style="font-style:italic;font-size:17px;opacity:0.86;margin:6px 0 24px">Venue and celebrations to follow</div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+          <button class="cream-pill" id="btnCalendar" style="min-width:240px" onclick="downloadICS()">📅 ADD TO CALENDAR</button>
+          <button class="outline-pill" id="btnMaps" onclick="openMaps()">📍 OPEN IN MAPS</button>
+        </div>
+      </div>
+
+      <!-- Section 6: Deep Ocean Pearl Sign-Off -->
+      <div class="section" id="secClose">
+        <div class="pearl-wrap">
+          <div class="ring"></div>
+          <div class="ring pulse"></div>
+          <div class="ring pulse2"></div>
+          <img src="/cards/tides-of-love-goa/assets/img_beach_pearl.webp" alt="" />
+        </div>
+        <div id="tWithLove" style="font-style:italic;font-size:38px">With love,</div>
+        <div id="tFamilies" style="font-size:17px;opacity:0.88;margin-top:6px">The families of Meera and Aarav</div>
+        <div class="monogram-circle" id="tMono">K &amp; M</div>
+        <div id="tHash" style="font-size:13.5px;letter-spacing:1.6px;opacity:0.75">#AaravWedsMeera</div>
+        <div style="height:1px;width:68px;margin:24px auto 8px;background:rgba(246,241,229,0.42)"></div>
+        <div class="caps" id="tMadeWith" style="font-size:9px;letter-spacing:2.6px;opacity:0.55">MADE WITH</div>
+        <div style="font-style:italic;font-size:18px;opacity:0.88">Nimantran</div>
+      </div>
+
+      <!-- Final invitation page, reached by scrolling past the save-the-date story -->
+
+
+      <!-- Z-Layer 3: Sticky-to-Parked Vintage Car + Moving-Only Fluttering Red Dupatta -->
+      <div class="car-layer" id="carLayer">
+        <img src="/cards/tides-of-love-goa/assets/img_beach_car.webp" alt="Vintage wedding car" />
+        <canvas id="dupattaCanvas"></canvas>
+      </div>
+
+      <!-- Z-Layer 4: Full-Bleed Foreground Tropical Leaves Canopy (Passes OVER Car!) -->
+      <div class="canopy-layer" id="canopyLayer">
+        <img src="/cards/tides-of-love-goa/assets/img_beach_canopy.webp" alt="" />
+      </div>
+    </div>
+    <button class="page-scroll-cue" id="pageScrollCue" type="button" aria-label="Scroll down for invitation details">
+      <span id="pageScrollCueText">Scroll down</span>
+      <span aria-hidden="true">⌄</span>
+    </button>
+  </div>
+
+
+  <div class="section final-invite-section" id="secFinalInvite">
+        <div style="font-family:'EditorialCaps',serif;font-size:10px;letter-spacing:2px;color:#92713e">॥ श्री गणेशाय नमः ॥</div>
+        <div class="invite-rule"></div>
+        <div id="tFinalFamiliesLead" class="invite-family" style="font-style:italic">Together with their families</div>
+        <div id="tFinalFamilies" class="invite-family" style="margin-top:5px">The families of Meera and Aarav</div>
+        <div class="invite-rule"></div>
+        <div id="tFinalWeddingLine" class="invite-family" style="margin-bottom:8px">request the pleasure of your company</div>
+        <div id="tFinalBride" class="invite-person">Meera</div>
+        <div id="tFinalBrideRelation" class="invite-family" style="margin:3px 0">daughter of</div>
+        <div id="tFinalBrideParents" class="invite-parent">SMT. NISHA &amp; SHRI ARVIND IYER</div>
+        <div style="font-family:'EditorialCaps',serif;font-size:9px;letter-spacing:2px;color:#92713e;margin:8px 0">WITH</div>
+        <div id="tFinalGroom" class="invite-person">Kabir</div>
+        <div id="tFinalGroomRelation" class="invite-family" style="margin:3px 0">son of</div>
+        <div id="tFinalGroomParents" class="invite-parent">SMT. SUNITA &amp; SHRI RAJESH MALHOTRA</div>
+        <div class="invite-rule"></div>
+        <div id="tFinalMonogram" class="final-invite-monogram" role="img" aria-label="Goa Tidepool Pearl Seal">
+          <svg viewBox="0 0 72 72" aria-hidden="true">
+            <defs><radialGradient id="tidesPearlGradient" cx="34%" cy="28%"><stop offset="0" stop-color="#fffdf4"/><stop offset=".62" stop-color="#f2e4cb"/><stop offset="1" stop-color="#d5c2a5"/></radialGradient></defs>
+            <circle class="tides-crest-ring" cx="36" cy="36" r="31" />
+            <circle class="tides-crest-gold" cx="36" cy="36" r="26" stroke-dasharray="1.4 2.8" />
+            <path class="tides-crest-gold" d="M36 3c5 7 10 11 7 17-2-2-5-3-7-3s-5 1-7 3c-3-6 2-10 7-17Z" />
+            <circle class="tides-crest-pearl" cx="36" cy="29" r="9" />
+            <path class="tides-crest-gold" d="M32 24q4-3 7 0" />
+            <text id="tFinalMonogramInitials" class="tides-crest-initials" x="36" y="31" text-anchor="middle">AM</text>
+            <path class="tides-crest-wave" d="M14 43c6-6 12 6 18 0s12-6 18 0 10 4 12 0" />
+            <path class="tides-crest-gold" d="M17 49c5-4 10 4 15 0s10-4 15 0 8 3 10 0M23 57h26M29 61h14" />
+            <circle cx="14" cy="43" r="1.5" fill="#d4a56a" /><circle cx="58" cy="43" r="1.5" fill="#d4a56a" />
+          </svg>
+        </div>
+        <div class="invite-rule"></div>
+        <div id="tFinalDate" class="caps" style="font-size:10px;letter-spacing:1.8px;color:#4d6150">6 FEBRUARY 2027</div>
+        <div id="tFinalDestination" style="font-style:italic;font-size:17px;color:#285f5d;margin-top:5px">Goa</div>
+        <div id="tFinalVenueNote" class="invite-family" style="margin-top:10px">Venue and celebration details to follow</div>
+        <div class="invite-rule"></div>
+        <div id="tFinalClosing" class="invite-family" style="font-style:italic">With love, the Malhotra &amp; Iyer families</div>
+        <div class="invite-rule"></div>
+        <div class="invite-detail-kicker" id="tPortraitKicker">The Bride &amp; Groom</div>
+        <img class="invite-detail-photo" id="tCouplePhoto" src="/assets/images/royal_couple_portrait_1794923210425.jpg" data-fallback-src="/assets/images/royal_couple_portrait_1794923210425.jpg" alt="A wedding couple in a traditional portrait" />
+        <div class="invite-detail-copy"><span id="tFinalCoupleCaption">Kabir &amp; Meera</span><br/>A promise made by the sea, shared with the people they love.</div>
+
+        <div id="tEventsSection">
+        <div class="invite-detail-kicker">The Celebrations</div>
+        <div class="invite-detail-title" id="tCelebrationsTitle">A weekend by the water</div>
+        <div id="tEventList">
+          <div class="invite-event"><img class="invite-event-photo" src="/cards/tides-of-love-goa/assets/img_beach_tile_2.webp" alt="Palm-lined Goa beach for the welcome gathering" /><strong>Welcome by the Sea</strong><span>5 February 2027 · Evening</span><span>Goa shoreline · A relaxed family gathering beside the shore · Coastal festive attire</span></div>
+          <div class="invite-event"><img class="invite-event-photo" src="/cards/tides-of-love-goa/assets/img_beach_tile_3.webp" alt="Warm sunset over the beach for the wedding vows" /><strong>Sunset Vows</strong><span>6 February 2027 · Ceremony time to follow</span><span>Beachside ceremony · A ceremony as the sun meets the sea · Beach-formal attire</span></div>
+          <div class="invite-event"><img class="invite-event-photo" src="/cards/tides-of-love-goa/assets/img_beach_canopy.webp" alt="Palm canopy arranged for a seaside celebration dinner" /><strong>Dinner Under the Palms</strong><span>6 February 2027 · Evening</span><span>Palm canopy by the sea · An intimate celebration dinner by the water · Tropical evening attire</span></div>
+        </div>
+        </div>
+
+        <div class="invite-detail-kicker">Save the Date</div>
+        <div class="invite-detail-title">Meet us in Goa</div>
+        <div class="scratch-date" id="tScratchDate">
+          <div class="invite-date-foil"><span id="tScratchDay">06 · FEB</span><span id="tScratchYear">2027 · GOA</span></div>
+          <canvas class="scratch-foil" id="tScratchCanvas" aria-label="Scratch the gold foil to reveal the wedding date"></canvas>
+        </div>
+        <div class="scratch-hint">Scratch the gold foil to reveal the date</div>
+        <button class="invite-detail-action" type="button" onclick="revealTidesDate()">Tap to reveal date</button>
+        <div id="tTidesDateReveal" class="invite-detail-copy" aria-live="polite"></div>
+
+        <div class="invite-detail-kicker">Wedding Palette</div>
+        <div class="invite-detail-title">Sea glass &amp; sunset</div>
+        <div class="invite-palette" aria-label="Sea glass, sand, coral and sunset gold wedding palette"><span style="background:#4a7d6d"></span><span style="background:#d7c9aa"></span><span style="background:#c96f5c"></span><span style="background:#d6aa63"></span></div>
+        <div class="invite-detail-copy">Sea glass · Warm sand · Coral · Sunset gold</div>
+
+        <div class="invite-detail-kicker">Venue &amp; Stay</div>
+        <div class="invite-detail-title" id="tFinalVenueTitle">Goa shoreline</div>
+        <div class="invite-detail-copy" id="tFinalVenueDetails">Venue, arrival and stay details will be shared with the formal schedule.</div>
+        <button class="invite-detail-action" type="button" onclick="openMaps()">Explore Goa on Google Maps</button>
+
+        <div class="invite-detail-kicker">A Personal Note</div>
+        <div class="invite-detail-copy" id="tPersonalNote" style="font-style:italic">Six years, two cities and countless journeys brought us here. We would love to celebrate this next chapter with you by the sea.</div>
+        <div class="invite-detail-kicker">With Our Families’ Blessings</div>
+        <div class="invite-detail-copy" id="tFinalElders">With the blessings of Smt. Rekha &amp; Shri Alok Rathore, and Smt. Kavita &amp; Shri Mahesh Singhania.</div>
+
+        <div class="invite-detail-kicker">Counting Down to the Wedding</div>
+        <div class="invite-countdown" aria-live="off"><span id="tFinalCdDays">00<small>DAYS</small></span><span id="tFinalCdHours">00<small>HRS</small></span><span id="tFinalCdMinutes">00<small>MIN</small></span><span id="tFinalCdSeconds">00<small>SEC</small></span></div>
+
+        <div class="invite-detail-kicker">Wedding Melody</div>
+        <div class="invite-detail-copy">The Heirloom Waltz · A melody for the evening by the sea</div>
+        <audio id="tFinalMelody" preload="none" src="/card-studio-assets/music/The_Heirloom_Waltz.mp3"></audio>
+        <button class="invite-detail-action" id="tFinalMelodyButton" type="button" onclick="toggleTidesMelody()">▶ Play wedding melody</button>
+
+        <div class="tides-rsvp">
+          <div class="invite-detail-kicker" style="margin-top:0">Kindly Reply</div>
+          <div class="invite-detail-title">Your presence matters</div>
+          <input id="tRsvpName" type="text" maxlength="70" placeholder="Guest or family name" aria-label="Guest or family name" />
+          <div class="tides-rsvp-options"><button type="button" aria-pressed="true" onclick="setTidesRsvpChoice('Joyfully attending')">Joyfully attending</button><button type="button" aria-pressed="false" onclick="setTidesRsvpChoice('Unable to attend')">Unable to attend</button></div>
+          <button class="invite-detail-action" type="button" onclick="shareTidesRsvp()">Prepare WhatsApp RSVP</button>
+          <div class="invite-detail-copy">Your reply is not stored here. Review and send the WhatsApp message yourself.</div>
+          <div id="tRsvpFeedback" class="invite-detail-copy" aria-live="polite"></div>
+        </div>
+        <div class="invite-detail-title" style="margin-top:18px"><span id="tFinalClosingCouple">Kabir &amp; Meera</span></div>
+        <div class="invite-detail-copy" id="tFinalClosingLocation">See you by the sea · Goa</div>
+      </div>
+  <!-- Live Customize Modal -->
+  <div class="modal-backdrop" id="editModal" onclick="if(event.target===this)closeEdit()">
+    <div class="modal-sheet">
+      <h3>Customize Beach Save the Date</h3>
+      <div class="field-grid">
+        <div class="field"><label>Groom Name</label><input id="inGroom" value="Kabir" /></div>
+        <div class="field"><label>Bride Name</label><input id="inBride" value="Meera" /></div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Wedding Date</label><input id="inDate" value="6 February 2027" /></div>
+        <div class="field"><label>Destination</label><input id="inDest" value="Goa" /></div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Bride's Parents</label><input id="inBrideParents" value="Smt. Nisha & Shri Arvind Iyer" /></div>
+        <div class="field"><label>Groom's Parents</label><input id="inGroomParents" value="Smt. Sunita & Shri Rajesh Malhotra" /></div>
+      </div>
+      <div class="field"><label>Families</label><input id="inFam" value="The Malhotra & Iyer families" /></div>
+      <div class="field"><label>Hashtag</label><input id="inHash" value="#KabirMeetsMeera" /></div>
+      <button class="apply-btn" onclick="applyEdit()">Apply to Card</button>
+    </div>
+  </div>
+
+  <script>
+    const vp = document.getElementById('viewport');
+    const car = document.getElementById('carLayer');
+    const canopy = document.getElementById('canopyLayer');
+    const dCanvas = document.getElementById('dupattaCanvas');
+    const dCtx = dCanvas.getContext('2d');
+    const vidBeach = document.getElementById('vidBeach');
+    const vidOcean = document.getElementById('vidOcean');
+
+    let audioOn = true, isAutoDriving = false, lastScrollTime = 0, windIntensity = 0, windPhase = 0;
+    let isHindi = false;
+
+    const languageCopy = {
+      en: {
+        saveDate: 'Save the Date', drive: 'BEGIN THE DRIVE ∨', roadLabel: '— THE ROAD SO FAR —',
+        roadTitle: 'Every road<br/>has led us here',
+        roadCopy: 'Six years, two cities and more road trips than we can count. Now we are taking the most beautiful turn of all, and we would love you beside us when we reach the sea.',
+        and: 'and', gettingMarried: 'are getting married', formalNote: 'Regards,<br/>Formal invitation to follow',
+        countdownTitle: 'Until we say yes', days: 'DAYS', hours: 'HOURS', minutes: 'MINUTES', seconds: 'SECONDS',
+        countdownNote: "Pack something breezy. We'll see you by the sea.", holdLabel: '— HOLD THE DATE —',
+        venueNote: 'Venue and celebrations to follow', calendar: '📅 ADD TO CALENDAR', maps: '📍 OPEN IN MAPS',
+        withLove: 'With love,', madeWith: 'MADE WITH',
+      },
+      hi: {
+        saveDate: 'तिथि सुरक्षित रखें', drive: 'यात्रा शुरू करें ∨', roadLabel: '— अब तक का सफ़र —',
+        roadTitle: 'हर राह<br/>हमें यहाँ लाई',
+        roadCopy: 'छह साल, दो शहर और अनगिनत यादगार सफ़र। अब हम अपनी सबसे खूबसूरत मंज़िल की ओर बढ़ रहे हैं—समुद्र किनारे के इस खास पल में आपका साथ चाहते हैं।',
+        and: 'और', gettingMarried: 'विवाह के बंधन में बंध रहे हैं', formalNote: 'सप्रेम,<br/>औपचारिक निमंत्रण शीघ्र',
+        countdownTitle: 'शुभ मिलन तक', days: 'दिन', hours: 'घंटे', minutes: 'मिनट', seconds: 'सेकंड',
+        countdownNote: 'समुद्र किनारे मिलते हैं—खुशियों के साथ।', holdLabel: '— तिथि याद रखें —',
+        venueNote: 'स्थल और समारोह की जानकारी शीघ्र', calendar: '📅 कैलेंडर में जोड़ें', maps: '📍 मैप पर देखें',
+        withLove: 'स्नेह सहित,', madeWith: 'बनाया गया', scrollDown: 'आगे देखें',
+      },
+    };
+
+    function applyLanguage() {
+      const copy = languageCopy[isHindi ? 'hi' : 'en'];
+      document.getElementById('btnLang').textContent = isHindi ? 'EN' : 'हिं';
+      document.getElementById('tSaveDate').textContent = copy.saveDate;
+      document.getElementById('btnDrive').textContent = copy.drive;
+      document.getElementById('tRoadLabel').textContent = copy.roadLabel;
+      document.getElementById('tRoadTitle').innerHTML = copy.roadTitle;
+      document.getElementById('tRoadCopy').textContent = copy.roadCopy;
+      document.getElementById('tFinalFamiliesLead').textContent = isHindi ? 'परिवारों के साथ' : 'Together with their families';
+      document.getElementById('tFinalWeddingLine').textContent = isHindi ? 'आपको विवाह समारोह में सादर आमंत्रित करते हैं' : 'invite you to celebrate their wedding';
+      document.getElementById('tFinalBrideRelation').textContent = isHindi ? 'सुपुत्री' : 'daughter of';
+      document.getElementById('tFinalGroomRelation').textContent = isHindi ? 'सुपुत्र' : 'son of';
+      document.getElementById('tFinalVenueNote').textContent = copy.venueNote;
+      document.getElementById('tFinalClosing').textContent = `${copy.withLove} ${document.getElementById('inFam').value}`;
+      document.querySelector('#secSand div[style*="font-style:italic;font-size:17px"]').textContent = copy.and;
+      document.getElementById('tGettingMarried').textContent = copy.gettingMarried;
+      document.getElementById('tFormalNote').innerHTML = copy.formalNote;
+      document.getElementById('tCountdownTitle').textContent = copy.countdownTitle;
+      document.querySelectorAll('#secCountdown .cd-lbl').forEach((label, index) => {
+        label.textContent = [copy.days, copy.hours, copy.minutes, copy.seconds][index];
+      });
+      document.getElementById('tCountdownNote').textContent = copy.countdownNote;
+      document.getElementById('tHoldLabel').textContent = copy.holdLabel;
+      document.getElementById('tVenueNote').textContent = copy.venueNote;
+      document.getElementById('btnCalendar').textContent = copy.calendar;
+      document.getElementById('btnMaps').textContent = copy.maps;
+      document.getElementById('tWithLove').textContent = copy.withLove;
+      document.getElementById('tMadeWith').textContent = copy.madeWith;
+      document.getElementById('pageScrollCueText').textContent = isHindi ? copy.scrollDown : 'Scroll down';
+      document.documentElement.lang = isHindi ? 'hi' : 'en';
+    }
+
+    function toggleLang() {
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: 'nimantran:toggle-language' }, window.location.origin);
+        return;
+      }
+      isHindi = !isHindi;
+      applyLanguage();
+      const params = new URLSearchParams(location.hash.slice(1));
+      if (isHindi) params.set('lang', 'hi'); else params.delete('lang');
+      history.replaceState(null, '', `${location.pathname}${location.search}#${params.toString()}`);
+    }
+
+    function layoutWorld() {
+      const tileH = vp.clientWidth * (1167 / 720);
+      document.getElementById('secHero').style.top = (tileH * 0.44) + 'px';
+      document.getElementById('secStory').style.top = (tileH * 1.30) + 'px';
+      document.getElementById('secSand').style.top = (tileH * 2.43) + 'px';
+      document.getElementById('secCountdown').style.top = (tileH * 3.06) + 'px';
+      document.getElementById('secHold').style.top = (tileH * 3.55) + 'px';
+      document.getElementById('secClose').style.top = (tileH * 4.28) + 'px';
+      document.getElementById('world').style.minHeight = Math.ceil(tileH * 5.02) + 'px';
+      updateScroll();
+    }
+
+    function updateScroll() {
+      const tileH = vp.clientWidth * (1167 / 720);
+      const s = vp.scrollTop;
+      const vh = vp.clientHeight;
+
+      // Car sticky-to-parked on highway
+      const blend = Math.min(1, Math.max(0, s / (tileH * 0.85)));
+      const dynY = vh * 0.085 + (vh * 0.24 - vh * 0.085) * blend;
+      const parkY = tileH * 2.185;
+      const carY = Math.min(s + dynY, parkY);
+      const parked = (s + dynY) >= parkY - 2;
+      car.style.top = carY + 'px';
+
+      // Canopy parallax passing ABOVE car
+      canopy.style.top = (tileH * 0.80 - s * 0.14) + 'px';
+
+      // Fade hero gracefully
+      document.getElementById('secHero').style.opacity = Math.max(0, Math.min(1, 1 - s / (tileH * 0.46)));
+
+      // Play Beach & Ocean live videos only when visible in viewport
+      const beachVis = (tileH * 3) >= (s - vh * 0.3) && (tileH * 2) <= (s + vh * 1.3);
+      const oceanVis = (tileH * 4) >= (s - vh * 0.3) && (tileH * 3) <= (s + vh * 1.3);
+      syncVid(vidBeach, beachVis, audioOn && s > 16 ? 0.55 : 0);
+      syncVid(vidOcean, oceanVis, audioOn && s > 16 ? 0.55 : 0);
+
+      car.dataset.parked = parked ? '1' : '0';
+    }
+
+    function syncVid(v, vis, vol) {
+      v.muted = vol <= 0.01;
+      v.volume = vol;
+      if (vis) { if (v.paused) v.play().catch(() => {}); }
+      else { if (!v.paused) v.pause(); }
+    }
+
+    let cardEndNotified = false;
+    let pageHandoffTouchY = null;
+    function notifyPage(type, deltaY) {
+      if (window.parent === window) return;
+      window.parent.postMessage({ type, deltaY }, window.location.origin);
+    }
+    function atCardEnd() {
+      return vp.scrollHeight - vp.clientHeight - vp.scrollTop <= 2;
+    }
+    function setPageScrollCue(visible) {
+      document.getElementById('pageScrollCue').classList.toggle('visible', visible);
+    }
+    document.getElementById('pageScrollCue').addEventListener('click', () => {
+      document.getElementById('secFinalInvite').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    vp.addEventListener('wheel', e => {
+      const atEnd = atCardEnd();
+      if (atEnd && e.deltaY > 0) {
+        e.preventDefault();
+        document.getElementById('secFinalInvite').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (vp.scrollTop <= 1 && e.deltaY < 0) {
+        e.preventDefault();
+        notifyPage('nimantran:continue-page-scroll', e.deltaY);
+      }
+    }, { passive: false });
+    vp.addEventListener('touchstart', e => {
+      pageHandoffTouchY = e.touches[0]?.clientY ?? null;
+    }, { passive: true });
+    vp.addEventListener('touchmove', e => {
+      if (pageHandoffTouchY === null || !e.touches[0]) return;
+      const currentY = e.touches[0].clientY;
+      const deltaY = pageHandoffTouchY - currentY;
+      pageHandoffTouchY = currentY;
+      if ((atCardEnd() && deltaY > 0) || (vp.scrollTop <= 1 && deltaY < 0)) {
+        e.preventDefault();
+        if (atCardEnd() && deltaY > 0) document.getElementById('secFinalInvite').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else notifyPage('nimantran:continue-page-scroll', deltaY);
+      }
+    }, { passive: false });
+    vp.addEventListener('touchend', () => { pageHandoffTouchY = null; }, { passive: true });
+    vp.addEventListener('scroll', () => {
+      lastScrollTime = performance.now();
+      updateScroll();
+      const atEnd = atCardEnd();
+      if (atEnd && !cardEndNotified) {
+        cardEndNotified = true;
+        setPageScrollCue(true);
+      } else if (!atEnd && cardEndNotified) {
+        cardEndNotified = false;
+        setPageScrollCue(false);
+      }
+    }, { passive: true });
+    vp.addEventListener('pointerdown', () => { isAutoDriving = false; });
+    window.addEventListener('resize', layoutWorld);
+
+    function beginDrive() {
+      isAutoDriving = true;
+      const start = vp.scrollTop, end = vp.scrollHeight - vp.clientHeight, dur = 15000, t0 = performance.now();
+      function step(now) {
+        if (!isAutoDriving) return;
+        const f = Math.min(1, (now - t0) / dur);
+        vp.scrollTop = start + (end - start) * f;
+        lastScrollTime = now;
+        if (f < 1) requestAnimationFrame(step); else isAutoDriving = false;
+      }
+      requestAnimationFrame(step);
+    }
+
+    // Moving-only fluttering sheer crimson dupatta
+    let prevFrame = performance.now();
+    function tickDupatta(now) {
+      const dt = Math.min(0.05, (now - prevFrame) / 1000);
+      prevFrame = now;
+      const parked = car.dataset.parked === '1';
+      const moving = !parked && (isAutoDriving || (now - lastScrollTime) < 160);
+      windIntensity += ((moving ? 1 : 0) - windIntensity) * Math.min(1, dt * 6);
+      if (windIntensity > 0.01) windPhase += dt * 0.95 * windIntensity;
+
+      const w = dCanvas.width = car.clientWidth || 80;
+      const h = dCanvas.height = car.clientHeight || 170;
+      dCtx.clearRect(0, 0, w, h);
+
+      if (windIntensity > 0.02) {
+        const ax = w * 0.60, ay = h * 0.43;
+        const lenY = h * (0.24 + 0.14 * windIntensity);
+        const driftX = w * (0.24 + 0.20 * windIntensity);
+        const amp = windIntensity * w * 0.15;
+        const segs = 18, L = [], R = [];
+        for (let i = 0; i <= segs; i++) {
+          const t = i / segs;
+          const w1 = Math.sin(windPhase * Math.PI * 2 - t * 5.2);
+          const w2 = Math.cos(windPhase * Math.PI * 4 - t * 8.4);
+          const env = Math.pow(t, 1.25);
+          const cx = ax + driftX * Math.pow(t, 1.1) + (w1 * 0.72 + w2 * 0.28) * amp * env;
+          const cy = ay - lenY * t + w2 * amp * 0.16 * env;
+          const hw = w * (0.045 + 0.22 * Math.pow(t, 0.85));
+          L.push([cx - hw * 0.85, cy + hw * 0.14]);
+          R.push([cx + hw * 1.05, cy - hw * 0.16]);
+        }
+        const grad = dCtx.createLinearGradient(ax, ay, L[segs][0], L[segs][1]);
+        grad.addColorStop(0, `rgba(158,19,32,${0.82 * windIntensity})`);
+        grad.addColorStop(0.6, `rgba(224,54,69,${0.60 * windIntensity})`);
+        grad.addColorStop(1, `rgba(176,22,36,${0.44 * windIntensity})`);
+        dCtx.fillStyle = grad;
+        dCtx.beginPath();
+        dCtx.moveTo(L[0][0], L[0][1]);
+        L.forEach(p => dCtx.lineTo(p[0], p[1]));
+        for (let i = segs; i >= 0; i--) dCtx.lineTo(R[i][0], R[i][1]);
+        dCtx.closePath(); dCtx.fill();
+
+        dCtx.strokeStyle = `rgba(232,194,104,${0.85 * windIntensity})`;
+        dCtx.lineWidth = 1.2;
+        dCtx.beginPath(); L.forEach((p, i) => i ? dCtx.lineTo(p[0], p[1]) : dCtx.moveTo(p[0], p[1])); dCtx.stroke();
+        dCtx.beginPath(); R.forEach((p, i) => i ? dCtx.lineTo(p[0], p[1]) : dCtx.moveTo(p[0], p[1])); dCtx.stroke();
+      }
+      requestAnimationFrame(tickDupatta);
+    }
+
+    // Live Countdown
+    function tickCountdown() {
+      const chosenDate = new Date(document.getElementById('tDateLong').textContent.trim());
+      const target = (Number.isNaN(chosenDate.getTime()) ? new Date('2027-02-06T17:00:00') : chosenDate).getTime();
+      const diff = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('cdDays').textContent = pad(Math.floor(diff / 86400));
+      document.getElementById('cdHrs').textContent = pad(Math.floor((diff % 86400) / 3600));
+      document.getElementById('cdMin').textContent = pad(Math.floor((diff % 3600) / 60));
+      document.getElementById('cdSec').textContent = pad(diff % 60);
+      document.getElementById('tFinalCdDays').firstChild.textContent = pad(Math.floor(diff / 86400));
+      document.getElementById('tFinalCdHours').firstChild.textContent = pad(Math.floor((diff % 86400) / 3600));
+      document.getElementById('tFinalCdMinutes').firstChild.textContent = pad(Math.floor((diff % 3600) / 60));
+      document.getElementById('tFinalCdSeconds').firstChild.textContent = pad(diff % 60);
+    }
+    tickCountdown(); setInterval(tickCountdown, 1000);
+    layoutWorld(); requestAnimationFrame(tickDupatta);
+
+    function closeCard() {
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: 'nimantran:close-card-preview' }, window.location.origin);
+        return;
+      }
+      window.location.assign('/#templates');
+    }
+    function updateTidesScratchDate() {
+      const raw = document.getElementById('inDate').value.trim();
+      const parsed = new Date(raw);
+      const date = Number.isNaN(parsed.getTime()) ? new Date('2027-02-06T17:00:00') : parsed;
+      document.getElementById('tScratchDay').textContent = `${String(date.getDate()).padStart(2, '0')} · ${date.toLocaleString('en', { month: 'short' }).toUpperCase()}`;
+      document.getElementById('tScratchYear').textContent = `${date.getFullYear()} · ${document.getElementById('inDest').value.trim().toUpperCase() || 'GOA'}`;
+    }
+    function revealTidesDate() {
+      document.getElementById('tScratchDate').classList.add('revealed');
+      document.getElementById('tScratchCanvas').style.opacity = '0';
+    }
+    function setupScratchReveal(canvasId, cardId, reveal) {
+      const canvas = document.getElementById(canvasId), card = document.getElementById(cardId);
+      const drawFoil = () => {
+        if (card.classList.contains('revealed')) return;
+        const rect = card.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.height = Math.max(1, Math.round(rect.height * dpr));
+        const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = 'source-over';
+        const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+        grad.addColorStop(0, '#fff2c6'); grad.addColorStop(.48, '#c99e50'); grad.addColorStop(1, '#f5dda0');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, rect.width, rect.height);
+        ctx.strokeStyle = 'rgba(255,250,230,.72)'; ctx.lineWidth = 1;
+        for (let x = -rect.height; x < rect.width; x += 14) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + rect.height, rect.height); ctx.stroke(); }
+        ctx.fillStyle = '#654b2a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = 'italic 13px Georgia,serif'; ctx.fillText('Scratch to reveal', rect.width / 2, rect.height / 2);
+      };
+      drawFoil();
+      let drawing = false, last = null;
+      const point = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      canvas.addEventListener('pointerdown', e => { drawing = true; last = point(e); canvas.setPointerCapture(e.pointerId); e.preventDefault(); });
+      canvas.addEventListener('pointermove', e => {
+        if (!drawing) return;
+        const p = point(e), ctx = canvas.getContext('2d');
+        ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 30; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p;
+      });
+      const finish = () => {
+        if (!drawing) return; drawing = false; last = null;
+        try {
+          const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+          let clear = 0, samples = 0;
+          for (let i = 3; i < data.length; i += 64) { samples++; if (data[i] < 32) clear++; }
+          if (samples && clear / samples > .34) reveal();
+        } catch (_) {}
+      };
+      canvas.addEventListener('pointerup', finish); canvas.addEventListener('pointercancel', finish);
+      window.addEventListener('resize', drawFoil);
+    }
+    function toggleAudio() {
+      audioOn = !audioOn;
+      document.getElementById('btnAudio').textContent = audioOn ? '🔊' : '🔇';
+      updateScroll();
+    }
+    function openEdit() {
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: 'nimantran:open-customizer' }, window.location.origin);
+        return;
+      }
+      document.getElementById('editModal').classList.add('open');
+    }
+    function closeEdit() { document.getElementById('editModal').classList.remove('open'); }
+    function applyEdit() {
+      const g = document.getElementById('inGroom').value.trim() || 'Kabir';
+      const b = document.getElementById('inBride').value.trim() || 'Meera';
+      const d = document.getElementById('inDate').value.trim() || '6 February 2027';
+      const dest = document.getElementById('inDest').value.trim() || 'Goa';
+      const brideParents = document.getElementById('inBrideParents').value.trim();
+      const groomParents = document.getElementById('inGroomParents').value.trim();
+      const families = document.getElementById('inFam').value.trim();
+      document.getElementById('tCoupleHero').textContent = `${g} & ${b}`;
+      document.getElementById('tGroomSand').textContent = g;
+      document.getElementById('tBrideSand').textContent = b;
+      document.getElementById('tDateLong').textContent = d;
+      document.getElementById('tFinalDate').textContent = d.toUpperCase();
+      updateTidesScratchDate();
+      document.getElementById('tDateCaps').textContent = d.toUpperCase();
+      document.getElementById('tDestItalic').textContent = dest;
+      document.getElementById('tFinalDestination').textContent = dest;
+      document.getElementById('tFinalVenueTitle').textContent = `${dest}, India`;
+      document.getElementById('tFinalClosingLocation').textContent = `See you by the sea · ${dest}`;
+      document.getElementById('tDestCaps').textContent = dest.toUpperCase();
+      document.getElementById('tDestCaps2').textContent = dest.toUpperCase();
+      document.getElementById('tFamilies').textContent = families;
+      document.getElementById('tFinalFamilies').textContent = families;
+      document.getElementById('tFinalElders').textContent = `With love and blessings from ${families}.`;
+      document.getElementById('tFinalClosing').textContent = `${isHindi ? 'स्नेह सहित,' : 'With love,'} ${families}`;
+      document.getElementById('tFinalBride').textContent = b;
+      document.getElementById('tFinalGroom').textContent = g;
+      document.getElementById('tFinalCoupleCaption').textContent = `${g} & ${b}`;
+      document.getElementById('tFinalClosingCouple').textContent = `${g} & ${b}`;
+      document.getElementById('tFinalBrideParents').textContent = brideParents.toUpperCase();
+      document.getElementById('tFinalGroomParents').textContent = groomParents.toUpperCase();
+      document.getElementById('tFinalMonogramInitials').textContent = `${g[0].toUpperCase()}${b[0].toUpperCase()}`;
+      document.getElementById('tHash').textContent = document.getElementById('inHash').value;
+      document.getElementById('tMono').textContent = `${g[0].toUpperCase()} & ${b[0].toUpperCase()}`;
+      const params = new URLSearchParams();
+      params.set('g', g); params.set('b', b); params.set('d', d); params.set('dest', dest);
+      params.set('bp', brideParents); params.set('gp', groomParents);
+      params.set('fam', families);
+      params.set('tag', document.getElementById('inHash').value.trim());
+      history.replaceState(null, '', `${location.pathname}${location.search}#${params.toString()}`);
+      tickCountdown();
+      closeEdit();
+    }
+    function openMaps() {
+      window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(document.getElementById('tDestItalic').textContent + ', India')}`, '_blank');
+    }
+    function downloadICS() {
+      const g = document.getElementById('tGroomSand').textContent;
+      const b = document.getElementById('tBrideSand').textContent;
+      const date = new Date(document.getElementById('tDateLong').textContent.trim());
+      const chosenDate = Number.isNaN(date.getTime()) ? new Date('2027-02-06T17:00:00') : date;
+      const pad = n => String(n).padStart(2, '0');
+      const dtStart = `${chosenDate.getFullYear()}${pad(chosenDate.getMonth() + 1)}${pad(chosenDate.getDate())}T170000`;
+      const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${g} & ${b} — Wedding (${document.getElementById('tDestItalic').textContent})\nDTSTART:${dtStart}\nLOCATION:${document.getElementById('tDestItalic').textContent}\nEND:VEVENT\nEND:VCALENDAR`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = 'save-the-date.ics'; a.click();
+    }
+    function shareInvite() {
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: 'nimantran:open-share-suite' }, window.location.origin);
+        return;
+      }
+      const text = `Save the Date ✨ ${document.getElementById('tCoupleHero').textContent} — ${document.getElementById('tDateLong').textContent} · ${document.getElementById('tDestItalic').textContent}`;
+      if (navigator.share) navigator.share({ title: 'Save the Date', text, url: location.href }).catch(() => {});
+      else window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${location.href}`)}`, '_blank');
+    }
+    function loadSharedCard() {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const values = { g: 'inGroom', b: 'inBride', d: 'inDate', dest: 'inDest', bp: 'inBrideParents', gp: 'inGroomParents', fam: 'inFam', tag: 'inHash' };
+      let hasPersonalization = false;
+      for (const [key, id] of Object.entries(values)) {
+        if (params.has(key)) { document.getElementById(id).value = params.get(key) || ''; hasPersonalization = true; }
+      }
+      if (hasPersonalization) applyEdit();
+      isHindi = params.get('lang') === 'hi';
+      applyLanguage();
+    }
+    function safeStudioImage(value, fallback) {
+      const src = String(value || '').trim();
+      if (/^data:image\//i.test(src) || /^https?:\/\//i.test(src)) return src;
+      if (src.startsWith('/')) return src;
+      return fallback;
+    }
+    function renderStudioEvents(custom) {
+      const section = document.getElementById('tEventsSection'), list = document.getElementById('tEventList');
+      const events = Array.isArray(custom.events) ? custom.events : null;
+      if (!events) return;
+      section.hidden = custom.enabledSections?.timeline === false || events.length === 0;
+      list.replaceChildren();
+      const defaults = ['/cards/tides-of-love-goa/assets/img_beach_tile_2.webp', '/cards/tides-of-love-goa/assets/img_beach_tile_3.webp', '/cards/tides-of-love-goa/assets/img_beach_canopy.webp'];
+      events.forEach((ev, index) => {
+        const card = document.createElement('div'); card.className = 'invite-event';
+        const img = document.createElement('img'); img.className = 'invite-event-photo';
+        img.src = safeStudioImage(ev.image, defaults[index % defaults.length]);
+        img.alt = ev.imageAlt || `${ev.titleEn || 'Wedding'} celebration by the sea`;
+        img.onerror = () => { img.onerror = null; img.src = defaults[index % defaults.length]; };
+        const title = document.createElement('strong'); title.textContent = (isHindi ? ev.titleHi : ev.titleEn) || ev.titleEn || 'Wedding celebration';
+        const when = document.createElement('span'); when.textContent = [(isHindi ? ev.dateHi : ev.dateEn) || ev.dateEn, ev.time].filter(Boolean).join(' · ');
+        const where = document.createElement('span'); where.textContent = [(isHindi ? ev.venueHi : ev.venueEn) || ev.venueEn, (isHindi ? ev.subtitleHi : ev.subtitleEn) || ev.subtitleEn, (isHindi ? ev.attireHi : ev.attireEn) || ev.attireEn].filter(Boolean).join(' · ');
+        card.append(img, title); if (when.textContent) card.append(when); if (where.textContent) card.append(where); list.append(card);
+      });
+    }
+    function applyStudioCustomization(custom) {
+      if (!custom || typeof custom !== 'object') return;
+      document.getElementById('inGroom').value = custom.primaryName || document.getElementById('inGroom').value;
+      document.getElementById('inBride').value = custom.partnerName || document.getElementById('inBride').value;
+      document.getElementById('inDate').value = custom.dateLabel || document.getElementById('inDate').value;
+      document.getElementById('inDest').value = custom.cityLabel || document.getElementById('inDest').value;
+      document.getElementById('inBrideParents').value = custom.brideParentsEn || document.getElementById('inBrideParents').value;
+      document.getElementById('inGroomParents').value = custom.groomParentsEn || document.getElementById('inGroomParents').value;
+      applyEdit();
+      const noteCopy = (isHindi ? custom.personalNoteHi : custom.personalNoteEn) || custom.personalNoteEn || custom.personalNoteHi;
+      if (noteCopy) {
+        document.getElementById('tRoadCopy').textContent = noteCopy;
+        document.getElementById('tPersonalNote').textContent = noteCopy;
+      }
+      const photo = document.getElementById('tCouplePhoto');
+      const portrait = String(custom.couplePhotoUrl || '').trim();
+      photo.src = safeStudioImage(portrait, photo.dataset.fallbackSrc);
+      photo.alt = portrait ? `Portrait of ${custom.primaryName || 'the groom'} and ${custom.partnerName || 'the bride'}` : 'A wedding couple in a traditional portrait';
+      document.getElementById('tPortraitKicker').textContent = 'The Bride & Groom';
+      document.getElementById('tCelebrationsTitle').textContent = `Wedding celebrations in ${custom.cityLabel || 'Goa'}`;
+      document.getElementById('tFinalDestination').textContent = custom.cityLabel || 'Goa';
+      document.getElementById('tFinalVenueTitle').textContent = custom.venueName || `${custom.cityLabel || 'Goa'}, India`;
+      const venueDetails = [custom.venueName, custom.directionsNote].filter(Boolean).join(' · ') || 'Venue, arrival and stay details will be shared with the formal schedule.';
+      document.getElementById('tVenueNote').textContent = venueDetails;
+      document.getElementById('tFinalVenueNote').textContent = venueDetails;
+      document.getElementById('tFinalVenueDetails').textContent = venueDetails;
+      const coupleFamilies = `The families of ${custom.partnerName || 'the bride'} and ${custom.primaryName || 'the groom'}`;
+      document.getElementById('tFamilies').textContent = coupleFamilies;
+      document.getElementById('tFinalFamilies').textContent = coupleFamilies;
+      document.getElementById('tFinalClosing').textContent = `${isHindi ? 'स्नेह सहित,' : 'With love,'} ${coupleFamilies}`;
+      const hashtag = String(custom.weddingHashtag || '').trim() || `#${String(custom.primaryName || 'Aarav').replace(/\s+/g, '')}Weds${String(custom.partnerName || 'Meera').replace(/\s+/g, '')}`;
+      document.getElementById('tHash').textContent = hashtag;
+      const brideFamily = String(isHindi ? custom.brideParentsHi || custom.brideParentsEn || '' : custom.brideParentsEn || custom.brideParentsHi || '').replace(/\s+/g, ' ').trim();
+      const groomFamily = String(isHindi ? custom.groomParentsHi || custom.groomParentsEn || '' : custom.groomParentsEn || custom.groomParentsHi || '').replace(/\s+/g, ' ').trim();
+      const blessing = custom.parentsBlessingIsDefault && brideFamily && groomFamily
+        ? (isHindi ? `${brideFamily} एवं ${groomFamily} के स्नेहिल आशीर्वाद सहित` : `With the blessings of ${brideFamily}, and ${groomFamily}.`)
+        : (isHindi ? custom.parentsBlessingHi : custom.parentsBlessingEn) || custom.parentsBlessingEn || custom.parentsBlessingHi;
+      if (blessing) document.getElementById('tFinalElders').textContent = blessing;
+      const eventTitle = ev => (isHindi ? ev?.titleHi : ev?.titleEn) || ev?.titleEn || ev?.titleHi;
+      const eventDate = ev => (isHindi ? ev?.dateHi : ev?.dateEn) || ev?.dateEn || ev?.dateHi;
+      const weddingEvent = (custom.events || []).find(ev => /wedding|vow|marriage|विवाह/i.test(`${ev.titleEn || ''} ${ev.titleHi || ''}`));
+      if (weddingEvent) {
+        const ceremonyDate = [eventDate(weddingEvent), weddingEvent.time].filter(Boolean).join(' · ');
+        document.getElementById('tDateLong').textContent = ceremonyDate;
+        document.getElementById('tDateCaps').textContent = ceremonyDate.toUpperCase();
+        document.getElementById('tFinalDate').textContent = ceremonyDate.toUpperCase();
+        document.getElementById('tVenueNote').textContent = [weddingEvent.venueEn, weddingEvent.subtitleEn, weddingEvent.attireEn].filter(Boolean).join(' · ') || venueDetails;
+        document.getElementById('tFormalNote').textContent = [eventTitle(weddingEvent), weddingEvent.time, weddingEvent.venueEn].filter(Boolean).join(' · ');
+      }
+      const celebrations = (custom.events || []).map(eventTitle).filter(Boolean);
+      if (celebrations.length) {
+        const agenda = celebrations.join(' · ');
+        document.getElementById('tRoadTitle').textContent = agenda;
+        document.getElementById('tCountdownNote').textContent = `${agenda} · ${custom.cityLabel || 'Goa'}`;
+      }
+      renderStudioEvents(custom);
+    }
+    window.addEventListener('message', event => {
+      if (event.origin !== window.location.origin || event.source !== window.parent) return;
+      if (event.data?.type === 'nimantran:apply-customization') applyStudioCustomization(event.data.customization);
+      if (event.data?.type === 'nimantran:set-language') {
+        isHindi = event.data.language === 'hi';
+        applyLanguage();
+      }
+    });
+    loadSharedCard();
+    updateTidesScratchDate();
+    setupScratchReveal('tScratchCanvas', 'tScratchDate', revealTidesDate);
+  </script>
+</body>
+</html>

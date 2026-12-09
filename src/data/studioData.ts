@@ -54,6 +54,7 @@ export interface InviteTheme {
   imageAlt: string;
   coverVideoUrl?: string;
   coverPosterUrl?: string;
+  standalonePagePath?: string;
   sealConfig?: WaxSealConfig;
   deliverables: string[];
   featured?: boolean;
@@ -1373,6 +1374,73 @@ export const STUDIO_THEMES: InviteTheme[] = [
     featured: true,
   },
 
+  {
+    id: 'vrindavan-mandir-walk-in',
+    slug: 'cards/vrindavan-mandir-walk-in',
+    indexLabel: '34',
+    name: 'Vrindavan Mandir',
+    nameHi: 'वृंदावन मंदिर',
+    regionLabel: 'Radha-Krishna Mandir · Vrindavan',
+    category: 'royal',
+    tradition: 'hindu',
+    celebrationType: 'wedding',
+    tier: 'Royal Studio',
+    originalPrice: '₹1,999',
+    priceNote: 'FREE · 100% Free Forever',
+    gestureLabel: 'Scroll to walk through the temple story',
+    tagline: 'A candlelit mandir walk-in, with a moving temple entrance and sacred wedding chapters.',
+    description:
+      'Walk into a glowing Vrindavan temple story with a video-led entrance, darshan, Mehendi, Sangeet and wedding chapters, plus Hindi-English controls.',
+    accentHex: '#C99138',
+    panoramicBgHex: '#21140D',
+    panoramicBorderHex: '#D8AE66',
+    image: '/cards/vrindavan-mandir-walk-in/assets/img_card_exterior.webp',
+    coverPosterUrl: '/cards/vrindavan-mandir-walk-in/assets/img_card_exterior.webp',
+    coverVideoUrl: '/cards/vrindavan-mandir-walk-in/assets/walk_temple_intro.mp4',
+    imageAlt: 'Warmly lit temple palace entrance at night, with steps leading toward the central shrine',
+    standalonePagePath: '/cards/vrindavan-mandir-walk-in/',
+    deliverables: [
+      'Video-led temple entrance and guided walk-in story',
+      'Darshan, Mehendi, Sangeet, Wedding and riverside venue scenes',
+      'Built-in name, date, city, family and venue editor',
+      'Hindi-English toggle, maps and calendar actions',
+      'Shareable invitation link with personalized names',
+    ],
+    featured: true,
+  },
+  {
+    id: 'tides-of-love-goa',
+    slug: 'cards/tides-of-love-goa',
+    indexLabel: '33',
+    name: 'Tides of Love',
+    nameHi: 'गोवा बीच सेव-द-डेट',
+    regionLabel: 'Goa Beach & Ocean · Coastal India',
+    category: 'evening',
+    celebrationType: 'wedding',
+    tier: 'Premium Studio',
+    originalPrice: '₹1,799',
+    priceNote: 'FREE · 100% Free Forever',
+    gestureLabel: 'Begin the drive, then scroll through the coast',
+    tagline: 'A coastal save-the-date with a palm-lined drive, moving ocean tiles and a warm sunset story.',
+    description:
+      'A Goa beach wedding story with aerial coastal artwork, live wave loops, a moving dupatta, destination details and built-in couple personalization.',
+    accentHex: '#4A8176',
+    panoramicBgHex: '#DDEFE9',
+    panoramicBorderHex: '#72A99B',
+    image: '/cards/tides-of-love-goa/assets/img_beach_tile_2.webp',
+    coverPosterUrl: '/cards/tides-of-love-goa/assets/img_beach_tile_2.webp',
+    coverVideoUrl: '/cards/tides-of-love-goa/assets/beach_tile_2_loop.mp4',
+    imageAlt: 'Aerial view of a palm-lined Goa coast meeting turquoise ocean waves',
+    standalonePagePath: '/cards/tides-of-love-goa/',
+    deliverables: [
+      'Aerial beach-road and live ocean-wave scenes',
+      'Animated car journey, canopy and drifting dupatta',
+      'Built-in couple, date, destination and family editor',
+      'Countdown, calendar, maps and share actions',
+      'Shareable invitation link with personalized names',
+    ],
+    featured: true,
+  },
 ];
 
 export interface PricingPlan {

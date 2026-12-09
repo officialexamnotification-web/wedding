@@ -1,0 +1,98 @@
+import { InviteTheme } from '../data/studioData';
+import { CardCustomization } from '../data/cardCustomization';
+import { COUPLE_DEFAULTS, Language } from '../data/weddingData';
+
+export function syncStandaloneCardCustomization(
+  frame: HTMLIFrameElement | null,
+  customization: CardCustomization | undefined,
+) {
+  if (!frame?.contentWindow || !customization) return;
+  const {
+    primaryName,
+    primaryNameHi,
+    partnerName,
+    partnerNameHi,
+    dateLabel,
+    dateLabelHi,
+    targetIsoDate,
+    cityLabel,
+    cityLabelHi,
+    venueName,
+    venueNameHi,
+    venueMapUrl,
+    directionsNote,
+    personalNoteEn,
+    personalNoteHi,
+    parentsBlessingEn,
+    parentsBlessingHi,
+    groomParentsEn,
+    groomParentsHi,
+    brideParentsEn,
+    brideParentsHi,
+    weddingHashtag,
+    couplePhotoUrl,
+    events,
+    enabledSections,
+    cardLangMode,
+  } = customization;
+  frame.contentWindow.postMessage({
+    type: 'nimantran:apply-customization',
+    customization: {
+      primaryName, primaryNameHi, partnerName, partnerNameHi,
+      dateLabel, dateLabelHi, targetIsoDate, cityLabel, cityLabelHi,
+      venueName, venueNameHi, venueMapUrl, directionsNote,
+      personalNoteEn, personalNoteHi, parentsBlessingEn, parentsBlessingHi,
+      parentsBlessingIsDefault: parentsBlessingEn === COUPLE_DEFAULTS.parentsLine.en || parentsBlessingHi === COUPLE_DEFAULTS.parentsLine.hi,
+      groomParentsEn, groomParentsHi, brideParentsEn, brideParentsHi,
+      weddingHashtag, couplePhotoUrl, events, enabledSections, cardLangMode,
+    },
+  }, window.location.origin);
+}
+
+export function syncStandaloneCardLanguage(frame: HTMLIFrameElement | null, language: Language) {
+  if (!frame?.contentWindow) return;
+  frame.contentWindow.postMessage({ type: 'nimantran:set-language', language }, window.location.origin);
+}
+
+export function getStandaloneCardEmbedSrc(theme: InviteTheme) {
+  if (!theme.standalonePagePath || typeof window === 'undefined') return null;
+  const url = new URL(theme.standalonePagePath, window.location.origin);
+  url.searchParams.set('embed', '1');
+  return url.toString();
+}
+
+export function getStandaloneCardPreviewSrc(
+  theme: InviteTheme,
+  groomName: string,
+  brideName: string,
+  dateLabel?: string,
+  cityLabel?: string,
+  language: Language = 'en',
+) {
+  if (!theme.standalonePagePath || typeof window === 'undefined') return null;
+
+  const url = new URL(theme.standalonePagePath, window.location.origin);
+  url.searchParams.set('embed', '1');
+
+  const details = new URLSearchParams();
+  if (groomName.trim()) details.set('g', groomName.trim());
+  if (brideName.trim()) details.set('b', brideName.trim());
+
+  const normalizedDefaultDate = COUPLE_DEFAULTS.weddingDates.en.trim().toLocaleLowerCase();
+  const normalizedDefaultCity = COUPLE_DEFAULTS.city.en.trim().toLocaleLowerCase();
+  if (dateLabel?.trim() && dateLabel.trim().toLocaleLowerCase() !== normalizedDefaultDate) {
+    details.set('d', dateLabel.trim());
+  }
+  if (cityLabel?.trim() && cityLabel.trim().toLocaleLowerCase() !== normalizedDefaultCity) {
+    details.set(theme.id === 'tides-of-love-goa' ? 'dest' : 'c', cityLabel.trim());
+  }
+  if (
+    (theme.id === 'vrindavan-mandir-walk-in' || theme.id === 'tides-of-love-goa') &&
+    language === 'hi'
+  ) {
+    details.set('lang', 'hi');
+  }
+
+  url.hash = details.toString();
+  return url.toString();
+}

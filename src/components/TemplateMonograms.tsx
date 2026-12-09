@@ -52,6 +52,7 @@ export interface MonogramStyleMeta {
     | 'rub-el-hizb'
     | 'kalgi-oval'
     | 'olive-arch'
+    | 'ocean-pearl'
     | 'meenakari-medallion'
     | 'ram-bow-lotus';
 }
@@ -369,6 +370,32 @@ export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
     darkAccent: '#DBEAFE',
     geometryKind: 'shikhar',
   },
+  'vrindavan-mandir-walk-in': {
+    themeId: 'vrindavan-mandir-walk-in',
+    styleName: 'Vrindavan Deep-Shikhar Crest',
+    motifSummary: 'Temple shikhar outline with Braj blue enamel, paired diya points and a sacred gold halo',
+    layout: 'inline-serif',
+    fontClass: 'font-cinzel',
+    canvasFont: '"Cinzel", Georgia, serif',
+    lightStroke: '#17346E',
+    lightAccent: '#C49A3C',
+    darkStroke: '#E6BC63',
+    darkAccent: '#DBEAFE',
+    geometryKind: 'shikhar',
+  },
+  'tides-of-love-goa': {
+    themeId: 'tides-of-love-goa',
+    styleName: 'Goa Tidepool Pearl Seal',
+    motifSummary: 'Ivory pearl held by rolling sea lines inside a deep-ocean ring with sea-glass accents',
+    layout: 'orbital-crown',
+    fontClass: 'font-italiana',
+    canvasFont: '"Italiana", "Cormorant Garamond", Georgia, serif',
+    lightStroke: '#286B68',
+    lightAccent: '#D4A56A',
+    darkStroke: '#A7DED4',
+    darkAccent: '#F4D8AE',
+    geometryKind: 'ocean-pearl',
+  },
   kesariya: {
     themeId: 'kesariya',
     styleName: 'Bandhani Leheriya Diamond',
@@ -599,6 +626,19 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
             <circle cx="70" cy="74" r="31" stroke={primaryStroke} strokeWidth="1.5" />
             <circle cx="70" cy="74" r="26" stroke={secondaryAccent} strokeWidth="0.9" strokeDasharray="2 3" />
             <path d="M42 110Q70 132 98 110M52 119Q70 130 88 119" stroke={primaryStroke} strokeWidth="1.4" fill="none" />
+          </>
+        );
+
+      case 'ocean-pearl':
+        return (
+          <>
+            <circle cx="70" cy="72" r="43" stroke={primaryStroke} strokeWidth="1.7" />
+            <circle cx="70" cy="72" r="36" stroke={secondaryAccent} strokeWidth="1" strokeDasharray="1.5 3" />
+            <path d="M31 78C42 67 52 89 63 78S84 67 95 78S106 89 117 78" stroke={primaryStroke} strokeWidth="1.7" fill="none" strokeLinecap="round" />
+            <path d="M36 88C47 77 57 99 68 88S89 77 100 88S110 97 114 93" stroke={secondaryAccent} strokeWidth="1.2" fill="none" strokeLinecap="round" />
+            <path d="M70 12C78 23 87 30 82 40C78 37 74 35 70 35C66 35 62 37 58 40C53 30 62 23 70 12Z" stroke={secondaryAccent} strokeWidth="1.5" fill={secondaryAccent} fillOpacity="0.14" />
+            <circle cx="70" cy="64" r="8" stroke={secondaryAccent} strokeWidth="1.5" fill={secondaryAccent} fillOpacity="0.24" />
+            <path d="M51 119H89M60 126H80" stroke={secondaryAccent} strokeWidth="1.2" strokeLinecap="round" />
           </>
         );
 
@@ -1183,6 +1223,46 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
         );
 
       case 'shikhar':
+        if (meta.themeId === 'vrindavan-mandir-walk-in') {
+          return (
+            <g transform="scale(1.94 1.65)">
+              {/* Match the Deep-Shikhar crest used on the invitation card */}
+              <circle cx="36" cy="8" r="3" fill={secondaryAccent} />
+              <path d="M36 1v3M30 8h-3M45 8h-3" stroke={secondaryAccent} strokeWidth="1" strokeLinecap="round" />
+              <path
+                d="M10 69V39c0-8 8-9 11-17 3-8 10-9 15-15 5 6 12 7 15 15 3 8 11 9 11 17v30"
+                stroke={primaryStroke}
+                strokeWidth="1.35"
+              />
+              <path
+                d="M16 69V41c0-6 7-7 10-14 2-5 7-7 10-10 3 3 8 5 10 10 3 7 10 8 10 14v28"
+                stroke={secondaryAccent}
+                strokeWidth="1"
+              />
+              <path
+                d="M22 69V48c0-8 6-11 14-17 8 6 14 9 14 17v21"
+                stroke={primaryStroke}
+                strokeWidth="1.35"
+              />
+              <path d="M22 73q6-4 14-4t14 4M28 76q8-3 16 0" stroke={secondaryAccent} strokeWidth="1" />
+              <path d="M7 73q5-1 8-4 2 4 0 7-4 1-8-3ZM65 73q-5-1-8-4-2 4 0 7 4 1 8-3Z" stroke={secondaryAccent} strokeWidth="1" />
+              <circle cx="7" cy="73" r="1.3" fill={secondaryAccent} />
+              <circle cx="65" cy="73" r="1.3" fill={secondaryAccent} />
+              <text
+                x="36"
+                y="59"
+                textAnchor="middle"
+                fill="#8f303a"
+                fontFamily="EditorialSerif, Georgia, serif"
+                fontSize="12"
+                fontStyle="italic"
+                letterSpacing="0.5"
+              >
+                {gChar}{bChar}
+              </text>
+            </g>
+          );
+        }
         return (
           <>
             {/* Vrindavan Double-Cusp Braj Mandir & Jasmine Buds */}
@@ -1374,6 +1454,10 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
           </span>
         </div>
       );
+    }
+
+    if (meta.themeId === 'vrindavan-mandir-walk-in') {
+      return null;
     }
 
     switch (meta.layout) {

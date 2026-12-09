@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vrindavan Mandir Wedding Invitation | Nimantran</title>
+  <meta name="description" content="Walk into a glowing Vrindavan temple wedding story with darshan, ceremony scenes and a personalized invitation." />
+  <link rel="canonical" href="https://nimantrancards.in/cards/vrindavan-mandir-walk-in" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vrindavan Mandir Wedding Invitation" />
+  <meta property="og:description" content="A video-led temple entrance followed by darshan, wedding ceremonies and riverside venue details." />
+  <meta property="og:url" content="https://nimantrancards.in/cards/vrindavan-mandir-walk-in" />
+  <meta property="og:image" content="https://nimantrancards.in/cards/vrindavan-mandir-walk-in/assets/img_card_exterior.webp" />
+  <style>
+    /* The export did not include its README-listed font files; use the local editorial fallback. */
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scrollbar-width: none; }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+    html, body {
+      width: 100%; min-height: 100%; overflow-x: hidden; overflow-y: auto;
+      background: #06070f; color: #fff8ee;
+      font-family: 'EditorialSerif', Georgia, serif;
+      display: block;
+    }
+    .stage {
+      position: relative;
+      width: min(100vw, 56.25vh);
+      height: 100dvh;
+      max-width: 100vw;
+      margin: 0 auto;
+      overflow: hidden;
+      overscroll-behavior-y: contain;
+      background: #0a0d19;
+      touch-action: none;
+      user-select: none;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.65);
+    }
+    @media (max-width: 540px) { .stage { width: 100vw; } }
+
+    .layer {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .vignette {
+      position: absolute; inset: 0; pointer-events: none; z-index: 12;
+      background: linear-gradient(180deg, rgba(6,8,18,0.52) 0%, rgba(6,8,18,0.10) 18%, transparent 55%, rgba(8,7,15,0.20) 86%, rgba(6,6,13,0.72) 100%);
+    }
+    #fxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 11; }
+
+    /* Top & Bottom HUD */
+    .top-hud {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 30;
+      padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .monogram {
+      font-style: italic; font-size: 19px; letter-spacing: 1.5px; color: #f6e6c9;
+      text-shadow: 0 2px 10px rgba(5,7,18,0.9);
+    }
+    .hud-actions { display: flex; gap: 7px; align-items: center; }
+    .glass-btn {
+      height: 36px; min-width: 36px; border-radius: 18px;
+      background: rgba(18,21,36,0.52); backdrop-filter: blur(8px);
+      border: 1px solid rgba(246,230,201,0.42); color: #f6e6c9;
+      font-family: 'EditorialSerif', serif; font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0 10px; cursor: pointer;
+    }
+    .glass-btn.pill { padding: 0 14px; font-size: 14px; }
+
+    /* Keep the HUD inside the narrow phone preview without wrapping over the artwork. */
+    @media (max-width: 540px) {
+      .top-hud { padding: max(10px, env(safe-area-inset-top)) 8px 8px; gap: 6px; }
+      .monogram { display: none; }
+      .hud-actions { display: contents; }
+      .glass-btn { position: absolute; top: max(10px, env(safe-area-inset-top)); flex: none; width: 28px; min-width: 28px; height: 28px; padding: 0; font-size: 12px; }
+      #btnCloseCard { left: 8px; }
+      #btnLang { left: 40px; }
+      #btnAudio { right: 70px; }
+      #btnCustomizeCard { right: 38px; }
+      .glass-btn.pill { right: 6px; flex-basis: 28px; width: 28px; min-width: 28px; padding: 0; font-size: 16px; }
+    }
+    @media (max-width: 380px) {
+      .darshan-plaque { top: 68%; width: 90%; padding: 8px 10px; border-radius: 13px; gap: 3px; }
+      #ovDarshan .darshan-plaque #tBlessLead,
+      #ovDarshan .darshan-plaque #tBlessFoot { font-size: 10px !important; line-height: 1.25 !important; }
+      #ovDarshan .darshan-plaque #tBrideParents,
+      #ovDarshan .darshan-plaque #tGroomParents { font-size: 11px !important; line-height: 1.15 !important; }
+    }
+
+    .bottom-hud {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 30;
+      padding: 12px 18px max(14px, env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, transparent, rgba(8,8,18,0.68), rgba(6,7,16,0.92));
+    }
+    .progress-rail { display: flex; gap: 4px; margin-bottom: 10px; }
+    .rail-seg {
+      flex: 1; height: 14px; display: flex; align-items: center; cursor: pointer;
+    }
+    .rail-seg span {
+      display: block; width: 100%; height: 2px; border-radius: 2px;
+      background: rgba(246,230,201,0.28); transition: background 0.25s;
+    }
+    .rail-seg.active span { background: #d9ae5f; }
+    .bottom-row { display: flex; align-items: center; justify-content: space-between; }
+    .chapter-tag { display: flex; align-items: center; gap: 10px; }
+    .chapter-roman { font-style: italic; font-size: 15px; color: #d9ae5f; }
+    .chapter-name {
+      font-family: 'EditorialCaps', serif; font-size: 11px;
+      letter-spacing: 2px; color: #f6e6c9;
+    }
+    .walk-btn {
+      background: none; border: none; color: #f6e6c9; cursor: pointer;
+      font-family: 'EditorialCaps', serif; font-size: 10.5px; letter-spacing: 1.7px;
+      padding: 8px 6px; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .end-page-cue {
+      position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 40;
+      display: flex; flex-direction: column; align-items: center; gap: 1px;
+      transform: translate(-50%, 5px); border: 0; padding: 2px 12px;
+      background: transparent; color: #f6e6c9; opacity: 0; visibility: hidden;
+      pointer-events: none; cursor: pointer; text-shadow: 0 2px 8px rgba(5,7,18,.95);
+      font-family: 'EditorialSerif', Georgia, serif; font-size: 19px; font-style: italic;
+      line-height: 1.05; transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+    }
+    .end-page-cue.visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
+    .end-page-cue span:last-child { color: #d9ae5f; font-size: 19px; animation: cue-bob 1.4s ease-in-out infinite; }
+    @keyframes cue-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
+    /* Scene Overlays positioned strictly inside each photo's open negative space */
+    .overlay {
+      position: absolute; inset: 0; z-index: 20;
+      pointer-events: none; opacity: 0; transition: opacity 0.08s linear;
+    }
+    .overlay.interactive { pointer-events: auto; }
+    .shadow-txt { text-shadow: 0 2px 10px rgba(5,7,18,0.92); }
+    .caps { font-family: 'EditorialCaps', serif; }
+
+    /* Entrance Sky Overlay (y: 9.5%..26%) */
+    .entrance-box {
+      position: absolute; top: 9.5%; left: 50%; transform: translateX(-50%);
+      width: 90%; text-align: center;
+    }
+    .couple-title { font-size: clamp(32px, 9vw, 44px); font-weight: 500; color: #fff8ee; line-height: 1.08; }
+    .couple-title .amp { font-style: italic; color: #d9ae5f; font-size: 0.72em; margin: 0 6px; }
+    #tDateCity { max-width: 100%; font-size: clamp(9px, 2.8vw, 11px) !important; line-height: 1.35; letter-spacing: clamp(.8px, .5vw, 2px) !important; text-wrap: balance; }
+    #tStoryBody { font-size: clamp(12px, 4vw, 15.5px) !important; line-height: 1.4 !important; overflow-wrap: anywhere; }
+    #tMehTitle, #tWedTitle { font-size: clamp(19px, 6.2vw, 26px) !important; line-height: 1.05 !important; overflow-wrap: anywhere; }
+    #tSanTitle { font-size: clamp(21px, 7vw, 31px) !important; line-height: 1.05 !important; overflow-wrap: anywhere; }
+    #tVenueName { max-width: 100%; font-size: clamp(21px, 7vw, 33px) !important; line-height: 1.08 !important; overflow-wrap: anywhere; text-wrap: balance; }
+    #tVenueAddr { max-width: 100%; font-size: clamp(12px, 4vw, 16px) !important; line-height: 1.35 !important; overflow-wrap: anywhere; }
+
+    /* Story Card */
+    .story-card {
+      position: absolute; bottom: 13%; left: 50%; transform: translateX(-50%);
+      width: 82%; max-width: 340px; text-align: center;
+      background: rgba(20,12,7,0.68); border: 1px solid rgba(217,174,95,0.52);
+      border-radius: 18px; padding: 14px 18px;
+    }
+
+    /* Darshan Overlay (top arch crest + wide floor blessing) */
+    .darshan-crest {
+      position: absolute; top: 11%; left: 50%; transform: translateX(-50%);
+      background: rgba(25,13,6,0.72); border: 1px solid rgba(217,174,95,0.65);
+      border-radius: 22px; padding: 6px 18px; color: #ebc886; font-size: 15px; font-weight: 600;
+    }
+    .darshan-plaque {
+      position: absolute; top: 66%; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      width: min(86%, 340px); background: linear-gradient(180deg, rgba(28,14,7,0.90), rgba(19,9,4,0.94));
+      border: 1px solid rgba(217,174,95,0.60); border-radius: 16px;
+      padding: 12px 14px; text-align: center; color: #fff8ee; line-height: 1.25;
+    }
+    .darshan-plaque > div { max-width: 100%; text-wrap: balance; overflow-wrap: anywhere; }
+    #ovDarshan .darshan-plaque #tBlessLead,
+    #ovDarshan .darshan-plaque #tBlessFoot { font-size: clamp(10px, 3.4vw, 13px) !important; line-height: 1.3 !important; }
+    #ovDarshan .darshan-plaque #tBrideParents,
+    #ovDarshan .darshan-plaque #tGroomParents { font-size: clamp(12px, 4vw, 15px) !important; line-height: 1.18 !important; }
+    #ovDarshan .darshan-plaque #tAnd { font-size: 11px !important; line-height: 1 !important; }
+    .final-invite-page {
+      position: relative; z-index: 1; display: flex; justify-content: center; align-items: flex-start;
+      width: min(100vw, 56.25vh); min-height: 100dvh; margin: 0 auto; padding: 0;
+      background: linear-gradient(180deg, rgba(8,8,17,.18), rgba(8,8,17,.72));
+      touch-action: pan-y;
+    }
+    .final-invite-sheet {
+      width: 100%; min-height: 100dvh; overflow: visible;
+      touch-action: pan-y; -webkit-overflow-scrolling: touch;
+      padding: max(38px, env(safe-area-inset-top)) 20px max(40px, env(safe-area-inset-bottom)); text-align: center; color: #4b3024;
+      background: linear-gradient(155deg, #fffaf0 0%, #f2e7d0 100%);
+      border-top: 1px solid #bd9656; border-bottom: 1px solid #bd9656;
+      box-shadow: inset 0 0 0 5px rgba(255,255,255,.48);
+      scrollbar-width: none;
+    }
+    .final-invite-sheet .invite-rule { height: 1px; width: 74px; margin: 12px auto; background: linear-gradient(90deg,transparent,#bd9656,transparent); }
+    .final-invite-sheet .invite-family { font-size: 12px; line-height: 1.4; color: #745c43; }
+    .final-invite-sheet .invite-person { font-style: italic; font-size: clamp(24px,7vw,32px); line-height: 1.14; color: #9d3541; }
+    .final-invite-sheet .invite-parent { font-family: 'EditorialCaps',serif; font-size: 10px; line-height: 1.5; letter-spacing: 1.6px; color: #69543e; }
+    .final-invite-sheet .invite-date { font-family: 'EditorialCaps',serif; font-size: 10px; line-height: 1.5; letter-spacing: 1.5px; color: #69543e; }
+    .detail-kicker { margin: 20px 0 7px; color: #9b7139; font: 9px 'EditorialCaps',serif; letter-spacing: 2px; text-transform: uppercase; }
+    .detail-title { margin-bottom: 8px; color: #4b3024; font-size: 21px; font-style: italic; line-height: 1.15; }
+    .detail-copy { color: #745c43; font-size: 12px; line-height: 1.55; }
+    .detail-photo { display:block; width:100%; max-height:210px; margin:10px auto 8px; object-fit:cover; border:5px solid #fffaf0; border-radius:16px; box-shadow:0 8px 20px rgba(75,48,36,.14); }
+    .detail-event { margin:9px 0; padding:11px 12px; text-align:left; background:rgba(255,255,255,.58); border:1px solid rgba(189,150,86,.42); border-radius:13px; }
+    .detail-event-photo { display:block; width:100%; height:112px; margin:0 0 9px; object-fit:cover; border-radius:9px; }
+    .detail-event strong { display:block; color:#87313a; font-size:13px; }
+    .detail-event span { display:block; margin-top:3px; color:#745c43; font-size:11px; line-height:1.4; }
+    .detail-action { margin-top:9px; padding:9px 13px; border:1px solid #a77a3b; border-radius:20px; color:#70452f; background:rgba(255,255,255,.62); font:11px 'EditorialSerif',serif; cursor:pointer; }
+    .date-foil { display:flex; justify-content:center; gap:7px; margin:10px 0; }
+    .date-foil span { min-width:56px; padding:10px 6px; border:1px solid #c99d42; border-radius:10px; background:linear-gradient(145deg,#f9e7a8,#d8ad50); color:#593b18; font:10px 'EditorialCaps',serif; letter-spacing:1px; }
+    .scratch-date { position:relative; width:min(100%,280px); margin:10px auto 2px; padding:8px; border:1px solid #c99d42; border-radius:14px; background:#fffaf0; }
+    .scratch-date .date-foil { margin:0; }
+    .scratch-date .date-foil span { flex:1; }
+    .scratch-foil { position:absolute; inset:0; width:100%; height:100%; border-radius:13px; touch-action:none; cursor:crosshair; }
+    .scratch-hint { margin-top:5px; color:#85643b; font-size:10px; }
+    .palette-row { display:flex; justify-content:center; gap:9px; margin:10px 0 4px; }
+    .palette-dot { width:23px; height:23px; border:2px solid #fffaf0; border-radius:50%; box-shadow:0 0 0 1px rgba(95,66,36,.25); }
+    .invite-countdown { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin:10px 0; }
+    .invite-countdown span { padding:8px 3px; border:1px solid rgba(189,150,86,.4); border-radius:10px; background:rgba(255,255,255,.52); color:#87313a; font-size:16px; }
+    .invite-countdown small { display:block; margin-top:3px; color:#745c43; font:8px 'EditorialCaps',serif; letter-spacing:1px; }
+    .rsvp-card { margin-top:14px; padding:14px 12px; border:1px solid rgba(157,53,65,.3); border-radius:16px; background:rgba(255,255,255,.55); }
+    .rsvp-name { width:100%; margin:8px 0; padding:9px 10px; border:1px solid #d9c8a8; border-radius:9px; background:#fffdf7; color:#4b3024; font:12px 'EditorialSerif',serif; }
+    .rsvp-options { display:flex; gap:7px; }
+    .rsvp-options button { flex:1; padding:8px 5px; border:1px solid #b88c52; border-radius:18px; background:#fffaf0; color:#70452f; font:10px 'EditorialSerif',serif; cursor:pointer; }
+    .rsvp-options button[aria-pressed="true"] { background:#87313a; color:#fffaf0; border-color:#87313a; }
+    #rsvpFeedback { min-height:16px; margin-top:7px; color:#55745d; font-size:10px; }
+    .final-invite-monogram { display:block; width:60px; height:68px; margin:0 auto; overflow:visible; }
+    .final-invite-monogram svg { display:block; width:100%; height:100%; overflow:visible; }
+    .vrindavan-crest-line { fill:none; stroke:#17346e; stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round; }
+    .vrindavan-crest-gold { fill:none; stroke:#c49a3c; stroke-width:1; stroke-linecap:round; stroke-linejoin:round; }
+    .vrindavan-crest-jewel { fill:#c49a3c; }
+    .vrindavan-crest-initials { fill:#8f303a; font:italic 12px 'EditorialSerif',serif; letter-spacing:.5px; }
+    .final-invite-back { margin-top: 13px; padding: 7px 14px; border: 1px solid #a77a3b; border-radius: 22px; color: #70452f; background: rgba(255,255,255,.45); font-size: 12px; }
+    .stage.invite-details-ready { touch-action: pan-y; }
+    .stage.invite-details-ready .bottom-hud { opacity: 0; pointer-events: none; }
+
+    /* Ceremony Archway Windows */
+    .arch-window {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle, rgba(7,10,24,0.34), transparent 78%);
+      border-radius: 14px; padding: 4px;
+    }
+    .swatches-row { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 6px; }
+    .swatch { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(246,230,201,0.8); }
+    .cal-pill {
+      pointer-events: auto; cursor: pointer;
+      background: rgba(11,14,30,0.58); border: 1px solid rgba(246,230,201,0.78);
+      color: #fff8ee; border-radius: 16px; padding: 4px 11px;
+      font-family: 'EditorialSerif', serif; font-size: 12px; margin-left: 4px;
+    }
+    .maps-pill {
+      pointer-events: auto; cursor: pointer; margin-top: 16px;
+      background: rgba(11,16,36,0.62); border: 1px solid rgba(246,230,201,0.85);
+      color: #fff8ee; border-radius: 24px; padding: 10px 24px;
+      font-family: 'EditorialSerif', serif; font-size: 16px;
+    }
+
+    /* Edit Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.68); z-index: 60;
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: min(100vw, 460px); background: #faf7f2; color: #2b181a;
+      border-radius: 22px 22px 0 0; padding: 20px; max-height: 82vh; overflow-y: auto;
+    }
+    .modal-sheet h3 { font-size: 23px; color: #7a1c24; margin-bottom: 12px; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; margin-bottom: 10px; }
+    .field label { font-size: 12px; color: #6f5658; margin-bottom: 4px; }
+    .field input {
+      border: 1px solid #d4a843; border-radius: 10px; padding: 9px 11px;
+      font-size: 14px; background: #fff; color: #2b181a;
+    }
+    .apply-btn {
+      width: 100%; border: none; border-radius: 24px; background: #7a1c24; color: #fff;
+      padding: 13px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <!-- Layer 1: Exterior Poster + Temple Walkthrough Video -->
+    <img id="imgExterior" class="layer" src="/cards/vrindavan-mandir-walk-in/assets/img_card_exterior.webp" alt="" style="z-index:1" />
+    <video id="templeVideo" class="layer" src="/cards/vrindavan-mandir-walk-in/assets/walk_temple_intro.mp4" playsinline preload="auto" style="z-index:2"></video>
+
+    <!-- Layers 2-6: High-res Temple Chapters -->
+    <img id="layerDarshan" class="layer" src="/cards/vrindavan-mandir-walk-in/assets/img_card_darshan.webp" alt="" style="z-index:3;opacity:0" />
+    <img id="layerMehendi" class="layer" src="/cards/vrindavan-mandir-walk-in/assets/img_card_mehendi.webp" alt="" style="z-index:4;opacity:0" />
+    <img id="layerSangeet" class="layer" src="/cards/vrindavan-mandir-walk-in/assets/img_card_sangeet.webp" alt="" style="z-index:5;opacity:0" />
+    <img id="layerWedding" class="layer" src="/cards/vrindavan-mandir-walk-in/assets/img_card_wedding.webp" alt="" style="z-index:6;opacity:0" />
+    <img id="layerVenue" class="layer" src="/cards/vrindavan-mandir-walk-in/assets/img_card_venue_ghat.webp" alt="" style="z-index:7;opacity:0" />
+
+    <!-- Live Fireworks, River Shimmer & Diya Glow Canvas -->
+    <canvas id="fxCanvas"></canvas>
+    <div class="vignette"></div>
+
+    <!-- Overlays -->
+    <div id="ovEntrance" class="overlay">
+      <div class="entrance-box shadow-txt">
+        <div id="tInvited" style="font-style:italic;font-size:17px;color:#ebc886">You're invited</div>
+        <div class="couple-title"><span id="tBride">Tanya</span><span class="amp">&amp;</span><span id="tGroom">Vikram</span></div>
+        <div style="height:1px;width:96px;margin:7px auto;background:linear-gradient(90deg,transparent,#d9ae5f,transparent)"></div>
+        <div id="tDateCity" class="caps" style="font-size:11px;letter-spacing:2px;color:#fff8ee">12–14 FEBRUARY 2027 · VRINDAVAN</div>
+      </div>
+    </div>
+
+    <div id="ovStory" class="overlay">
+      <div class="story-card">
+        <div id="tStoryHead" style="font-style:italic;font-size:16px;color:#ebc886;margin-bottom:4px">Our story</div>
+        <div id="tStoryBody" style="font-size:15.5px;line-height:1.38;color:#fff8ee">Two hearts brought together by grace, timeless traditions, and the warmth of family blessings.</div>
+      </div>
+    </div>
+
+    <div id="ovDarshan" class="overlay">
+      <div class="darshan-crest">॥ राधे राधे ॥</div>
+      <div class="darshan-plaque">
+        <div id="tBlessLead" style="font-style:italic;font-size:13px;color:#ebc886;margin-bottom:4px">With the blessings of our elders</div>
+        <div id="tBrideParents" style="font-size:15.5px;font-weight:600">Smt. Anjali &amp; Shri Rajeev Sharma</div>
+        <div id="tAnd" style="font-style:italic;font-size:12.5px;color:#d9ae5f">and</div>
+        <div id="tGroomParents" style="font-size:15.5px;font-weight:600">Smt. Kavita &amp; Shri Sunil Mehra</div>
+        <div id="tBlessFoot" style="font-style:italic;font-size:12.5px;color:#f6e6c9;margin-top:4px">warmly invite you to the wedding of their children</div>
+      </div>
+    </div>
+
+    <div id="ovMehendi" class="overlay">
+      <div class="arch-window shadow-txt" style="top:37.5%;height:15.5%;width:54%">
+        <div id="tMehDate" style="font-style:italic;font-size:12px;color:#ebc886">Friday, 12 February</div>
+        <div id="tMehTitle" style="font-size:26px;line-height:1.02">Mehendi</div>
+        <div id="tMehSub" style="font-size:12px;color:#d9ae5f">मेहंदी</div>
+        <div id="tMehVenue" class="caps" style="font-size:8.5px;letter-spacing:1.2px;margin-top:3px">4:00 PM · THE HAVELI COURTYARD</div>
+        <div id="tMehDress" style="font-style:italic;font-size:11.5px;color:#f6e6c9">Wear: Green and sunlit tones</div>
+        <div class="swatches-row">
+          <span class="swatch" style="background:#4f8e5b"></span>
+          <span class="swatch" style="background:#8fb052"></span>
+          <span class="swatch" style="background:#e7c24e"></span>
+          <button class="cal-pill" onclick="downloadICS('Mehendi',2027,2,12,16)">Add to calendar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ovSangeet" class="overlay">
+      <div class="arch-window shadow-txt" style="top:37.5%;height:21%;width:54%">
+        <div id="tSanDate" style="font-style:italic;font-size:13.5px;color:#ebc886">Saturday, 13 February</div>
+        <div id="tSanTitle" style="font-size:31px;line-height:1.02">Sangeet</div>
+        <div id="tSanSub" style="font-size:13.5px;color:#d9ae5f">संगीत</div>
+        <div id="tSanVenue" class="caps" style="font-size:9.5px;letter-spacing:1.3px;margin-top:4px">7:30 PM · THE MANDAP TERRACE</div>
+        <div id="tSanDress" style="font-style:italic;font-size:13px;color:#f6e6c9">Wear: Jewel tones and sparkle</div>
+        <div class="swatches-row">
+          <span class="swatch" style="background:#6a3d8e"></span>
+          <span class="swatch" style="background:#b73c6a"></span>
+          <span class="swatch" style="background:#dda641"></span>
+          <button class="cal-pill" onclick="downloadICS('Sangeet',2027,2,13,19)">Add to calendar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ovWedding" class="overlay">
+      <div class="arch-window shadow-txt" style="top:28.5%;height:19%;width:52%">
+        <div id="tWedDate" style="font-style:italic;font-size:12px;color:#ebc886">Sunday, 14 February</div>
+        <div id="tWedTitle" style="font-size:26px;line-height:1.02">Wedding</div>
+        <div id="tWedSub" style="font-size:12px;color:#d9ae5f">विवाह</div>
+        <div id="tWedVenue" class="caps" style="font-size:8.5px;letter-spacing:1.2px;margin-top:3px">7:00 PM · PREM MANDIR MARG</div>
+        <div id="tWedNote" style="font-style:italic;font-size:11.5px;color:#f6e6c9">With sacred Pheras &amp; Dinner</div>
+        <div class="swatches-row">
+          <span class="swatch" style="background:#9c2233"></span>
+          <span class="swatch" style="background:#d65e3b"></span>
+          <span class="swatch" style="background:#e6b94d"></span>
+          <button class="cal-pill" onclick="downloadICS('Wedding',2027,2,14,19)">Add to calendar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ovVenue" class="overlay">
+      <div class="arch-window shadow-txt" style="top:19%;height:30%;width:78%;background:none">
+        <div id="tVenueLead" style="font-style:italic;font-size:18px;color:#ebc886">Where we'll be</div>
+        <div id="tVenueName" style="font-size:33px;line-height:1.12;margin-top:4px">The Prem Riverside Haveli</div>
+        <div id="tVenueAddr" style="font-size:16px;line-height:1.38;color:#f6e6c9;margin-top:8px">By the Yamuna Ghat, near Prem Mandir,<br/>Vrindavan, Uttar Pradesh</div>
+        <button class="maps-pill" id="btnMaps" onclick="openMaps()">Open in Google Maps</button>
+      </div>
+    </div>
+
+
+
+    <!-- Top HUD -->
+    <div class="top-hud">
+      <div class="monogram" id="monogram">T &amp; V</div>
+      <div class="hud-actions">
+        <button class="glass-btn" id="btnCloseCard" type="button" onclick="closeCard()" aria-label="Back to templates" title="Back to templates">×</button>
+        <button class="glass-btn" id="btnLang" onclick="toggleLang()">हिं</button>
+        <button class="glass-btn" id="btnAudio" onclick="toggleAudio()">🔊</button>
+        <button class="glass-btn" id="btnCustomizeCard" onclick="openEdit()" aria-label="Customize invitation" title="Customize invitation">✎</button>
+        <button class="glass-btn pill" id="btnShare" onclick="shareInvite()" aria-label="Share invitation" title="Share invitation">↗</button>
+      </div>
+    </div>
+
+    <!-- Bottom HUD -->
+    <div class="bottom-hud">
+      <div class="progress-rail" id="rail"></div>
+      <div class="bottom-row">
+        <div class="chapter-tag">
+          <span class="chapter-roman" id="chRoman">i</span>
+          <span class="chapter-name" id="chName">VRINDAVAN</span>
+        </div>
+        <button class="walk-btn" id="btnWalk" onclick="primaryAction()">SCROLL TO WALK IN ∨</button>
+      </div>
+    </div>
+    <button class="end-page-cue" id="endPageCue" type="button" onclick="continuePage()" aria-label="Scroll down for invitation details">
+      <span id="endPageCueText">Scroll down</span>
+      <span aria-hidden="true">⌄</span>
+    </button>
+  </div>
+
+
+  <div class="final-invite-page" id="finalInvitePage">
+      <div class="final-invite-sheet">
+        <div style="font-family:'EditorialCaps',serif;font-size:10px;letter-spacing:2px;color:#9b7139">॥ श्री गणेशाय नमः ॥</div>
+        <div class="invite-rule"></div>
+        <div id="tFinalBlessing" class="invite-family" style="font-style:italic">With the blessings of Smt. Rekha &amp; Shri Alok Rathore, and Smt. Kavita &amp; Shri Mahesh Singhania.</div>
+        <div id="tFinalBrideParents" class="invite-parent" style="margin-top:8px">SMT. ANJALI &amp; SHRI RAJEEV SHARMA</div>
+        <div id="tFinalAnd" style="font-style:italic;font-size:12px;color:#a77a3b;margin:3px 0">and</div>
+        <div id="tFinalGroomParents" class="invite-parent">SMT. KAVITA &amp; SHRI SUNIL MEHRA</div>
+        <div id="tFinalInviteLine" class="invite-family" style="margin-top:10px">request the pleasure of your company</div>
+        <div class="invite-rule"></div>
+        <div id="tFinalMonogram" class="final-invite-monogram" role="img" aria-label="Vrindavan Deep-Shikhar Crest">
+          <svg viewBox="0 0 72 82" aria-hidden="true">
+            <circle class="vrindavan-crest-gold" cx="36" cy="8" r="3" />
+            <path class="vrindavan-crest-gold" d="M36 1v3M30 8h-3M45 8h-3" />
+            <path class="vrindavan-crest-line" d="M10 69V39c0-8 8-9 11-17 3-8 10-9 15-15 5 6 12 7 15 15 3 8 11 9 11 17v30" />
+            <path class="vrindavan-crest-gold" d="M16 69V41c0-6 7-7 10-14 2-5 7-7 10-10 3 3 8 5 10 10 3 7 10 8 10 14v28" />
+            <path class="vrindavan-crest-line" d="M22 69V48c0-8 6-11 14-17 8 6 14 9 14 17v21" />
+            <path class="vrindavan-crest-gold" d="M22 73q6-4 14-4t14 4M28 76q8-3 16 0" />
+            <path class="vrindavan-crest-gold" d="M7 73q5-1 8-4 2 4 0 7-4 1-8-3ZM65 73q-5-1-8-4-2 4 0 7 4 1 8-3Z" />
+            <circle class="vrindavan-crest-jewel" cx="7" cy="73" r="1.3" /><circle class="vrindavan-crest-jewel" cx="65" cy="73" r="1.3" />
+            <text id="vFinalMonogramInitials" class="vrindavan-crest-initials" x="36" y="59" text-anchor="middle">AM</text>
+          </svg>
+        </div>
+        <div class="invite-rule"></div>
+        <div id="tFinalBride" class="invite-person">Tanya</div>
+        <div id="tFinalRelation" class="invite-family" style="margin:3px 0">daughter of</div>
+        <div id="tFinalBrideFamily" class="invite-parent">SMT. REKHA &amp; SHRI ALOK RATHORE</div>
+        <div style="font-family:'EditorialCaps',serif;font-size:10px;letter-spacing:2px;color:#a77a3b;margin:9px 0">WITH</div>
+        <div id="tFinalGroom" class="invite-person">Vikram</div>
+        <div id="tFinalGroomRelation" class="invite-family" style="margin:3px 0">son of</div>
+        <div id="tFinalGroomFamily" class="invite-parent">SMT. KAVITA &amp; SHRI MAHESH SINGHANIA</div>
+        <div class="invite-rule"></div>
+        <div id="tFinalDateCity" class="invite-date">12–14 FEBRUARY 2027 · VRINDAVAN</div>
+        <div id="tFinalVenue" class="invite-family" style="font-style:italic;font-size:14px;margin-top:6px">The Prem Riverside Haveli</div>
+        <div class="invite-rule"></div>
+        <div class="detail-kicker" id="vPortraitKicker">The Bride &amp; Groom</div>
+        <img class="detail-photo" id="vCouplePhoto" src="/assets/images/royal_couple_portrait_1794923210425.jpg" data-fallback-src="/assets/images/royal_couple_portrait_1794923210425.jpg" alt="A wedding couple in a traditional portrait" />
+        <div class="detail-copy"><span id="tFinalPortraitCouple">Tanya &amp; Vikram</span><br/>A sacred celebration in the heart of Vrindavan.</div>
+
+        <div id="vEventsSection">
+        <div class="detail-kicker">The Celebrations</div>
+        <div class="detail-title" id="vCelebrationsTitle">Celebrations in Vrindavan</div>
+        <div id="vEventList">
+          <div class="detail-event"><img class="detail-event-photo" src="/cards/vrindavan-mandir-walk-in/assets/img_card_mehendi.webp" alt="Vrindavan mehendi celebration in a flower-filled courtyard" /><strong>Mehendi</strong><span>12 February 2027 · 4:00 PM</span><span>The Haveli Courtyard · Green and sunlit courtyard celebration · Floral festive attire</span></div>
+          <div class="detail-event"><img class="detail-event-photo" src="/cards/vrindavan-mandir-walk-in/assets/img_card_sangeet.webp" alt="Evening sangeet celebration at the mandap terrace" /><strong>Sangeet</strong><span>13 February 2027 · 7:30 PM</span><span>The Mandap Terrace · An evening of music and dancing · Jewel tones and festive sparkle</span></div>
+          <div class="detail-event"><img class="detail-event-photo" src="/cards/vrindavan-mandir-walk-in/assets/img_card_wedding.webp" alt="Sacred wedding ceremony beneath the Vrindavan mandap" /><strong>Wedding &amp; Pheras</strong><span>14 February 2027 · 7:00 PM</span><span>Prem Mandir Marg · Sacred pheras and family dinner · Traditional wedding attire</span></div>
+        </div>
+        </div>
+
+        <div class="detail-kicker">Save the Date</div>
+        <div class="detail-title">A day to remember</div>
+        <div class="scratch-date" id="vScratchDate">
+          <div class="date-foil"><span id="vScratchDay">14 · FEB</span><span id="vScratchYear">2027 · VRINDAVAN</span></div>
+          <canvas class="scratch-foil" id="vScratchCanvas" aria-label="Scratch the gold foil to reveal the wedding date"></canvas>
+        </div>
+        <div class="scratch-hint">Scratch the gold foil to reveal the date</div>
+        <button class="detail-action" type="button" onclick="revealVrindavanDate()">Tap to reveal date</button>
+
+        <div class="detail-kicker">Wedding Palette</div>
+        <div class="detail-title">Temple florals &amp; royal light</div>
+        <div class="palette-row" aria-label="Marigold, rose, emerald and gold wedding palette">
+          <span class="palette-dot" style="background:#d98924"></span><span class="palette-dot" style="background:#9c3541"></span><span class="palette-dot" style="background:#315d45"></span><span class="palette-dot" style="background:#d9ae5f"></span>
+        </div>
+        <div class="detail-copy">Marigold · Rose · Emerald · Antique gold</div>
+
+        <div class="detail-kicker">Venue &amp; Stay</div>
+        <div class="detail-title" id="tFinalVenueTitle">The Prem Riverside Haveli</div>
+        <div class="detail-copy" id="tFinalVenueCity">Vrindavan, Uttar Pradesh</div>
+        <button class="detail-action" type="button" onclick="openMaps()">View directions &amp; arrival guide</button>
+
+        <div class="detail-kicker">A Personal Note</div>
+        <div class="detail-copy" id="vPersonalNote" style="font-style:italic">With hearts full of gratitude, our families welcome you to days of darshan, music, and sacred celebrations by the Yamuna.</div>
+        <div class="detail-kicker">With Elders’ Blessings</div>
+        <div class="detail-copy" id="tFinalElders">With the blessings of Smt. Rekha &amp; Shri Alok Rathore, and Smt. Kavita &amp; Shri Mahesh Singhania.</div>
+
+        <div class="detail-kicker">Counting Down to the Wedding</div>
+        <div class="invite-countdown" aria-live="off"><span id="vCdDays">00<small>DAYS</small></span><span id="vCdHours">00<small>HRS</small></span><span id="vCdMinutes">00<small>MIN</small></span><span id="vCdSeconds">00<small>SEC</small></span></div>
+
+        <div class="detail-kicker">Wedding Melody</div>
+        <div class="detail-copy">At the Palace Gates · A shehnai welcome</div>
+        <audio id="vWeddingMelody" preload="none" src="/card-studio-assets/music/At_The_Palace_Gates.mp3"></audio>
+        <button class="detail-action" id="vMelodyButton" type="button" onclick="toggleWeddingMelody()">▶ Play wedding melody</button>
+
+        <div class="rsvp-card">
+          <div class="detail-kicker" style="margin-top:0">Kindly Reply</div>
+          <div class="detail-title">Your presence matters</div>
+          <input class="rsvp-name" id="vRsvpName" type="text" maxlength="70" placeholder="Guest or family name" aria-label="Guest or family name" />
+          <div class="rsvp-options"><button type="button" aria-pressed="true" onclick="setRsvpChoice('Joyfully attending')">Joyfully attending</button><button type="button" aria-pressed="false" onclick="setRsvpChoice('Unable to attend')">Unable to attend</button></div>
+          <button class="detail-action" type="button" onclick="shareVrindavanRsvp()">Prepare WhatsApp RSVP</button>
+          <div class="detail-copy">Your reply is not stored here. Review and send the WhatsApp message yourself.</div>
+          <div id="rsvpFeedback" aria-live="polite"></div>
+        </div>
+        <div class="detail-title" style="margin-top:18px"><span id="tFinalClosingCouple">Tanya &amp; Vikram</span></div>
+        <div class="detail-copy">See you by the Yamuna · Vrindavan</div>
+        <button class="final-invite-back" type="button" onclick="closeInviteDetails()">Back to the Yamuna</button>
+      </div>
+    </div>
+  <!-- Live Customize Modal -->
+  <div class="modal-backdrop" id="editModal" onclick="if(event.target===this)closeEdit()">
+    <div class="modal-sheet">
+      <h3>Customize Your Temple Card</h3>
+      <div class="field-grid">
+        <div class="field"><label>Bride Name</label><input id="inBride" value="Tanya" /></div>
+        <div class="field"><label>Groom Name</label><input id="inGroom" value="Vikram" /></div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Wedding Dates</label><input id="inDates" value="12–14 FEBRUARY 2027" /></div>
+        <div class="field"><label>City</label><input id="inCity" value="VRINDAVAN" /></div>
+      </div>
+      <div class="field"><label>Bride's Parents</label><input id="inBP" value="Smt. Anjali & Shri Rajeev Sharma" /></div>
+      <div class="field"><label>Groom's Parents</label><input id="inGP" value="Smt. Kavita & Shri Sunil Mehra" /></div>
+      <div class="field"><label>Venue Name</label><input id="inVenue" value="The Prem Riverside Haveli" /></div>
+      <button class="apply-btn" onclick="applyEdit()">Apply to Card</button>
+    </div>
+  </div>
+
+  <script>
+    const chapters = [
+      { idx:0, r:'i', en:'VRINDAVAN', hi:'वृंदावन' },
+      { idx:1, r:'ii', en:'THE TEMPLE', hi:'मंदिर प्रवेश' },
+      { idx:2, r:'iii', en:'THE BLESSING', hi:'राधा-कृष्ण दर्शन' },
+      { idx:3, r:'iv', en:'MEHENDI', hi:'मेहंदी' },
+      { idx:4, r:'v', en:'SANGEET', hi:'संगीत' },
+      { idx:5, r:'vi', en:'WEDDING', hi:'विवाह' },
+      { idx:6, r:'vii', en:'BY THE YAMUNA', hi:'यमुना तट पर' }
+    ];
+    let progress = 0, targetProgress = 0, isAutoWalking = false, isHindi = false, audioOn = true;
+    const video = document.getElementById('templeVideo');
+    const stage = document.getElementById('stage');
+    const fx = document.getElementById('fxCanvas');
+    const ctx = fx.getContext('2d');
+    let customBurst = null;
+
+    // Build rail segments
+    const rail = document.getElementById('rail');
+    chapters.forEach(ch => {
+      const el = document.createElement('div');
+      el.className = 'rail-seg';
+      el.innerHTML = '<span></span>';
+      el.onclick = () => ch.idx === 1 ? startWalkVideo() : jumpTo(ch.idx);
+      rail.appendChild(el);
+    });
+
+    function bell(v, c, hw) {
+      const d = Math.abs(v - c);
+      if (d >= hw) return 0;
+      const n = 1 - d / hw;
+      return n * n * (3 - 2 * n);
+    }
+
+    function setPortal(id, enterStart, peak, exitEnd) {
+      const el = document.getElementById(id);
+      if (progress <= enterStart || progress >= exitEnd) { el.style.opacity = 0; return; }
+      const enterT = Math.min(1, Math.max(0, (progress - enterStart) / (peak - enterStart)));
+      const exitT = Math.min(1, Math.max(0, (progress - peak) / (exitEnd - peak)));
+      const alpha = progress <= peak ? enterT : (1 - exitT);
+      const scale = progress <= peak ? (0.94 + 0.06 * enterT) : (1 + 0.32 * exitT);
+      el.style.opacity = alpha.toFixed(3);
+      el.style.transform = `scale(${scale.toFixed(4)})`;
+    }
+
+    function startWalkVideo() {
+      if (progress >= 1.45) { progress = 0; targetProgress = 0; video.currentTime = 0; }
+      isAutoWalking = true;
+      video.muted = !audioOn;
+      video.play().catch(() => {});
+    }
+
+    function jumpTo(t) {
+      isAutoWalking = false;
+      video.pause();
+      targetProgress = Math.max(0, Math.min(6, t));
+    }
+
+    function primaryAction() {
+      if (progress < 0.25) startWalkVideo();
+      else if (progress < 1.55) isAutoWalking ? jumpTo(2) : startWalkVideo();
+      else if (progress < 2.5) jumpTo(3);
+      else if (progress < 3.5) jumpTo(4);
+      else if (progress < 4.5) jumpTo(5);
+      else if (progress < 5.5) jumpTo(6);
+      else continuePage();
+    }
+    function continuePage() {
+      if (progress < 5.5) return;
+      document.getElementById('finalInvitePage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    const invitePage = document.getElementById('finalInvitePage');
+    function closeInviteDetails() {
+      stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      jumpTo(6);
+    }
+
+    video.addEventListener('ended', () => {
+      if (isAutoWalking) { isAutoWalking = false; targetProgress = 2; }
+    });
+
+    // Wheel & Touch drag support
+    let touchStartY = null, touchDelta = 0;
+    function notifyPage(type, deltaY) {
+      if (window.parent === window) return;
+      window.parent.postMessage({ type, deltaY }, window.location.origin);
+    }
+    stage.addEventListener('wheel', e => {
+      if (progress >= 5.75 && e.deltaY > 0) {
+        e.preventDefault();
+        continuePage();
+        return;
+      }
+      e.preventDefault();
+      isAutoWalking = false; video.pause();
+      if (targetProgress <= 0.02 && e.deltaY < 0) { notifyPage('nimantran:continue-page-scroll', e.deltaY); return; }
+      targetProgress = Math.max(0, Math.min(6, targetProgress + e.deltaY / 520));
+    }, { passive: false });
+
+    stage.addEventListener('pointerdown', e => {
+      if (e.target.closest('button') || progress >= 5.75) return;
+      if (stage.setPointerCapture) stage.setPointerCapture(e.pointerId);
+      touchStartY = e.clientY; touchDelta = 0;
+    });
+    stage.addEventListener('pointermove', e => {
+      if (touchStartY === null) return;
+      const dy = e.clientY - touchStartY;
+      touchStartY = e.clientY; touchDelta += dy;
+      if (Math.abs(touchDelta) > 10) {
+        isAutoWalking = false; video.pause();
+        if (targetProgress >= 5.98 && dy < 0) { continuePage(); return; }
+        if (targetProgress <= 0.02 && dy > 0) { notifyPage('nimantran:continue-page-scroll', -dy); return; }
+        targetProgress = Math.max(0, Math.min(6, targetProgress - dy / 520));
+      }
+    });
+    function finishPointerScroll(e) {
+      if (touchStartY === null) return;
+      const wasTap = Math.abs(touchDelta) < 12;
+      if (wasTap) {
+        if (progress < 0.25 && !isAutoWalking) startWalkVideo();
+        else if (progress >= 5.5) {
+          const rect = stage.getBoundingClientRect();
+          customBurst = { x: e.clientX - rect.left, y: e.clientY - rect.top, t: 0.18 };
+        }
+      } else if (progress > 1.45) {
+        targetProgress = touchDelta < -50 ? Math.min(6, Math.ceil(progress)) : touchDelta > 50 ? Math.max(0, Math.floor(progress)) : Math.round(progress);
+      } else if (touchDelta < -50 && progress > 0.08) {
+        startWalkVideo();
+      }
+      touchStartY = null;
+      if (stage.hasPointerCapture?.(e.pointerId)) stage.releasePointerCapture(e.pointerId);
+    }
+    stage.addEventListener('pointerup', finishPointerScroll);
+    stage.addEventListener('pointercancel', finishPointerScroll);
+
+    // Live Fireworks + River Shimmer Canvas on Final Page
+    const bursts = [
+      { xf:0.79, yf:0.45, off:0.0, r:0.19, n:24, c1:'#ffe7a8', c2:'#f2af46' },
+      { xf:0.21, yf:0.47, off:0.36, r:0.16, n:20, c1:'#ffdf94', c2:'#e88e4a' },
+      { xf:0.65, yf:0.39, off:0.68, r:0.15, n:18, c1:'#fff1c7', c2:'#d9a243' }
+    ];
+    function drawBurst(cx, cy, t, maxR, n, c1, c2, alpha) {
+      if (t < 0.18 || t > 0.90) return;
+      const bt = (t - 0.18) / 0.72;
+      const exp = 1 - Math.pow(1 - bt, 3);
+      const fade = bt < 0.55 ? 1 : (1 - (bt - 0.55) / 0.45);
+      const droop = bt * bt * 26;
+      for (let i = 0; i < n; i++) {
+        const ang = (i / n) * Math.PI * 2;
+        const rH = maxR * exp * (0.85 + 0.25 * ((i * 37) % 10) / 10);
+        const rT = rH * (0.58 + 0.30 * bt);
+        ctx.strokeStyle = (i % 2 ? c2 : c1);
+        ctx.globalAlpha = fade * alpha;
+        ctx.lineWidth = Math.max(0.8, 1.8 - bt);
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang) * rT, cy + Math.sin(ang) * rT + droop * 0.65);
+        ctx.lineTo(cx + Math.cos(ang) * rH, cy + Math.sin(ang) * rH + droop);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function render(now) {
+      if (isAutoWalking && video.duration) {
+        progress = Math.min(1.5, (video.currentTime / video.duration) * 1.5);
+        targetProgress = progress;
+      } else {
+        progress += (targetProgress - progress) * 0.11;
+        if (Math.abs(targetProgress - progress) < 0.001) progress = targetProgress;
+        if (video.duration && progress <= 1.52) {
+          const desired = (Math.min(1, Math.max(0, progress / 1.5))) * video.duration;
+          if (Math.abs(video.currentTime - desired) > 0.06) video.currentTime = desired;
+        }
+      }
+
+      const vAlpha = Math.max(0, Math.min(1, 1 - (progress - 1.48) / 0.52));
+      const vScale = 1 + Math.max(0, progress - 1.48) * 0.24;
+      video.style.opacity = vAlpha; video.style.transform = `scale(${vScale})`;
+      document.getElementById('imgExterior').style.opacity = progress < 0.03 ? 1 : 0;
+
+      setPortal('layerDarshan', 1.48, 2, 3);
+      setPortal('layerMehendi', 2.15, 3, 4);
+      setPortal('layerSangeet', 3.15, 4, 5);
+      setPortal('layerWedding', 4.15, 5, 6);
+      setPortal('layerVenue', 5.15, 6, 7);
+
+      const ovs = [
+        ['ovEntrance', Math.max(0, Math.min(1, 1 - progress / 0.34))],
+        ['ovStory', bell(progress, 0.56, 0.24)],
+        // Clear the blessing plaque before the Darshan artwork crossfades to Mehendi.
+        ['ovDarshan', Math.max(0, Math.min(1, (progress - 1.62) / 0.2, (2.15 - progress) / 0.2))],
+        ['ovMehendi', bell(progress, 3, 0.45)],
+        ['ovSangeet', bell(progress, 4, 0.45)],
+        ['ovWedding', bell(progress, 5, 0.45)],
+        ['ovVenue', Math.max(0, Math.min(1, (progress - 5.55) / 0.45))]
+      ];
+      ovs.forEach(([id, a]) => {
+        const el = document.getElementById(id);
+        el.style.opacity = a.toFixed(3);
+        el.classList.toggle('interactive', a > 0.5);
+      });
+
+      const ch = progress < 0.25 ? 0 : progress < 1.55 ? 1 : progress < 2.5 ? 2 : progress < 3.5 ? 3 : progress < 4.5 ? 4 : progress < 5.5 ? 5 : 6;
+      stage.classList.toggle('invite-details-ready', progress >= 5.75);
+      document.getElementById('chRoman').textContent = chapters[ch].r;
+      document.getElementById('chName').textContent = isHindi ? chapters[ch].hi : chapters[ch].en;
+      [...rail.children].forEach((seg, i) => seg.classList.toggle('active', i <= ch));
+      document.getElementById('btnWalk').textContent = progress < 0.25
+        ? (isHindi ? 'आगे बढ़ने के लिए स्वाइप करें ∨' : 'SCROLL TO WALK IN ∨')
+        : progress >= 5.75
+          ? (isHindi ? 'नीचे स्क्रॉल करें ∨' : 'SCROLL DOWN ∨')
+          : (isHindi ? 'आगे चलें ∨' : 'WALK ON ∨');
+      const showEndCue = progress >= 5.75;
+      document.getElementById('btnWalk').style.visibility = showEndCue ? 'hidden' : 'visible';
+      document.getElementById('endPageCue').classList.toggle('visible', showEndCue);
+      document.getElementById('endPageCueText').textContent = isHindi ? 'नीचे स्क्रॉल करें' : 'Scroll down';
+
+      // Render Fireworks on Final Yamuna Ghat page
+      const w = fx.width = stage.clientWidth;
+      const h = fx.height = stage.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      const fxA = Math.max(0, Math.min(1, (progress - 5.25) / 0.65));
+      if (fxA > 0.01) {
+        const clk = (now % 6200) / 6200;
+        bursts.forEach(b => drawBurst(w * b.xf, h * b.yf, (clk + b.off) % 1, w * b.r, b.n, b.c1, b.c2, fxA));
+        if (customBurst) {
+          customBurst.t += 0.012;
+          drawBurst(customBurst.x, customBurst.y, customBurst.t, w * 0.18, 22, '#fff0c2', '#f0a63e', fxA);
+          if (customBurst.t >= 0.92) customBurst = null;
+        }
+        // River shimmer
+        const rc = (now % 3400) / 3400;
+        for (let i = 0; i < 12; i++) {
+          const y = h * (0.72 + (i / 12) * 0.145);
+          const wave = Math.sin(rc * Math.PI * 2 + i);
+          const x = w * (0.15 + ((i * 29) % 70) / 100) + wave * 12;
+          ctx.strokeStyle = `rgba(255,216,133,${(0.16 + 0.16 * (0.5 + 0.5 * wave)) * fxA})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(x - 22, y); ctx.lineTo(x + 22, y); ctx.stroke();
+        }
+      }
+      requestAnimationFrame(render);
+    }
+    requestAnimationFrame(render);
+
+    function closeCard() {
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: 'nimantran:close-card-preview' }, window.location.origin);
+        return;
+      }
+      window.location.assign('/#templates');
+    }
+    function setLanguage(hindi) {
+      isHindi = hindi;
+      document.getElementById('btnLang').textContent = isHindi ? 'EN' : 'हिं';
+      document.getElementById('tInvited').textContent = isHindi ? 'सादर आमंत्रण' : "You're invited";
+      document.getElementById('tStoryHead').textContent = isHindi ? 'हमारी कहानी' : 'Our story';
+      document.getElementById('tBlessLead').textContent = isHindi ? 'बड़ों के आशीर्वाद से' : 'WITH THE BLESSINGS OF';
+      document.getElementById('tAnd').textContent = isHindi ? 'एवं' : 'and';
+      document.getElementById('tBlessFoot').textContent = isHindi ? 'आपको इस शुभ अवसर पर सादर आमंत्रित करते हैं' : 'request the pleasure of your company to celebrate';
+      document.getElementById('tFinalBlessing').textContent = isHindi ? 'परिवारों के आशीर्वाद से' : 'With the blessings of our families';
+      document.getElementById('tFinalAnd').textContent = isHindi ? 'एवं' : 'and';
+      document.getElementById('tFinalInviteLine').textContent = isHindi ? 'आपको विवाह समारोह में सादर आमंत्रित करते हैं' : 'request the pleasure of your company';
+      document.getElementById('tFinalPortraitCouple').textContent = `${document.getElementById('inBride').value.trim() || 'Tanya'} & ${document.getElementById('inGroom').value.trim() || 'Vikram'}`;
+      document.getElementById('tFinalClosingCouple').textContent = `${document.getElementById('inBride').value.trim() || 'Tanya'} & ${document.getElementById('inGroom').value.trim() || 'Vikram'}`;
+      document.getElementById('tFinalRelation').textContent = isHindi ? 'सुपुत्री' : 'daughter of';
+      document.getElementById('tFinalGroomRelation').textContent = isHindi ? 'सुपुत्र' : 'son of';
+      document.querySelector('.final-invite-back').textContent = isHindi ? 'यमुना तट पर वापस जाएँ' : 'Back to the Yamuna';
+      document.getElementById('tVenueLead').textContent = isHindi ? 'विवाह स्थल' : "Where we'll be";
+      document.getElementById('btnMaps').textContent = isHindi ? 'गूगल मैप्स में देखें' : 'Open in Google Maps';
+      document.getElementById('vMelodyButton').textContent = document.getElementById('vWeddingMelody').paused ? (isHindi ? '▶ विवाह संगीत सुनें' : '▶ Play wedding melody') : (isHindi ? 'Ⅱ संगीत रोकें' : 'Ⅱ Pause wedding melody');
+      document.getElementById('btnShare').textContent = isHindi ? 'निमंत्रण' : 'Invitation';
+    }
+    function toggleLang() {
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: 'nimantran:toggle-language' }, window.location.origin);
+        return;
+      }
+      setLanguage(!isHindi);
+    }
+    function toggleAudio() {
+      audioOn = !audioOn; video.muted = !audioOn;
+      document.getElementById('btnAudio').textContent = audioOn ? '🔊' : '🔇';
+    }
+    function parseVrindavanWeddingDate() {
+      const value = document.getElementById('inDates').value.trim().toUpperCase();
+      const match = value.match(/(?:\d{1,2}\s*[–-]\s*)?(\d{1,2})\s+([A-Z]+)\s+(\d{4})/);
+      const months = { JANUARY:0, FEBRUARY:1, MARCH:2, APRIL:3, MAY:4, JUNE:5, JULY:6, AUGUST:7, SEPTEMBER:8, OCTOBER:9, NOVEMBER:10, DECEMBER:11 };
+      if (!match || months[match[2]] === undefined) return new Date('2027-02-14T17:00:00');
+      return new Date(Number(match[3]), months[match[2]], Number(match[1]), 17, 0, 0);
+    }
+    function updateVrindavanCountdown() {
+      const diff = Math.max(0, Math.floor((parseVrindavanWeddingDate().getTime() - Date.now()) / 1000));
+      const pad = n => String(n).padStart(2, '0');
+      document.getElementById('vCdDays').firstChild.textContent = pad(Math.floor(diff / 86400));
+      document.getElementById('vCdHours').firstChild.textContent = pad(Math.floor((diff % 86400) / 3600));
+      document.getElementById('vCdMinutes').firstChild.textContent = pad(Math.floor((diff % 3600) / 60));
+      document.getElementById('vCdSeconds').firstChild.textContent = pad(diff % 60);
+    }
+    function updateVrindavanScratchDate() {
+      const date = parseVrindavanWeddingDate();
+      const month = date.toLocaleString('en', { month: 'short' }).toUpperCase();
+      document.getElementById('vScratchDay').textContent = `${String(date.getDate()).padStart(2, '0')} · ${month}`;
+      document.getElementById('vScratchYear').textContent = `${date.getFullYear()} · ${document.getElementById('inCity').value.trim().toUpperCase() || 'VRINDAVAN'}`;
+    }
+    function revealVrindavanDate() {
+      document.getElementById('vScratchDate').classList.add('revealed');
+      document.getElementById('vScratchCanvas').style.opacity = '0';
+    }
+    function setupScratchReveal(canvasId, cardId, reveal) {
+      const canvas = document.getElementById(canvasId), card = document.getElementById(cardId);
+      const drawFoil = () => {
+        if (card.classList.contains('revealed')) return;
+        const rect = card.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.height = Math.max(1, Math.round(rect.height * dpr));
+        const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = 'source-over';
+        const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+        grad.addColorStop(0, '#fff2c6'); grad.addColorStop(.48, '#c99e50'); grad.addColorStop(1, '#f5dda0');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, rect.width, rect.height);
+        ctx.strokeStyle = 'rgba(255,250,230,.72)'; ctx.lineWidth = 1;
+        for (let x = -rect.height; x < rect.width; x += 14) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + rect.height, rect.height); ctx.stroke(); }
+        ctx.fillStyle = '#654b2a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = 'italic 13px Georgia,serif'; ctx.fillText('Scratch to reveal', rect.width / 2, rect.height / 2);
+      };
+      drawFoil();
+      let drawing = false, last = null;
+      const point = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      canvas.addEventListener('pointerdown', e => { drawing = true; last = point(e); canvas.setPointerCapture(e.pointerId); e.preventDefault(); });
+      canvas.addEventListener('pointermove', e => {
+        if (!drawing) return;
+        const p = point(e), ctx = canvas.getContext('2d');
+        ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 30; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last = p;
+      });
+      const finish = () => {
+        if (!drawing) return; drawing = false; last = null;
+        try {
+          const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+          let clear = 0, samples = 0;
+          for (let i = 3; i < data.length; i += 64) { samples++; if (data[i] < 32) clear++; }
+          if (samples && clear / samples > .34) reveal();
+        } catch (_) {}
+      };
+      canvas.addEventListener('pointerup', finish); canvas.addEventListener('pointercancel', finish);
+      window.addEventListener('resize', drawFoil);
+    }
+    let vrindavanRsvpChoice = 'Joyfully attending';
+    function setRsvpChoice(choice) {
+      vrindavanRsvpChoice = choice;
+      document.querySelectorAll('#finalInvitePage .rsvp-options button').forEach(button => button.setAttribute('aria-pressed', String(button.textContent.trim() === choice)));
+      document.getElementById('rsvpFeedback').textContent = choice;
+    }
+    function shareVrindavanRsvp() {
+      const guest = document.getElementById('vRsvpName').value.trim();
+      if (!guest) { document.getElementById('vRsvpName').focus(); document.getElementById('rsvpFeedback').textContent = 'Add your guest or family name first.'; return; }
+      const message = `॥ राधे राधे ॥ RSVP for ${document.getElementById('tBride').textContent} & ${document.getElementById('tGroom').textContent}\n${guest}: ${vrindavanRsvpChoice}\n${document.getElementById('tFinalDateCity').textContent}\n${document.getElementById('tFinalVenue').textContent}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+    }
+    const vrindavanMelody = document.getElementById('vWeddingMelody');
+    function toggleWeddingMelody() {
+      if (vrindavanMelody.paused) vrindavanMelody.play().then(() => { document.getElementById('vMelodyButton').textContent = isHindi ? 'Ⅱ संगीत रोकें' : 'Ⅱ Pause wedding melody'; }).catch(() => {});
+      else { vrindavanMelody.pause(); document.getElementById('vMelodyButton').textContent = isHindi ? '▶ विवाह संगीत सुनें' : '▶ Play wedding melody'; }
+    }
+    vrindavanMelody.addEventListener('ended', () => { document.getElementById('vMelodyButton').textContent = isHindi ? '▶ विवाह संगीत सुनें' : '▶ Play wedding melody'; });
+    updateVrindavanCountdown(); setInterval(updateVrindavanCountdown, 1000);
+    updateVrindavanScratchDate();
+    setupScratchReveal('vScratchCanvas', 'vScratchDate', revealVrindavanDate);
+    function openEdit() {
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: 'nimantran:open-customizer' }, window.location.origin);
+        return;
+      }
+      document.getElementById('editModal').classList.add('open');
+    }
+    function closeEdit() { document.getElementById('editModal').classList.remove('open'); }
+    function applyEdit() {
+      const b = document.getElementById('inBride').value.trim() || 'Tanya';
+      const g = document.getElementById('inGroom').value.trim() || 'Vikram';
+      const d = document.getElementById('inDates').value.trim() || '12–14 FEBRUARY 2027';
+      const c = document.getElementById('inCity').value.trim().toUpperCase() || 'VRINDAVAN';
+      document.getElementById('tBride').textContent = b;
+      document.getElementById('tGroom').textContent = g;
+      document.getElementById('tFinalBride').textContent = b;
+      document.getElementById('tFinalGroom').textContent = g;
+      document.getElementById('tFinalPortraitCouple').textContent = `${b} & ${g}`;
+      document.getElementById('tFinalClosingCouple').textContent = `${b} & ${g}`;
+      document.getElementById('monogram').textContent = `${b[0].toUpperCase()} & ${g[0].toUpperCase()}`;
+      document.getElementById('vFinalMonogramInitials').textContent = `${g[0].toUpperCase()}${b[0].toUpperCase()}`;
+      document.getElementById('tDateCity').textContent = `${d} · ${c}`;
+      document.getElementById('tFinalDateCity').textContent = `${d} · ${c}`;
+      document.getElementById('tBrideParents').textContent = document.getElementById('inBP').value;
+      document.getElementById('tGroomParents').textContent = document.getElementById('inGP').value;
+      document.getElementById('tVenueName').textContent = document.getElementById('inVenue').value;
+      document.getElementById('tFinalVenue').textContent = document.getElementById('inVenue').value;
+      document.getElementById('tFinalVenueTitle').textContent = document.getElementById('inVenue').value;
+      document.getElementById('tFinalVenueCity').textContent = c === 'VRINDAVAN' ? 'By the Yamuna Ghat · Vrindavan, Uttar Pradesh' : `${c}, India`;
+      document.getElementById('tFinalBrideParents').textContent = document.getElementById('inBP').value.trim().toUpperCase();
+      document.getElementById('tFinalGroomParents').textContent = document.getElementById('inGP').value.trim().toUpperCase();
+      document.getElementById('tFinalBrideFamily').textContent = document.getElementById('inBP').value.trim().toUpperCase();
+      document.getElementById('tFinalGroomFamily').textContent = document.getElementById('inGP').value.trim().toUpperCase();
+      document.getElementById('tFinalElders').textContent = `With the blessings of ${document.getElementById('inBP').value.trim()}, and ${document.getElementById('inGP').value.trim()}.`;
+      const params = new URLSearchParams();
+      params.set('b', b); params.set('g', g); params.set('d', d); params.set('c', c);
+      params.set('bp', document.getElementById('inBP').value.trim());
+      params.set('gp', document.getElementById('inGP').value.trim());
+      params.set('v', document.getElementById('inVenue').value.trim());
+      history.replaceState(null, '', `${location.pathname}${location.search}#${params.toString()}`);
+      closeEdit();
+      updateVrindavanCountdown();
+    }
+    function openMaps() {
+      const q = encodeURIComponent(document.getElementById('tVenueName').textContent + ', ' + document.getElementById('inCity').value.trim());
+      window.open(`https://www.google.com/maps/search/?api=1&query=${q}`, '_blank');
+    }
+    function downloadICS(title, y, m, d, hr) {
+      const pad = n => String(n).padStart(2, '0');
+      const dt = `${y}${pad(m)}${pad(d)}T${pad(hr)}0000`;
+      const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${document.getElementById('tBride').textContent} & ${document.getElementById('tGroom').textContent} — ${title}\nDTSTART:${dt}\nLOCATION:${document.getElementById('tVenueName').textContent}\nEND:VEVENT\nEND:VCALENDAR`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = `${title.toLowerCase()}-invitation.ics`; a.click();
+    }
+    function shareInvite() {
+      if (window.parent !== window) {
+        window.parent.postMessage({ type: 'nimantran:open-share-suite' }, window.location.origin);
+        return;
+      }
+      const text = `॥ राधे राधे ॥ You're invited to the wedding of ${document.getElementById('tBride').textContent} & ${document.getElementById('tGroom').textContent} — ${document.getElementById('tDateCity').textContent}`;
+      if (navigator.share) navigator.share({ title: 'Wedding Invitation', text, url: location.href }).catch(() => {});
+      else window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n${location.href}`)}`, '_blank');
+    }
+    function loadSharedCard() {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const values = { b: 'inBride', g: 'inGroom', d: 'inDates', c: 'inCity', bp: 'inBP', gp: 'inGP', v: 'inVenue' };
+      let hasPersonalization = false;
+      for (const [key, id] of Object.entries(values)) {
+        if (params.has(key)) { document.getElementById(id).value = params.get(key) || ''; hasPersonalization = true; }
+      }
+      if (hasPersonalization) applyEdit();
+      if (params.get('lang') === 'hi' && !isHindi) setLanguage(true);
+    }
+    function safeStudioImage(value, fallback) {
+      const src = String(value || '').trim();
+      if (/^data:image\//i.test(src) || /^https?:\/\//i.test(src)) return src;
+      if (src.startsWith('/')) return src;
+      return fallback;
+    }
+    function renderStudioEvents(custom, listId, sectionId, cardClass, imageClass) {
+      const section = document.getElementById(sectionId), list = document.getElementById(listId);
+      const events = Array.isArray(custom.events) ? custom.events : null;
+      if (!events) return;
+      const enabled = custom.enabledSections?.timeline !== false;
+      section.hidden = !enabled || events.length === 0;
+      list.replaceChildren();
+      const defaults = ['/cards/vrindavan-mandir-walk-in/assets/img_card_mehendi.webp', '/cards/vrindavan-mandir-walk-in/assets/img_card_sangeet.webp', '/cards/vrindavan-mandir-walk-in/assets/img_card_wedding.webp'];
+      events.forEach((ev, index) => {
+        const card = document.createElement('div'); card.className = cardClass;
+        const img = document.createElement('img'); img.className = imageClass;
+        img.src = safeStudioImage(ev.image, defaults[index % defaults.length]);
+        img.alt = ev.imageAlt || `${ev.titleEn || 'Wedding'} celebration in Vrindavan`;
+        img.onerror = () => { img.onerror = null; img.src = defaults[index % defaults.length]; };
+        const title = document.createElement('strong'); title.textContent = (isHindi ? ev.titleHi : ev.titleEn) || ev.titleEn || 'Wedding celebration';
+        const when = document.createElement('span'); when.textContent = [(isHindi ? ev.dateHi : ev.dateEn) || ev.dateEn, ev.time].filter(Boolean).join(' · ');
+        const where = document.createElement('span'); where.textContent = [(isHindi ? ev.venueHi : ev.venueEn) || ev.venueEn, (isHindi ? ev.subtitleHi : ev.subtitleEn) || ev.subtitleEn, (isHindi ? ev.attireHi : ev.attireEn) || ev.attireEn].filter(Boolean).join(' · ');
+        card.append(img, title); if (when.textContent) card.append(when); if (where.textContent) card.append(where); list.append(card);
+      });
+    }
+    function applyStudioCustomization(custom) {
+      if (!custom || typeof custom !== 'object') return;
+      document.getElementById('inGroom').value = custom.primaryName || document.getElementById('inGroom').value;
+      document.getElementById('inBride').value = custom.partnerName || document.getElementById('inBride').value;
+      document.getElementById('inDates').value = custom.dateLabel || document.getElementById('inDates').value;
+      document.getElementById('inCity').value = custom.cityLabel || document.getElementById('inCity').value;
+      document.getElementById('inBP').value = custom.brideParentsEn || document.getElementById('inBP').value;
+      document.getElementById('inGP').value = custom.groomParentsEn || document.getElementById('inGP').value;
+      document.getElementById('inVenue').value = custom.venueName || document.getElementById('inVenue').value;
+      applyEdit();
+      const storyCopy = (isHindi ? custom.personalNoteHi : custom.personalNoteEn) || custom.personalNoteEn || custom.personalNoteHi;
+      if (storyCopy) document.getElementById('tStoryBody').textContent = storyCopy;
+      const photo = document.getElementById('vCouplePhoto');
+      const portrait = String(custom.couplePhotoUrl || '').trim();
+      photo.src = safeStudioImage(portrait, photo.dataset.fallbackSrc);
+      photo.alt = portrait ? `Portrait of ${custom.primaryName || 'the groom'} and ${custom.partnerName || 'the bride'}` : 'A wedding couple in a traditional portrait';
+      document.getElementById('vPortraitKicker').textContent = 'The Bride & Groom';
+      document.getElementById('vCelebrationsTitle').textContent = `Celebrations in ${custom.cityLabel || 'Vrindavan'}`;
+      document.getElementById('tFinalVenueCity').textContent = custom.directionsNote || (String(custom.cityLabel || 'Vrindavan').toLowerCase() === 'vrindavan' ? 'By the Yamuna Ghat · Vrindavan, Uttar Pradesh' : `${custom.cityLabel}, India`);
+      document.getElementById('vPersonalNote').textContent = (isHindi ? custom.personalNoteHi : custom.personalNoteEn) || document.getElementById('vPersonalNote').textContent;
+      const brideFamily = String(isHindi ? custom.brideParentsHi || custom.brideParentsEn || '' : custom.brideParentsEn || custom.brideParentsHi || '').replace(/\s+/g, ' ').trim();
+      const groomFamily = String(isHindi ? custom.groomParentsHi || custom.groomParentsEn || '' : custom.groomParentsEn || custom.groomParentsHi || '').replace(/\s+/g, ' ').trim();
+      const blessing = custom.parentsBlessingIsDefault && brideFamily && groomFamily
+        ? (isHindi ? `${brideFamily} एवं ${groomFamily} के स्नेहिल आशीर्वाद सहित` : `With the blessings of ${brideFamily}, and ${groomFamily}.`)
+        : (isHindi ? custom.parentsBlessingHi : custom.parentsBlessingEn) || custom.parentsBlessingEn || custom.parentsBlessingHi;
+      if (blessing) document.getElementById('tFinalBlessing').textContent = blessing;
+      // The cover plaque already lists each family's names on separate lines.
+      // Keep its lead-in generic so those names are never repeated above them.
+      document.getElementById('tBlessLead').textContent = custom.parentsBlessingIsDefault
+        ? (isHindi ? 'परिवार के बड़ों के आशीर्वाद से' : 'With the blessings of our families')
+        : (isHindi ? custom.parentsBlessingHi : custom.parentsBlessingEn) || custom.parentsBlessingEn || custom.parentsBlessingHi;
+      if (brideFamily) document.getElementById('tBrideParents').textContent = brideFamily;
+      if (groomFamily) document.getElementById('tGroomParents').textContent = groomFamily;
+      const coverEventTargets = [
+        { id: 'vrindavan-mehendi', date: 'tMehDate', title: 'tMehTitle', subtitle: 'tMehSub', venue: 'tMehVenue', note: 'tMehDress' },
+        { id: 'vrindavan-sangeet', date: 'tSanDate', title: 'tSanTitle', subtitle: 'tSanSub', venue: 'tSanVenue', note: 'tSanDress' },
+        { id: 'vrindavan-wedding', date: 'tWedDate', title: 'tWedTitle', subtitle: 'tWedSub', venue: 'tWedVenue', note: 'tWedNote' },
+      ];
+      for (const target of coverEventTargets) {
+        const ev = (custom.events || []).find(item => item.id === target.id);
+        if (!ev) continue;
+        const value = (en, hi) => (isHindi ? hi : en) || en || hi || '';
+        const date = document.getElementById(target.date);
+        const title = document.getElementById(target.title);
+        const subtitle = document.getElementById(target.subtitle);
+        const venue = document.getElementById(target.venue);
+        const note = document.getElementById(target.note);
+        if (date) date.textContent = [value(ev.dateEn, ev.dateHi), ev.time].filter(Boolean).join(' · ');
+        if (title) title.textContent = value(ev.titleEn, ev.titleHi);
+        if (subtitle) subtitle.textContent = value(ev.subtitleHi, ev.subtitleEn);
+        if (venue) venue.textContent = [ev.time, value(ev.venueEn, ev.venueHi)].filter(Boolean).join(' · ').toUpperCase();
+        if (note) note.textContent = value(ev.attireEn, ev.attireHi) || value(ev.subtitleEn, ev.subtitleHi);
+      }
+      renderStudioEvents(custom, 'vEventList', 'vEventsSection', 'detail-event', 'detail-event-photo');
+    }
+    window.addEventListener('message', event => {
+      if (event.origin !== window.location.origin || event.source !== window.parent) return;
+      if (event.data?.type === 'nimantran:apply-customization') applyStudioCustomization(event.data.customization);
+      if (event.data?.type === 'nimantran:set-language') setLanguage(event.data.language === 'hi');
+    });
+    loadSharedCard();
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Volume2, VolumeX, X } from 'lucide-react';
 import { InviteTheme } from '../data/studioData';
@@ -7,6 +7,7 @@ import { CardCustomization } from '../data/cardCustomization';
 import { InteractiveInvitePhoneStage } from './InteractiveInvitePhoneStage';
 import { RsvpRecord, RsvpSubmissionInput } from '../utils/rsvpStore';
 import { setActiveInviteAudioOwner } from '../utils/inviteAudioCoordinator';
+import { getStandaloneCardPreviewSrc, syncStandaloneCardCustomization } from '../utils/standaloneCardPreview';
 
 interface CardOpenPreviewModalProps {
   theme: InviteTheme | null;
@@ -35,6 +36,8 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
   cityLabel,
   initialLang = 'en',
   customization,
+  onOpenCustomizer,
+  onOpenShareSuite,
   guestFamilyGreeting,
   allowedEventIds,
   onSubmitRsvp,
@@ -43,6 +46,8 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
 }) => {
   const [lang, setLang] = useState<Language>(initialLang);
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const fullPreviewFrameRef = useRef<HTMLIFrameElement>(null);
+  const cardPreviewFrameRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
     setLang(initialLang);
@@ -61,14 +66,44 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
         onClose();
       }
     };
+    const handleEmbeddedClose = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      switch (event.data?.type) {
+        case 'nimantran:close-card-preview':
+          onClose();
+          break;
+        case 'nimantran:open-customizer':
+          onOpenCustomizer?.(theme);
+          break;
+        case 'nimantran:open-share-suite':
+          onOpenShareSuite?.(theme);
+          break;
+      }
+    };
     window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('message', handleEmbeddedClose);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('message', handleEmbeddedClose);
     };
-  }, [theme, onClose]);
+  }, [theme, onClose, onOpenCustomizer, onOpenShareSuite]);
 
   if (!theme) return null;
+
+  const previewUrl = getStandaloneCardPreviewSrc(
+    theme,
+    customization?.primaryName || groomName,
+    customization?.partnerName || brideName,
+    customization?.dateLabel,
+    customization?.cityLabel,
+    initialLang,
+  );
+
+  useEffect(() => {
+    syncStandaloneCardCustomization(fullPreviewFrameRef.current, customization);
+    syncStandaloneCardCustomization(cardPreviewFrameRef.current, customization);
+  }, [customization, previewUrl]);
 
   return (
     <AnimatePresence>
@@ -82,7 +117,7 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
           fullScreenOnMobile ? 'sm:p-5' : 'p-3 sm:p-5'
         } backdrop-blur-sm`}
       >
-        <button
+        {!previewUrl && <button
           type="button"
           onClick={onClose}
           aria-label="Close card preview"
@@ -93,9 +128,9 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
           }`}
         >
           <X className={fullScreenOnMobile ? 'h-3.5 w-3.5' : 'h-4 w-4'} />
-        </button>
+        </button>}
 
-        {fullScreenOnMobile && (
+        {fullScreenOnMobile && !previewUrl && (
           <button
             type="button"
             onClick={(event) => {
@@ -128,7 +163,16 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
                 matchMainSiteCard ? 'bg-[#F3EAE3]' : 'bg-[#120D0A]'
               } sm:hidden`}
             >
-              <InteractiveInvitePhoneStage
+              {previewUrl ? (
+                <iframe
+                  ref={fullPreviewFrameRef}
+                  title={`${theme.name} full invitation preview`}
+                  src={previewUrl}
+                  allow="autoplay; fullscreen"
+                  onLoad={() => syncStandaloneCardCustomization(fullPreviewFrameRef.current, customization)}
+                  className="absolute inset-0 h-full w-full border-0 bg-black"
+                />
+              ) : <InteractiveInvitePhoneStage
                 theme={theme}
                 lang={lang}
                 groomName={customization?.primaryName || groomName}
@@ -144,7 +188,7 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
                 guestFamilyGreeting={guestFamilyGreeting}
                 allowedEventIds={allowedEventIds}
                 onSubmitRsvp={onSubmitRsvp}
-              />
+              />}
             </div>
           )}
 
@@ -228,7 +272,16 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
                     }`}
                     style={{ aspectRatio: '390 / 844', minHeight: 0 }}
                   >
-                    <InteractiveInvitePhoneStage
+                    {previewUrl ? (
+                      <iframe
+                        ref={cardPreviewFrameRef}
+                        title={`${theme.name} invitation preview`}
+                        src={previewUrl}
+                        allow="autoplay; fullscreen"
+                        onLoad={() => syncStandaloneCardCustomization(cardPreviewFrameRef.current, customization)}
+                        className="absolute inset-0 h-full w-full border-0 bg-black"
+                      />
+                    ) : <InteractiveInvitePhoneStage
                       theme={theme}
                       lang={lang}
                       groomName={customization?.primaryName || groomName}
@@ -243,7 +296,7 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
                       guestFamilyGreeting={guestFamilyGreeting}
                       allowedEventIds={allowedEventIds}
                       onSubmitRsvp={onSubmitRsvp}
-                    />
+                    />}
                   </div>
 
                   {/* Dynamic Island Notch */}

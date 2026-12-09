@@ -231,6 +231,30 @@ export function getBaseCeremoniesForTheme(theme: InviteTheme): CeremonyItem[] {
   return CEREMONIES;
 }
 
+function getStandaloneThemeEvents(themeId: string): CustomEventItem[] | null {
+  const makeEvent = (
+    id: string, titleEn: string, titleHi: string, subtitleEn: string,
+    dateEn: string, dateHi: string, time: string, venueEn: string, venueHi: string,
+    attireEn: string, accentHex: string, image: string, imageAlt: string,
+    swatchColors: string[],
+  ): CustomEventItem => ({
+    id, titleEn, titleHi, subtitleEn, dateEn, dateHi, time, venueEn, venueHi,
+    attireEn, attireHi: '', accentHex, image, imageAlt, swatchColors,
+  });
+
+  if (themeId === 'vrindavan-mandir-walk-in') return [
+    makeEvent('vrindavan-mehendi', 'Mehendi', 'मेहंदी', 'Green and sunlit courtyard celebration', '12 February 2027', '12 फ़रवरी 2027', '4:00 PM', 'The Haveli Courtyard', 'हवेली प्रांगण', 'Floral festive attire', '#315d45', '/cards/vrindavan-mandir-walk-in/assets/img_card_mehendi.webp', 'Mehendi celebration in a flower-filled Vrindavan courtyard', ['#315d45', '#d98924', '#f3e4c7']),
+    makeEvent('vrindavan-sangeet', 'Sangeet', 'संगीत', 'An evening of music and dancing', '13 February 2027', '13 फ़रवरी 2027', '7:30 PM', 'The Mandap Terrace', 'मंडप टेरेस', 'Jewel tones and festive sparkle', '#9c3541', '/cards/vrindavan-mandir-walk-in/assets/img_card_sangeet.webp', 'Evening sangeet at a decorated Vrindavan mandap terrace', ['#9c3541', '#d9ae5f', '#315d45']),
+    makeEvent('vrindavan-wedding', 'Wedding & Pheras', 'विवाह एवं फेरे', 'Sacred pheras and family dinner', '14 February 2027', '14 फ़रवरी 2027', '7:00 PM', 'Prem Mandir Marg', 'प्रेम मंदिर मार्ग', 'Traditional wedding attire', '#87313a', '/cards/vrindavan-mandir-walk-in/assets/img_card_wedding.webp', 'Flower-decked wedding mandap for a sacred Vrindavan ceremony', ['#87313a', '#d9ae5f', '#315d45']),
+  ];
+  if (themeId === 'tides-of-love-goa') return [
+    makeEvent('goa-welcome', 'Welcome by the Sea', 'समुद्र तट पर स्वागत', 'A relaxed family gathering beside the shore', '5 February 2027', '5 फ़रवरी 2027', 'Evening', 'Goa shoreline', 'गोवा समुद्र तट', 'Coastal festive attire', '#4a7d6d', '/cards/tides-of-love-goa/assets/img_beach_tile_2.webp', 'Palm-lined Goa beach for the welcome gathering', ['#4a7d6d', '#d7c9aa', '#d6aa63']),
+    makeEvent('goa-sunset-vows', 'Sunset Vows', 'सूर्यास्त के समय विवाह', 'A ceremony as the sun meets the sea', '6 February 2027', '6 फ़रवरी 2027', 'Ceremony time to follow', 'Beachside ceremony', 'समुद्र तट समारोह स्थल', 'Beach-formal attire', '#c96f5c', '/cards/tides-of-love-goa/assets/img_beach_tile_3.webp', 'Warm sunset over the beach for the wedding vows', ['#c96f5c', '#4a7d6d', '#d6aa63']),
+    makeEvent('goa-palms-dinner', 'Dinner Under the Palms', 'ताड़ के पेड़ों के नीचे रात्रिभोज', 'An intimate celebration dinner by the water', '6 February 2027', '6 फ़रवरी 2027', 'Evening', 'Palm canopy by the sea', 'समुद्र तट का ताड़ मंडप', 'Tropical evening attire', '#d6aa63', '/cards/tides-of-love-goa/assets/img_beach_canopy.webp', 'Palm canopy arranged for a seaside celebration dinner', ['#d6aa63', '#4a7d6d', '#d7c9aa']),
+  ];
+  return null;
+}
+
 function defaultSwatchForIndex(idx: number, accentHex: string): string[] {
   const palettes = [
     ['#E8891C', '#F2B705', '#FAF0DE'],
@@ -375,6 +399,8 @@ export function getDefaultCustomization(
 ): CardCustomization {
   const isBirthday = theme.celebrationType === 'birthday';
   const isNeelamMeenakari = theme.id === 'neelam-meenakari';
+  const isVrindavanWalkIn = theme.id === 'vrindavan-mandir-walk-in';
+  const isTidesOfLove = theme.id === 'tides-of-love-goa';
   const isGirlHindu = theme.birthdayFlavor === 'hindu' && theme.birthdayGender === 'girl';
   const isBaby = theme.birthdayFlavor === 'baby';
   const isHindu = theme.birthdayFlavor === 'hindu';
@@ -395,7 +421,11 @@ export function getDefaultCustomization(
         ? '25th Birthday'
         : '';
 
-  const dateLabel = isBirthday ? 'Sunday, 28 February 2027' : COUPLE_DEFAULTS.weddingDates.en;
+  const dateLabel = isBirthday
+    ? 'Sunday, 28 February 2027'
+    : isTidesOfLove
+      ? '6 February 2027'
+      : COUPLE_DEFAULTS.weddingDates.en;
 
   const enabledSections: Record<CardSectionKey, boolean> = {
     note: true,
@@ -430,7 +460,11 @@ export function getDefaultCustomization(
       : isBirthday
         ? '25वाँ जन्मदिन'
         : '';
-  const dateLabelHi = isBirthday ? 'रविवार, 28 फ़रवरी 2027' : COUPLE_DEFAULTS.weddingDates.hi;
+  const dateLabelHi = isBirthday
+    ? 'रविवार, 28 फ़रवरी 2027'
+    : isTidesOfLove
+      ? '6 फ़रवरी 2027'
+      : COUPLE_DEFAULTS.weddingDates.hi;
 
   return {
     themeId: theme.id,
@@ -442,26 +476,34 @@ export function getDefaultCustomization(
     milestoneLabelHi,
     dateLabel,
     dateLabelHi,
-    targetIsoDate: isBirthday ? '2027-02-28T17:30' : '2027-02-12T16:30',
-    cityLabel: isNeelamMeenakari ? 'Jaipur' : COUPLE_DEFAULTS.city.en,
-    cityLabelHi: isNeelamMeenakari ? 'जयपुर' : COUPLE_DEFAULTS.city.hi,
-    venueName: isNeelamMeenakari
+    targetIsoDate: isBirthday ? '2027-02-28T17:30' : isTidesOfLove ? '2027-02-06T17:30' : '2027-02-12T16:30',
+    cityLabel: isNeelamMeenakari ? 'Jaipur' : isVrindavanWalkIn ? 'Vrindavan' : isTidesOfLove ? 'Goa' : COUPLE_DEFAULTS.city.en,
+    cityLabelHi: isNeelamMeenakari ? 'जयपुर' : isVrindavanWalkIn ? 'वृंदावन' : isTidesOfLove ? 'गोवा' : COUPLE_DEFAULTS.city.hi,
+    venueName: isVrindavanWalkIn
+      ? 'The Prem Riverside Haveli'
+      : isTidesOfLove
+        ? 'Goa shoreline'
+        : isNeelamMeenakari
       ? 'Royal Wedding Courtyard'
       : isBirthday
         ? 'Kamal Heritage Courtyard, Udaipur'
         : COUPLE_DEFAULTS.palaceName.en,
-    venueNameHi: isNeelamMeenakari
+    venueNameHi: isVrindavanWalkIn
+      ? 'प्रेम रिवरसाइड हवेली'
+      : isTidesOfLove
+        ? 'गोवा समुद्र तट'
+        : isNeelamMeenakari
       ? 'शाही विवाह प्रांगण'
       : isBirthday
         ? 'कमल हेरिटेज प्रांगण, उदयपुर'
         : COUPLE_DEFAULTS.palaceName.hi,
     venueMapUrl: '',
-    directionsNote: isNeelamMeenakari
+    directionsNote: isNeelamMeenakari || isVrindavanWalkIn || isTidesOfLove
       ? ''
       : isBirthday
         ? 'Valet parking available at Main Courtyard Gate. 30 mins from Udaipur Airport.'
         : 'Maharana Pratap Airport (UDR), 35 mins by dedicated palace shuttle.',
-    directionsNoteHi: isNeelamMeenakari
+    directionsNoteHi: isNeelamMeenakari || isVrindavanWalkIn || isTidesOfLove
       ? ''
       : isBirthday
         ? 'मुख्य प्रांगण द्वार पर वैलेट पार्किंग उपलब्ध। उदयपुर हवाई अड्डे से 30 मिनट।'
@@ -517,7 +559,7 @@ export function getDefaultCustomization(
     cardLangMode: 'both',
     editorInputLang: 'en',
     enabledSections,
-    events: baseCeremonies.map((c, idx) => ({
+    events: getStandaloneThemeEvents(theme.id) || baseCeremonies.map((c, idx) => ({
       id: c.id,
       titleEn: c.title.en,
       titleHi: c.title.hi,

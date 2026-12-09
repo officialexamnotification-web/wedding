@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef, lazy, Suspense } from 'react';
 import { COUPLE_DEFAULTS, Language } from './data/weddingData';
 import { InviteTheme, STUDIO_THEMES } from './data/studioData';
 import {
@@ -71,6 +71,14 @@ function pushBrowserPath(route: AppRoute, theme: InviteTheme) {
 
 export default function App() {
   const initialLocation = useRef(resolveLocationState());
+  const homepageThemes = useMemo(() => {
+    const priority = ['vrindavan-mandir-walk-in', 'tides-of-love-goa', 'ram-janaki-swayamvar'];
+    return [...STUDIO_THEMES].sort((a, b) => {
+      const rankA = priority.indexOf(a.id);
+      const rankB = priority.indexOf(b.id);
+      return (rankA < 0 ? priority.length : rankA) - (rankB < 0 ? priority.length : rankB);
+    });
+  }, []);
 
   const [activeRoute, setActiveRoute] = useState<AppRoute>(
     () => initialLocation.current?.route || 'studio-home'
@@ -214,7 +222,7 @@ export default function App() {
   const handleOpenCustomizer = useCallback((theme: InviteTheme) => {
     setModalCardTheme(null);
     setCustomizerTheme(theme);
-  }, []);
+  }, [groomName, brideName]);
 
   const handleNavigate = (route: AppRoute, sectionId?: string) => {
     setActiveRoute(route);
@@ -378,9 +386,7 @@ export default function App() {
         <div className="min-h-screen bg-[#fbfbfb] text-[#111315]">
           <main>
             <InvifestHeroAndTemplates
-              themes={[...STUDIO_THEMES].sort((a, b) =>
-                a.id === 'ram-janaki-swayamvar' ? -1 : b.id === 'ram-janaki-swayamvar' ? 1 : 0
-              )}
+              themes={homepageThemes}
               groomName={groomName}
               brideName={brideName}
               onChangeGroomName={setGroomName}
@@ -395,7 +401,7 @@ export default function App() {
             />
 
             <InvifestSectionsBelowFold
-              themes={STUDIO_THEMES}
+              themes={homepageThemes}
               groomName={groomName}
               brideName={brideName}
               onLaunchPreview={(t) => handleOpenCardModal(t, 'en')}

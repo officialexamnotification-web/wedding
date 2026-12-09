@@ -61,6 +61,11 @@ import {
   resolveLocationZeroApi,
 } from '../utils/locationParser';
 import { InteractiveInvitePhoneStage } from './InteractiveInvitePhoneStage';
+import {
+  getStandaloneCardEmbedSrc,
+  syncStandaloneCardCustomization,
+  syncStandaloneCardLanguage,
+} from '../utils/standaloneCardPreview';
 
 interface CardCustomizerModalProps {
   theme: InviteTheme | null;
@@ -260,6 +265,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
   } | null>(null);
   const [showLocationDropdown, setShowLocationDropdown] = useState(false);
   const testAudioRef = useRef<HTMLAudioElement | null>(null);
+  const liveStandaloneFrameRef = useRef<HTMLIFrameElement>(null);
   const latestCustomRef = useRef<CardCustomization | null>(customization);
   const latestThemeRef = useRef<InviteTheme | null>(theme);
   const pendingFieldsRef = useRef<Map<string, { sourceLang: Language; value: string }>>(new Map());
@@ -269,6 +275,30 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
 
   latestCustomRef.current = customization;
   latestThemeRef.current = theme;
+  // Keep the iframe URL stable while the user edits fields so typing doesn't
+  // reload the card and reset its scroll position.
+  const liveStandalonePreviewSrc = theme?.standalonePagePath
+    ? getStandaloneCardEmbedSrc(theme)
+    : null;
+
+  useEffect(() => {
+    syncStandaloneCardCustomization(liveStandaloneFrameRef.current, customization || undefined);
+    syncStandaloneCardLanguage(
+      liveStandaloneFrameRef.current,
+      customization?.cardLangMode === 'hi' ? 'hi' : customization?.cardLangMode === 'en' ? 'en' : previewLang,
+    );
+  }, [customization, previewLang, liveStandalonePreviewSrc]);
+
+  useEffect(() => {
+    const handleStandaloneMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin || event.source !== liveStandaloneFrameRef.current?.contentWindow) return;
+      if (event.data?.type === 'nimantran:toggle-language' && customization?.cardLangMode === 'both') {
+        setPreviewLang((current) => current === 'en' ? 'hi' : 'en');
+      }
+    };
+    window.addEventListener('message', handleStandaloneMessage);
+    return () => window.removeEventListener('message', handleStandaloneMessage);
+  }, [theme?.id, customization?.cardLangMode]);
 
   useEffect(() => {
     setTargetDateDraft(customization?.targetIsoDate || '');
@@ -2983,16 +3013,33 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                 >
                   <div className="relative h-full w-full rounded-[35px] bg-black p-[6px]">
                     <div className="relative h-full w-full overflow-hidden rounded-[29px] bg-[#140F0B]">
-                      <InteractiveInvitePhoneStage
-                        theme={theme}
-                        lang={cardLangMode === 'hi' ? 'hi' : cardLangMode === 'en' ? 'en' : previewLang}
-                        groomName={customization.primaryName}
-                        brideName={customization.partnerName || customization.primaryName}
-                        weddingDateLabel={customization.dateLabel}
-                        cityLabel={customization.cityLabel}
-                        compact={true}
-                        customization={customization}
-                      />
+                      {liveStandalonePreviewSrc ? (
+                        <iframe
+                          ref={liveStandaloneFrameRef}
+                          title={`${theme.name} live interactive card`}
+                          src={liveStandalonePreviewSrc}
+                          allow="autoplay; fullscreen"
+                          onLoad={() => {
+                            syncStandaloneCardCustomization(liveStandaloneFrameRef.current, customization);
+                            syncStandaloneCardLanguage(
+                              liveStandaloneFrameRef.current,
+                              cardLangMode === 'hi' ? 'hi' : cardLangMode === 'en' ? 'en' : previewLang,
+                            );
+                          }}
+                          className="absolute inset-0 h-full w-full border-0 bg-black"
+                        />
+                      ) : (
+                        <InteractiveInvitePhoneStage
+                          theme={theme}
+                          lang={cardLangMode === 'hi' ? 'hi' : cardLangMode === 'en' ? 'en' : previewLang}
+                          groomName={customization.primaryName}
+                          brideName={customization.partnerName || customization.primaryName}
+                          weddingDateLabel={customization.dateLabel}
+                          cityLabel={customization.cityLabel}
+                          compact={true}
+                          customization={customization}
+                        />
+                      )}
                       {/* Dynamic Island Notch */}
                       <span
                         aria-hidden="true"
