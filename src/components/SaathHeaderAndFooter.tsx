@@ -409,6 +409,52 @@ export const SaathFooter: React.FC<SaathFooterProps> = ({
               ? 'Design, personalize, animate, and export invitation cards for weddings and every family celebration.'
               : 'Sacred digital invitations crafted for Indian weddings, pujas, and milestone celebrations — interactive, bilingual, and free to share.'}
           </p>
+          <div className="mt-5">
+            <p className="text-[12px] font-semibold text-[#2A1316]">Follow us</p>
+            <div className="mt-2 flex flex-wrap items-center gap-2.5">
+              {[
+                { label: 'YouTube', href: 'https://www.youtube.com/@invite.nimantrancards' },
+                { label: 'Instagram', href: 'https://www.instagram.com/contact.invitationcards/' },
+                { label: 'Facebook', href: 'https://www.facebook.com/contact.invitationcards' },
+              ].map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Follow Nimantran on ${label} (opens in a new tab)`}
+                  title={label}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5DACB] bg-[#FBF7F0] shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#C89B4F] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8F1D21]"
+                >
+                  {label === 'YouTube' ? (
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0">
+                      <path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8Z" />
+                      <path fill="#fff" d="m9.6 15.4 6.2-3.4-6.2-3.4v6.8Z" />
+                    </svg>
+                  ) : label === 'Instagram' ? (
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0">
+                      <defs>
+                        <linearGradient id={`nimantran-instagram-${variant}`} x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse">
+                          <stop stopColor="#FFD600" />
+                          <stop offset=".5" stopColor="#FF0069" />
+                          <stop offset="1" stopColor="#7638FA" />
+                        </linearGradient>
+                      </defs>
+                      <rect x="2" y="2" width="20" height="20" rx="6" fill={`url(#nimantran-instagram-${variant})`} />
+                      <rect x="6.1" y="6.1" width="11.8" height="11.8" rx="3.6" fill="none" stroke="#fff" strokeWidth="1.8" />
+                      <circle cx="12" cy="12" r="2.8" fill="none" stroke="#fff" strokeWidth="1.8" />
+                      <circle cx="17.15" cy="6.95" r="1.1" fill="#fff" />
+                    </svg>
+                  ) : (
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0">
+                      <circle cx="12" cy="12" r="11" fill="#0866FF" />
+                      <path fill="#fff" d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.6 1.6-1.6h1.7V3.5c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.2H7.3V13h2.8v8h3.4Z" />
+                    </svg>
+                  )}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* Column 2: Collections */}
