@@ -561,7 +561,6 @@
     video.pause();
     let videoFrameReady = false, videoLoadRequested = false, lastScrubSeekAt = 0;
     video.addEventListener('loadeddata', () => { videoFrameReady = true; });
-    video.addEventListener('seeking', () => { videoFrameReady = false; });
     video.addEventListener('seeked', () => { videoFrameReady = true; });
     function prepareVideoForScrubbing() {
       if (videoLoadRequested || video.readyState >= 1) return;
@@ -712,7 +711,6 @@
       if (video.duration && progress <= 1.52 && now - lastScrubSeekAt >= 90) {
         const desired = (Math.min(1, Math.max(0, progress / 1.5))) * video.duration;
         if (Math.abs(video.currentTime - desired) > 0.12) {
-          videoFrameReady = false;
           lastScrubSeekAt = now;
           video.currentTime = desired;
         }
@@ -720,7 +718,8 @@
 
       const vAlpha = Math.max(0, Math.min(1, 1 - (progress - 1.48) / 0.52));
       const vScale = 1 + Math.max(0, progress - 1.48) * 0.24;
-      const videoHasVisibleFrame = videoFrameReady && !video.seeking;
+      // Keep the last decoded video frame visible while the next scroll seek resolves.
+      const videoHasVisibleFrame = videoFrameReady;
       video.style.opacity = videoHasVisibleFrame ? vAlpha : 0;
       video.style.transform = `scale(${vScale})`;
       // Keep the cover artwork underneath until the next chapter has fully faded in.
