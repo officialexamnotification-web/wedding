@@ -444,7 +444,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
 
       {/* Main Hero Grid: Left Details + Right Sticky iPhone Mockup */}
       <section
-        className="mt-3 grid w-full min-w-0 gap-7 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-0"
+        className="mt-3 grid w-full min-w-0 gap-7 lg:mt-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:grid-rows-[auto_1fr] lg:gap-x-7 lg:gap-y-0"
         aria-labelledby="c-title"
       >
         {/* LEFT COLUMN ROW 1: Title, Tagline, Crossed-Out -> FREE Pricing Card, CTA */}
@@ -457,22 +457,22 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
           </div>
 
           <div className="flex flex-wrap items-baseline gap-3">
-            <h1 id="c-title" className="display text-[44px] sm:text-[60px]">
+            <h1 id="c-title" className="display text-[44px] sm:text-[48px] lg:text-[40px]">
               {activeTheme.name}
             </h1>
-            <span className="font-hindi text-2xl sm:text-3xl text-[#A3122F]">
+            <span className="font-hindi text-2xl sm:text-[26px] lg:text-2xl text-[#A3122F]">
               {activeTheme.nameHi}
             </span>
           </div>
 
-          <p className="mt-2 break-words text-[17px] leading-[1.55] text-[#5B3E42] sm:mt-3 sm:text-[19px]">
+          <p className="mt-2 break-words text-[17px] leading-[1.55] text-[#5B3E42] sm:mt-3 sm:text-[18px] lg:text-[17px]">
             {activeTheme.id === 'jharokha'
               ? 'Carved haveli doors swing open at dusk, onto a courtyard glowing with diyas and marigolds. Pure Rajasthani royalty.'
               : activeTheme.tagline}
           </p>
 
           {/* Crossed-Out Original Price -> FREE Lifetime Card */}
-          <div className="mt-5 w-full min-w-0 max-w-[30rem] rounded-[20px] bg-white p-4 shadow-[0_0_0_1.5px_#15803D,0_12px_28px_rgba(42,19,22,0.08)] sm:p-5">
+          <div className="mt-4 w-full min-w-0 max-w-[26rem] rounded-[18px] bg-white p-4 shadow-[0_0_0_1.5px_#15803D,0_12px_28px_rgba(42,19,22,0.08)]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#15803D]">
                 <InfinityIcon className="h-4 w-4" strokeWidth={2} />
@@ -484,10 +484,10 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
             </div>
 
             <p className="mt-2.5 flex flex-wrap items-baseline gap-x-3">
-              <span className="font-display text-[26px] leading-none text-[#896B6F] line-through tabular-nums">
+              <span className="font-display text-[22px] leading-none text-[#896B6F] line-through tabular-nums">
                 {activeTheme.originalPrice}
               </span>
-              <span className="font-display text-[36px] leading-none font-bold text-[#15803D]">
+              <span className="font-display text-[32px] leading-none font-bold text-[#15803D]">
                 FREE
               </span>
               <span className="text-[15px] font-semibold text-[#2A1316]">
@@ -677,7 +677,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
 
         {/* RIGHT COLUMN: STICKY TITANIUM PHONE MOCKUP WITH LIVE TAP-TO-OPEN CARD */}
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-6 lg:self-start">
-          <div className="mx-auto w-full max-w-[300px] sm:max-w-[380px]">
+          <div className="mx-auto w-full max-w-[300px] sm:max-w-[320px] lg:max-w-[265px]">
             {activeTheme.id === 'jashn-birthday' && (
               <div className="mb-3 lg:-mt-4 flex flex-col items-center">
                 <div

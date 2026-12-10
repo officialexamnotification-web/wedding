@@ -353,7 +353,7 @@ export default function App() {
         </main>
       ) : activeRoute === 'jharokha-page' ? (
         <main className="bg-[#FBF6F3] text-[#2A1316]">
-          <div className="mx-auto max-w-[1200px] px-4 sm:px-6 pb-32">
+          <div className="mx-auto max-w-[940px] px-4 sm:px-6 pb-32">
             <Suspense fallback={<div className="min-h-[60vh]" />}>
               <JharokhaInvitePage
                 activeTheme={pageTheme}

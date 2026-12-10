@@ -267,21 +267,21 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
         ref={heroSectionRef}
         onPointerMove={handleHeroPointerMove}
         onPointerLeave={handleHeroPointerLeave}
-        className="relative overflow-hidden bg-[#fbfbfb] min-h-[780px] sm:min-h-[920px]"
+        className="relative overflow-hidden bg-[#fbfbfb] min-h-[740px] sm:min-h-[860px] lg:min-h-[820px]"
       >
         {/* Centered Hero Copy */}
-        <div className="relative z-20 max-w-[820px] mx-auto px-5 pt-10 sm:pt-14 text-center">
-          <div className="font-dancing text-[22px] sm:text-[26px] text-[#9E2A2B] mb-1">
+        <div className="relative z-20 max-w-[760px] mx-auto px-5 pt-8 sm:pt-11 text-center">
+          <div className="font-dancing text-[20px] sm:text-[24px] text-[#9E2A2B] mb-1">
             Pehla Sneh · Warmth in every invite
           </div>
 
-          <h1 className="text-[30px] sm:text-[58px] leading-[1.08] font-semibold tracking-[-0.03em] text-[#0b0d0f] font-sans">
+          <h1 className="text-[28px] sm:text-[50px] leading-[1.08] font-semibold tracking-[-0.03em] text-[#0b0d0f] font-sans">
             Sacred Nimantran for
             <br />
             Weddings &amp; Celebrations
           </h1>
 
-          <p className="mt-4 text-[#80858c] text-[15.5px] sm:text-[18px] leading-[1.5] max-w-[680px] mx-auto">
+          <p className="mt-3 text-[#80858c] text-[15px] sm:text-[16.5px] leading-[1.5] max-w-[640px] mx-auto">
             Handcrafted 3D palace doors, silk weaves &amp; Hindi–English warmth
             <br className="hidden sm:inline" /> for your entire family —{' '}
             <span className="line-through text-[#a0a5ad] whitespace-nowrap">₹499–₹2,000</span>{' '}
@@ -289,11 +289,11 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
           </p>
 
           {/* Primary CTA + Quick Personalizer Bar */}
-          <div className="mt-7 flex flex-col items-center gap-3.5">
-            <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-5 flex flex-col items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
               <a
                 href="#templates"
-                className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#111315] text-white h-[52px] px-7 text-[15.5px] font-medium shadow-[0_18px_36px_-15px_rgba(15,17,20,0.55)] hover:bg-[#23272b] transition-all"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#111315] text-white h-[46px] px-6 text-[14.5px] font-medium shadow-[0_16px_32px_-15px_rgba(15,17,20,0.5)] hover:bg-[#23272b] transition-all"
               >
                 <span>Choose a template</span>
                 <ArrowRight className="h-4 w-4" />
@@ -301,7 +301,7 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
               <button
                 type="button"
                 onClick={() => onLaunchPreview(palaceTheme)}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#dcdcdc] bg-white/90 backdrop-blur-sm text-[#111315] h-[52px] px-6 text-[14.5px] font-medium hover:border-[#111315] transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#dcdcdc] bg-white/90 backdrop-blur-sm text-[#111315] h-[46px] px-5 text-[13.5px] font-medium hover:border-[#111315] transition-all cursor-pointer"
               >
                 <Play className="h-3.5 w-3.5 fill-current text-[#c8372d]" />
                 <span>Try 3D Gate Live Demo</span>
@@ -309,7 +309,7 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
             </div>
 
             {/* Instant Couple Name Preview Bar */}
-            <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#e8e8e8] bg-white/90 backdrop-blur-md px-4 py-1.5 text-[12.5px] text-[#565656] shadow-sm">
+            <div className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#e8e8e8] bg-white/90 backdrop-blur-md px-3 py-1 text-[11.5px] text-[#565656] shadow-sm">
               <span className="font-medium text-[#111315]">Live Names on All {themes.length} Cards:</span>
               <input
                 type="text"
@@ -394,9 +394,9 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
           ==================================================================== */}
       <section
         id="viral"
-        className="relative overflow-hidden bg-white py-16 sm:py-[96px] border-t border-[#f0f0f0] scroll-mt-4"
+        className="relative overflow-hidden bg-white py-12 sm:py-20 border-t border-[#f0f0f0] scroll-mt-4"
       >
-        <div className="max-w-[1180px] mx-auto px-5 sm:px-8 grid grid-cols-[1.05fr_0.95fr] gap-14 items-center max-[920px]:grid-cols-1 max-[920px]:gap-12 max-[920px]:justify-items-center">
+        <div className="max-w-[1080px] mx-auto px-5 sm:px-8 grid grid-cols-[1.05fr_0.95fr] gap-11 items-center max-[920px]:grid-cols-1 max-[920px]:gap-10 max-[920px]:justify-items-center">
           {/* Left Copy */}
           <div className="w-full max-w-[460px] max-[920px]:max-w-[420px] max-[920px]:mx-auto max-[920px]:text-center max-[920px]:order-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#ececec] bg-[#fafafa] px-3.5 py-1.5 text-[12.5px] font-medium text-[#565656]">
@@ -407,7 +407,7 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
               <span>Loved across families · 10M+ views</span>
             </div>
 
-            <h2 className="mt-5 text-[28px] sm:text-[44px] leading-[1.13] font-semibold text-[#141619] font-sans">
+            <h2 className="mt-4 text-[28px] sm:text-[38px] leading-[1.13] font-semibold text-[#141619] font-sans">
               The Nimantran that turned every tap into a celebration.
             </h2>
 
@@ -461,7 +461,7 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
           </div>
 
           {/* Right Interactive Fanned Phone Deck (Click any phone to pop it upward — zero top clipping!) */}
-          <div className="relative mx-auto w-full max-w-[540px] h-[440px] sm:h-[490px] pt-8 pb-4 rounded-[28px] bg-[#F3ECE1] border border-[#e6dccf] flex items-center justify-center overflow-hidden justify-self-center max-[920px]:order-1 shadow-[0_24px_60px_-28px_rgba(32,22,12,0.18)]">
+          <div className="relative mx-auto w-full max-w-[500px] h-[400px] sm:h-[440px] pt-7 pb-4 rounded-[26px] bg-[#F3ECE1] border border-[#e6dccf] flex items-center justify-center overflow-hidden justify-self-center max-[920px]:order-1 shadow-[0_24px_60px_-28px_rgba(32,22,12,0.18)]">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-y-0 left-0 w-12 z-30 bg-gradient-to-r from-[#F3ECE1] to-transparent"
@@ -511,7 +511,7 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
                 >
                   <div className="transition-transform duration-300 group-hover/vphone:-translate-y-2">
                     <div
-                      className={`w-[144px] sm:w-[162px] aspect-[9/19.2] rounded-[30px] bg-[#161618] p-[5px] ${
+                      className={`w-[132px] sm:w-[150px] aspect-[9/19.2] rounded-[28px] bg-[#161618] p-[5px] ${
                         isPopped
                           ? 'ring-2 ring-[#c9a34e] shadow-[0_34px_68px_-14px_rgba(0,0,0,0.62)]'
                           : 'ring-1 ring-black/15 shadow-[0_22px_45px_-16px_rgba(0,0,0,0.42)]'
@@ -570,13 +570,13 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
             '--acc-rgb': activeCategoryStyle.rgb,
           } as React.CSSProperties
         }
-        className="tpl-section relative overflow-hidden py-16 sm:py-[110px]"
+        className="tpl-section relative overflow-hidden py-12 sm:py-20"
       >
         <div id="themes" className="absolute -top-12" />
         <div className="tpl-wash" aria-hidden="true" />
         <div className="tpl-glow" aria-hidden="true" />
 
-        <div className="relative z-10 max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div className="relative z-10 max-w-[1080px] mx-auto px-5 sm:px-8">
           {/* Heading */}
           <div className="text-center max-w-[760px] mx-auto">
             <div
@@ -585,7 +585,7 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
             >
               Nimantran Collection
             </div>
-            <h2 className="mt-1 text-[26px] sm:text-[44px] leading-[1.15] font-semibold text-[#141619] font-sans">
+            <h2 className="mt-1 text-[26px] sm:text-[38px] leading-[1.15] font-semibold text-[#141619] font-sans">
               Crafted for your sacred day. Built by hand. Sent in a single tap.
             </h2>
             <p className="mt-3 text-[#838383] text-[15px] sm:text-[16px]">
@@ -660,7 +660,7 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
           </div>
 
           {/* Authentic Invifest .tpl-card Grid */}
-          <div className="mt-9 grid grid-cols-3 max-[960px]:grid-cols-2 max-[620px]:grid-cols-1 gap-[26px]">
+          <div className="mt-8 grid grid-cols-3 max-[960px]:grid-cols-2 max-[620px]:grid-cols-1 gap-5">
             {visibleThemes.map((theme) => {
                 const custom = getCustomization(theme);
                 const coverSrc = theme.coverPosterUrl || theme.image;

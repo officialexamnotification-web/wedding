@@ -351,15 +351,15 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
           ==================================================================== */}
       <section
         id="what-we-make"
-        className="py-16 sm:py-[96px] bg-[#fbf7f2] border-y border-[#efe7dc]"
+        className="py-12 sm:py-20 bg-[#fbf7f2] border-y border-[#efe7dc]"
       >
         <div id="studio" className="sr-only" />
-        <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div className="max-w-[1080px] mx-auto px-5 sm:px-8">
           <div className="max-w-[680px]">
             <div className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#9a6d1f]">
               What we make
             </div>
-            <h2 className="mt-2.5 text-[26px] sm:text-[42px] leading-[1.13] font-semibold tracking-[-0.02em] text-[#141619] font-sans">
+            <h2 className="mt-2.5 text-[26px] sm:text-[38px] leading-[1.13] font-semibold tracking-[-0.02em] text-[#141619] font-sans">
               One invitation. Everything your celebration needs around it.
             </h2>
             <p className="mt-3 text-[#6f665f] text-[15.5px] leading-[1.6]">
@@ -517,11 +517,11 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
       {/* ====================================================================
           SECTION 5: THE WEDDING INVITE, REINVENTED (#features — Reinvented-DfHcVJvn.js)
           ==================================================================== */}
-      <section id="features" className="py-16 sm:py-[110px] bg-white">
-        <div className="max-w-[1180px] mx-auto px-5 sm:px-8 grid grid-cols-[0.9fr_1.1fr] gap-20 items-start max-[900px]:grid-cols-1 max-[900px]:gap-10">
+      <section id="features" className="py-12 sm:py-20 bg-white">
+        <div className="max-w-[1080px] mx-auto px-5 sm:px-8 grid grid-cols-[0.9fr_1.1fr] gap-14 items-start max-[900px]:grid-cols-1 max-[900px]:gap-10">
           {/* Left Sticky Column */}
           <div className="lg:sticky lg:top-28">
-            <h2 className="text-[28px] sm:text-[44px] leading-[1.12] font-semibold text-[#141619] font-sans">
+            <h2 className="text-[28px] sm:text-[38px] leading-[1.12] font-semibold text-[#141619] font-sans">
               The Wedding Invite,
               <br />
               Reinvented.
@@ -641,9 +641,9 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
       {/* ====================================================================
           SECTION 6: HOW IT WORKS (HowItWorks-vKT1UJfY.js — 3 Animated Cards)
           ==================================================================== */}
-      <section ref={howItWorksRef} id="how-it-works" className="py-16 sm:py-[110px] bg-[#fafafa]">
-        <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
-          <h2 className="text-center text-[26px] sm:text-[42px] leading-[1.15] font-semibold text-[#141619] max-w-[680px] mx-auto font-sans">
+      <section ref={howItWorksRef} id="how-it-works" className="py-12 sm:py-20 bg-[#fafafa]">
+        <div className="max-w-[1080px] mx-auto px-5 sm:px-8">
+          <h2 className="text-center text-[26px] sm:text-[38px] leading-[1.15] font-semibold text-[#141619] max-w-[680px] mx-auto font-sans">
             From picking a design to sharing on WhatsApp — here&apos;s how simple it is
           </h2>
 
@@ -850,7 +850,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
           SECTION 7: FOR BUSINESS (#for-business — ForBusiness-DCrFbvYJ.js)
           ==================================================================== */}
       <section id="for-business" className="py-12 sm:py-20 bg-white">
-        <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div className="max-w-[1080px] mx-auto px-5 sm:px-8">
           <div className="relative overflow-hidden rounded-[28px] border border-[#2a221b] text-[#fbf5ec] shadow-[0_32px_70px_-34px_rgba(18,13,9,0.65)] [background:radial-gradient(120%_75%_at_75%_0%,#2c2219_0%,#16110d_55%,#0d0a08_100%)]">
             <img
               src={themes[0].coverPosterUrl || themes[0].image}
@@ -904,12 +904,12 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
       {/* ====================================================================
           SECTION 8: COMPARISON TABLE (#comparison — Comparison-DF6u6ccn.js)
           ==================================================================== */}
-      <section id="comparison" className="py-16 sm:py-[110px] bg-white">
+      <section id="comparison" className="py-12 sm:py-20 bg-white">
         <div id="pricing" className="sr-only" />
-        <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div className="max-w-[1080px] mx-auto px-5 sm:px-8">
           <div className="text-center max-w-[680px] mx-auto">
             <div className="font-dancing text-[24px] text-[#9b9b9b]">The difference</div>
-            <h2 className="mt-1 text-[26px] sm:text-[42px] leading-[1.15] font-semibold text-[#141619] font-sans">
+            <h2 className="mt-1 text-[26px] sm:text-[38px] leading-[1.15] font-semibold text-[#141619] font-sans">
               What Cards and Video Invites Can&apos;t Do
               <br className="hidden sm:inline" /> (But These Templates Can)
             </h2>
@@ -993,13 +993,13 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
       {/* ====================================================================
           SECTION 9: GOOGLE REVIEWS TESTIMONIALS (#testimonials — Testimonials-DWJxnpg_.js)
           ==================================================================== */}
-      <section id="testimonials" className="py-16 sm:py-[110px] bg-white">
-        <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
+      <section id="testimonials" className="py-12 sm:py-20 bg-white">
+        <div className="max-w-[1080px] mx-auto px-5 sm:px-8">
           <div className="text-center max-w-[680px] mx-auto">
             <div className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#9a6d1f]">
               From our Google reviews
             </div>
-            <h2 className="mt-2 text-[26px] sm:text-[42px] leading-[1.15] font-semibold text-[#141619] font-sans">
+            <h2 className="mt-2 text-[26px] sm:text-[38px] leading-[1.15] font-semibold text-[#141619] font-sans">
               Families, in their own words
             </h2>
             <p className="mt-3 text-[#6f665f] text-[15px] inline-flex items-center gap-2 flex-wrap justify-center">
@@ -1044,9 +1044,9 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
           ==================================================================== */}
       <section
         id="blog"
-        className="py-16 sm:py-[96px] bg-[#fbf7f2] border-t border-[#efe7dc]"
+        className="py-12 sm:py-20 bg-[#fbf7f2] border-t border-[#efe7dc]"
       >
-        <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div className="max-w-[1080px] mx-auto px-5 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="max-w-[620px]">
               <div className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#9a6d1f]">
@@ -1152,9 +1152,9 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
       {/* ====================================================================
           SECTION 11: QUESTIONS? ANSWERS. FAQ (#faq — FAQ-pfSFbIRH.js)
           ==================================================================== */}
-      <section id="faq" className="py-16 sm:py-[110px] bg-white">
+      <section id="faq" className="py-12 sm:py-20 bg-white">
         <div className="max-w-[820px] mx-auto px-5 sm:px-8">
-          <h2 className="text-center text-[28px] sm:text-[44px] leading-[1.15] font-semibold text-[#141619] font-sans">
+          <h2 className="text-center text-[28px] sm:text-[38px] leading-[1.15] font-semibold text-[#141619] font-sans">
             Questions? Answers.
           </h2>
 
@@ -1206,9 +1206,9 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
       {/* ====================================================================
           SECTION 12: DARK CLOSING CTA (ClosingCta-1itVHvx-.js)
           ==================================================================== */}
-      <section className="py-16 sm:py-24 bg-[#fafafa]">
-        <div className="max-w-[1100px] mx-auto px-5 sm:px-8">
-          <div className="relative overflow-hidden rounded-[30px] bg-[#111315] text-white px-6 sm:px-14 py-14 sm:py-20 text-center">
+      <section className="py-12 sm:py-20 bg-[#fafafa]">
+        <div className="max-w-[1040px] mx-auto px-5 sm:px-8">
+          <div className="relative overflow-hidden rounded-[28px] bg-[#111315] text-white px-6 sm:px-12 py-12 sm:py-16 text-center">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[620px] h-[320px] rounded-full opacity-25"
@@ -1223,7 +1223,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                 <s className="text-white/60">₹499–₹2,000</s>
                 <span className="font-bold">FREE (₹0)</span>
               </div>
-              <h2 className="text-[28px] sm:text-[46px] leading-[1.12] font-semibold tracking-[-0.02em] font-sans">
+              <h2 className="text-[28px] sm:text-[40px] leading-[1.12] font-semibold tracking-[-0.02em] font-sans">
                 Your invitation, ready in minutes — 100% Free.
               </h2>
               <p className="mt-4 text-white/70 text-[15.5px] sm:text-[17px] leading-[1.55]">
