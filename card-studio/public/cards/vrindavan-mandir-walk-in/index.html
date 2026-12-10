@@ -397,7 +397,7 @@
       </div>
     </div>
 
-
+    
 
     <!-- Top HUD -->
     <div class="top-hud">
@@ -793,6 +793,17 @@
     function closeCard() {
       if (window.parent !== window) {
         window.parent.postMessage({ type: 'nimantran:close-card-preview' }, window.location.origin);
+        return;
+      }
+
+      if (new URLSearchParams(window.location.search).get('view') === 'card') {
+        if (window.history.length > 1) {
+          window.history.back();
+          return;
+        }
+        // Match card-only invite links: never send a guest from the shared card to the homepage.
+        window.close();
+        window.location.replace('about:blank');
         return;
       }
       window.location.assign('/#templates');
