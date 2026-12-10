@@ -195,19 +195,30 @@
       box-shadow: inset 0 0 0 5px rgba(255,255,255,.48);
       scrollbar-width: none;
     }
-    .final-invite-sheet .invite-rule { height: 1px; width: 74px; margin: 12px auto; background: linear-gradient(90deg,transparent,#bd9656,transparent); }
+    .final-invite-sheet .invite-rule { height: 1px; width: 74px; margin: 16px auto; background: linear-gradient(90deg,transparent,#bd9656,transparent); }
     .final-invite-sheet .invite-family { font-size: 12px; line-height: 1.4; color: #745c43; }
     .final-invite-sheet .invite-person { font-style: italic; font-size: clamp(24px,7vw,32px); line-height: 1.14; color: #9d3541; }
     .final-invite-sheet .invite-parent { font-family: 'EditorialCaps',serif; font-size: 10px; line-height: 1.5; letter-spacing: 1.6px; color: #69543e; }
     .final-invite-sheet .invite-date { font-family: 'EditorialCaps',serif; font-size: 10px; line-height: 1.5; letter-spacing: 1.5px; color: #69543e; }
-    .detail-kicker { margin: 20px 0 7px; color: #9b7139; font: 9px 'EditorialCaps',serif; letter-spacing: 2px; text-transform: uppercase; }
-    .detail-title { margin-bottom: 8px; color: #4b3024; font-size: 21px; font-style: italic; line-height: 1.15; }
+    .detail-kicker { margin: 27px 0 10px; color: #9b7139; font: 9px 'EditorialCaps',serif; letter-spacing: 2px; text-transform: uppercase; }
+    .detail-title { margin-bottom: 13px; color: #4b3024; font-size: 21px; font-style: italic; line-height: 1.15; }
     .detail-copy { color: #745c43; font-size: 12px; line-height: 1.55; }
-    .detail-photo { display:block; width:100%; max-height:210px; margin:10px auto 8px; object-fit:cover; border:5px solid #fffaf0; border-radius:16px; box-shadow:0 8px 20px rgba(75,48,36,.14); }
-    .detail-event { margin:9px 0; padding:11px 12px; text-align:left; background:rgba(255,255,255,.58); border:1px solid rgba(189,150,86,.42); border-radius:13px; }
-    .detail-event-photo { display:block; width:100%; height:112px; margin:0 0 9px; object-fit:cover; border-radius:9px; }
-    .detail-event strong { display:block; color:#87313a; font-size:13px; }
-    .detail-event span { display:block; margin-top:3px; color:#745c43; font-size:11px; line-height:1.4; }
+    .detail-photo { display:block; width:100%; max-height:210px; margin:15px auto 13px; object-fit:cover; border:5px solid #fffaf0; border-radius:16px; box-shadow:0 8px 20px rgba(75,48,36,.14); }
+    .detail-event-list { position:relative; display:grid; gap:16px; margin-top:16px; }
+    .detail-event-list::before { content:''; position:absolute; top:8px; bottom:8px; left:50%; width:1px; transform:translateX(-50%); background:linear-gradient(180deg,transparent,#bd9656aa,transparent); }
+    .detail-event { position:relative; display:grid; grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr); gap:7px; align-items:center; min-height:112px; }
+    .detail-event-copy { min-width:0; padding:7px 3px; }
+    .detail-event:nth-child(odd) .detail-event-copy { grid-column:1; grid-row:1; text-align:right; }
+    .detail-event:nth-child(even) .detail-event-copy { grid-column:3; grid-row:1; text-align:left; }
+    .detail-event-node { grid-column:2; grid-row:1; justify-self:center; z-index:1; width:8px; height:8px; transform:rotate(45deg); background:#9c3541; box-shadow:0 0 0 3px #f5ecd9; }
+    .detail-event-art { grid-row:1; display:flex; }
+    .detail-event:nth-child(odd) .detail-event-art { grid-column:3; justify-content:flex-start; }
+    .detail-event:nth-child(even) .detail-event-art { grid-column:1; justify-content:flex-end; }
+    .detail-event-photo { display:block; width:min(100%,96px); aspect-ratio:1; padding:4px; object-fit:cover; border:1px solid rgba(189,150,86,.65); border-radius:10px; background:#fffaf0; box-shadow:0 3px 8px rgba(75,48,36,.12); }
+    .detail-event-date { display:block; color:#9c3541; font:8px 'EditorialCaps',serif; letter-spacing:.8px; line-height:1.3; text-transform:uppercase; }
+    .detail-event strong { display:block; margin-top:3px; color:#4b3024; font:600 13px/1.12 'EditorialSerif',serif; }
+    .detail-event span:not(.detail-event-node) { display:block; margin-top:3px; color:#745c43; font-size:9px; line-height:1.3; overflow-wrap:anywhere; }
+    .detail-event-save { display:inline-flex; align-items:center; gap:3px; margin-top:5px; padding:3px 7px; border:1px solid rgba(167,122,59,.4); border-radius:999px; color:#70452f; background:rgba(255,255,255,.72); font:9px 'EditorialSerif',serif; cursor:pointer; }
     .detail-action { margin-top:9px; padding:9px 13px; border:1px solid #a77a3b; border-radius:20px; color:#70452f; background:rgba(255,255,255,.62); font:11px 'EditorialSerif',serif; cursor:pointer; }
     .date-foil { display:flex; justify-content:center; gap:7px; margin:10px 0; }
     .date-foil span { min-width:56px; padding:10px 6px; border:1px solid #c99d42; border-radius:10px; background:linear-gradient(145deg,#f9e7a8,#d8ad50); color:#593b18; font:10px 'EditorialCaps',serif; letter-spacing:1px; }
@@ -459,11 +470,11 @@
 
         <div id="vEventsSection">
         <div class="detail-kicker">The Celebrations</div>
-        <div class="detail-title" id="vCelebrationsTitle">Celebrations in Vrindavan</div>
-        <div id="vEventList">
-          <div class="detail-event"><img class="detail-event-photo" src="/cards/vrindavan-mandir-walk-in/assets/img_card_mehendi.webp" alt="Vrindavan mehendi celebration in a flower-filled courtyard" /><strong>Mehendi</strong><span>12 February 2027 · 4:00 PM</span><span>The Haveli Courtyard · Green and sunlit courtyard celebration · Floral festive attire</span></div>
-          <div class="detail-event"><img class="detail-event-photo" src="/cards/vrindavan-mandir-walk-in/assets/img_card_sangeet.webp" alt="Evening sangeet celebration at the mandap terrace" /><strong>Sangeet</strong><span>13 February 2027 · 7:30 PM</span><span>The Mandap Terrace · An evening of music and dancing · Jewel tones and festive sparkle</span></div>
-          <div class="detail-event"><img class="detail-event-photo" src="/cards/vrindavan-mandir-walk-in/assets/img_card_wedding.webp" alt="Sacred wedding ceremony beneath the Vrindavan mandap" /><strong>Wedding &amp; Pheras</strong><span>14 February 2027 · 7:00 PM</span><span>Prem Mandir Marg · Sacred pheras and family dinner · Traditional wedding attire</span></div>
+        <div class="detail-title" id="vCelebrationsTitle">Three Days in Vrindavan</div>
+        <div class="detail-event-list" id="vEventList">
+          <article class="detail-event"><div class="detail-event-copy"><span class="detail-event-date">FRIDAY · 4:00 PM</span><strong>Mehendi</strong><span>The Haveli Courtyard · Green and sunlit courtyard</span><button class="detail-event-save" type="button" onclick="downloadEventToCalendar({titleEn:'Mehendi',dateEn:'12 February 2027',time:'4:00 PM',venueEn:'The Haveli Courtyard'})">▣ Save Date</button></div><span class="detail-event-node" aria-hidden="true"></span><div class="detail-event-art"><img class="detail-event-photo" src="/cards/vrindavan-mandir-walk-in/assets/img_card_mehendi.webp" alt="Vrindavan mehendi celebration in a flower-filled courtyard" /></div></article>
+          <article class="detail-event"><div class="detail-event-copy"><span class="detail-event-date">SATURDAY · 7:30 PM</span><strong>Sangeet</strong><span>The Mandap Terrace · An evening of music and dancing</span><button class="detail-event-save" type="button" onclick="downloadEventToCalendar({titleEn:'Sangeet',dateEn:'13 February 2027',time:'7:30 PM',venueEn:'The Mandap Terrace'})">▣ Save Date</button></div><span class="detail-event-node" aria-hidden="true"></span><div class="detail-event-art"><img class="detail-event-photo" src="/cards/vrindavan-mandir-walk-in/assets/img_card_sangeet.webp" alt="Evening sangeet celebration at the mandap terrace" /></div></article>
+          <article class="detail-event"><div class="detail-event-copy"><span class="detail-event-date">SUNDAY · 7:00 PM</span><strong>Wedding &amp; Pheras</strong><span>Prem Mandir Marg · Sacred pheras and family dinner</span><button class="detail-event-save" type="button" onclick="downloadEventToCalendar({titleEn:'Wedding & Pheras',dateEn:'14 February 2027',time:'7:00 PM',venueEn:'Prem Mandir Marg'})">▣ Save Date</button></div><span class="detail-event-node" aria-hidden="true"></span><div class="detail-event-art"><img class="detail-event-photo" src="/cards/vrindavan-mandir-walk-in/assets/img_card_wedding.webp" alt="Sacred wedding ceremony beneath the Vrindavan mandap" /></div></article>
         </div>
         </div>
 
@@ -991,16 +1002,33 @@
       list.replaceChildren();
       const defaults = ['/cards/vrindavan-mandir-walk-in/assets/img_card_mehendi.webp', '/cards/vrindavan-mandir-walk-in/assets/img_card_sangeet.webp', '/cards/vrindavan-mandir-walk-in/assets/img_card_wedding.webp'];
       events.forEach((ev, index) => {
-        const card = document.createElement('div'); card.className = cardClass;
+        const card = document.createElement('article'); card.className = cardClass;
+        const copy = document.createElement('div'); copy.className = 'detail-event-copy';
+        const date = document.createElement('span'); date.className = 'detail-event-date'; date.textContent = [(isHindi ? ev.dateHi : ev.dateEn) || ev.dateEn || ev.dateHi, ev.time].filter(Boolean).join(' · ').toUpperCase();
+        const title = document.createElement('strong'); title.textContent = (isHindi ? ev.titleHi : ev.titleEn) || ev.titleEn || ev.titleHi || 'Wedding celebration';
+        const details = document.createElement('span'); details.textContent = [(isHindi ? ev.venueHi : ev.venueEn) || ev.venueEn || ev.venueHi, (isHindi ? ev.subtitleHi : ev.subtitleEn) || ev.subtitleEn || ev.subtitleHi].filter(Boolean).join(' · ');
+        const save = document.createElement('button'); save.type = 'button'; save.className = 'detail-event-save'; save.textContent = '▣ Save Date'; save.addEventListener('click', () => downloadEventToCalendar(ev));
+        copy.append(date, title); if (details.textContent) copy.append(details); copy.append(save);
+        const node = document.createElement('span'); node.className = 'detail-event-node'; node.setAttribute('aria-hidden', 'true');
+        const art = document.createElement('div'); art.className = 'detail-event-art';
         const img = document.createElement('img'); img.className = imageClass;
         img.src = safeStudioImage(ev.image, defaults[index % defaults.length]);
         img.alt = ev.imageAlt || `${ev.titleEn || 'Wedding'} celebration in Vrindavan`;
         img.onerror = () => { img.onerror = null; img.src = defaults[index % defaults.length]; };
-        const title = document.createElement('strong'); title.textContent = (isHindi ? ev.titleHi : ev.titleEn) || ev.titleEn || 'Wedding celebration';
-        const when = document.createElement('span'); when.textContent = [(isHindi ? ev.dateHi : ev.dateEn) || ev.dateEn, ev.time].filter(Boolean).join(' · ');
-        const where = document.createElement('span'); where.textContent = [(isHindi ? ev.venueHi : ev.venueEn) || ev.venueEn, (isHindi ? ev.subtitleHi : ev.subtitleEn) || ev.subtitleEn, (isHindi ? ev.attireHi : ev.attireEn) || ev.attireEn].filter(Boolean).join(' · ');
-        card.append(img, title); if (when.textContent) card.append(when); if (where.textContent) card.append(where); list.append(card);
+        art.append(img); card.append(copy, node, art); list.append(card);
       });
+    }
+    function downloadEventToCalendar(event) {
+      const date = new Date(event.dateEn || event.dateHi || '');
+      if (Number.isNaN(date.getTime())) return;
+      const time = String(event.time || '').match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);
+      const hours = time ? Number(time[1]) % 12 + (/PM/i.test(time[3]) ? 12 : 0) : 12;
+      const minutes = time ? Number(time[2] || 0) : 0;
+      const pad = value => String(value).padStart(2, '0');
+      const start = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}T${pad(hours)}${pad(minutes)}00`;
+      const escape = value => String(value || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+      const content = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Nimantran//Invitation//EN\r\nBEGIN:VEVENT\r\nSUMMARY:${escape(event.titleEn || event.titleHi || 'Wedding celebration')}\r\nDTSTART:${start}\r\nLOCATION:${escape(event.venueEn || event.venueHi || '')}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+      const anchor = document.createElement('a'); anchor.href = URL.createObjectURL(new Blob([content], { type: 'text/calendar' })); anchor.download = 'wedding-event.ics'; anchor.click(); URL.revokeObjectURL(anchor.href);
     }
     function applyStudioCustomization(custom) {
       if (!custom || typeof custom !== 'object') return;
@@ -1019,7 +1047,7 @@
       photo.src = safeStudioImage(portrait, photo.dataset.fallbackSrc);
       photo.alt = portrait ? `Portrait of ${custom.primaryName || 'the groom'} and ${custom.partnerName || 'the bride'}` : 'A wedding couple in a traditional portrait';
       document.getElementById('vPortraitKicker').textContent = 'The Bride & Groom';
-      document.getElementById('vCelebrationsTitle').textContent = `Celebrations in ${custom.cityLabel || 'Vrindavan'}`;
+      document.getElementById('vCelebrationsTitle').textContent = `Three Days in ${custom.cityLabel || 'Vrindavan'}`;
       document.getElementById('tFinalVenueCity').textContent = custom.directionsNote || (String(custom.cityLabel || 'Vrindavan').toLowerCase() === 'vrindavan' ? 'By the Yamuna Ghat · Vrindavan, Uttar Pradesh' : `${custom.cityLabel}, India`);
       document.getElementById('vPersonalNote').textContent = (isHindi ? custom.personalNoteHi : custom.personalNoteEn) || document.getElementById('vPersonalNote').textContent;
       const brideFamily = String(isHindi ? custom.brideParentsHi || custom.brideParentsEn || '' : custom.brideParentsEn || custom.brideParentsHi || '').replace(/\s+/g, ' ').trim();

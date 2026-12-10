@@ -160,7 +160,7 @@
     .final-invite-section .invite-person { font-style: italic; font-size: clamp(25px,7vw,34px); line-height: 1.12; color: #9c543f; }
     .final-invite-section .invite-family { font-size: 12px; line-height: 1.4; color: #655742; }
     .final-invite-section .invite-parent { font-family:'EditorialCaps',serif; font-size:9px; line-height:1.45; letter-spacing:1.25px; color:#655742; }
-    .final-invite-section .invite-rule { height: 1px; width: 72px; margin: 12px auto; background: linear-gradient(90deg,transparent,#bd975a,transparent); }
+    .final-invite-section .invite-rule { height: 1px; width: 72px; margin: 16px auto; background: linear-gradient(90deg,transparent,#bd975a,transparent); }
     .final-invite-monogram { display:block; width:60px; height:60px; margin:0 auto 10px; }
     .final-invite-monogram svg { display:block; width:100%; height:100%; overflow:visible; }
     .tides-crest-ring { fill:none; stroke:#286b68; stroke-width:1.45; }
@@ -168,14 +168,25 @@
     .tides-crest-wave { fill:none; stroke:#286b68; stroke-width:1.45; stroke-linecap:round; }
     .tides-crest-pearl { fill:url(#tidesPearlGradient); stroke:#d4a56a; stroke-width:1; }
     .tides-crest-initials { fill:#285f5d; font:italic 6px 'EditorialCaps',serif; letter-spacing:.25px; }
-    .invite-detail-kicker { margin:20px 0 7px; color:#8d7045; font:9px 'EditorialCaps',serif; letter-spacing:2px; text-transform:uppercase; }
+    .invite-detail-kicker { margin:27px 0 10px; color:#8d7045; font:9px 'EditorialCaps',serif; letter-spacing:2px; text-transform:uppercase; }
     .invite-detail-title { margin-bottom:8px; color:#285f5d; font-size:21px; font-style:italic; line-height:1.15; }
     .invite-detail-copy { color:#655742; font-size:12px; line-height:1.55; }
-    .invite-detail-photo { display:block; width:100%; max-height:205px; margin:10px auto 8px; object-fit:cover; border:5px solid rgba(255,255,255,.8); border-radius:16px; box-shadow:0 8px 20px rgba(45,73,65,.15); }
-    .invite-event { margin:9px 0; padding:11px 12px; text-align:left; background:rgba(255,255,255,.58); border:1px solid rgba(74,125,109,.3); border-radius:13px; }
-    .invite-event-photo { display:block; width:100%; height:112px; margin:0 0 9px; object-fit:cover; border-radius:9px; }
-    .invite-event strong { display:block; color:#8e4d3e; font-size:13px; }
-    .invite-event span { display:block; margin-top:3px; color:#655742; font-size:11px; line-height:1.4; }
+    .invite-detail-photo { display:block; width:100%; max-height:205px; margin:15px auto 13px; object-fit:cover; border:5px solid rgba(255,255,255,.8); border-radius:16px; box-shadow:0 8px 20px rgba(45,73,65,.15); }
+    .invite-event-list { position:relative; display:grid; gap:16px; margin-top:16px; }
+    .invite-event-list::before { content:''; position:absolute; top:8px; bottom:8px; left:50%; width:1px; transform:translateX(-50%); background:linear-gradient(180deg,transparent,#4a7d6daa,transparent); }
+    .invite-event { position:relative; display:grid; grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr); gap:7px; align-items:center; min-height:112px; }
+    .invite-event-copy { min-width:0; padding:7px 3px; }
+    .invite-event:nth-child(odd) .invite-event-copy { grid-column:1; grid-row:1; text-align:right; }
+    .invite-event:nth-child(even) .invite-event-copy { grid-column:3; grid-row:1; text-align:left; }
+    .invite-event-node { grid-column:2; grid-row:1; justify-self:center; z-index:1; width:8px; height:8px; transform:rotate(45deg); background:#b85445; box-shadow:0 0 0 3px #f5ecd9; }
+    .invite-event-art { grid-row:1; display:flex; }
+    .invite-event:nth-child(odd) .invite-event-art { grid-column:3; justify-content:flex-start; }
+    .invite-event:nth-child(even) .invite-event-art { grid-column:1; justify-content:flex-end; }
+    .invite-event-photo { display:block; width:min(100%,96px); aspect-ratio:1; padding:4px; object-fit:cover; border:1px solid rgba(74,125,109,.48); border-radius:10px; background:#fffaf0; box-shadow:0 3px 8px rgba(45,73,65,.12); }
+    .invite-event-date { display:block; color:#a84b41; font:8px 'EditorialCaps',serif; letter-spacing:.8px; line-height:1.3; text-transform:uppercase; }
+    .invite-event strong { display:block; margin-top:3px; color:#285f5d; font:600 13px/1.12 'EditorialSerif',serif; }
+    .invite-event span:not(.invite-event-node) { display:block; margin-top:3px; color:#655742; font-size:9px; line-height:1.3; overflow-wrap:anywhere; }
+    .invite-event-save { display:inline-flex; align-items:center; gap:3px; margin-top:5px; padding:3px 7px; border:1px solid rgba(74,125,109,.38); border-radius:999px; color:#285f5d; background:rgba(255,255,255,.72); font:9px 'EditorialSerif',serif; cursor:pointer; }
     .invite-detail-action { margin-top:9px; padding:9px 13px; border:1px solid #4a7d6d; border-radius:20px; color:#285f5d; background:rgba(255,255,255,.62); font:11px 'EditorialSerif',serif; cursor:pointer; }
     .invite-date-foil { display:flex; justify-content:center; gap:7px; margin:10px 0; }
     .invite-date-foil span { min-width:56px; padding:10px 6px; border:1px solid #bd975a; border-radius:10px; background:linear-gradient(145deg,#fff1c8,#dbb66e); color:#594323; font:10px 'EditorialCaps',serif; letter-spacing:1px; }
@@ -248,7 +259,7 @@
   <div class="top-bar">
     <button class="glass-btn" id="btnCloseCard" type="button" onclick="closeCard()" aria-label="Back to templates" title="Back to templates">×</button>
     <button class="glass-btn" id="btnLang" onclick="toggleLang()" aria-label="Switch language" title="Switch language">हिं</button>
-    <button class="glass-btn" id="btnAudio" onclick="toggleAudio()" title="Toggle Ocean Audio">🔊</button>
+    <button class="glass-btn" id="btnAudio" onclick="toggleAudio()" title="Mute invitation music" aria-label="Mute invitation music" aria-pressed="true">🔊</button>
     <button class="glass-btn" id="btnCustomize" onclick="openEdit()" title="Customize">✎</button>
     <button class="glass-btn" id="btnShare" onclick="shareInvite()" title="Share">⤴</button>
   </div>
@@ -412,11 +423,11 @@
 
         <div id="tEventsSection">
         <div class="invite-detail-kicker">The Celebrations</div>
-        <div class="invite-detail-title" id="tCelebrationsTitle">A weekend by the water</div>
-        <div id="tEventList">
-          <div class="invite-event"><img class="invite-event-photo" src="/cards/tides-of-love-goa/assets/img_beach_tile_2.webp" alt="Palm-lined Goa beach for the welcome gathering" /><strong>Welcome by the Sea</strong><span>5 February 2027 · Evening</span><span>Goa shoreline · A relaxed family gathering beside the shore · Coastal festive attire</span></div>
-          <div class="invite-event"><img class="invite-event-photo" src="/cards/tides-of-love-goa/assets/img_beach_tile_3.webp" alt="Warm sunset over the beach for the wedding vows" /><strong>Sunset Vows</strong><span>6 February 2027 · Ceremony time to follow</span><span>Beachside ceremony · A ceremony as the sun meets the sea · Beach-formal attire</span></div>
-          <div class="invite-event"><img class="invite-event-photo" src="/cards/tides-of-love-goa/assets/img_beach_canopy.webp" alt="Palm canopy arranged for a seaside celebration dinner" /><strong>Dinner Under the Palms</strong><span>6 February 2027 · Evening</span><span>Palm canopy by the sea · An intimate celebration dinner by the water · Tropical evening attire</span></div>
+        <div class="invite-detail-title" id="tCelebrationsTitle">Three Days by the Sea</div>
+        <div class="invite-event-list" id="tEventList">
+          <article class="invite-event"><div class="invite-event-copy"><span class="invite-event-date">FRIDAY · EVENING</span><strong>Welcome by the Sea</strong><span>Goa shoreline · A relaxed family gathering</span><button class="invite-event-save" type="button" onclick="downloadEventToCalendar({titleEn:'Welcome by the Sea',dateEn:'5 February 2027',venueEn:'Goa shoreline'})">▣ Save Date</button></div><span class="invite-event-node" aria-hidden="true"></span><div class="invite-event-art"><img class="invite-event-photo" src="/cards/tides-of-love-goa/assets/img_beach_tile_2.webp" alt="Palm-lined Goa beach for the welcome gathering" /></div></article>
+          <article class="invite-event"><div class="invite-event-copy"><span class="invite-event-date">SATURDAY · CEREMONY</span><strong>Sunset Vows</strong><span>Beachside ceremony · As the sun meets the sea</span><button class="invite-event-save" type="button" onclick="downloadEventToCalendar({titleEn:'Sunset Vows',dateEn:'6 February 2027',venueEn:'Beachside ceremony'})">▣ Save Date</button></div><span class="invite-event-node" aria-hidden="true"></span><div class="invite-event-art"><img class="invite-event-photo" src="/cards/tides-of-love-goa/assets/img_beach_tile_3.webp" alt="Warm sunset over the beach for the wedding vows" /></div></article>
+          <article class="invite-event"><div class="invite-event-copy"><span class="invite-event-date">SATURDAY · EVENING</span><strong>Dinner Under the Palms</strong><span>Palm canopy by the sea · Celebration dinner</span><button class="invite-event-save" type="button" onclick="downloadEventToCalendar({titleEn:'Dinner Under the Palms',dateEn:'6 February 2027',venueEn:'Palm canopy by the sea'})">▣ Save Date</button></div><span class="invite-event-node" aria-hidden="true"></span><div class="invite-event-art"><img class="invite-event-photo" src="/cards/tides-of-love-goa/assets/img_beach_canopy.webp" alt="Palm canopy arranged for a seaside celebration dinner" /></div></article>
         </div>
         </div>
 
@@ -450,8 +461,8 @@
 
         <div class="invite-detail-kicker">Wedding Melody</div>
         <div class="invite-detail-copy">The Heirloom Waltz · A melody for the evening by the sea</div>
-        <audio id="tFinalMelody" preload="none" src="/card-studio-assets/music/The_Heirloom_Waltz.mp3"></audio>
-        <button class="invite-detail-action" id="tFinalMelodyButton" type="button" onclick="toggleTidesMelody()">▶ Play wedding melody</button>
+        <audio id="tFinalMelody" preload="none" loop src="/card-studio-assets/music/The_Heirloom_Waltz.mp3"></audio>
+        <button class="invite-detail-action" id="tFinalMelodyButton" type="button" onclick="toggleTidesMelody()" aria-pressed="false">▶ Play wedding melody</button>
 
         <div class="tides-rsvp">
           <div class="invite-detail-kicker" style="margin-top:0">Kindly Reply</div>
@@ -496,7 +507,9 @@
     const vidBeach = document.getElementById('vidBeach');
     const vidOcean = document.getElementById('vidOcean');
 
-    let audioOn = true, isAutoDriving = false, lastScrollTime = 0, windIntensity = 0, windPhase = 0;
+    const tidesMelody = document.getElementById('tFinalMelody');
+    const tidesMelodyButton = document.getElementById('tFinalMelodyButton');
+    let audioOn = true, tidesMelodyPlaying = false, isAutoDriving = false, lastScrollTime = 0, windIntensity = 0, windPhase = 0;
     let isHindi = false;
 
     const languageCopy = {
@@ -600,8 +613,9 @@
       // Play Beach & Ocean live videos only when visible in viewport
       const beachVis = (tileH * 3) >= (s - vh * 0.3) && (tileH * 2) <= (s + vh * 1.3);
       const oceanVis = (tileH * 4) >= (s - vh * 0.3) && (tileH * 3) <= (s + vh * 1.3);
-      syncVid(vidBeach, beachVis, audioOn && s > 16 ? 0.55 : 0);
-      syncVid(vidOcean, oceanVis, audioOn && s > 16 ? 0.55 : 0);
+      // Keep the scenic loops silent so they never compete with the soundtrack.
+      syncVid(vidBeach, beachVis, 0);
+      syncVid(vidOcean, oceanVis, 0);
 
       car.dataset.parked = parked ? '1' : '0';
     }
@@ -669,6 +683,7 @@
     window.addEventListener('resize', layoutWorld);
 
     function beginDrive() {
+      startTidesMelody();
       isAutoDriving = true;
       const start = vp.scrollTop, end = vp.scrollHeight - vp.clientHeight, dur = 15000, t0 = performance.now();
       function step(now) {
@@ -807,8 +822,36 @@
     }
     function toggleAudio() {
       audioOn = !audioOn;
-      document.getElementById('btnAudio').textContent = audioOn ? '🔊' : '🔇';
+      const button = document.getElementById('btnAudio');
+      button.textContent = audioOn ? '🔊' : '🔇';
+      button.title = audioOn ? 'Mute invitation music' : 'Unmute invitation music';
+      button.setAttribute('aria-label', button.title);
+      button.setAttribute('aria-pressed', String(audioOn));
+      if (!audioOn) tidesMelody.pause();
+      else if (tidesMelodyPlaying) tidesMelody.play().catch(() => {});
       updateScroll();
+    }
+    function startTidesMelody() {
+      if (!audioOn) return;
+      tidesMelodyPlaying = true;
+      tidesMelody.play().then(() => updateTidesMelodyButton()).catch(() => {
+        tidesMelodyPlaying = false;
+        updateTidesMelodyButton();
+      });
+      updateTidesMelodyButton();
+    }
+    function updateTidesMelodyButton() {
+      tidesMelodyButton.textContent = tidesMelodyPlaying ? 'Ⅱ Pause wedding melody' : '▶ Play wedding melody';
+      tidesMelodyButton.setAttribute('aria-pressed', String(tidesMelodyPlaying));
+    }
+    function toggleTidesMelody() {
+      if (tidesMelodyPlaying) {
+        tidesMelody.pause();
+        tidesMelodyPlaying = false;
+        updateTidesMelodyButton();
+        return;
+      }
+      startTidesMelody();
     }
     function openEdit() {
       if (window.parent !== window) {
@@ -910,16 +953,33 @@
       list.replaceChildren();
       const defaults = ['/cards/tides-of-love-goa/assets/img_beach_tile_2.webp', '/cards/tides-of-love-goa/assets/img_beach_tile_3.webp', '/cards/tides-of-love-goa/assets/img_beach_canopy.webp'];
       events.forEach((ev, index) => {
-        const card = document.createElement('div'); card.className = 'invite-event';
+        const card = document.createElement('article'); card.className = 'invite-event';
+        const copy = document.createElement('div'); copy.className = 'invite-event-copy';
+        const date = document.createElement('span'); date.className = 'invite-event-date'; date.textContent = [(isHindi ? ev.dateHi : ev.dateEn) || ev.dateEn || ev.dateHi, ev.time].filter(Boolean).join(' · ').toUpperCase();
+        const title = document.createElement('strong'); title.textContent = (isHindi ? ev.titleHi : ev.titleEn) || ev.titleEn || ev.titleHi || 'Wedding celebration';
+        const details = document.createElement('span'); details.textContent = [(isHindi ? ev.venueHi : ev.venueEn) || ev.venueEn || ev.venueHi, (isHindi ? ev.subtitleHi : ev.subtitleEn) || ev.subtitleEn || ev.subtitleHi].filter(Boolean).join(' · ');
+        const save = document.createElement('button'); save.type = 'button'; save.className = 'invite-event-save'; save.textContent = '▣ Save Date'; save.addEventListener('click', () => downloadEventToCalendar(ev));
+        copy.append(date, title); if (details.textContent) copy.append(details); copy.append(save);
+        const node = document.createElement('span'); node.className = 'invite-event-node'; node.setAttribute('aria-hidden', 'true');
+        const art = document.createElement('div'); art.className = 'invite-event-art';
         const img = document.createElement('img'); img.className = 'invite-event-photo';
         img.src = safeStudioImage(ev.image, defaults[index % defaults.length]);
         img.alt = ev.imageAlt || `${ev.titleEn || 'Wedding'} celebration by the sea`;
         img.onerror = () => { img.onerror = null; img.src = defaults[index % defaults.length]; };
-        const title = document.createElement('strong'); title.textContent = (isHindi ? ev.titleHi : ev.titleEn) || ev.titleEn || 'Wedding celebration';
-        const when = document.createElement('span'); when.textContent = [(isHindi ? ev.dateHi : ev.dateEn) || ev.dateEn, ev.time].filter(Boolean).join(' · ');
-        const where = document.createElement('span'); where.textContent = [(isHindi ? ev.venueHi : ev.venueEn) || ev.venueEn, (isHindi ? ev.subtitleHi : ev.subtitleEn) || ev.subtitleEn, (isHindi ? ev.attireHi : ev.attireEn) || ev.attireEn].filter(Boolean).join(' · ');
-        card.append(img, title); if (when.textContent) card.append(when); if (where.textContent) card.append(where); list.append(card);
+        art.append(img); card.append(copy, node, art); list.append(card);
       });
+    }
+    function downloadEventToCalendar(event) {
+      const date = new Date(event.dateEn || event.dateHi || '');
+      if (Number.isNaN(date.getTime())) return;
+      const time = String(event.time || '').match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i);
+      const hours = time ? Number(time[1]) % 12 + (/PM/i.test(time[3]) ? 12 : 0) : 12;
+      const minutes = time ? Number(time[2] || 0) : 0;
+      const pad = value => String(value).padStart(2, '0');
+      const start = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}T${pad(hours)}${pad(minutes)}00`;
+      const escape = value => String(value || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+      const content = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Nimantran//Invitation//EN\r\nBEGIN:VEVENT\r\nSUMMARY:${escape(event.titleEn || event.titleHi || 'Wedding celebration')}\r\nDTSTART:${start}\r\nLOCATION:${escape(event.venueEn || event.venueHi || '')}\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+      const anchor = document.createElement('a'); anchor.href = URL.createObjectURL(new Blob([content], { type: 'text/calendar' })); anchor.download = 'wedding-event.ics'; anchor.click(); URL.revokeObjectURL(anchor.href);
     }
     function applyStudioCustomization(custom) {
       if (!custom || typeof custom !== 'object') return;
@@ -940,7 +1000,7 @@
       photo.src = safeStudioImage(portrait, photo.dataset.fallbackSrc);
       photo.alt = portrait ? `Portrait of ${custom.primaryName || 'the groom'} and ${custom.partnerName || 'the bride'}` : 'A wedding couple in a traditional portrait';
       document.getElementById('tPortraitKicker').textContent = 'The Bride & Groom';
-      document.getElementById('tCelebrationsTitle').textContent = `Wedding celebrations in ${custom.cityLabel || 'Goa'}`;
+      document.getElementById('tCelebrationsTitle').textContent = `A Weekend by the Sea · ${custom.cityLabel || 'Goa'}`;
       document.getElementById('tFinalDestination').textContent = custom.cityLabel || 'Goa';
       document.getElementById('tFinalVenueTitle').textContent = custom.venueName || `${custom.cityLabel || 'Goa'}, India`;
       const venueDetails = [custom.venueName, custom.directionsNote].filter(Boolean).join(' · ') || 'Venue, arrival and stay details will be shared with the formal schedule.';
