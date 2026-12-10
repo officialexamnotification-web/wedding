@@ -559,6 +559,15 @@
     const video = document.getElementById('templeVideo');
     video.muted = true;
     video.pause();
+    let videoFrameReady = false, videoLoadRequested = false;
+    video.addEventListener('loadeddata', () => { videoFrameReady = true; });
+    video.addEventListener('seeking', () => { videoFrameReady = false; });
+    video.addEventListener('seeked', () => { videoFrameReady = video.readyState >= 2; });
+    function prepareVideoForScrubbing() {
+      if (videoLoadRequested || video.readyState >= 1) return;
+      videoLoadRequested = true;
+      video.load();
+    }
     const stage = document.getElementById('stage');
     const fx = document.getElementById('fxCanvas');
     const ctx = fx.getContext('2d');
@@ -622,6 +631,7 @@
       window.parent.postMessage({ type, deltaY }, window.location.origin);
     }
     stage.addEventListener('wheel', e => {
+      prepareVideoForScrubbing();
       if (progress >= 5.75 && e.deltaY > 0) {
         e.preventDefault();
         continuePage();
@@ -635,6 +645,7 @@
 
     stage.addEventListener('pointerdown', e => {
       if (e.target.closest('button') || progress >= 5.75) return;
+      prepareVideoForScrubbing();
       if (stage.setPointerCapture) stage.setPointerCapture(e.pointerId);
       touchStartY = e.clientY; touchDelta = 0;
     });
@@ -696,15 +707,20 @@
     function render(now) {
       progress += (targetProgress - progress) * 0.11;
       if (Math.abs(targetProgress - progress) < 0.001) progress = targetProgress;
-      if (video.duration && progress <= 1.52) {
+      if (video.duration && progress <= 1.52 && !video.seeking) {
         const desired = (Math.min(1, Math.max(0, progress / 1.5))) * video.duration;
-        if (Math.abs(video.currentTime - desired) > 0.06) video.currentTime = desired;
+        if (Math.abs(video.currentTime - desired) > 0.12) {
+          videoFrameReady = false;
+          video.currentTime = desired;
+        }
       }
 
       const vAlpha = Math.max(0, Math.min(1, 1 - (progress - 1.48) / 0.52));
       const vScale = 1 + Math.max(0, progress - 1.48) * 0.24;
-      video.style.opacity = vAlpha; video.style.transform = `scale(${vScale})`;
-      document.getElementById('imgExterior').style.opacity = progress < 0.03 ? 1 : 0;
+      const videoHasVisibleFrame = videoFrameReady && !video.seeking && video.readyState >= 2;
+      video.style.opacity = videoHasVisibleFrame ? vAlpha : 0;
+      video.style.transform = `scale(${vScale})`;
+      document.getElementById('imgExterior').style.opacity = progress < 0.03 || (progress < 1.52 && !videoHasVisibleFrame) ? 1 : 0;
 
       setPortal('layerDarshan', 1.48, 2, 3);
       setPortal('layerMehendi', 2.15, 3, 4);
