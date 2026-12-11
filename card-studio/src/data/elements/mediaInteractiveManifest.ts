@@ -19,7 +19,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #1",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/royal_mandap_cover.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_cover.webp",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -38,7 +38,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #2",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/royal_vivah_peacocks.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_vivah_peacocks.webp",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -57,7 +57,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #3",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/royal_ganesh_blessings.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_ganesh_blessings.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -76,7 +76,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #4",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/royal_haldi_mehndi_sangeet.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_haldi_mehndi_sangeet.webp",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -95,7 +95,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #5",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/royal_reception_velvet.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_reception_velvet.webp",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -114,7 +114,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #6",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/royal_palace_venue_rsvp.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_palace_venue_rsvp.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -133,7 +133,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #7",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/wedding_couple_1791965341379.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -152,7 +152,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #8",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/sangeet_haldi_1791965342768.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/sangeet_haldi_1791965342768.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -171,7 +171,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #9",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/griha_pravesh_1791965341528.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/griha_pravesh_1791965341528.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -190,7 +190,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #10",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/baby_birthday_1791965343318.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/baby_birthday_1791965343318.jpg",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -209,7 +209,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #11",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/royal_mandap_decor_1791977898319.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_decor_1791977898319.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -228,7 +228,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #12",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/royal_sangeet_decor_1791977896632.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_sangeet_decor_1791977896632.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -247,7 +247,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #13",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/royal_reception_decor_1791977898430.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_reception_decor_1791977898430.jpg",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -266,7 +266,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #14",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/royal_cover_clean_1791975961383.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_cover_clean_1791975961383.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -285,7 +285,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #15",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/royal_ending_clean_1791975962066.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_ending_clean_1791975962066.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -304,7 +304,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #16",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/images/video_mandap_clean_1791975940608.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/video_mandap_clean_1791975940608.jpg",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -323,7 +323,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #17",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-1.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-1.webp",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -342,7 +342,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #18",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-2.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-2.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -361,7 +361,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #19",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-3.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-3.webp",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -380,7 +380,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Royal Couple Portrait #20",
     "category": "photos",
     "subcategory": "couples",
-    "src": "/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-1.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-1.webp",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -399,7 +399,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #1",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-2.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-2.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -419,7 +419,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #2",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-3.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-3.webp",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -439,7 +439,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #3",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/royal_mandap_cover.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_cover.webp",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -459,7 +459,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #4",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/royal_vivah_peacocks.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_vivah_peacocks.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -479,7 +479,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #5",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/royal_ganesh_blessings.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_ganesh_blessings.webp",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -499,7 +499,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #6",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/royal_haldi_mehndi_sangeet.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_haldi_mehndi_sangeet.webp",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -519,7 +519,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #7",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/royal_reception_velvet.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_reception_velvet.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -539,7 +539,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #8",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/royal_palace_venue_rsvp.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_palace_venue_rsvp.webp",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -559,7 +559,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #9",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/wedding_couple_1791965341379.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -579,7 +579,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #10",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/sangeet_haldi_1791965342768.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/sangeet_haldi_1791965342768.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -599,7 +599,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #11",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/griha_pravesh_1791965341528.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/griha_pravesh_1791965341528.jpg",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -619,7 +619,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #12",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/baby_birthday_1791965343318.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/baby_birthday_1791965343318.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -639,7 +639,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #13",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/royal_mandap_decor_1791977898319.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_decor_1791977898319.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -659,7 +659,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #14",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/royal_sangeet_decor_1791977896632.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_sangeet_decor_1791977896632.jpg",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -679,7 +679,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #15",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/royal_reception_decor_1791977898430.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_reception_decor_1791977898430.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -699,7 +699,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #16",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/royal_cover_clean_1791975961383.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_cover_clean_1791975961383.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -719,7 +719,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #17",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/royal_ending_clean_1791975962066.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_ending_clean_1791975962066.jpg",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -739,7 +739,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #18",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/images/video_mandap_clean_1791975940608.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/video_mandap_clean_1791975940608.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -759,7 +759,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #19",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-1.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-1.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -779,7 +779,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Palace Mandap & Stage #20",
     "category": "photos",
     "subcategory": "mandap",
-    "src": "/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-2.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-2.webp",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -799,7 +799,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #1",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-3.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-3.webp",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -819,7 +819,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #2",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-1.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-1.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -839,7 +839,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #3",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-2.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-2.webp",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -859,7 +859,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #4",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-3.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-3.webp",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -879,7 +879,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #5",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/royal_mandap_cover.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_cover.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -899,7 +899,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #6",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/royal_vivah_peacocks.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_vivah_peacocks.webp",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -919,7 +919,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #7",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/royal_ganesh_blessings.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_ganesh_blessings.webp",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -939,7 +939,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #8",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/royal_haldi_mehndi_sangeet.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_haldi_mehndi_sangeet.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -959,7 +959,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #9",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/royal_reception_velvet.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_reception_velvet.webp",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -979,7 +979,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #10",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/royal_palace_venue_rsvp.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_palace_venue_rsvp.webp",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -999,7 +999,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #11",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/wedding_couple_1791965341379.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -1019,7 +1019,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #12",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/sangeet_haldi_1791965342768.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/sangeet_haldi_1791965342768.jpg",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -1039,7 +1039,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #13",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/griha_pravesh_1791965341528.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/griha_pravesh_1791965341528.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -1059,7 +1059,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #14",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/baby_birthday_1791965343318.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/baby_birthday_1791965343318.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -1079,7 +1079,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #15",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/royal_mandap_decor_1791977898319.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_decor_1791977898319.jpg",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -1099,7 +1099,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #16",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/royal_sangeet_decor_1791977896632.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_sangeet_decor_1791977896632.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -1119,7 +1119,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #17",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/royal_reception_decor_1791977898430.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_reception_decor_1791977898430.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -1139,7 +1139,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #18",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/royal_cover_clean_1791975961383.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_cover_clean_1791975961383.jpg",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -1159,7 +1159,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #19",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/royal_ending_clean_1791975962066.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_ending_clean_1791975962066.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -1179,7 +1179,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Haldi & Mehendi Festive #20",
     "category": "photos",
     "subcategory": "haldi-mehendi",
-    "src": "/card-studio-assets/images/video_mandap_clean_1791975940608.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/video_mandap_clean_1791975940608.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -1199,7 +1199,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #1",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-1.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-1.webp",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -1219,7 +1219,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #2",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-2.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-2.webp",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -1239,7 +1239,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #3",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-3.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-3.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -1259,7 +1259,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #4",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-1.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-1.webp",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -1279,7 +1279,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #5",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-2.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-2.webp",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -1299,7 +1299,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #6",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-3.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-3.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -1319,7 +1319,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #7",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/images/royal_mandap_cover.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_cover.webp",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -1339,7 +1339,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #8",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/images/royal_vivah_peacocks.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_vivah_peacocks.webp",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -1359,7 +1359,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #9",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/images/royal_ganesh_blessings.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_ganesh_blessings.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -1379,7 +1379,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #10",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/images/royal_haldi_mehndi_sangeet.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_haldi_mehndi_sangeet.webp",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -1399,7 +1399,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #11",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/images/royal_reception_velvet.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_reception_velvet.webp",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -1419,7 +1419,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #12",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/images/royal_palace_venue_rsvp.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_palace_venue_rsvp.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -1439,7 +1439,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #13",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/images/wedding_couple_1791965341379.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -1459,7 +1459,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #14",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/images/sangeet_haldi_1791965342768.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/sangeet_haldi_1791965342768.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -1479,7 +1479,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #15",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/images/griha_pravesh_1791965341528.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/griha_pravesh_1791965341528.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -1499,7 +1499,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #16",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/images/baby_birthday_1791965343318.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/baby_birthday_1791965343318.jpg",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -1519,7 +1519,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #17",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/images/royal_mandap_decor_1791977898319.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_decor_1791977898319.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -1539,7 +1539,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #18",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/images/royal_sangeet_decor_1791977896632.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_sangeet_decor_1791977896632.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -1559,7 +1559,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #19",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/images/royal_reception_decor_1791977898430.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_reception_decor_1791977898430.jpg",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -1579,7 +1579,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Sangeet & Cocktail Night #20",
     "category": "photos",
     "subcategory": "sangeet-gala",
-    "src": "/card-studio-assets/images/royal_cover_clean_1791975961383.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_cover_clean_1791975961383.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -1599,7 +1599,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #1",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/images/royal_ending_clean_1791975962066.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_ending_clean_1791975962066.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -1619,7 +1619,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #2",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/images/video_mandap_clean_1791975940608.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/video_mandap_clean_1791975940608.jpg",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -1639,7 +1639,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #3",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-1.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-1.webp",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -1659,7 +1659,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #4",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-2.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-2.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -1679,7 +1679,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #5",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-3.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-3.webp",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -1699,7 +1699,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #6",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-1.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-1.webp",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -1719,7 +1719,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #7",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-2.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-2.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -1739,7 +1739,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #8",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-3.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-3.webp",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -1759,7 +1759,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #9",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/images/royal_mandap_cover.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_cover.webp",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -1779,7 +1779,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #10",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/images/royal_vivah_peacocks.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_vivah_peacocks.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -1799,7 +1799,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #11",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/images/royal_ganesh_blessings.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_ganesh_blessings.webp",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -1819,7 +1819,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #12",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/images/royal_haldi_mehndi_sangeet.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_haldi_mehndi_sangeet.webp",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -1839,7 +1839,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #13",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/images/royal_reception_velvet.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_reception_velvet.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -1859,7 +1859,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #14",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/images/royal_palace_venue_rsvp.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_palace_venue_rsvp.webp",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -1879,7 +1879,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #15",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/images/wedding_couple_1791965341379.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -1899,7 +1899,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #16",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/images/sangeet_haldi_1791965342768.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/sangeet_haldi_1791965342768.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -1919,7 +1919,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #17",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/images/griha_pravesh_1791965341528.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/griha_pravesh_1791965341528.jpg",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -1939,7 +1939,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #18",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/images/baby_birthday_1791965343318.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/baby_birthday_1791965343318.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -1959,7 +1959,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #19",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/images/royal_mandap_decor_1791977898319.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_decor_1791977898319.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -1979,7 +1979,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Udaipur & Jaipur Palaces #20",
     "category": "photos",
     "subcategory": "palaces",
-    "src": "/card-studio-assets/images/royal_sangeet_decor_1791977896632.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_sangeet_decor_1791977896632.jpg",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -1999,7 +1999,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #1",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/images/royal_reception_decor_1791977898430.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_reception_decor_1791977898430.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -2020,7 +2020,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #2",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/images/royal_cover_clean_1791975961383.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_cover_clean_1791975961383.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -2041,7 +2041,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #3",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/images/royal_ending_clean_1791975962066.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_ending_clean_1791975962066.jpg",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -2062,7 +2062,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #4",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/images/video_mandap_clean_1791975940608.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/video_mandap_clean_1791975940608.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -2083,7 +2083,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #5",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-1.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-1.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -2104,7 +2104,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #6",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-2.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-2.webp",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -2125,7 +2125,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #7",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-3.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-3.webp",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -2146,7 +2146,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #8",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-1.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-1.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -2167,7 +2167,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #9",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-2.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-2.webp",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -2188,7 +2188,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #10",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-3.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-3.webp",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -2209,7 +2209,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #11",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/images/royal_mandap_cover.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_cover.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -2230,7 +2230,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #12",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/images/royal_vivah_peacocks.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_vivah_peacocks.webp",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -2251,7 +2251,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #13",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/images/royal_ganesh_blessings.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_ganesh_blessings.webp",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -2272,7 +2272,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #14",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/images/royal_haldi_mehndi_sangeet.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_haldi_mehndi_sangeet.webp",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [
@@ -2293,7 +2293,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #15",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/images/royal_reception_velvet.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_reception_velvet.webp",
     "aspectRatio": "square",
     "filterCSS": "none",
     "tags": [
@@ -2314,7 +2314,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #16",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/images/royal_palace_venue_rsvp.webp",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_palace_venue_rsvp.webp",
     "aspectRatio": "landscape",
     "filterCSS": "contrast(1.08) saturate(1.18)",
     "tags": [
@@ -2335,7 +2335,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #17",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/images/wedding_couple_1791965341379.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.18) contrast(1.06) brightness(1.03)",
     "tags": [
@@ -2356,7 +2356,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #18",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/images/sangeet_haldi_1791965342768.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/sangeet_haldi_1791965342768.jpg",
     "aspectRatio": "square",
     "filterCSS": "saturate(1.3) hue-rotate(-6deg)",
     "tags": [
@@ -2377,7 +2377,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #19",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/images/griha_pravesh_1791965341528.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/griha_pravesh_1791965341528.jpg",
     "aspectRatio": "landscape",
     "filterCSS": "brightness(1.06) contrast(1.1)",
     "tags": [
@@ -2398,7 +2398,7 @@ export const PHOTOS_LIBRARY_ITEMS: PhotoAssetItem[] = [
     "name": "Marigold, Lotus & Diya Decor #20",
     "category": "photos",
     "subcategory": "florals-decor",
-    "src": "/card-studio-assets/images/baby_birthday_1791965343318.jpg",
+    "src": "https://wedding-media-3ks.pages.dev/card-studio-assets/images/baby_birthday_1791965343318.jpg",
     "aspectRatio": "portrait",
     "filterCSS": "sepia(0.28) saturate(1.22)",
     "tags": [

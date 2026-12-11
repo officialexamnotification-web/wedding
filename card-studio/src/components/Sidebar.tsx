@@ -1246,10 +1246,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
     const w = Math.min(dimensions.width - 50, 340);
     const h = 250;
     const defaultImgs = [
-      '/card-studio-assets/images/wedding_couple_1791965341379.jpg',
-      '/card-studio-assets/images/sangeet_haldi_1791965342768.jpg',
-      '/card-studio-assets/images/royal_mandap_cover.webp',
-      '/card-studio-assets/images/royal_vivah_peacocks.webp',
+      'https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg',
+      'https://wedding-media-3ks.pages.dev/card-studio-assets/images/sangeet_haldi_1791965342768.jpg',
+      'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_cover.webp',
+      'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_vivah_peacocks.webp',
     ];
     const newGrid: GridElement = {
       id: `grid-${Date.now()}`,
@@ -1814,7 +1814,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       key={item.mask}
                       onClick={() =>
                         handleAddPhoto(
-                          '/card-studio-assets/images/wedding_couple_1791965341379.jpg',
+                          'https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg',
                           item.mask,
                           item.mask === 'polaroid' ? 'Siddharth & Ananya' : undefined
                         )
@@ -1826,7 +1826,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         style={getImageMaskStyle({
                           id: 'preview',
                           type: 'image',
-                          src: '/card-studio-assets/images/wedding_couple_1791965341379.jpg',
+                          src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg',
                           mask: item.mask,
                           x: 0,
                           y: 0,
@@ -1838,7 +1838,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         })}
                       >
                         <img
-                          src="/card-studio-assets/images/wedding_couple_1791965341379.jpg"
+                          src="https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg"
                           alt={item.label}
                           className="w-full h-full object-cover"
                         />

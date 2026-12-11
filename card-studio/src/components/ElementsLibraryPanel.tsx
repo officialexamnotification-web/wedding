@@ -296,7 +296,7 @@ export const ElementsLibraryPanel: React.FC<ElementsLibraryPanelProps> = ({
           frameName: f.name,
           clipPathSvg: f.clipPathSvg,
           borderSvg: f.borderSvg,
-          imageSrc: '/card-studio-assets/images/wedding_couple_1791965341379.jpg',
+          imageSrc: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg',
           imageScale: 1,
           imageOffsetX: 0,
           imageOffsetY: 0,
@@ -316,15 +316,15 @@ export const ElementsLibraryPanel: React.FC<ElementsLibraryPanelProps> = ({
       case 'grids': {
         const gr = item as GridAssetItem;
         const samplePool = [
-          '/card-studio-assets/images/wedding_couple_1791965341379.jpg',
-          '/card-studio-assets/images/sangeet_haldi_1791965342768.jpg',
-          '/card-studio-assets/images/royal_mandap_decor_1791977898319.jpg',
-          '/card-studio-assets/images/royal_sangeet_decor_1791977896632.jpg',
-          '/card-studio-assets/images/royal_reception_decor_1791977898430.jpg',
-          '/card-studio-assets/images/griha_pravesh_1791965341528.jpg',
-          '/card-studio-assets/images/royal_mandap_cover.webp',
-          '/card-studio-assets/images/royal_vivah_peacocks.webp',
-          '/card-studio-assets/images/royal_ganesh_blessings.webp',
+          'https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg',
+          'https://wedding-media-3ks.pages.dev/card-studio-assets/images/sangeet_haldi_1791965342768.jpg',
+          'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_decor_1791977898319.jpg',
+          'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_sangeet_decor_1791977896632.jpg',
+          'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_reception_decor_1791977898430.jpg',
+          'https://wedding-media-3ks.pages.dev/card-studio-assets/images/griha_pravesh_1791965341528.jpg',
+          'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_cover.webp',
+          'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_vivah_peacocks.webp',
+          'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_ganesh_blessings.webp',
         ];
         onAddElement({
           id: uid,
@@ -502,7 +502,7 @@ export const ElementsLibraryPanel: React.FC<ElementsLibraryPanelProps> = ({
           subcategory: mk.subcategory,
           frameSvg: mk.frameSvg,
           screenRect: { ...mk.screenRect },
-          contentImageSrc: '/card-studio-assets/images/royal_mandap_cover.webp',
+          contentImageSrc: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_cover.webp',
           caption: mk.defaultCaption,
           accentColor: mk.accentColor,
           imageScale: 1,

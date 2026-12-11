@@ -216,16 +216,16 @@ const SUITE_SHOWCASE_META: Record<
 
 /* True Scaled Miniature Artwork Renderer — Renders the actual invitation slide with real fonts, shlokas, frames, and QR */
 const HOME_PREVIEW_IMAGES: Record<string, string> = {
-  '/card-studio-assets/images/wedding_couple_1791965341379.jpg': '/card-studio-assets/images/home-preview/wedding-couple.webp',
-  '/card-studio-assets/templates/new-wedding/ganesha-suites/ornate-gold-ganesha-01.webp': '/card-studio-assets/images/home-preview/ornate-gold-ganesha.webp',
-  '/card-studio-assets/images/photo-library/wedding-palace-couple-editorial-01.webp': '/card-studio-assets/images/home-preview/wedding-palace-couple.webp',
-  '/card-studio-assets/images/photo-library/wedding-jharokha-sunrise-01.webp': '/card-studio-assets/images/home-preview/wedding-jharokha.webp',
-  '/card-studio-assets/templates/new-wedding/ganesha-suites/ornate-maroon-ganesha-01.webp': '/card-studio-assets/images/home-preview/ornate-maroon-ganesha.webp',
-  '/card-studio-assets/templates/new-wedding/single-cards/ornate-maroon-ganesha-wedding-cover.webp': '/card-studio-assets/images/home-preview/ornate-maroon-cover.webp',
-  '/card-studio-assets/templates/new-wedding/ganesha-suites/luxury-purple-gold-ganesha-01.webp': '/card-studio-assets/images/home-preview/purple-gold-ganesha.webp',
-  '/card-studio-assets/templates/new-wedding/ganesha-suites/elegant-navy-ganesha-01.webp': '/card-studio-assets/images/home-preview/navy-ganesha.webp',
-  '/card-studio-assets/templates/user-added-ganesha/golden-ganesha-maroon-01.webp': '/card-studio-assets/images/home-preview/user-ganesha.webp',
-  '/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-1-card-640.webp': '/card-studio-assets/images/home-preview/royal-lakeside-cover.webp',
+  'https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg': 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/home-preview/wedding-couple.webp',
+  'https://wedding-media-3ks.pages.dev/card-studio-assets/templates/new-wedding/ganesha-suites/ornate-gold-ganesha-01.webp': 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/home-preview/ornate-gold-ganesha.webp',
+  'https://wedding-media-3ks.pages.dev/card-studio-assets/images/photo-library/wedding-palace-couple-editorial-01.webp': 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/home-preview/wedding-palace-couple.webp',
+  'https://wedding-media-3ks.pages.dev/card-studio-assets/images/photo-library/wedding-jharokha-sunrise-01.webp': 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/home-preview/wedding-jharokha.webp',
+  'https://wedding-media-3ks.pages.dev/card-studio-assets/templates/new-wedding/ganesha-suites/ornate-maroon-ganesha-01.webp': 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/home-preview/ornate-maroon-ganesha.webp',
+  'https://wedding-media-3ks.pages.dev/card-studio-assets/templates/new-wedding/single-cards/ornate-maroon-ganesha-wedding-cover.webp': 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/home-preview/ornate-maroon-cover.webp',
+  'https://wedding-media-3ks.pages.dev/card-studio-assets/templates/new-wedding/ganesha-suites/luxury-purple-gold-ganesha-01.webp': 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/home-preview/purple-gold-ganesha.webp',
+  'https://wedding-media-3ks.pages.dev/card-studio-assets/templates/new-wedding/ganesha-suites/elegant-navy-ganesha-01.webp': 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/home-preview/navy-ganesha.webp',
+  'https://wedding-media-3ks.pages.dev/card-studio-assets/templates/user-added-ganesha/golden-ganesha-maroon-01.webp': 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/home-preview/user-ganesha.webp',
+  'https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-1-card-640.webp': 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/home-preview/royal-lakeside-cover.webp',
 };
 
 function getHomePreviewPage(page: CardPage): CardPage {
@@ -528,7 +528,7 @@ export const Homepage: React.FC<HomepageProps> = ({
       name: 'Shubh Vivah', 
       hindi: 'शुभ विवाह निमंत्रण',
       icon: Crown, 
-      image: '/card-studio-assets/images/photo-library/wedding-palace-couple-editorial-01.webp',
+      image: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/photo-library/wedding-palace-couple-editorial-01.webp',
       count: `${templates.filter((template) => template.category === 'wedding').length} Royal Designs`,
     },
     { 
@@ -536,7 +536,7 @@ export const Homepage: React.FC<HomepageProps> = ({
       name: 'Griha Pravesh', 
       hindi: 'गृह प्रवेश एवं वास्तु पूजा',
       icon: RoyalKalashIcon, 
-      image: '/card-studio-assets/images/home-category/home-courtyard-kalash-02.webp',
+      image: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/home-category/home-courtyard-kalash-02.webp',
       count: `${templates.filter((template) => template.category === 'housewarming').length} Sacred Designs`,
     },
     { 
@@ -544,7 +544,7 @@ export const Homepage: React.FC<HomepageProps> = ({
       name: 'Sangeet & Haldi', 
       hindi: 'संगीत, हल्दी व मेहंदी',
       icon: Music, 
-      image: '/card-studio-assets/images/home-category/sangeet-genda-evening-06.webp',
+      image: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/home-category/sangeet-genda-evening-06.webp',
       count: `${templates.filter((template) => template.category === 'sangeet-mehendi').length} Festive Designs`,
     },
     { 
@@ -552,7 +552,7 @@ export const Homepage: React.FC<HomepageProps> = ({
       name: 'Birthday Celebration', 
       hindi: 'जन्मदिन उत्सव',
       icon: Sparkles, 
-      image: '/card-studio-assets/images/home-category/birthday-little-star-08.webp',
+      image: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/home-category/birthday-little-star-08.webp',
       count: `${templates.filter((template) => template.category === 'birthday').length} Luxe Designs`,
     },
     { 
@@ -560,7 +560,7 @@ export const Homepage: React.FC<HomepageProps> = ({
       name: 'Godh Bharai', 
       hindi: 'गोद भराई एवं नामकरण',
       icon: Heart, 
-      image: '/card-studio-assets/images/photo-library/godh-blush-home-portrait-14.webp',
+      image: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/photo-library/godh-blush-home-portrait-14.webp',
       count: `${templates.filter((template) => template.category === 'baby-shower').length} Pastel Designs`,
     },
     { 
@@ -568,7 +568,7 @@ export const Homepage: React.FC<HomepageProps> = ({
       name: 'Royal Anniversary', 
       hindi: 'विवाह वर्षगांठ',
       icon: Gem, 
-      image: '/card-studio-assets/images/home-category/anniversary-evergreen-together-07.webp',
+      image: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/home-category/anniversary-evergreen-together-07.webp',
       count: `${templates.filter((template) => template.category === 'anniversary').length} Jubilee Designs`,
     },
   ];
@@ -751,9 +751,9 @@ export const Homepage: React.FC<HomepageProps> = ({
                 width={768}
                 height={429}
                 fetchPriority="low"
-                srcSet="/card-studio-assets/images/invitation_hero_card.webp 768w"
+                srcSet="https://wedding-media-3ks.pages.dev/card-studio-assets/images/invitation_hero_card.webp 768w"
                 sizes="256px"
-                src="/card-studio-assets/images/invitation_hero_card.webp"
+                src="https://wedding-media-3ks.pages.dev/card-studio-assets/images/invitation_hero_card.webp"
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex items-end p-4">
@@ -772,7 +772,7 @@ export const Homepage: React.FC<HomepageProps> = ({
             >
               {/* Background Cover Image (WebP) */}
               <img
-                src="/card-studio-assets/images/home-preview/royal-lakeside-hero.webp"
+                src="https://wedding-media-3ks.pages.dev/card-studio-assets/images/home-preview/royal-lakeside-hero.webp"
                 alt="Royal Lakeside Wedding Invitation Cover"
                 referrerPolicy="no-referrer"
                 loading="eager"

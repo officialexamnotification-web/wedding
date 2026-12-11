@@ -780,7 +780,7 @@ export default function App() {
         {
           id: `photo-${Date.now()}`,
           type: 'image',
-          src: '/card-studio-assets/images/wedding_couple_1791965341379.jpg',
+          src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg',
           mask: 'arch',
           borderWidth: 3,
           borderColor: '#D4AF37',
