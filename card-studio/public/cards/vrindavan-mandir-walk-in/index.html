@@ -559,10 +559,43 @@
     const video = document.getElementById('templeVideo');
     video.muted = true;
     video.pause();
-    let videoFrameReady = false, videoLoadRequested = false, lastScrubSeekAt = 0;
+    const isAppleTouchBrowser = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    let videoFrameReady = false, videoLoadRequested = false, videoPrimePending = false, lastScrubSeekAt = 0;
     video.addEventListener('loadeddata', () => { videoFrameReady = true; });
     video.addEventListener('seeked', () => { videoFrameReady = true; });
+    function primeIOSVideoFromGesture() {
+      if (!isAppleTouchBrowser || videoFrameReady || videoPrimePending) return;
+      videoPrimePending = true;
+      const pauseOnDecodedFrame = () => {
+        video.pause();
+        videoFrameReady = true;
+        videoPrimePending = false;
+      };
+      const onPlaying = () => {
+        if (typeof video.requestVideoFrameCallback === 'function') {
+          video.requestVideoFrameCallback(pauseOnDecodedFrame);
+        } else {
+          window.setTimeout(pauseOnDecodedFrame, 100);
+        }
+      };
+      video.addEventListener('playing', onPlaying, { once: true });
+      const playAttempt = video.play();
+      if (playAttempt && typeof playAttempt.catch === 'function') {
+        playAttempt.catch(() => {
+          video.removeEventListener('playing', onPlaying);
+          videoPrimePending = false;
+        });
+      }
+    }
     function prepareVideoForScrubbing() {
+      if (isAppleTouchBrowser) {
+        // iOS Safari may expose metadata without decoding a frame for a video
+        // that has never played. Start muted playback inside the user's touch,
+        // then pause as soon as Safari presents one frame so scrubbing can seek.
+        primeIOSVideoFromGesture();
+        return;
+      }
       if (videoLoadRequested || video.readyState >= 1) return;
       videoLoadRequested = true;
       video.load();
@@ -696,7 +729,6 @@
       touchStartY = touch.clientY;
       touchDelta += dy;
       if (Math.abs(touchDelta) <= 10) return;
-      video.pause();
       if (targetProgress >= 5.98 && dy < 0) { continuePage(); return; }
       if (targetProgress <= 0.02 && dy > 0) { notifyPage('nimantran:continue-page-scroll', -dy); return; }
       targetProgress = Math.max(0, Math.min(6, targetProgress - dy / 520));
@@ -748,7 +780,7 @@
       if (Math.abs(targetProgress - progress) < 0.001) progress = targetProgress;
       // Throttle seeks so phone decoders can keep up; still let newer scroll
       // positions replace an older pending seek instead of locking the scrub.
-      if (video.duration && progress <= 1.52 && now - lastScrubSeekAt >= 90) {
+      if (video.duration && video.paused && !video.seeking && video.readyState >= 2 && progress <= 1.52 && now - lastScrubSeekAt >= 90) {
         const desired = (Math.min(1, Math.max(0, progress / 1.5))) * video.duration;
         if (Math.abs(video.currentTime - desired) > 0.12) {
           lastScrubSeekAt = now;
