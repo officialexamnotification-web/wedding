@@ -243,14 +243,14 @@ function getStandaloneThemeEvents(themeId: string): CustomEventItem[] | null {
   });
 
   if (themeId === 'vrindavan-mandir-walk-in') return [
-    makeEvent('vrindavan-mehendi', 'Mehendi', 'मेहंदी', 'Green and sunlit courtyard celebration', '12 February 2027', '12 फ़रवरी 2027', '4:00 PM', 'The Haveli Courtyard', 'हवेली प्रांगण', 'Floral festive attire', '#315d45', 'https://wedding-media-3ks.pages.dev/cards/vrindavan-mandir-walk-in/assets/img_card_mehendi.webp', 'Mehendi celebration in a flower-filled Vrindavan courtyard', ['#315d45', '#d98924', '#f3e4c7']),
-    makeEvent('vrindavan-sangeet', 'Sangeet', 'संगीत', 'An evening of music and dancing', '13 February 2027', '13 फ़रवरी 2027', '7:30 PM', 'The Mandap Terrace', 'मंडप टेरेस', 'Jewel tones and festive sparkle', '#9c3541', 'https://wedding-media-3ks.pages.dev/cards/vrindavan-mandir-walk-in/assets/img_card_sangeet.webp', 'Evening sangeet at a decorated Vrindavan mandap terrace', ['#9c3541', '#d9ae5f', '#315d45']),
-    makeEvent('vrindavan-wedding', 'Wedding & Pheras', 'विवाह एवं फेरे', 'Sacred pheras and family dinner', '14 February 2027', '14 फ़रवरी 2027', '7:00 PM', 'Prem Mandir Marg', 'प्रेम मंदिर मार्ग', 'Traditional wedding attire', '#87313a', 'https://wedding-media-3ks.pages.dev/cards/vrindavan-mandir-walk-in/assets/img_card_wedding.webp', 'Flower-decked wedding mandap for a sacred Vrindavan ceremony', ['#87313a', '#d9ae5f', '#315d45']),
+    makeEvent('vrindavan-mehendi', 'Mehendi', 'मेहंदी', 'Green and sunlit courtyard celebration', '12 February 2027', '12 फ़रवरी 2027', '4:00 PM', 'The Haveli Courtyard', 'हवेली प्रांगण', 'Floral festive attire', '#315d45', '/cards/vrindavan-mandir-walk-in/assets/img_card_mehendi.webp', 'Mehendi celebration in a flower-filled Vrindavan courtyard', ['#315d45', '#d98924', '#f3e4c7']),
+    makeEvent('vrindavan-sangeet', 'Sangeet', 'संगीत', 'An evening of music and dancing', '13 February 2027', '13 फ़रवरी 2027', '7:30 PM', 'The Mandap Terrace', 'मंडप टेरेस', 'Jewel tones and festive sparkle', '#9c3541', '/cards/vrindavan-mandir-walk-in/assets/img_card_sangeet.webp', 'Evening sangeet at a decorated Vrindavan mandap terrace', ['#9c3541', '#d9ae5f', '#315d45']),
+    makeEvent('vrindavan-wedding', 'Wedding & Pheras', 'विवाह एवं फेरे', 'Sacred pheras and family dinner', '14 February 2027', '14 फ़रवरी 2027', '7:00 PM', 'Prem Mandir Marg', 'प्रेम मंदिर मार्ग', 'Traditional wedding attire', '#87313a', '/cards/vrindavan-mandir-walk-in/assets/img_card_wedding.webp', 'Flower-decked wedding mandap for a sacred Vrindavan ceremony', ['#87313a', '#d9ae5f', '#315d45']),
   ];
   if (themeId === 'tides-of-love-goa') return [
-    makeEvent('goa-welcome', 'Welcome by the Sea', 'समुद्र तट पर स्वागत', 'A relaxed family gathering beside the shore', '5 February 2027', '5 फ़रवरी 2027', 'Evening', 'Goa shoreline', 'गोवा समुद्र तट', 'Coastal festive attire', '#4a7d6d', 'https://wedding-media-3ks.pages.dev/cards/tides-of-love-goa/assets/img_beach_tile_2.webp', 'Palm-lined Goa beach for the welcome gathering', ['#4a7d6d', '#d7c9aa', '#d6aa63']),
-    makeEvent('goa-sunset-vows', 'Sunset Vows', 'सूर्यास्त के समय विवाह', 'A ceremony as the sun meets the sea', '6 February 2027', '6 फ़रवरी 2027', 'Ceremony time to follow', 'Beachside ceremony', 'समुद्र तट समारोह स्थल', 'Beach-formal attire', '#c96f5c', 'https://wedding-media-3ks.pages.dev/cards/tides-of-love-goa/assets/img_beach_tile_3.webp', 'Warm sunset over the beach for the wedding vows', ['#c96f5c', '#4a7d6d', '#d6aa63']),
-    makeEvent('goa-palms-dinner', 'Dinner Under the Palms', 'ताड़ के पेड़ों के नीचे रात्रिभोज', 'An intimate celebration dinner by the water', '6 February 2027', '6 फ़रवरी 2027', 'Evening', 'Palm canopy by the sea', 'समुद्र तट का ताड़ मंडप', 'Tropical evening attire', '#d6aa63', 'https://wedding-media-3ks.pages.dev/cards/tides-of-love-goa/assets/img_beach_canopy.webp', 'Palm canopy arranged for a seaside celebration dinner', ['#d6aa63', '#4a7d6d', '#d7c9aa']),
+    makeEvent('goa-welcome', 'Welcome by the Sea', 'समुद्र तट पर स्वागत', 'A relaxed family gathering beside the shore', '5 February 2027', '5 फ़रवरी 2027', 'Evening', 'Goa shoreline', 'गोवा समुद्र तट', 'Coastal festive attire', '#4a7d6d', '/cards/tides-of-love-goa/assets/img_beach_tile_2.webp', 'Palm-lined Goa beach for the welcome gathering', ['#4a7d6d', '#d7c9aa', '#d6aa63']),
+    makeEvent('goa-sunset-vows', 'Sunset Vows', 'सूर्यास्त के समय विवाह', 'A ceremony as the sun meets the sea', '6 February 2027', '6 फ़रवरी 2027', 'Ceremony time to follow', 'Beachside ceremony', 'समुद्र तट समारोह स्थल', 'Beach-formal attire', '#c96f5c', '/cards/tides-of-love-goa/assets/img_beach_tile_3.webp', 'Warm sunset over the beach for the wedding vows', ['#c96f5c', '#4a7d6d', '#d6aa63']),
+    makeEvent('goa-palms-dinner', 'Dinner Under the Palms', 'ताड़ के पेड़ों के नीचे रात्रिभोज', 'An intimate celebration dinner by the water', '6 February 2027', '6 फ़रवरी 2027', 'Evening', 'Palm canopy by the sea', 'समुद्र तट का ताड़ मंडप', 'Tropical evening attire', '#d6aa63', '/cards/tides-of-love-goa/assets/img_beach_canopy.webp', 'Palm canopy arranged for a seaside celebration dinner', ['#d6aa63', '#4a7d6d', '#d7c9aa']),
   ];
   if (themeId === 'shubho-drishti') return [
     makeEvent('shubho-gaye-holud', 'Gaye Holud', 'গায়ে হলুদ', 'Turmeric blessings and a bright family welcome', '23 January 2027', '২৩ জানুয়ারি ২০২৭', '8:00 AM', 'Rajbari Bawali Courtyard', 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ', 'Yellow and ivory traditional attire', '#9A7B35', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-holud.jpg', 'Golden Gaye Holud celebration in a Bengali courtyard', ['#9A7B35', '#E3BB55', '#F7E9C8']),
@@ -449,7 +449,7 @@ export function getDefaultCustomization(
     timeline: true,
     countdown: true,
     map: true,
-    swatches: !isBaby && !isHindu,
+    swatches: !isBaby && !isHindu && !isShubhoDrishti,
     elders: true,
     song: true,
     rsvp: true,

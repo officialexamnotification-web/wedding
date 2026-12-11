@@ -1,12 +1,17 @@
 import { InviteTheme } from '../data/studioData';
 import { CardCustomization } from '../data/cardCustomization';
 import { COUPLE_DEFAULTS, Language } from '../data/weddingData';
+import { loadCustomAudioUrl } from './mediaUpload';
+
+const audioSyncVersions = new WeakMap<HTMLIFrameElement, number>();
 
 export function syncStandaloneCardCustomization(
   frame: HTMLIFrameElement | null,
   customization: CardCustomization | undefined,
 ) {
   if (!frame?.contentWindow || !customization) return;
+  const audioVersion = (audioSyncVersions.get(frame) || 0) + 1;
+  audioSyncVersions.set(frame, audioVersion);
   const {
     primaryName,
     primaryNameHi,
@@ -31,6 +36,16 @@ export function syncStandaloneCardCustomization(
     brideParentsHi,
     weddingHashtag,
     couplePhotoUrl,
+    littleOnesLineEn,
+    littleOnesLineHi,
+    littleOnesNamesEn,
+    littleOnesNamesHi,
+    songTitle,
+    songAudioKey,
+    songUrl,
+    rsvpDeadline,
+    rsvpDeadlineHi,
+    rsvpWhatsapp,
     events,
     enabledSections,
     cardLangMode,
@@ -44,9 +59,25 @@ export function syncStandaloneCardCustomization(
       personalNoteEn, personalNoteHi, parentsBlessingEn, parentsBlessingHi,
       parentsBlessingIsDefault: parentsBlessingEn === COUPLE_DEFAULTS.parentsLine.en || parentsBlessingHi === COUPLE_DEFAULTS.parentsLine.hi,
       groomParentsEn, groomParentsHi, brideParentsEn, brideParentsHi,
-      weddingHashtag, couplePhotoUrl, events, enabledSections, cardLangMode,
+      weddingHashtag, couplePhotoUrl,
+      littleOnesLineEn, littleOnesLineHi, littleOnesNamesEn, littleOnesNamesHi,
+      familySignOffEn: `The families of ${partnerName || 'the bride'} & ${primaryName || 'the groom'}`,
+      familySignOffHi: `${partnerNameHi || 'কনে'} ও ${primaryNameHi || 'বর'}-এর পরিবার`,
+      songTitle, songUrl, songAudioKey, hasCustomAudioKey: Boolean(songAudioKey), songPresetId: customization.songPresetId,
+      rsvpDeadline, rsvpDeadlineHi, rsvpWhatsapp,
+      events, enabledSections, cardLangMode,
     },
   }, window.location.origin);
+
+  if (songAudioKey) {
+    void loadCustomAudioUrl(songAudioKey).then((songAudioUrl) => {
+      if (!songAudioUrl || audioSyncVersions.get(frame) !== audioVersion || !frame.contentWindow) return;
+      frame.contentWindow.postMessage({
+        type: 'nimantran:set-custom-audio',
+        songAudioUrl,
+      }, window.location.origin);
+    });
+  }
 }
 
 export function syncStandaloneCardLanguage(frame: HTMLIFrameElement | null, language: Language) {

@@ -1489,7 +1489,8 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
 
                 {activeTab === 'details' && (
                   <>
-                    {/* 1. Framed Portrait Photo Upload (ONLY customizable portrait slot) */}
+                    {/* Shubho Drishti has no framed couple-portrait slot; its photos are managed per event below. */}
+                    {theme.id !== 'shubho-drishti' && (
                     <div className="rounded-xl border border-[#D8C8AA] bg-white p-4 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
@@ -1575,6 +1576,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                         </div>
                       </div>
                     </div>
+                    )}
 
                     {/* Names & Milestone */}
                     <div className="rounded-xl border border-[#D8C8AA] bg-white p-4 space-y-3.5">
@@ -2991,7 +2993,11 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                     className="inline-flex items-center gap-1 rounded-full border border-[#E6B86A]/40 bg-[#2C211A] px-2.5 py-1 text-[11px] text-[#FAF6EE] hover:bg-[#3A2B22] cursor-pointer whitespace-nowrap"
                   >
                     <Globe2 className="h-3 w-3" />
-                    <span>{previewLang === 'en' ? 'हिन्दी देखें' : 'English'}</span>
+                    <span>
+                      {previewLang === 'en'
+                        ? theme.id === 'shubho-drishti' ? 'বাংলা দেখুন' : 'हिन्दी देखें'
+                        : 'English'}
+                    </span>
                   </button>
                 ) : (
                   <span className="inline-flex items-center gap-1 rounded-full border border-[#E6B86A]/35 bg-[#2C211A] px-2.5 py-1 text-[10.5px] text-[#E6C994] whitespace-nowrap">

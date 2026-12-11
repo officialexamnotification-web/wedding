@@ -19,6 +19,9 @@
     groomParentsBn: "শ্রীমতী মধুমিতা ও শ্রী দেবাশীষ চ্যাটার্জীর পুত্র",
     weddingDateFullEn: "Sunday, 24 January 2027",
     weddingDateFullBn: "রবিবার, ২৪ জানুয়ারি ২০২৭",
+    rsvpDeadline: "",
+    rsvpDeadlineBn: "",
+    rsvpWhatsapp: "",
     weddingTimeEn: "at 7:15 pm",
     weddingTimeBn: "সন্ধ্যা ৭:১৫ মিনিটে",
     scratchDay: "24",
@@ -62,6 +65,7 @@
       customImage: "",
       shortDateEn: "SAT, 23 JAN",
       shortDateBn: "শনি, ২৩ জানু",
+      subtitleEn: "Turmeric blessings and a bright family welcome",
       displayTimeEn: "8:00 am",
       displayTimeBn: "সকাল ৮:০০",
       timeColor: "#9A7B35",
@@ -78,6 +82,7 @@
       customImage: "",
       shortDateEn: "SUN, 24 JAN",
       shortDateBn: "রবি, ২৪ জানু",
+      subtitleEn: "A traditional Bengali wedding beneath the chhadnatala",
       displayTimeEn: "7:15 pm",
       displayTimeBn: "সন্ধ্যা ৭:১৫",
       timeColor: "#9C1B24",
@@ -94,6 +99,7 @@
       customImage: "",
       shortDateEn: "TUE, 26 JAN",
       shortDateBn: "মঙ্গল, ২৬ জানু",
+      subtitleEn: "A warm reception hosted by the newlyweds’ family",
       displayTimeEn: "7:30 pm",
       displayTimeBn: "সন্ধ্যা ৭:৩০",
       timeColor: "#9E4B28",
@@ -112,6 +118,10 @@
   let isRevealed = false;
   let rsvpAttending = true;
   let guestCount = 2;
+  let customSongUrl = "";
+  let selectedSongPreset = "default";
+  let songChimeTimer = null;
+  let songAudioContext = null;
   let selectedEvents = new Set(events.map((e) => e.id));
   const coinCleared = [false, false, false];
 
@@ -357,13 +367,13 @@
         ev.venueEn
       );
 
-      const artHtml = `<img src="${imgSrc}" alt="${ev.titleEn}" class="${imgCls}" />`;
+      const artHtml = `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(ev.titleEn)}" class="${imgCls}" />`;
       const detailsHtml = `
-        <div class="tl-date">${bn ? ev.shortDateBn : ev.shortDateEn}</div>
-        <div class="tl-time" style="color:${ev.timeColor}">${bn ? ev.displayTimeBn : ev.displayTimeEn}</div>
-        <div class="tl-title">${bn ? ev.titleBn : ev.titleEn}</div>
-        <div class="tl-subtitle">${bn ? ev.titleEn : ev.titleBn}</div>
-        <div class="tl-venue">${bn ? ev.venueBn : ev.venueEn}</div>
+        <div class="tl-date">${escapeHtml(bn ? ev.shortDateBn : ev.shortDateEn)}</div>
+        <div class="tl-time" style="color:${escapeHtml(ev.timeColor)}">${escapeHtml(bn ? ev.displayTimeBn : ev.displayTimeEn)}</div>
+        <div class="tl-title">${escapeHtml(bn ? ev.titleBn : ev.titleEn)}</div>
+        <div class="tl-subtitle">${escapeHtml(bn ? (ev.subtitleBn || ev.titleEn) : (ev.subtitleEn || ev.titleBn))}</div>
+        <div class="tl-venue">${escapeHtml(bn ? ev.venueBn : ev.venueEn)}</div>
         <a href="${calUrl}" target="_blank" rel="noopener noreferrer" class="tl-cal-link">
           ${bn ? "ক্যালেন্ডারে যোগ করুন" : "Add to calendar"}
         </a>
@@ -404,7 +414,7 @@
       `${config.brideNameEn} & ${config.groomNameEn} — Shubho Bibaho`,
       biye.startCal,
       biye.endCal,
-      `${config.venueNameEn}, ${config.venueAddressEn}`
+      [config.venueNameEn, config.venueAddressEn].filter(Boolean).join(", ")
     );
 
     // ACT VII Family & Chhotoder Aabdar
@@ -419,9 +429,10 @@
 
     // ACT VIII RSVP
     $("rsvpTitle").textContent = bn ? "আমন্ত্রণ ও আশীর্বাদ" : "Kindly reply";
+    const rsvpDeadline = bn ? config.rsvpDeadlineBn : config.rsvpDeadline;
     $("rsvpSubtitle").textContent = bn
-      ? "অনুগ্রহ করে আপনার উপস্থিতি ও আশীর্বাদ জানান"
-      : "We would be honoured by your presence and blessings";
+      ? `অনুগ্রহ করে আপনার উপস্থিতি ও আশীর্বাদ জানান${rsvpDeadline ? ` · ${rsvpDeadline}-এর মধ্যে` : ""}`
+      : `We would be honoured by your presence and blessings${rsvpDeadline ? ` · Kindly reply by ${rsvpDeadline}` : ""}`;
     $("rsvpYes").textContent = bn ? "উপস্থিত থাকব" : "Joyfully Attending";
     $("rsvpNo").textContent = bn ? "আশীর্বাদ পাঠাচ্ছি" : "Sending Blessings";
     $("rsvpName").placeholder = bn ? "আপনার নাম ও পরিবার" : "Your Name / Family";
@@ -499,6 +510,18 @@
         : bn
           ? "আপনার স্নেহ ও আশীর্বাদের জন্য হৃদয় থেকে কৃতজ্ঞতা জানাই।"
           : "Your warm blessings mean the world to both families.";
+      const reply = [
+        `Shubho Drishti RSVP: ${rsvpAttending ? "Attending" : "Sending blessings"}`,
+        `Guest: ${name}`,
+        rsvpAttending ? `Guests: ${guestCount}` : "",
+        selectedEvents.size ? `Events: ${events.filter((event) => selectedEvents.has(event.id)).map((event) => event.titleEn).join(", ")}` : "",
+        `Couple: ${config.brideNameEn} & ${config.groomNameEn}`,
+        `Date: ${config.weddingDateFullEn}`,
+        $("rsvpNote").value.trim() ? `Message: ${$("rsvpNote").value.trim()}` : "",
+      ].filter(Boolean).join("\n");
+      const phone = String(config.rsvpWhatsapp || "").replace(/\D/g, "");
+      const target = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(reply)}` : `https://wa.me/?text=${encodeURIComponent(reply)}`;
+      window.open(target, "_blank", "noopener,noreferrer");
     });
 
     $("btnEditRsvp").addEventListener("click", () => {
@@ -704,17 +727,23 @@
     return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}T${pad(hours)}${pad(minutes)}00`;
   }
 
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+  }
+
   function applyStudioCustomization(custom) {
     if (!custom || typeof custom !== "object") return;
     const assign = (key, value) => {
-      if (typeof value === "string" && value.trim()) config[key] = value.trim();
+      if (typeof value === "string") config[key] = value.trim();
     };
     assign("groomNameEn", custom.primaryName);
     assign("groomNameBn", custom.primaryNameHi);
     assign("brideNameEn", custom.partnerName);
     assign("brideNameBn", custom.partnerNameHi);
-    if (custom.primaryName) config.groomSurnameEn = "";
-    if (custom.partnerName) config.brideSurnameEn = "";
+    if (typeof custom.primaryName === "string") config.groomSurnameEn = "";
+    if (typeof custom.partnerName === "string") config.brideSurnameEn = "";
     assign("weddingDateFullEn", custom.dateLabel);
     assign("weddingDateFullBn", custom.dateLabelHi);
     assign("cityEn", custom.cityLabel);
@@ -723,16 +752,31 @@
     assign("venueNameBn", custom.venueNameHi);
     assign("venueAddressEn", custom.directionsNote);
     assign("venueAddressBn", custom.directionsNoteHi);
-    assign("mapQuery", custom.venueMapUrl || custom.venueName || config.mapQuery);
+    if (typeof custom.venueMapUrl === "string" && custom.venueMapUrl.trim()) {
+      config.mapQuery = custom.venueMapUrl.trim();
+    } else if (typeof custom.venueName === "string" || typeof custom.cityLabel === "string") {
+      config.mapQuery = [custom.venueName, custom.cityLabel].filter(Boolean).join(", ");
+    }
     assign("familyMessageEn", custom.personalNoteEn);
     assign("familyMessageBn", custom.personalNoteHi);
-    assign("hashtag", custom.weddingHashtag);
-    if (custom.parentsBlessingEn) config.inviteOpeningEn = custom.parentsBlessingEn;
-    if (custom.parentsBlessingHi) config.inviteOpeningBn = custom.parentsBlessingHi;
+    if (typeof custom.weddingHashtag === "string" && custom.weddingHashtag.trim()) {
+      config.hashtag = custom.weddingHashtag.trim();
+    } else if (typeof custom.primaryName === "string" || typeof custom.partnerName === "string") {
+      const brideTag = config.brideNameEn.replace(/[^\p{L}\p{N}]/gu, "");
+      const groomTag = config.groomNameEn.replace(/[^\p{L}\p{N}]/gu, "");
+      config.hashtag = brideTag && groomTag ? `#${brideTag}Weds${groomTag}` : "";
+    }
+    if (typeof custom.parentsBlessingEn === "string") config.inviteOpeningEn = custom.parentsBlessingEn.trim();
+    if (typeof custom.parentsBlessingHi === "string") config.inviteOpeningBn = custom.parentsBlessingHi.trim();
     assign("brideParentsEn", custom.brideParentsEn);
     assign("brideParentsBn", custom.brideParentsHi);
     assign("groomParentsEn", custom.groomParentsEn);
     assign("groomParentsBn", custom.groomParentsHi);
+    assign("familiesSignOffEn", custom.familySignOffEn);
+    assign("familiesSignOffBn", custom.familySignOffHi);
+    assign("rsvpDeadline", custom.rsvpDeadline);
+    assign("rsvpDeadlineBn", custom.rsvpDeadlineHi);
+    assign("rsvpWhatsapp", custom.rsvpWhatsapp);
 
     const target = custom.targetIsoDate ? new Date(custom.targetIsoDate) : new Date(custom.dateLabel || "");
     if (!Number.isNaN(target.getTime())) {
@@ -745,7 +789,8 @@
     if (Array.isArray(custom.events)) {
       events = custom.events.map((event, index) => {
         const base = DEFAULT_EVENTS[index] || DEFAULT_EVENTS[DEFAULT_EVENTS.length - 1];
-        const startCal = calendarStamp(event.dateEn, event.time, base.startCal);
+        const field = (key, fallback) => typeof event[key] === "string" ? event[key].trim() : fallback;
+        const startCal = calendarStamp(field("dateEn", ""), field("time", ""), base.startCal);
         const start = new Date(`${startCal.slice(0, 4)}-${startCal.slice(4, 6)}-${startCal.slice(6, 8)}T${startCal.slice(9, 11)}:${startCal.slice(11, 13)}:00`);
         if (!Number.isNaN(start.getTime())) start.setHours(start.getHours() + 4);
         const pad = value => String(value).padStart(2, "0");
@@ -754,23 +799,43 @@
           : `${start.getFullYear()}${pad(start.getMonth() + 1)}${pad(start.getDate())}T${pad(start.getHours())}${pad(start.getMinutes())}00`;
         return {
           ...base,
-          id: event.id || base.id,
-          titleEn: event.titleEn || base.titleEn,
-          titleBn: event.titleHi || base.titleBn,
-          shortDateEn: event.dateEn || base.shortDateEn,
-          shortDateBn: event.dateHi || base.shortDateBn,
-          displayTimeEn: event.time || base.displayTimeEn,
-          displayTimeBn: event.time || base.displayTimeBn,
-          venueEn: event.venueEn || custom.venueName || base.venueEn,
-          venueBn: event.venueHi || custom.venueNameHi || base.venueBn,
-          image: event.image || base.image,
+          id: field("id", base.id),
+          titleEn: field("titleEn", base.titleEn),
+          titleBn: field("titleHi", base.titleBn),
+          subtitleEn: field("subtitleEn", ""),
+          subtitleBn: field("subtitleHi", ""),
+          shortDateEn: field("dateEn", base.shortDateEn),
+          shortDateBn: field("dateHi", base.shortDateBn),
+          displayTimeEn: field("time", base.displayTimeEn),
+          displayTimeBn: field("time", base.displayTimeBn),
+          timeColor: field("accentHex", base.timeColor),
+          venueEn: field("venueEn", custom.venueName || base.venueEn),
+          venueBn: field("venueHi", custom.venueNameHi || base.venueBn),
+          image: field("image", base.image) || base.image,
+          imageAlt: field("imageAlt", base.titleEn),
           customImage: "",
           startCal,
           endCal,
         };
       });
+      selectedEvents = new Set(events.map((event) => event.id));
     }
-    if (custom.couplePhotoUrl && events[1]) events[1].customImage = custom.couplePhotoUrl;
+    const weddingEventIndex = events.findIndex((event) => /biye|bibaho|wedding/i.test(String(event.id) + " " + String(event.titleEn)));
+    const couplePhotoEventIndex = weddingEventIndex >= 0 ? weddingEventIndex : (events.length > 1 ? 1 : 0);
+    if (events[couplePhotoEventIndex]) events[couplePhotoEventIndex].customImage = custom.couplePhotoUrl || "";
+    if (typeof custom.littleOnesLineEn === "string") config.balManuharQuoteEn = custom.littleOnesLineEn;
+    if (typeof custom.littleOnesLineHi === "string") config.balManuharQuoteBn = custom.littleOnesLineHi;
+    if (typeof custom.littleOnesNamesEn === "string") config.balManuharKidsEn = custom.littleOnesNamesEn;
+    if (typeof custom.littleOnesNamesHi === "string") config.balManuharKidsBn = custom.littleOnesNamesHi;
+
+    const noteVisible = custom.enabledSections?.note;
+    const eldersVisible = custom.enabledSections?.elders;
+    for (const id of ["familyTitle", "familyNote", "balSubLabel", "balHeading", "balQuote", "balKids"]) {
+      if (noteVisible !== undefined) $(id).classList.toggle("hidden", !noteVisible);
+    }
+    for (const id of ["hostsKicker", "hostsText"]) {
+      if (eldersVisible !== undefined) $(id).classList.toggle("hidden", !eldersVisible);
+    }
 
     const sectionVisibility = {
       printedInvite: custom.enabledSections?.formal,
@@ -788,7 +853,18 @@
 
     const music = $("themeMusic");
     if (custom.enabledSections?.song !== undefined) $("btnMusic").classList.toggle("hidden", !custom.enabledSections.song);
-    if (custom.songUrl && /^https?:\/\//i.test(custom.songUrl)) music.src = custom.songUrl;
+    const previousSongUrl = customSongUrl;
+    const previousSongPreset = selectedSongPreset;
+    const songUrl = typeof custom.songUrl === "string" && /^https?:\/\//i.test(custom.songUrl.trim())
+      ? custom.songUrl.trim() : "";
+    if (songUrl || !custom.hasCustomAudioKey) customSongUrl = songUrl;
+    selectedSongPreset = custom.songPresetId || "default";
+    if (typeof custom.songTitle === "string") music.setAttribute("aria-label", custom.songTitle.trim());
+    const musicChanged = previousSongUrl !== customSongUrl || previousSongPreset !== selectedSongPreset;
+    const wasMusicPlaying = $("btnMusic").getAttribute("aria-pressed") === "true";
+    if (musicChanged && wasMusicPlaying) stopMusic();
+    setMusicSource(customSongUrl || "https://wedding-media-3ks.pages.dev/card-studio-assets/music/Saffron_and_Silk.mp3");
+    if (musicChanged && wasMusicPlaying) startMusic();
     renderCard();
   }
 
@@ -811,11 +887,75 @@
     window.addEventListener("message", event => {
       if (event.origin !== window.location.origin || event.source !== window.parent) return;
       if (event.data?.type === "nimantran:apply-customization") applyStudioCustomization(event.data.customization);
+      if (event.data?.type === "nimantran:set-custom-audio" && typeof event.data.songAudioUrl === "string") {
+        customSongUrl = event.data.songAudioUrl;
+        setMusicSource(customSongUrl);
+        if (!$("themeMusic").paused) $("themeMusic").play().catch(() => {});
+      }
       if (event.data?.type === "nimantran:set-language") {
         lang = event.data.language === "hi" ? "BN" : "EN";
         renderCard();
       }
     });
+  }
+
+  function setMusicSource(source) {
+    const music = $("themeMusic");
+    if (!source || music.src === source) return;
+    const wasPlaying = !music.paused;
+    music.pause();
+    music.src = source;
+    music.load();
+    if (wasPlaying) music.play().catch(() => {});
+  }
+
+  function playPresetChime() {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!songAudioContext) songAudioContext = new AudioContextClass();
+      const context = songAudioContext;
+      if (context.state === "suspended") context.resume().catch(() => {});
+      const notes = {
+        shehnai: [523.25, 659.25, 783.99, 1046.5],
+        bansuri: [392, 493.88, 587.33, 783.99],
+        dholak: [349.23, 440, 523.25, 698.46],
+        temple: [329.63, 440, 523.25, 659.25],
+        lullaby: [523.25, 587.33, 659.25, 783.99, 1046.5],
+      }[selectedSongPreset] || [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((frequency, index) => {
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        const at = context.currentTime + index * 0.13;
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, at);
+        gain.gain.setValueAtTime(0.001, at);
+        gain.gain.exponentialRampToValueAtTime(0.035, at + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + 1.05);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        oscillator.start(at);
+        oscillator.stop(at + 1.1);
+      });
+    } catch (_) {}
+  }
+
+  function stopMusic() {
+    $("themeMusic").pause();
+    if (songChimeTimer) window.clearInterval(songChimeTimer);
+    songChimeTimer = null;
+    if (songAudioContext?.state === "running") songAudioContext.suspend().catch(() => {});
+  }
+
+  function startMusic() {
+    const music = $("themeMusic");
+    if (customSongUrl || selectedSongPreset === "default") {
+      if (customSongUrl) setMusicSource(customSongUrl);
+      music.play().catch(() => showToast("Tap again to play the wedding melody."));
+      return;
+    }
+    playPresetChime();
+    songChimeTimer = window.setInterval(playPresetChime, 3200);
   }
 
   /* =========================================================
@@ -831,24 +971,22 @@
     $("btnShareTop").addEventListener("click", shareInvitation);
     $("btnShareFooter").addEventListener("click", shareInvitation);
     const music = $("themeMusic");
-    $("btnMusic").addEventListener("click", async () => {
-      if (music.paused) {
-        try {
-          await music.play();
-          $("btnMusic").setAttribute("aria-pressed", "true");
-          $("btnMusic").setAttribute("aria-label", "Mute invitation music");
-          $("btnMusic").textContent = "♫";
-        } catch {
-          showToast("Tap again to play the wedding melody.");
-        }
-      } else {
-        music.pause();
+    $("btnMusic").addEventListener("click", () => {
+      const isPlaying = $("btnMusic").getAttribute("aria-pressed") === "true";
+      if (isPlaying) {
+        stopMusic();
         $("btnMusic").setAttribute("aria-pressed", "false");
         $("btnMusic").setAttribute("aria-label", "Play invitation music");
         $("btnMusic").textContent = "♪";
+      } else {
+        startMusic();
+        $("btnMusic").setAttribute("aria-pressed", "true");
+        $("btnMusic").setAttribute("aria-label", "Mute invitation music");
+        $("btnMusic").textContent = "♫";
       }
     });
     music.addEventListener("ended", () => {
+      stopMusic();
       $("btnMusic").setAttribute("aria-pressed", "false");
       $("btnMusic").textContent = "♪";
     });
