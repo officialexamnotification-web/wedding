@@ -95,7 +95,7 @@ const standaloneCardPages: Plugin = {
   configureServer(server) {
     server.middlewares.use(async (req, res, next) => {
       const pathname = new URL(req.url || '/', 'http://localhost').pathname;
-      const match = pathname.match(/^\/cards\/(vrindavan-mandir-walk-in|tides-of-love-goa)(?:\/index\.html|\/)?$/);
+      const match = pathname.match(/^\/cards\/(vrindavan-mandir-walk-in|tides-of-love-goa|shubho-drishti)(?:\/index\.html|\/)?$/);
       if (!match) return next();
 
       const sourcePath = path.join(projectRoot, 'card-studio', 'public', 'cards', match[1], 'index.html');
