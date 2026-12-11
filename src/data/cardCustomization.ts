@@ -252,6 +252,11 @@ function getStandaloneThemeEvents(themeId: string): CustomEventItem[] | null {
     makeEvent('goa-sunset-vows', 'Sunset Vows', 'सूर्यास्त के समय विवाह', 'A ceremony as the sun meets the sea', '6 February 2027', '6 फ़रवरी 2027', 'Ceremony time to follow', 'Beachside ceremony', 'समुद्र तट समारोह स्थल', 'Beach-formal attire', '#c96f5c', 'https://wedding-media-3ks.pages.dev/cards/tides-of-love-goa/assets/img_beach_tile_3.webp', 'Warm sunset over the beach for the wedding vows', ['#c96f5c', '#4a7d6d', '#d6aa63']),
     makeEvent('goa-palms-dinner', 'Dinner Under the Palms', 'ताड़ के पेड़ों के नीचे रात्रिभोज', 'An intimate celebration dinner by the water', '6 February 2027', '6 फ़रवरी 2027', 'Evening', 'Palm canopy by the sea', 'समुद्र तट का ताड़ मंडप', 'Tropical evening attire', '#d6aa63', 'https://wedding-media-3ks.pages.dev/cards/tides-of-love-goa/assets/img_beach_canopy.webp', 'Palm canopy arranged for a seaside celebration dinner', ['#d6aa63', '#4a7d6d', '#d7c9aa']),
   ];
+  if (themeId === 'shubho-drishti') return [
+    makeEvent('shubho-gaye-holud', 'Gaye Holud', 'গায়ে হলুদ', 'Turmeric blessings and a bright family welcome', '23 January 2027', '২৩ জানুয়ারি ২০২৭', '8:00 AM', 'Rajbari Bawali Courtyard', 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ', 'Yellow and ivory traditional attire', '#9A7B35', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-holud.jpg', 'Golden Gaye Holud celebration in a Bengali courtyard', ['#9A7B35', '#E3BB55', '#F7E9C8']),
+    makeEvent('shubho-biye', 'Biye', 'শুভ বিবাহ', 'A traditional Bengali wedding beneath the chhadnatala', '24 January 2027', '২৪ জানুয়ারি ২০২৭', '7:15 PM', 'Rajbari Bawali Courtyard', 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ', 'Bengali wedding attire', '#9C1B24', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-biye.jpg', 'Bride and groom at a traditional Bengali wedding ceremony', ['#9C1B24', '#B8893A', '#F7E9C8']),
+    makeEvent('shubho-bou-bhaat', 'Bou Bhaat', 'বউ ভাত', 'A warm reception hosted by the newlyweds’ family', '26 January 2027', '২৬ জানুয়ারি ২০২৭', '7:30 PM', 'The Banerjee Family Courtyard', 'ব্যানার্জী পরিবারের প্রাঙ্গণ', 'Festive Bengali attire', '#9E4B28', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-boubhaat.jpg', 'Bengali Bou Bhaat reception and family celebration', ['#9E4B28', '#D3A456', '#F7E9C8']),
+  ];
   return null;
 }
 
@@ -266,6 +271,12 @@ function defaultSwatchForIndex(idx: number, accentHex: string): string[] {
 }
 
 function getDefaultNote(theme: InviteTheme): { en: string; hi: string } {
+  if (theme.id === 'shubho-drishti') {
+    return {
+      en: 'With the blessings of our elders and the joy of our families, join us for the Bengali celebrations of Gaye Holud, Shubho Bibaho and Bou Bhaat.',
+      hi: 'পরিবারের বয়োজ্যেষ্ঠদের আশীর্বাদ ও সবার ভালোবাসায় গায়ে হলুদ, শুভ বিবাহ ও বউভাতের আনন্দে আমাদের সঙ্গে যোগ দিন।',
+    };
+  }
   if (theme.id === 'neelam-meenakari') {
     return {
       en: 'Beneath a sapphire-blue meenakari mandap adorned with golden peacocks and marigolds, our families warmly invite you to celebrate our wedding.',
@@ -369,6 +380,7 @@ function getDefaultNote(theme: InviteTheme): { en: string; hi: string } {
 }
 
 function getDefaultSongTitle(theme: InviteTheme): string {
+  if (theme.id === 'shubho-drishti') return 'Saffron & Silk Bengali Wedding Melody';
   if (theme.id === 'neelam-meenakari') return 'Royal Shehnai & Santoor Chime';
   if (theme.id === 'paithani') return 'Sanai Choughada & Mangalashtak Chime';
   if (theme.id === 'kohinoor') return 'Royal Darbar Shehnai & Santoor Chime';
@@ -399,6 +411,7 @@ export function getDefaultCustomization(
 ): CardCustomization {
   const isBirthday = theme.celebrationType === 'birthday';
   const isNeelamMeenakari = theme.id === 'neelam-meenakari';
+  const isShubhoDrishti = theme.id === 'shubho-drishti';
   const isVrindavanWalkIn = theme.id === 'vrindavan-mandir-walk-in';
   const isTidesOfLove = theme.id === 'tides-of-love-goa';
   const isGirlHindu = theme.birthdayFlavor === 'hindu' && theme.birthdayGender === 'girl';
@@ -423,6 +436,8 @@ export function getDefaultCustomization(
 
   const dateLabel = isBirthday
     ? 'Sunday, 28 February 2027'
+    : isShubhoDrishti
+      ? '24 January 2027'
     : isTidesOfLove
       ? '6 February 2027'
       : COUPLE_DEFAULTS.weddingDates.en;
@@ -462,6 +477,8 @@ export function getDefaultCustomization(
         : '';
   const dateLabelHi = isBirthday
     ? 'रविवार, 28 फ़रवरी 2027'
+    : isShubhoDrishti
+      ? '২৪ জানুয়ারি ২০২৭'
     : isTidesOfLove
       ? '6 फ़रवरी 2027'
       : COUPLE_DEFAULTS.weddingDates.hi;
@@ -476,11 +493,13 @@ export function getDefaultCustomization(
     milestoneLabelHi,
     dateLabel,
     dateLabelHi,
-    targetIsoDate: isBirthday ? '2027-02-28T17:30' : isTidesOfLove ? '2027-02-06T17:30' : '2027-02-12T16:30',
-    cityLabel: isNeelamMeenakari ? 'Jaipur' : isVrindavanWalkIn ? 'Vrindavan' : isTidesOfLove ? 'Goa' : COUPLE_DEFAULTS.city.en,
-    cityLabelHi: isNeelamMeenakari ? 'जयपुर' : isVrindavanWalkIn ? 'वृंदावन' : isTidesOfLove ? 'गोवा' : COUPLE_DEFAULTS.city.hi,
+    targetIsoDate: isBirthday ? '2027-02-28T17:30' : isShubhoDrishti ? '2027-01-24T19:15' : isTidesOfLove ? '2027-02-06T17:30' : '2027-02-12T16:30',
+    cityLabel: isNeelamMeenakari ? 'Jaipur' : isVrindavanWalkIn ? 'Vrindavan' : isTidesOfLove ? 'Goa' : isShubhoDrishti ? 'Kolkata' : COUPLE_DEFAULTS.city.en,
+    cityLabelHi: isNeelamMeenakari ? 'जयपुर' : isVrindavanWalkIn ? 'वृंदावन' : isTidesOfLove ? 'गोवा' : isShubhoDrishti ? 'কলকাতা' : COUPLE_DEFAULTS.city.hi,
     venueName: isVrindavanWalkIn
       ? 'The Prem Riverside Haveli'
+      : isShubhoDrishti
+        ? 'Rajbari Bawali Courtyard'
       : isTidesOfLove
         ? 'Goa shoreline'
         : isNeelamMeenakari
@@ -490,6 +509,8 @@ export function getDefaultCustomization(
         : COUPLE_DEFAULTS.palaceName.en,
     venueNameHi: isVrindavanWalkIn
       ? 'प्रेम रिवरसाइड हवेली'
+      : isShubhoDrishti
+        ? 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ'
       : isTidesOfLove
         ? 'गोवा समुद्र तट'
         : isNeelamMeenakari
@@ -498,12 +519,12 @@ export function getDefaultCustomization(
         ? 'कमल हेरिटेज प्रांगण, उदयपुर'
         : COUPLE_DEFAULTS.palaceName.hi,
     venueMapUrl: '',
-    directionsNote: isNeelamMeenakari || isVrindavanWalkIn || isTidesOfLove
+    directionsNote: isNeelamMeenakari || isVrindavanWalkIn || isTidesOfLove || isShubhoDrishti
       ? ''
       : isBirthday
         ? 'Valet parking available at Main Courtyard Gate. 30 mins from Udaipur Airport.'
         : 'Maharana Pratap Airport (UDR), 35 mins by dedicated palace shuttle.',
-    directionsNoteHi: isNeelamMeenakari || isVrindavanWalkIn || isTidesOfLove
+    directionsNoteHi: isNeelamMeenakari || isVrindavanWalkIn || isTidesOfLove || isShubhoDrishti
       ? ''
       : isBirthday
         ? 'मुख्य प्रांगण द्वार पर वैलेट पार्किंग उपलब्ध। उदयपुर हवाई अड्डे से 30 मिनट।'

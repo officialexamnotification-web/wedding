@@ -2,6 +2,7 @@ import { AUDIO_TRACKS } from '../../card-studio/src/data/audioTracks';
 
 /** Card Studio soundtrack selected to fit each invitation's style. */
 const THEME_MUSIC_TRACK_IDS: Record<string, string> = {
+  'shubho-drishti': 'saffron-and-silk',
   ivory: 'at-the-palace-gates',
   gulab: 'under-the-marigold-canopy',
   'confetti-garden': 'toast-in-the-garden',

@@ -87,7 +87,7 @@ export function getStandaloneCardPreviewSrc(
     details.set(theme.id === 'tides-of-love-goa' ? 'dest' : 'c', cityLabel.trim());
   }
   if (
-    (theme.id === 'vrindavan-mandir-walk-in' || theme.id === 'tides-of-love-goa') &&
+    (theme.id === 'vrindavan-mandir-walk-in' || theme.id === 'tides-of-love-goa' || theme.id === 'shubho-drishti') &&
     language === 'hi'
   ) {
     details.set('lang', 'hi');

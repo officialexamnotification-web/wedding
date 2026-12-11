@@ -58,6 +58,19 @@ export interface MonogramStyleMeta {
 }
 
 export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
+  'shubho-drishti': {
+    themeId: 'shubho-drishti',
+    styleName: 'Shankha-Pola Lotus Seal',
+    motifSummary: 'A Bengali lotus medallion framed in sindoor red, heirloom gold and ivory',
+    layout: 'stacked',
+    fontClass: 'font-bodoni',
+    canvasFont: '"Cormorant Garamond", Georgia, serif',
+    lightStroke: '#9C1B24',
+    lightAccent: '#B8893A',
+    darkStroke: '#F0D69A',
+    darkAccent: '#FFF4DF',
+    geometryKind: 'lotus',
+  },
   jharokha: {
     themeId: 'jharokha',
     styleName: 'Mewar Jharokha Portal',

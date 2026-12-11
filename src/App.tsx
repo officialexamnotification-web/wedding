@@ -72,7 +72,7 @@ function pushBrowserPath(route: AppRoute, theme: InviteTheme) {
 export default function App() {
   const initialLocation = useRef(resolveLocationState());
   const homepageThemes = useMemo(() => {
-    const priority = ['vrindavan-mandir-walk-in', 'tides-of-love-goa', 'ram-janaki-swayamvar'];
+    const priority = ['shubho-drishti', 'vrindavan-mandir-walk-in', 'tides-of-love-goa', 'ram-janaki-swayamvar'];
     return [...STUDIO_THEMES].sort((a, b) => {
       const rankA = priority.indexOf(a.id);
       const rankB = priority.indexOf(b.id);

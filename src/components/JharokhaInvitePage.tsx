@@ -860,12 +860,14 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
                         : 'text-[#5B3E42] hover:text-[#2A1316]'
                     }`}
                   >
-                    हिन्दी
+                    {activeTheme.id === 'shubho-drishti' ? 'বাংলা' : 'हिन्दी'}
                   </button>
                 </div>
               ) : (
                 <span className="inline-flex min-h-9 items-center rounded-full bg-[#F3EAE3] px-4 py-1.5 text-[13.5px] font-medium text-[#5B3E42]">
-                  {customization.cardLangMode === 'hi' ? 'हिन्दी Only Card' : 'English Only Card'}
+                  {customization.cardLangMode === 'hi'
+                    ? activeTheme.id === 'shubho-drishti' ? 'শুধু বাংলা' : 'हिन्दी Only Card'
+                    : 'English Only Card'}
                 </span>
               )}
 
@@ -950,8 +952,9 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
                 <>
                   <p>{activeTheme.description}</p>
                   <p>
-                    Designed in both English and warm, traditional Hindi so every generation in the
-                    family opens it with ease.
+                    {activeTheme.id === 'shubho-drishti'
+                      ? 'Designed in English and Bengali, with a warm traditional wedding story for the whole family.'
+                      : 'Designed in both English and warm, traditional Hindi so every generation in the family opens it with ease.'}
                   </p>
                 </>
               )}

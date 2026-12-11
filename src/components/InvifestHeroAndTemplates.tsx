@@ -362,6 +362,12 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
                           referrerPolicy="no-referrer"
                           className="absolute inset-0 h-full w-full object-cover object-center select-none pointer-events-none"
                         />
+                        {theme.id === 'shubho-drishti' && (
+                          <>
+                            <img aria-hidden="true" draggable={false} src="https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/paan-leaf-dark.png" className="pointer-events-none absolute left-[24%] top-[16%] z-[1] w-[27%] -rotate-2 object-contain opacity-95" />
+                            <img aria-hidden="true" draggable={false} src="https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/paan-leaf-dark.png" className="pointer-events-none absolute right-[24%] top-[16%] z-[1] w-[27%] rotate-2 scale-x-[-1] object-contain opacity-95" />
+                          </>
+                        )}
                         {/* Subtle Bottom Vignette with Title + Crossed-Out Price -> FREE */}
                         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/88 via-black/45 to-transparent p-3 pt-8 flex items-end justify-between text-white">
                           <div className="min-w-0 pr-1">
@@ -713,6 +719,12 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
                               referrerPolicy="no-referrer"
                               className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                             />
+                            {theme.id === 'shubho-drishti' && (
+                              <>
+                                <img aria-hidden="true" draggable={false} src="https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/paan-leaf-dark.png" className="pointer-events-none absolute left-[2%] top-[17%] z-10 w-[52%] -rotate-2 object-contain" />
+                                <img aria-hidden="true" draggable={false} src="https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/paan-leaf-dark.png" className="pointer-events-none absolute right-[2%] top-[17%] z-10 w-[52%] rotate-2 scale-x-[-1] object-contain" />
+                              </>
+                            )}
                             {/* Dynamic Island */}
                             <span
                               aria-hidden="true"

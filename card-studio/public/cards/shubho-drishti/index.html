@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#36081B" />
+  <title>Shubho Drishti · শুভ দৃষ্টি — Royal Bengali Wedding Invitation</title>
+  <meta name="description" content="A Bengali wedding invitation with a paan-leaf reveal, Gaye Holud, Biye, Bou Bhaat, scratch-to-reveal date, maps and RSVP." />
+  <link rel="canonical" href="https://nimantrancards.in/invites/shubho-drishti" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="card-shell" id="cardShell">
+    <!-- Floating Top Controls -->
+    <div class="top-controls on-dark" id="topControls">
+      <button type="button" class="icon-pill-btn" id="btnCloseCard" aria-label="Close invitation" title="Close">✕</button>
+      <button type="button" class="pill-btn lang-btn" id="btnLang" aria-label="Switch language">বাংলা</button>
+      <button type="button" class="icon-pill-btn hidden" id="btnReplayTop" aria-label="Replay paan leaf reveal" title="Replay Paan">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </button>
+      <button type="button" class="icon-pill-btn" id="btnCustomize" aria-label="Customize invitation" title="Customize">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </button>
+      <button type="button" class="icon-pill-btn" id="btnMusic" aria-label="Play invitation music" aria-pressed="false" title="Play music">♪</button>
+      <button type="button" class="icon-pill-btn" id="btnShareTop" aria-label="Share invitation" title="Share">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+    </div>
+
+    <!-- ACT I: FULL-VIEWPORT WINE-PLUM SAREE COVER + PARTING DARK-GREEN BANGLA PAAN LEAVES -->
+    <section class="paan-hero" id="paanHero" aria-label="Shubho Drishti Cover">
+      <img
+        src="https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/cover-plum-saree.jpg"
+        alt="Royal wine-plum silk saree wedding invitation flat-lay with Shankha-Pola and white tuberose"
+        class="cover-bg"
+      />
+
+      <!-- Center Revealed Calligraphy inside the cream card -->
+      <div class="cover-card-content" id="coverCardContent">
+        <div class="cover-blessing" id="coverBlessing">॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥</div>
+        <div class="cover-kicker" id="coverKicker">Save the date</div>
+        <div class="cover-name" id="coverBride">Ananya</div>
+        <div class="cover-amp" id="coverAmp">&amp;</div>
+        <div class="cover-name" id="coverGroom">Ritwik</div>
+        <div class="lotus-divider small" aria-hidden="true"></div>
+        <div class="cover-date" id="coverDate">Sunday, 24 January 2027</div>
+        <div class="cover-city" id="coverCity">K O L K A T A</div>
+      </div>
+
+      <!-- Twin Real Transparent Dark-Green Bangla Paan Leaves -->
+      <img
+        src="https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/paan-leaf-dark.png"
+        alt="Dark green Bangla Paan leaf with white Chandan dots"
+        class="paan-leaf paan-left"
+        id="paanLeft"
+        draggable="false"
+      />
+      <img
+        src="https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/paan-leaf-dark.png"
+        alt="Dark green Bangla Paan leaf with white Chandan dots"
+        class="paan-leaf paan-right"
+        id="paanRight"
+        draggable="false"
+      />
+
+      <!-- Tap Prompt (closed state) -->
+      <button type="button" class="hero-pill tap-prompt" id="tapPrompt">
+        <span class="pulse-dot"></span>
+        <span id="tapPromptText">TAP TO PART THE PAAN LEAVES</span>
+      </button>
+
+      <!-- Scroll Cue (revealed state) -->
+      <button type="button" class="hero-pill scroll-cue hidden" id="scrollCue">
+        <span id="scrollCueText">SCROLL TO READ INVITATION</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+    </section>
+
+    <!-- ACT II: THE PRINTED INVITATION (Wine-Plum & Gold Woven Border Frame) -->
+    <section class="section printed-invite-section" id="printedInvite">
+      <div class="woven-frame">
+        <div class="woven-frame-inner">
+          <div class="invite-blessing" id="invBlessing">॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥</div>
+          <p class="invite-opening" id="invOpening"></p>
+
+          <div class="invite-person-name" id="invBrideFull">Ananya Banerjee</div>
+          <div class="invite-relation" id="invBrideRel">DAUGHTER OF</div>
+          <div class="invite-parents" id="invBrideParents"></div>
+
+          <div class="invite-with" id="invWith">with</div>
+
+          <div class="invite-person-name" id="invGroomFull">Ritwik Chatterjee</div>
+          <div class="invite-relation" id="invGroomRel">SON OF</div>
+          <div class="invite-parents" id="invGroomParents"></div>
+
+          <div class="hairline-divider"></div>
+
+          <div class="invite-datetime" id="invDateTime"></div>
+          <div class="invite-venue" id="invVenue"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III: INTERACTIVE 3-COIN GOLD-FOIL WEDDING DATE SCRATCH CARD -->
+    <section class="section scratch-section" id="scratchSection">
+      <header class="editorial-header">
+        <h2 class="editorial-title" id="scratchTitle">Reveal the date</h2>
+        <div class="lotus-divider" aria-hidden="true"></div>
+      </header>
+      <p class="editorial-subtitle" id="scratchSubtitle">Scratch each golden coin to unveil our wedding date</p>
+
+      <div class="scratch-coins-row" id="scratchCoinsRow">
+        <div class="scratch-coin-wrap" data-coin-index="0">
+          <div class="scratch-under">
+            <span class="scratch-val" id="scratchDay">24</span>
+            <span class="scratch-lbl" id="scratchDayLbl">DAY</span>
+          </div>
+          <canvas class="scratch-canvas" width="196" height="196" aria-label="Scratch coin for day"></canvas>
+        </div>
+        <div class="scratch-coin-wrap" data-coin-index="1">
+          <div class="scratch-under">
+            <span class="scratch-val" id="scratchMonth">JAN</span>
+            <span class="scratch-lbl" id="scratchMonthLbl">MONTH</span>
+          </div>
+          <canvas class="scratch-canvas" width="196" height="196" aria-label="Scratch coin for month"></canvas>
+        </div>
+        <div class="scratch-coin-wrap" data-coin-index="2">
+          <div class="scratch-under">
+            <span class="scratch-val" id="scratchYear">2027</span>
+            <span class="scratch-lbl" id="scratchYearLbl">YEAR</span>
+          </div>
+          <canvas class="scratch-canvas" width="196" height="196" aria-label="Scratch coin for year"></canvas>
+        </div>
+      </div>
+
+      <div class="scratch-status" id="scratchStatus"></div>
+      <div class="scratch-actions">
+        <button type="button" class="text-link-btn" id="btnRevealAllCoins">Tap to reveal</button>
+        <button type="button" class="text-link-btn hidden" id="btnResetCoins">Scratch again</button>
+      </div>
+    </section>
+
+    <!-- ACT IV: "THE CELEBRATIONS" ALTERNATING EDITORIAL TIMELINE -->
+    <section class="section celebrations-section" id="celebrationsSection">
+      <header class="editorial-header">
+        <h2 class="editorial-title" id="celebTitle">The celebrations</h2>
+        <div class="lotus-divider" aria-hidden="true"></div>
+      </header>
+      <div class="timeline-list" id="timelineList"></div>
+    </section>
+
+    <!-- ACT V: MINIMALIST LIVE COUNTDOWN -->
+    <section class="section countdown-section" id="countdownSection">
+      <div class="countdown-kicker" id="countdownKicker">COUNTING DOWN TO SHUBHO DRISHTI</div>
+      <div class="countdown-grid">
+        <div class="cd-unit">
+          <div class="cd-num" id="cdDays">00</div>
+          <div class="cd-lbl" id="cdDaysLbl">DAYS</div>
+        </div>
+        <div class="cd-sep">·</div>
+        <div class="cd-unit">
+          <div class="cd-num" id="cdHours">00</div>
+          <div class="cd-lbl" id="cdHoursLbl">HRS</div>
+        </div>
+        <div class="cd-sep">·</div>
+        <div class="cd-unit">
+          <div class="cd-num" id="cdMins">00</div>
+          <div class="cd-lbl" id="cdMinsLbl">MINS</div>
+        </div>
+        <div class="cd-sep">·</div>
+        <div class="cd-unit">
+          <div class="cd-num" id="cdSecs">00</div>
+          <div class="cd-lbl" id="cdSecsLbl">SECS</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT VI: CLEAN FULL-BLEED EDITORIAL LOCATION -->
+    <section class="section location-section" id="locationSection">
+      <div class="location-header-wrap">
+        <header class="editorial-header">
+          <h2 class="editorial-title" id="locTitle">Location</h2>
+          <div class="lotus-divider" aria-hidden="true"></div>
+        </header>
+        <div class="loc-city" id="locCity">KOLKATA</div>
+        <div class="loc-venue" id="locVenueName">Rajbari Bawali Courtyard</div>
+        <div class="loc-address" id="locVenueAddress">North 24 Parganas, Kolkata, West Bengal</div>
+      </div>
+
+      <div class="loc-image-bleed">
+        <img src="https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-venue.jpg" alt="Heritage Kolkata Rajbari Courtyard" id="locVenueImg" />
+      </div>
+
+      <div class="loc-links-row">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="editorial-action-link" id="btnOpenMaps">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="openMapsText">Open in Google Maps</span>
+        </a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="editorial-action-link" id="btnSaveWeddingDate">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span id="saveDateText">Save the date</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ACT VII: FAMILY MESSAGE & CHHOTODER AABDAR (BHANJA-BHATIJA BAL-MANUHAR) -->
+    <section class="section family-section" id="familySection">
+      <header class="editorial-header">
+        <h2 class="editorial-title" id="familyTitle">A warm note</h2>
+        <div class="lotus-divider" aria-hidden="true"></div>
+      </header>
+      <p class="family-note" id="familyNote"></p>
+
+      <div class="hairline-divider"></div>
+
+      <div class="bal-sublabel" id="balSubLabel">BHANJA &amp; BHATIJA INVITE</div>
+      <h3 class="bal-heading" id="balHeading">Chhotoder Aabdar</h3>
+      <p class="bal-quote" id="balQuote"></p>
+      <div class="bal-kids" id="balKids"></div>
+
+      <div class="hosts-kicker" id="hostsKicker">AWAITING YOUR BLESSINGS</div>
+      <p class="hosts-text" id="hostsText"></p>
+    </section>
+
+    <!-- ACT VIII: AIRY EDITORIAL RSVP & BLESSINGS -->
+    <section class="section rsvp-section" id="rsvpSection">
+      <header class="editorial-header">
+        <h2 class="editorial-title" id="rsvpTitle">Kindly reply</h2>
+        <div class="lotus-divider" aria-hidden="true"></div>
+      </header>
+      <p class="editorial-subtitle" id="rsvpSubtitle">We would be honoured by your presence and blessings</p>
+
+      <form class="rsvp-form" id="rsvpForm">
+        <div class="rsvp-toggle-row">
+          <button type="button" class="rsvp-choice active" id="rsvpYes" data-attending="true">Joyfully Attending</button>
+          <button type="button" class="rsvp-choice" id="rsvpNo" data-attending="false">Sending Blessings</button>
+        </div>
+
+        <input type="text" class="editorial-input" id="rsvpName" placeholder="Your Name / Family" />
+
+        <div id="rsvpAttendingExtras">
+          <div class="guest-stepper-row">
+            <span class="stepper-label" id="rsvpGuestLbl">Number of Guests</span>
+            <div class="stepper-controls">
+              <button type="button" class="stepper-btn" id="btnGuestMinus" aria-label="Decrease guests">−</button>
+              <span class="stepper-count" id="guestCountVal">2</span>
+              <button type="button" class="stepper-btn" id="btnGuestPlus" aria-label="Increase guests">+</button>
+            </div>
+          </div>
+          <div class="event-chips-row" id="rsvpEventChips"></div>
+        </div>
+
+        <textarea class="editorial-input" id="rsvpNote" rows="2" placeholder="A blessing for the couple (optional)"></textarea>
+
+        <button type="submit" class="primary-pill-btn" id="btnRsvpSubmit">
+          <span id="rsvpSubmitText">Confirm RSVP &amp; Blessings</span>
+        </button>
+      </form>
+
+      <div class="rsvp-success hidden" id="rsvpSuccess">
+        <div class="success-badge">✓</div>
+        <h3 class="success-title" id="rsvpSuccessTitle"></h3>
+        <p class="success-msg" id="rsvpSuccessMsg"></p>
+        <button type="button" class="text-link-btn" id="btnEditRsvp">Edit response</button>
+      </div>
+    </section>
+
+    <!-- ACT IX: STATIONERY MONOGRAM FOOTER -->
+    <footer class="section footer-section" id="footerSection">
+      <div class="lotus-divider" aria-hidden="true"></div>
+      <div class="footer-kicker" id="footerKicker">With love &amp; blessings,</div>
+      <div class="footer-couple" id="footerCouple">Ananya &amp; Ritwik</div>
+      <div class="footer-families" id="footerFamilies">The Banerjee &amp; Chatterjee Families</div>
+      <div class="footer-hashtag" id="footerHashtag">#AnanyaWedsRitwik</div>
+
+      <div class="footer-actions">
+        <button type="button" class="outline-pill-btn" id="btnReplayFooter">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span id="replayFooterText">Replay Paan</span>
+        </button>
+        <button type="button" class="primary-pill-btn" id="btnShareFooter">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span id="shareFooterText">Share Invite</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 4-TAB LIVE CUSTOMIZE MODAL (Edits every text + inside photos; cover stays fixed) -->
+  <div class="modal-backdrop hidden" id="customizeModal" role="dialog" aria-modal="true" aria-labelledby="customizeModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="customizeModalTitle">Personalize Shubho Drishti</h3>
+          <p class="modal-sub">Edit every text &amp; inside photo (cover artwork stays fixed)</p>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseCustomize" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="couple">Couple</button>
+        <button type="button" class="tab-btn" data-tab="events">Events</button>
+        <button type="button" class="tab-btn" data-tab="family">Family &amp; Kids</button>
+        <button type="button" class="tab-btn" data-tab="photos">Photos</button>
+      </div>
+
+      <div class="modal-body" id="customizeBody">
+        <!-- Tab 1: Couple -->
+        <div class="tab-pane active" data-pane="couple">
+          <label class="field-label">Blessing Header<input type="text" data-field="blessingHeader" /></label>
+          <label class="field-label">Opening Line<textarea rows="2" data-field="inviteOpeningEn"></textarea></label>
+          <div class="field-row">
+            <label class="field-label">Bride First Name<input type="text" data-field="brideNameEn" /></label>
+            <label class="field-label">Bride Surname<input type="text" data-field="brideSurnameEn" /></label>
+          </div>
+          <label class="field-label">Bride's Parents<input type="text" data-field="brideParentsEn" /></label>
+          <div class="field-row">
+            <label class="field-label">Groom First Name<input type="text" data-field="groomNameEn" /></label>
+            <label class="field-label">Groom Surname<input type="text" data-field="groomSurnameEn" /></label>
+          </div>
+          <label class="field-label">Groom's Parents<input type="text" data-field="groomParentsEn" /></label>
+          <div class="field-row">
+            <label class="field-label">Wedding Date<input type="text" data-field="weddingDateFullEn" /></label>
+            <label class="field-label">Time<input type="text" data-field="weddingTimeEn" /></label>
+          </div>
+          <div class="field-row">
+            <label class="field-label">City<input type="text" data-field="cityEn" /></label>
+            <label class="field-label">Hashtag<input type="text" data-field="hashtag" /></label>
+          </div>
+          <label class="field-label">Venue Name<input type="text" data-field="venueNameEn" /></label>
+          <label class="field-label">Venue Address<input type="text" data-field="venueAddressEn" /></label>
+        </div>
+
+        <!-- Tab 2: Events -->
+        <div class="tab-pane" data-pane="events" id="eventsEditorList"></div>
+
+        <!-- Tab 3: Family & Kids -->
+        <div class="tab-pane" data-pane="family">
+          <label class="field-label">Warm Family Message<textarea rows="3" data-field="familyMessageEn"></textarea></label>
+          <label class="field-label">Bhanja-Bhatija Sub-label<input type="text" data-field="balManuharSubLabelEn" /></label>
+          <label class="field-label">Bhanja-Bhatija Title<input type="text" data-field="balManuharHeadingEn" /></label>
+          <label class="field-label">Bhanja-Bhatija Message (Bal-Manuhar)<textarea rows="3" data-field="balManuharQuoteEn"></textarea></label>
+          <label class="field-label">Kids' Names (Bhanja &amp; Bhatija)<input type="text" data-field="balManuharKidsEn" /></label>
+          <label class="field-label">Welcoming Elders<input type="text" data-field="welcomingHostsEn" /></label>
+          <label class="field-label">Footer Families Sign-off<input type="text" data-field="familiesSignOffEn" /></label>
+        </div>
+
+        <!-- Tab 4: Inside Photos (Cover fixed) -->
+        <div class="tab-pane" data-pane="photos">
+          <p class="photos-note">Swap any inside illustration or venue photo with your own picture. The wine-plum saree &amp; paan-leaf cover remains untouched.</p>
+          <div id="photosEditorList"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="outline-pill-btn" id="btnResetDefaults">Reset</button>
+        <button type="button" class="primary-pill-btn" id="btnSaveCustomize">Apply Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <audio id="themeMusic" preload="none" loop src="https://wedding-media-3ks.pages.dev/card-studio-assets/music/Saffron_and_Silk.mp3"></audio>
+
+  <script src="./app.js"></script>
+</body>
+</html>
