@@ -1313,7 +1313,7 @@ export const STUDIO_THEMES: InviteTheme[] = [
     image: 'https://wedding-media-3ks.pages.dev/assets/covers/ram-janaki-swayamvar-cover.png',
     coverPosterUrl: 'https://wedding-media-3ks.pages.dev/assets/covers/ram-janaki-swayamvar-gate-cover.jpg',
     imageAlt: 'Ram and Sita exchanging flower garlands in a grand golden palace courtyard beneath a shower of rose petals',
-    coverVideoUrl: '/assets/videos/ram-janaki-swayamvar-cover.mp4',
+    coverVideoUrl: 'https://wedding-media-3ks.pages.dev/assets/videos/ram-janaki-swayamvar-cover.mp4',
     sealConfig: {
       leftPercent: 43,
       topPercent: 43,
