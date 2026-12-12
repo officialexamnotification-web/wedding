@@ -276,9 +276,9 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
           </div>
 
           <h1 className="text-[28px] sm:text-[50px] leading-[1.08] font-semibold tracking-[-0.03em] text-[#0b0d0f] font-sans">
-            Indian Wedding Invitations
+            Sacred Nimantran for
             <br />
-            For Your Celebration
+            Weddings &amp; Celebrations
           </h1>
 
           <p className="mt-3 text-[#80858c] text-[15px] sm:text-[16.5px] leading-[1.5] max-w-[640px] mx-auto">

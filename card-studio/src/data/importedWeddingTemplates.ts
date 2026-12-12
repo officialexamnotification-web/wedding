@@ -132,7 +132,7 @@ function createTemplate(item: ImportedArt): CardTemplate {
   const background: ImageElement = {
     id: `${id}-artwork`,
     type: 'image',
-    src: `https://wedding-media-3ks.pages.dev/card-studio-assets/templates/imported-wedding/${item.slug}.webp`,
+    src: `/card-studio-assets/templates/imported-wedding/${item.slug}.webp`,
     alt: `${item.title} wedding invitation artwork`,
     altText: `${item.title} wedding invitation artwork`,
     mask: 'none',

@@ -9,6 +9,7 @@ import { IMPORTED_WEDDING_TEMPLATES } from './importedWeddingTemplates';
 import { NEW_GANESHA_WEDDING_TEMPLATES } from './newWeddingTemplates';
 import { BIRTHDAY_TEMPLATES } from './birthdayTemplates';
 import { applyTemplatePresentation } from '../utils/templatePresentation';
+import { resolveTemplateAssetUrls } from '../utils/studioAssetUrls';
 
 const soundscapeText = (
   id: string,
@@ -180,7 +181,7 @@ const ROYAL_MARIGOLD_HOUR: CardTemplate = {
       elements: [
         soundscapeFrame('mh-cover-frame-outer', 20),
         soundscapeFrame('mh-cover-frame-inner', 29),
-        soundscapePhoto('mh-cover-photo', 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/photo-library/wedding-jharokha-sunrise-01.webp', 'A couple framed by a palace jharokha at sunrise', 67, 100, 316, 246, 'contain'),
+        soundscapePhoto('mh-cover-photo', '/card-studio-assets/images/photo-library/wedding-jharokha-sunrise-01.webp', 'A couple framed by a palace jharokha at sunrise', 67, 100, 316, 246, 'contain'),
         soundscapePhotoFrame('mh-cover-photo-gold-arch', 67, 100, 316, 246),
         soundscapeText('mh-cover-blessing', '॥ श्री गणेशाय नमः ॥', 45, 52, 360, 30, { fontFamily: "'Tiro Devanagari Hindi', serif", fontSize: 17, color: '#E6C77C', animation: 'fade', letterSpacing: 1.5 }),
         soundscapeText('mh-cover-families', 'TOGETHER WITH OUR FAMILIES', 48, 362, 354, 24, { fontFamily: "'Montserrat', sans-serif", fontSize: 10, color: '#E8CA86', fontWeight: '600', letterSpacing: 2.1, animation: 'wipe' }),
@@ -202,7 +203,7 @@ const ROYAL_MARIGOLD_HOUR: CardTemplate = {
       elements: [
         soundscapeFrame('mh-invite-frame-outer', 20),
         soundscapeFrame('mh-invite-frame-inner', 29),
-        soundscapePhoto('mh-invite-photo', 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/photo-library/wedding-palace-stairs-02.webp', 'Wedding couple at a heritage palace staircase', 90, 94, 270, 200, 'contain'),
+        soundscapePhoto('mh-invite-photo', '/card-studio-assets/images/photo-library/wedding-palace-stairs-02.webp', 'Wedding couple at a heritage palace staircase', 90, 94, 270, 200, 'contain'),
         soundscapePhotoFrame('mh-invite-photo-gold-arch', 90, 94, 270, 200),
         soundscapeText('mh-invite-blessing', 'WITH THE BLESSINGS OF GOD\nAND OUR BELOVED ELDERS', 48, 46, 354, 40, { fontFamily: "'Montserrat', sans-serif", fontSize: 10, color: '#E8CA86', fontWeight: '600', letterSpacing: 1.3, animation: 'fade' }),
         soundscapeText('mh-invite-copy', 'We cordially invite you to join us\nin celebrating the wedding of', 48, 312, 354, 48, { fontSize: 19, color: '#F4E9D5', animation: 'wipe' }),
@@ -225,7 +226,7 @@ const ROYAL_MARIGOLD_HOUR: CardTemplate = {
       elements: [
         soundscapeFrame('mh-ceremony-frame-outer', 20),
         soundscapeFrame('mh-ceremony-frame-inner', 29),
-        soundscapePhoto('mh-ceremony-photo', 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/photo-library/wedding-mandap-vows-04.webp', 'A wedding ceremony beneath a flower-adorned mandap', 70, 119, 310, 235, 'contain'),
+        soundscapePhoto('mh-ceremony-photo', '/card-studio-assets/images/photo-library/wedding-mandap-vows-04.webp', 'A wedding ceremony beneath a flower-adorned mandap', 70, 119, 310, 235, 'contain'),
         soundscapePhotoFrame('mh-ceremony-photo-gold-arch', 70, 119, 310, 235),
         soundscapeText('mh-ceremony-title', 'WEDDING CEREMONY', 50, 59, 350, 30, { fontFamily: "'Montserrat', sans-serif", fontSize: 13, color: '#E8C878', fontWeight: '700', letterSpacing: 2.7, animation: 'wipe' }),
         soundscapeText('mh-ceremony-date', 'Saturday, 20 February 2027', 50, 374, 350, 33, { fontSize: 22, color: '#FFF0D0', animation: 'rise' }),
@@ -246,7 +247,7 @@ const ROYAL_MARIGOLD_HOUR: CardTemplate = {
       elements: [
         soundscapeFrame('mh-reception-frame-outer', 20),
         soundscapeFrame('mh-reception-frame-inner', 29),
-        soundscapePhoto('mh-reception-photo', 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/photo-library/wedding-coastal-ceremony-05.webp', 'A romantic wedding celebration in warm evening light', 88, 143, 274, 207),
+        soundscapePhoto('mh-reception-photo', '/card-studio-assets/images/photo-library/wedding-coastal-ceremony-05.webp', 'A romantic wedding celebration in warm evening light', 88, 143, 274, 207),
         soundscapePhotoFrame('mh-reception-photo-gold-arch', 88, 143, 274, 207),
         soundscapeText('mh-reception-title', 'RECEPTION', 50, 54, 350, 31, { fontFamily: "'Montserrat', sans-serif", fontSize: 14, color: '#E8C878', fontWeight: '700', letterSpacing: 3, animation: 'baseline' }),
         soundscapeText('mh-reception-subtitle', 'An Evening of Love & Celebration', 50, 91, 350, 31, { fontSize: 20, color: '#FFF0D0', fontStyle: 'italic', animation: 'rise' }),
@@ -268,7 +269,7 @@ const ROYAL_MARIGOLD_HOUR: CardTemplate = {
       elements: [
         soundscapeFrame('mh-thanks-frame-outer', 20),
         soundscapeFrame('mh-thanks-frame-inner', 29),
-        soundscapePhoto('mh-thanks-photo', 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/photo-library/wedding-floral-garden-09.webp', 'Newlyweds sharing a quiet moment in a garden', 94, 139, 262, 222),
+        soundscapePhoto('mh-thanks-photo', '/card-studio-assets/images/photo-library/wedding-floral-garden-09.webp', 'Newlyweds sharing a quiet moment in a garden', 94, 139, 262, 222),
         soundscapePhotoFrame('mh-thanks-photo-gold-arch', 94, 139, 262, 222),
         soundscapeText('mh-thanks-title', 'THANK YOU', 50, 64, 350, 36, { fontFamily: "'Montserrat', sans-serif", fontSize: 15, color: '#E8C878', fontWeight: '700', letterSpacing: 3, animation: 'wipe' }),
         soundscapeText('mh-thanks-message', 'For being a part of\nour happiness and celebration.', 50, 389, 350, 52, { fontSize: 23, color: '#FFF0D0', animation: 'rise' }),
@@ -314,7 +315,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'rl-bg-1',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-1-editable-bg.webp',
+            src: '/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-1-editable-bg.webp',
             alt: 'Royal Lakeside Wedding Invitation Cover',
             mask: 'none',
             x: 0,
@@ -430,7 +431,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'rl-bg-2',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-2.webp',
+            src: '/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-2.webp',
             alt: 'Lakeside Arch Wedding Invitation',
             mask: 'none',
             x: 0,
@@ -594,7 +595,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'rl-bg-3',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-3.webp',
+            src: '/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-3.webp',
             alt: 'Wedding Functions Haldi Mehendi Sangeet',
             mask: 'none',
             x: 0,
@@ -862,7 +863,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'rl-bg-4',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-4.webp',
+            src: '/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-4.webp',
             alt: 'Grand Reception Dinner Celebration',
             mask: 'none',
             x: 0,
@@ -946,7 +947,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'rl-bg-5',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-5.webp',
+            src: '/card-studio-assets/wedding/Royal Lakeside Wedding Invitation/Royal Lakeside Wedding Invitation-5.webp',
             alt: 'Thank You & RSVP Udaipur Lake Palace',
             mask: 'none',
             x: 0,
@@ -1059,7 +1060,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'gm-bg-1',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-1-editable-bg.webp',
+            src: '/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-1-editable-bg.webp',
             alt: 'Golden Mandap Wedding Invitation Cover',
             mask: 'none',
             x: 0,
@@ -1169,7 +1170,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'gm-bg-2',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-2.webp',
+            src: '/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-2.webp',
             alt: 'Golden Mandap Wedding Ceremony Invitation',
             mask: 'none',
             x: 0,
@@ -1333,7 +1334,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'gm-bg-3',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-3.webp',
+            src: '/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-3.webp',
             alt: 'Wedding Functions Haldi Mehendi Sangeet Wedding',
             mask: 'none',
             x: 0,
@@ -1521,7 +1522,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'gm-bg-4',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-4.webp',
+            src: '/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-4.webp',
             alt: 'Grand Reception Dinner Celebration',
             mask: 'none',
             x: 0,
@@ -1605,7 +1606,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'gm-bg-5',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-5.webp',
+            src: '/card-studio-assets/wedding/Golden Mandap Wedding Invitation/Golden Mandap Wedding Invitation-5.webp',
             alt: 'Thank You & RSVP Golden Mandap',
             mask: 'none',
             x: 0,
@@ -1720,7 +1721,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'v1-bg-img',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_cover_clean_1791975961383.jpg',
+            src: '/card-studio-assets/images/royal_cover_clean_1791975961383.jpg',
             alt: 'Royal Wedding Card Cover',
             mask: 'none',
             x: 0,
@@ -1830,7 +1831,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'v2-bg-img',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_sangeet_decor_1791977896632.jpg',
+            src: '/card-studio-assets/images/royal_sangeet_decor_1791977896632.jpg',
             alt: 'Royal Sangeet & Haldi Celebration',
             mask: 'none',
             x: 0,
@@ -1961,7 +1962,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'v3-bg-img',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_decor_1791977898319.jpg',
+            src: '/card-studio-assets/images/royal_mandap_decor_1791977898319.jpg',
             alt: 'Vedic Vivah Mandap Ceremony',
             mask: 'none',
             x: 0,
@@ -2071,7 +2072,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'v4-bg-img',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_reception_decor_1791977898430.jpg',
+            src: '/card-studio-assets/images/royal_reception_decor_1791977898430.jpg',
             alt: 'Grand Palace Reception Ballroom',
             mask: 'none',
             x: 0,
@@ -2199,7 +2200,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'v5-bg-img',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_ending_clean_1791975962066.jpg',
+            src: '/card-studio-assets/images/royal_ending_clean_1791975962066.jpg',
             alt: 'Thank You Ending Slide',
             mask: 'none',
             x: 0,
@@ -2337,7 +2338,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'gm1-bg-img',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_cover.webp',
+            src: '/card-studio-assets/images/royal_mandap_cover.webp',
             alt: 'Grand Vedic Mandap Wedding Cover',
             mask: 'none',
             x: 0,
@@ -2402,7 +2403,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'gm2-bg-img',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_ganesh_blessings.webp',
+            src: '/card-studio-assets/images/royal_ganesh_blessings.webp',
             alt: 'Ganesh Blessings & Elephants',
             mask: 'none',
             x: 0,
@@ -2507,7 +2508,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'gm3-bg-img',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_haldi_mehndi_sangeet.webp',
+            src: '/card-studio-assets/images/royal_haldi_mehndi_sangeet.webp',
             alt: 'Haldi Mehndi Sangeet Festivities',
             mask: 'none',
             x: 0,
@@ -2595,7 +2596,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'gm4-bg-img',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_vivah_peacocks.webp',
+            src: '/card-studio-assets/images/royal_vivah_peacocks.webp',
             alt: 'Shubh Vivah with Dancing Peacocks',
             mask: 'none',
             x: 0,
@@ -2662,7 +2663,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'gm5-bg-img',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_reception_velvet.webp',
+            src: '/card-studio-assets/images/royal_reception_velvet.webp',
             alt: 'Royal Velvet Reception with Peacocks',
             mask: 'none',
             x: 0,
@@ -2749,7 +2750,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'gm6-bg-img',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_palace_venue_rsvp.webp',
+            src: '/card-studio-assets/images/royal_palace_venue_rsvp.webp',
             alt: 'Lake Palace Venue & Directions',
             mask: 'none',
             x: 0,
@@ -3389,7 +3390,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'em-photo',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg',
+            src: '/card-studio-assets/images/wedding_couple_1791965341379.jpg',
             alt: 'Happy Couple Portrait',
             mask: 'arch',
             borderWidth: 3,
@@ -4085,7 +4086,7 @@ const BASE_TEMPLATES: CardTemplate[] = [
           {
             id: 'bd-photo',
             type: 'image',
-            src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/baby_birthday_1791965343318.jpg',
+            src: '/card-studio-assets/images/baby_birthday_1791965343318.jpg',
             alt: 'Birthday Baby Photo',
             mask: 'circle',
             borderWidth: 3,
@@ -4190,4 +4191,6 @@ const BASE_TEMPLATES: CardTemplate[] = [
   ...NEW_GANESHA_WEDDING_TEMPLATES,
 ];
 
-export const INITIAL_TEMPLATES: CardTemplate[] = BASE_TEMPLATES.map(applyTemplatePresentation);
+export const INITIAL_TEMPLATES: CardTemplate[] = BASE_TEMPLATES
+  .map(resolveTemplateAssetUrls)
+  .map(applyTemplatePresentation);

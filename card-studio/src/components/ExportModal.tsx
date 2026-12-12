@@ -774,7 +774,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         try {
           const img = new Image();
           img.crossOrigin = 'anonymous';
-          img.src = fr.imageSrc || 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg';
+          img.src = fr.imageSrc || '/card-studio-assets/images/wedding_couple_1791965341379.jpg';
           await new Promise((res) => {
             img.onload = res;
             img.onerror = res;
@@ -841,7 +841,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         try {
           const img = new Image();
           img.crossOrigin = 'anonymous';
-          img.src = mk.contentImageSrc || 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg';
+          img.src = mk.contentImageSrc || '/card-studio-assets/images/wedding_couple_1791965341379.jpg';
           await new Promise((res) => {
             img.onload = res;
             img.onerror = res;

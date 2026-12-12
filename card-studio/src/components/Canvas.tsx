@@ -1050,7 +1050,7 @@ export function renderGridVisual(gr: GridElement) {
             }}
           >
             <img
-              src={imgs[i % Math.max(1, imgs.length)] || "https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg"}
+              src={imgs[i % Math.max(1, imgs.length)] || "/card-studio-assets/images/wedding_couple_1791965341379.jpg"}
               alt=""
               className="w-full h-full object-cover"
             />
@@ -1345,7 +1345,7 @@ export function renderFrameVisual(
         onTouchStart={onPhotoTouchStart}
       >
         <img
-          src={fr.imageSrc || "https://wedding-media-3ks.pages.dev/card-studio-assets/images/wedding_couple_1791965341379.jpg"}
+          src={fr.imageSrc || "/card-studio-assets/images/wedding_couple_1791965341379.jpg"}
           alt=""
           draggable={false}
           style={{
@@ -1533,7 +1533,7 @@ export function renderMockupVisual(mk: MockupElement) {
         <g dangerouslySetInnerHTML={{ __html: mk.frameSvg }} />
         <g clipPath={`url(#mockup-screen-${mk.id})`}>
           <image
-            href={mk.contentImageSrc || "https://wedding-media-3ks.pages.dev/card-studio-assets/images/royal_mandap_cover.webp"}
+            href={mk.contentImageSrc || "/card-studio-assets/images/royal_mandap_cover.webp"}
             x={sr.x}
             y={sr.y}
             width={sr.w}

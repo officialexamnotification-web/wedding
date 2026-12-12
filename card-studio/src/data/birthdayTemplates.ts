@@ -83,7 +83,7 @@ function textLayer(
 const birthdayPhoto: ImageElement = {
   id: 'sage-green-birthday-photo',
   type: 'image',
-  src: 'https://wedding-media-3ks.pages.dev/card-studio-assets/images/baby_birthday_1791965343318.jpg',
+  src: '/card-studio-assets/images/baby_birthday_1791965343318.jpg',
   alt: 'Sample first-birthday baby photo; replace with your own photo',
   altText: 'Sample first-birthday baby photo; replace with your own photo',
   mask: 'circle',

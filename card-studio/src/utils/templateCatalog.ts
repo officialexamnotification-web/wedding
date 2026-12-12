@@ -1,5 +1,6 @@
 import type { AudioTrack, CardTemplate } from '../types/editor';
 import { applyTemplatePresentation } from './templatePresentation';
+import { resolveTemplateAssetUrls } from './studioAssetUrls';
 
 export interface SavedTemplateCatalog {
   version: 1;
@@ -217,7 +218,9 @@ export function mergeTemplateCatalog(base: CardTemplate[], saved: Partial<SavedT
     template.pages.length > 0 &&
     template.pages.some(pageHasVisibleContent),
   );
-  return [...mergedBase, ...added].map(applyTemplatePresentation);
+  return [...mergedBase, ...added]
+    .map(resolveTemplateAssetUrls)
+    .map(applyTemplatePresentation);
 }
 
 export function buildSavedCatalog(

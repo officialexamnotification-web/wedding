@@ -1,6 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import path from 'path';
 import { fileURLToPath } from 'node:url';
 import {defineConfig, type Plugin} from 'vite';
@@ -18,17 +18,6 @@ function escapeXml(value: string) {
     '"': '&quot;',
     "'": '&apos;',
   })[character]!);
-}
-
-function escapeHtmlAttribute(value: string) {
-  return value.replace(/[&"<>]/g, (character) => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' })[character]!);
-}
-
-function replaceMeta(html: string, attribute: 'name' | 'property', key: string, content: string) {
-  const escapedKey = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const pattern = new RegExp(`<meta\\s+${attribute}=["']${escapedKey}["'][^>]*>`, 'i');
-  const replacement = `<meta ${attribute}="${key}" content="${escapeHtmlAttribute(content)}" />`;
-  return html.replace(pattern, replacement);
 }
 
 const siteSeoFiles: Plugin = {
@@ -51,7 +40,7 @@ const siteSeoFiles: Plugin = {
       }
     });
   },
-  generateBundle(_options, bundle) {
+  generateBundle() {
     const staticPages = readdirSync(seoPagesDir, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
       .map((entry) => {
@@ -102,31 +91,6 @@ const siteSeoFiles: Plugin = {
       type: 'asset',
       fileName: 'site-pages.css',
       source: readFileSync(path.join(seoPagesDir, 'site-pages.css'), 'utf8'),
-    });
-  },
-  closeBundle() {
-    const distDir = path.resolve(projectRoot, 'dist');
-    const appHtml = readFileSync(path.join(distDir, 'index.html'), 'utf8');
-    STUDIO_THEMES.forEach((theme) => {
-      const slug = theme.slug.replace(/^\/+|\/+$/g, '');
-      const canonical = `${siteOrigin}/${slug}`;
-      const occasion = theme.celebrationType === 'wedding' ? 'Wedding' : 'Celebration';
-      const title = `${theme.name} ${occasion} Invitation | NIMANTRAN`;
-      const description = `Customize ${theme.name}: add your names, event schedule and venue, then share your Indian digital ${occasion.toLowerCase()} invitation.`;
-      const image = new URL(theme.coverPosterUrl || theme.image, siteOrigin).href;
-      let html = appHtml.replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtmlAttribute(title)}</title>`);
-      html = html.replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${canonical}" />`);
-      html = replaceMeta(html, 'name', 'description', description);
-      html = replaceMeta(html, 'property', 'og:title', title);
-      html = replaceMeta(html, 'property', 'og:description', description);
-      html = replaceMeta(html, 'property', 'og:url', canonical);
-      html = replaceMeta(html, 'property', 'og:image', image);
-      html = replaceMeta(html, 'name', 'twitter:title', title);
-      html = replaceMeta(html, 'name', 'twitter:description', description);
-      html = replaceMeta(html, 'name', 'twitter:image', image);
-      const outputPath = path.join(distDir, slug, 'index.html');
-      mkdirSync(path.dirname(outputPath), { recursive: true });
-      writeFileSync(outputPath, html);
     });
   },
 };
