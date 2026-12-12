@@ -935,6 +935,18 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
                     surrounded by rolling wave lines and sea-glass details created for this card.
                   </p>
                 </>
+              ) : activeTheme.id === 'kaagaz-paper-walk' ? (
+                <>
+                  <p>
+                    Patrika Katha is a Jaipur paper-walk invitation. Scroll along one continuous
+                    palace path as its miniature scenes unfold from the welcome courtyard through
+                    Haldi, Sangeet and the wedding to a lantern-lit finale.
+                  </p>
+                  <p>
+                    The Surya Bagh Scalloped Chhatri Crest monogram pairs the couple’s initials with
+                    a Jaipur chhatri and lotus finial, echoing the card’s handmade-paper details.
+                  </p>
+                </>
               ) : activeTheme.id === 'paithani' ? (
                 <>
                   <p>
@@ -1631,6 +1643,8 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
             ? 'Pair the temple walk-in with Braj-inspired ceremony cards for Darshan, Mehendi, Sangeet and the wedding day—all unlocked for ₹0.'
             : activeTheme.id === 'tides-of-love-goa'
               ? 'Pair this coastal save-the-date with breezy beach celebration cards, travel details and a matching wedding-day invite—all unlocked for ₹0.'
+              : activeTheme.id === 'kaagaz-paper-walk'
+                ? 'Pair the Jaipur paper-walk story with matching Haldi, Sangeet and wedding stationery for every celebration.'
               : 'A sunny Pichwai haldi, a Sheesh Mahal sangeet and a Jharokha wedding—every card has its price crossed out and is unlocked for ₹0.'}
         </p>
 

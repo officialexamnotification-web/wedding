@@ -257,6 +257,11 @@ function getStandaloneThemeEvents(themeId: string): CustomEventItem[] | null {
     makeEvent('shubho-biye', 'Biye', 'শুভ বিবাহ', 'A traditional Bengali wedding beneath the chhadnatala', '24 January 2027', '২৪ জানুয়ারি ২০২৭', '7:15 PM', 'Rajbari Bawali Courtyard', 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ', 'Bengali wedding attire', '#9C1B24', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-biye.jpg', 'Bride and groom at a traditional Bengali wedding ceremony', ['#9C1B24', '#B8893A', '#F7E9C8']),
     makeEvent('shubho-bou-bhaat', 'Bou Bhaat', 'বউ ভাত', 'A warm reception hosted by the newlyweds’ family', '26 January 2027', '২৬ জানুয়ারি ২০২৭', '7:30 PM', 'The Banerjee Family Courtyard', 'ব্যানার্জী পরিবারের প্রাঙ্গণ', 'Festive Bengali attire', '#9E4B28', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-boubhaat.jpg', 'Bengali Bou Bhaat reception and family celebration', ['#9E4B28', '#D3A456', '#F7E9C8']),
   ];
+  if (themeId === 'kaagaz-paper-walk') return [
+    makeEvent('kaagaz-haldi', 'Haldi & Phoolon Ki Holi', 'हल्दी व फूलों की होली', 'The Sunlit Baradari · Marigold yellows & ivory', '19 November 2027', '19 नवंबर 2027', '11:00 AM', 'Surya Bagh Palace, Amer Road', 'सूर्य बाग़ पैलेस, आमेर रोड', 'Marigold yellows, ivory & handloom cottons', '#C67F14', 'https://wedding-media-3ks.pages.dev/cards/kaagaz-paper-walk/assets/zone_mehendi.jpg', 'Sunlit Jaipur courtyard for Haldi and Phoolon Ki Holi', ['#E8A317', '#F4D06F', '#FAF3E0']),
+    makeEvent('kaagaz-sangeet', 'Sangeet & Sufi Baithak', 'संगीत व सूफ़ी बैठक', 'Sheesh Mahal Terrace · Peacock teal & indigo', '20 November 2027', '20 नवंबर 2027', '7:00 PM', 'Surya Bagh Palace, Amer Road', 'सूर्य बाग़ पैलेस, आमेर रोड', 'Peacock teal, antique gold & indigo velvet', '#1B4D5C', 'https://wedding-media-3ks.pages.dev/cards/kaagaz-paper-walk/assets/zone_sangeet.jpg', 'Lantern-lit Jaipur terrace for Sangeet and Sufi evening', ['#1B4D5C', '#1D2951', '#D4A544']),
+    makeEvent('kaagaz-wedding', 'Baraat & Pheras', 'बारात एवं पावन फेरे', 'Chandra Chowk Pavilion · Followed by royal feast', '21 November 2027', '21 नवंबर 2027', '6:30 PM', 'Surya Bagh Palace, Amer Road', 'सूर्य बाग़ पैलेस, आमेर रोड', 'Heirloom silks, sindoor red & champagne zari', '#8C2427', 'https://wedding-media-3ks.pages.dev/cards/kaagaz-paper-walk/assets/zone_wedding.jpg', 'Carved royal wedding pavilion for evening pheras', ['#8C2427', '#C9963B', '#F5E7CE']),
+  ];
   return null;
 }
 
@@ -271,6 +276,12 @@ function defaultSwatchForIndex(idx: number, accentHex: string): string[] {
 }
 
 function getDefaultNote(theme: InviteTheme): { en: string; hi: string } {
+  if (theme.id === 'kaagaz-paper-walk') {
+    return {
+      en: 'With the blessings of our families, join us for a joyful Jaipur celebration filled with folk music, marigold traditions and sacred wedding vows.',
+      hi: 'परिवार के आशीर्वाद और गेंदे की खुशबू के बीच, जयपुर में होने वाले हमारे मंगलमय विवाह उत्सव में सपरिवार पधारें।',
+    };
+  }
   if (theme.id === 'shubho-drishti') {
     return {
       en: 'With the blessings of our elders and the joy of our families, join us for the Bengali celebrations of Gaye Holud, Shubho Bibaho and Bou Bhaat.',
@@ -380,6 +391,7 @@ function getDefaultNote(theme: InviteTheme): { en: string; hi: string } {
 }
 
 function getDefaultSongTitle(theme: InviteTheme): string {
+  if (theme.id === 'kaagaz-paper-walk') return 'Jaipur Courtyard · The Heirloom Waltz';
   if (theme.id === 'shubho-drishti') return 'Saffron & Silk Bengali Wedding Melody';
   if (theme.id === 'neelam-meenakari') return 'Royal Shehnai & Santoor Chime';
   if (theme.id === 'paithani') return 'Sanai Choughada & Mangalashtak Chime';
@@ -414,6 +426,7 @@ export function getDefaultCustomization(
   const isShubhoDrishti = theme.id === 'shubho-drishti';
   const isVrindavanWalkIn = theme.id === 'vrindavan-mandir-walk-in';
   const isTidesOfLove = theme.id === 'tides-of-love-goa';
+  const isKaagazWalk = theme.id === 'kaagaz-paper-walk';
   const isGirlHindu = theme.birthdayFlavor === 'hindu' && theme.birthdayGender === 'girl';
   const isBaby = theme.birthdayFlavor === 'baby';
   const isHindu = theme.birthdayFlavor === 'hindu';
@@ -436,6 +449,8 @@ export function getDefaultCustomization(
 
   const dateLabel = isBirthday
     ? 'Sunday, 28 February 2027'
+    : isKaagazWalk
+      ? '19–21 November 2027'
     : isShubhoDrishti
       ? '24 January 2027'
     : isTidesOfLove
@@ -444,7 +459,7 @@ export function getDefaultCustomization(
 
   const enabledSections: Record<CardSectionKey, boolean> = {
     note: true,
-    scratch: true,
+    scratch: !isKaagazWalk,
     formal: !isBirthday,
     timeline: true,
     countdown: true,
@@ -477,6 +492,8 @@ export function getDefaultCustomization(
         : '';
   const dateLabelHi = isBirthday
     ? 'रविवार, 28 फ़रवरी 2027'
+    : isKaagazWalk
+      ? '19–21 नवंबर 2027'
     : isShubhoDrishti
       ? '২৪ জানুয়ারি ২০২৭'
     : isTidesOfLove
@@ -493,10 +510,12 @@ export function getDefaultCustomization(
     milestoneLabelHi,
     dateLabel,
     dateLabelHi,
-    targetIsoDate: isBirthday ? '2027-02-28T17:30' : isShubhoDrishti ? '2027-01-24T19:15' : isTidesOfLove ? '2027-02-06T17:30' : '2027-02-12T16:30',
-    cityLabel: isNeelamMeenakari ? 'Jaipur' : isVrindavanWalkIn ? 'Vrindavan' : isTidesOfLove ? 'Goa' : isShubhoDrishti ? 'Kolkata' : COUPLE_DEFAULTS.city.en,
-    cityLabelHi: isNeelamMeenakari ? 'जयपुर' : isVrindavanWalkIn ? 'वृंदावन' : isTidesOfLove ? 'गोवा' : isShubhoDrishti ? 'কলকাতা' : COUPLE_DEFAULTS.city.hi,
-    venueName: isVrindavanWalkIn
+    targetIsoDate: isBirthday ? '2027-02-28T17:30' : isShubhoDrishti ? '2027-01-24T19:15' : isTidesOfLove ? '2027-02-06T17:30' : isKaagazWalk ? '2027-11-19T11:00' : '2027-02-12T16:30',
+    cityLabel: isNeelamMeenakari || isKaagazWalk ? 'Jaipur' : isVrindavanWalkIn ? 'Vrindavan' : isTidesOfLove ? 'Goa' : isShubhoDrishti ? 'Kolkata' : COUPLE_DEFAULTS.city.en,
+    cityLabelHi: isNeelamMeenakari || isKaagazWalk ? 'जयपुर' : isVrindavanWalkIn ? 'वृंदावन' : isTidesOfLove ? 'गोवा' : isShubhoDrishti ? 'কলকাতা' : COUPLE_DEFAULTS.city.hi,
+    venueName: isKaagazWalk
+      ? 'Surya Bagh Palace, Amer Road'
+      : isVrindavanWalkIn
       ? 'The Prem Riverside Haveli'
       : isShubhoDrishti
         ? 'Rajbari Bawali Courtyard'
@@ -507,7 +526,9 @@ export function getDefaultCustomization(
       : isBirthday
         ? 'Kamal Heritage Courtyard, Udaipur'
         : COUPLE_DEFAULTS.palaceName.en,
-    venueNameHi: isVrindavanWalkIn
+    venueNameHi: isKaagazWalk
+      ? 'सूर्य बाग़ पैलेस, आमेर रोड'
+      : isVrindavanWalkIn
       ? 'प्रेम रिवरसाइड हवेली'
       : isShubhoDrishti
         ? 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ'
@@ -519,12 +540,12 @@ export function getDefaultCustomization(
         ? 'कमल हेरिटेज प्रांगण, उदयपुर'
         : COUPLE_DEFAULTS.palaceName.hi,
     venueMapUrl: '',
-    directionsNote: isNeelamMeenakari || isVrindavanWalkIn || isTidesOfLove || isShubhoDrishti
+    directionsNote: isNeelamMeenakari || isVrindavanWalkIn || isTidesOfLove || isShubhoDrishti || isKaagazWalk
       ? ''
       : isBirthday
         ? 'Valet parking available at Main Courtyard Gate. 30 mins from Udaipur Airport.'
         : 'Maharana Pratap Airport (UDR), 35 mins by dedicated palace shuttle.',
-    directionsNoteHi: isNeelamMeenakari || isVrindavanWalkIn || isTidesOfLove || isShubhoDrishti
+    directionsNoteHi: isNeelamMeenakari || isVrindavanWalkIn || isTidesOfLove || isShubhoDrishti || isKaagazWalk
       ? ''
       : isBirthday
         ? 'मुख्य प्रांगण द्वार पर वैलेट पार्किंग उपलब्ध। उदयपुर हवाई अड्डे से 30 मिनट।'
@@ -572,8 +593,8 @@ export function getDefaultCustomization(
     songFileName: '',
     songPresetId: 'default',
     customCoverImage: '',
-    rsvpDeadline: '01 Feb 2027',
-    rsvpDeadlineHi: '01 फ़रवरी 2027',
+    rsvpDeadline: isKaagazWalk ? '18 November 2027' : '01 Feb 2027',
+    rsvpDeadlineHi: isKaagazWalk ? '18 नवंबर 2027' : '01 फ़रवरी 2027',
     rsvpWhatsapp: '',
     shagunUpi: '',
     familySide: 'groom-first',

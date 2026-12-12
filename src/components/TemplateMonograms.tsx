@@ -53,6 +53,7 @@ export interface MonogramStyleMeta {
     | 'kalgi-oval'
     | 'olive-arch'
     | 'ocean-pearl'
+    | 'patrika-katha-crest'
     | 'meenakari-medallion'
     | 'ram-bow-lotus';
 }
@@ -70,6 +71,19 @@ export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
     darkStroke: '#F0D69A',
     darkAccent: '#FFF4DF',
     geometryKind: 'lotus',
+  },
+  'kaagaz-paper-walk': {
+    themeId: 'kaagaz-paper-walk',
+    styleName: 'Surya Bagh Scalloped Chhatri Crest',
+    motifSummary: 'A scalloped Jaipur medallion crowned with a miniature chhatri and lotus finial',
+    layout: 'inline-serif',
+    fontClass: 'font-playfair',
+    canvasFont: '"Playfair Display", Georgia, serif',
+    lightStroke: '#8E1B28',
+    lightAccent: '#C59032',
+    darkStroke: '#F5D68E',
+    darkAccent: '#FFF4DC',
+    geometryKind: 'patrika-katha-crest',
   },
   jharokha: {
     themeId: 'jharokha',
@@ -1393,6 +1407,17 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
               fillOpacity="0.2"
             />
             <circle cx="70" cy="14" r="3" fill={primaryStroke} />
+          </>
+        );
+
+      case 'patrika-katha-crest':
+        return (
+          <>
+            {/* Jaipur paper-patrika scalloped seal with a chhatri crown */}
+            <path d="M70 7L77 15L87 13L91 23L102 24L103 35L114 40L110 51L120 59L112 69L120 80L109 88L112 100L100 105L99 117L87 117L80 129L70 122L60 129L53 117L41 117L40 105L28 100L31 88L20 80L28 69L20 59L30 51L26 40L37 35L38 24L49 23L53 13L63 15Z" stroke={primaryStroke} strokeWidth="1.7" fill="none" />
+            <path d="M70 15L76 22L86 20L89 30L100 32L99 43L109 48L104 58L113 67L106 75L112 84L102 91L104 101L94 105L92 115L82 113L76 122L70 116L64 122L58 113L48 115L46 105L36 101L38 91L28 84L34 75L27 67L36 58L31 48L41 43L40 32L51 30L54 20L64 22Z" stroke={secondaryAccent} strokeWidth="1" fill="none" strokeDasharray="2 2" />
+            <path d="M59 19V12Q59 5 70 3Q81 5 81 12V19M64 14H76M62 19H78" stroke={secondaryAccent} strokeWidth="1.5" fill="none" strokeLinecap="round" />
+            <path d="M70 126C74 131 78 133 76 138C73 136 70 135 70 135C70 135 67 136 64 138C62 133 66 131 70 126Z" stroke={primaryStroke} strokeWidth="1.2" fill={secondaryAccent} fillOpacity="0.18" />
           </>
         );
 

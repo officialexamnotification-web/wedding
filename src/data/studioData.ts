@@ -62,6 +62,40 @@ export interface InviteTheme {
 
 export const STUDIO_THEMES: InviteTheme[] = [
   {
+    id: 'kaagaz-paper-walk',
+    slug: 'invites/kaagaz-paper-walk',
+    indexLabel: '40',
+    name: 'Patrika Katha',
+    nameHi: 'पत्रिका कथा',
+    regionLabel: 'Jaipur Paper Walk · Surya Bagh',
+    category: 'royal',
+    tradition: 'hindu',
+    celebrationType: 'wedding',
+    tier: 'Royal Studio',
+    originalPrice: '₹2,199',
+    priceNote: 'FREE · 100% Free Forever',
+    gestureLabel: 'Scroll to walk through the Jaipur celebrations',
+    tagline: 'A Jaipur papercraft wedding story told along one continuous palace path.',
+    description:
+      'Walk through a handcrafted Jaipur celebration with layered paper scenes, unfolding invitation panels, a live itinerary and bilingual guest details.',
+    accentHex: '#8C2427',
+    panoramicBgHex: '#FDF9F1',
+    panoramicBorderHex: '#B9935A',
+    image: 'https://wedding-media-3ks.pages.dev/cards/kaagaz-paper-walk/assets/cover_welcome_couple.jpg',
+    coverPosterUrl: 'https://wedding-media-3ks.pages.dev/cards/kaagaz-paper-walk/assets/cover_welcome_couple.jpg',
+    imageAlt:
+      'Handcrafted Jaipur paper wedding invitation with a marigold welcome arch and miniature bride and groom',
+    standalonePagePath: '/cards/kaagaz-paper-walk/',
+    deliverables: [
+      'Scroll-led paper diorama through five Jaipur scenes',
+      'Customizable couple names, portrait and family details',
+      'Editable event photos, dates, times and venues',
+      'Live countdown, map, calendar and RSVP controls',
+      'English and Hindi invitation with a Jaipur crest monogram',
+    ],
+    featured: true,
+  },
+  {
     id: 'shubho-drishti',
     slug: 'invites/shubho-drishti',
     indexLabel: '39',

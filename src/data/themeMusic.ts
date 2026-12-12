@@ -36,6 +36,7 @@ const THEME_MUSIC_TRACK_IDS: Record<string, string> = {
   kalgi: 'at-the-palace-gates',
   'ram-janaki-swayamvar': 'saffron-and-silk',
   'tides-of-love-goa': 'the-heirloom-waltz',
+  'kaagaz-paper-walk': 'the-heirloom-waltz',
 };
 
 export const getThemeMusicUrl = (themeId: string): string => {

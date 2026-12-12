@@ -63,7 +63,12 @@ const siteSeoFiles: Plugin = {
       .filter((url): url is string => Boolean(url));
 
     const themePages = STUDIO_THEMES.map((theme) => `${siteOrigin}/${theme.slug.replace(/^\/+/, '')}`);
-    const urls = [...new Set([`${siteOrigin}/`, `${siteOrigin}/card-studio/`, ...staticPages, ...themePages])];
+    const standalonePages = STUDIO_THEMES.flatMap((theme) =>
+      theme.standalonePagePath
+        ? [`${siteOrigin}${theme.standalonePagePath.replace(/\/$/, '')}`]
+        : [],
+    );
+    const urls = [...new Set([`${siteOrigin}/`, `${siteOrigin}/card-studio/`, ...staticPages, ...themePages, ...standalonePages])];
     const sitemap = [
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -95,7 +100,7 @@ const standaloneCardPages: Plugin = {
   configureServer(server) {
     server.middlewares.use(async (req, res, next) => {
       const pathname = new URL(req.url || '/', 'http://localhost').pathname;
-      const match = pathname.match(/^\/cards\/(vrindavan-mandir-walk-in|tides-of-love-goa|shubho-drishti)(?:\/index\.html|\/)?$/);
+      const match = pathname.match(/^\/cards\/(vrindavan-mandir-walk-in|tides-of-love-goa|shubho-drishti|kaagaz-paper-walk)(?:\/index\.html|\/)?$/);
       if (!match) return next();
 
       const sourcePath = path.join(projectRoot, 'card-studio', 'public', 'cards', match[1], 'index.html');
