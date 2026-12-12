@@ -785,6 +785,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
                           key={standalonePreviewSrc}
                           title={`${activeTheme.name} interactive card preview`}
                           src={standalonePreviewSrc}
+                          scrolling="yes"
                           allow="autoplay; fullscreen"
                           onLoad={() => syncStandaloneCardCustomization(standaloneFrameRef.current, customization)}
                           className="absolute inset-0 h-full w-full border-0 bg-black"

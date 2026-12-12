@@ -168,6 +168,7 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
                   ref={fullPreviewFrameRef}
                   title={`${theme.name} full invitation preview`}
                   src={previewUrl}
+                  scrolling="yes"
                   allow="autoplay; fullscreen"
                   onLoad={() => syncStandaloneCardCustomization(fullPreviewFrameRef.current, customization)}
                   className="absolute inset-0 h-full w-full border-0 bg-black"
@@ -277,6 +278,7 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
                         ref={cardPreviewFrameRef}
                         title={`${theme.name} invitation preview`}
                         src={previewUrl}
+                        scrolling="yes"
                         allow="autoplay; fullscreen"
                         onLoad={() => syncStandaloneCardCustomization(cardPreviewFrameRef.current, customization)}
                         className="absolute inset-0 h-full w-full border-0 bg-black"
