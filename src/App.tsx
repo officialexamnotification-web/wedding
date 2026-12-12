@@ -38,22 +38,41 @@ export type AppRoute = 'jharokha-page' | 'studio-home' | 'share-suite';
 
 function syncDocumentHead(route: AppRoute, theme: InviteTheme) {
   if (typeof document === 'undefined') return;
-  let title = 'NIMANTRAN — Sacred Digital Invitations That Open Like Home';
+  let title = 'Indian Wedding Invitations & E-Invites | NIMANTRAN';
+  let description = 'Create free Indian wedding invitations with editable designs, Hindi-English wording, ceremony details, maps and WhatsApp sharing. Browse wedding, birthday and puja e-invites.';
   let canonicalUrl = `${SITE_ORIGIN}/`;
 
   if (route === 'jharokha-page') {
-    title = `${theme.name} (${theme.nameHi}) — Free Digital Invite | NIMANTRAN`;
+    const occasion = theme.celebrationType === 'wedding' ? 'Wedding' : 'Celebration';
+    title = `${theme.name} ${occasion} Invitation | NIMANTRAN`;
+    description = `Customize ${theme.name}: add your names, event schedule and venue, then share your Indian digital ${occasion.toLowerCase()} invitation.`;
     canonicalUrl = getTemplateCanonicalUrl(theme, false);
   } else if (route === 'share-suite') {
     title = `Share ${theme.name} Invite & QR Code | NIMANTRAN`;
+    description = `Prepare and share your ${theme.name} invitation. Create a personalized link or QR code for your family and guests.`;
     canonicalUrl = getTemplateCanonicalUrl(theme, true);
   }
 
   document.title = title;
+  const descriptionEl = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+  if (descriptionEl) descriptionEl.content = description;
   const canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (canonicalEl) canonicalEl.href = canonicalUrl;
   const ogUrlEl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
   if (ogUrlEl) ogUrlEl.content = canonicalUrl;
+  const ogTitleEl = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+  if (ogTitleEl) ogTitleEl.content = title;
+  const ogDescriptionEl = document.querySelector<HTMLMetaElement>('meta[property="og:description"]');
+  if (ogDescriptionEl) ogDescriptionEl.content = description;
+  const imageUrl = route === 'jharokha-page' ? new URL(theme.coverPosterUrl || theme.image, SITE_ORIGIN).href : '';
+  const ogImageEl = document.querySelector<HTMLMetaElement>('meta[property="og:image"]');
+  if (ogImageEl && imageUrl) ogImageEl.content = imageUrl;
+  const twitterTitleEl = document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]');
+  if (twitterTitleEl) twitterTitleEl.content = title;
+  const twitterDescriptionEl = document.querySelector<HTMLMetaElement>('meta[name="twitter:description"]');
+  if (twitterDescriptionEl) twitterDescriptionEl.content = description;
+  const twitterImageEl = document.querySelector<HTMLMetaElement>('meta[name="twitter:image"]');
+  if (twitterImageEl && imageUrl) twitterImageEl.content = imageUrl;
 }
 
 function pushBrowserPath(route: AppRoute, theme: InviteTheme) {
