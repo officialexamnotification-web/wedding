@@ -1,4 +1,5 @@
 import { InviteTheme, STUDIO_THEMES } from './studioData';
+import { resolveCloudflareMediaUrl } from '../utils/cloudflareMediaUrls';
 import { deflateSync, inflateSync } from 'fflate';
 import {
   BABY_BIRTHDAY_CEREMONIES,
@@ -239,7 +240,7 @@ function getStandaloneThemeEvents(themeId: string): CustomEventItem[] | null {
     swatchColors: string[],
   ): CustomEventItem => ({
     id, titleEn, titleHi, subtitleEn, dateEn, dateHi, time, venueEn, venueHi,
-    attireEn, attireHi: '', accentHex, image, imageAlt, swatchColors,
+    attireEn, attireHi: '', accentHex, image: resolveCloudflareMediaUrl(image), imageAlt, swatchColors,
   });
 
   if (themeId === 'vrindavan-mandir-walk-in') return [

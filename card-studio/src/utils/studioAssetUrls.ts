@@ -1,6 +1,6 @@
 import type { CardTemplate } from '../types/editor';
+import { resolveCloudflareMediaUrl } from '../../../src/utils/cloudflareMediaUrls';
 
-const CLOUDFLARE_MEDIA_ORIGIN = 'https://wedding-media-3ks.pages.dev';
 const CARD_STUDIO_ASSET_PREFIX = '/card-studio-assets/';
 const UNUPLOADED_ELEMENT_ASSETS_PREFIX = `${CARD_STUDIO_ASSET_PREFIX}assets/elements/`;
 
@@ -17,7 +17,7 @@ export function resolveStudioAssetUrl(value: string): string {
     return value;
   }
 
-  return `${CLOUDFLARE_MEDIA_ORIGIN}${value}`;
+  return resolveCloudflareMediaUrl(value);
 }
 
 function mapAssetUrls(value: unknown): unknown {

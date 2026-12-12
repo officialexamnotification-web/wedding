@@ -54,6 +54,7 @@ import {
   VideoElement,
 } from '../types/editor';
 import { TEMPLATE_CATEGORIES } from '../data/templates';
+import { resolveStudioAssetUrl } from '../utils/studioAssetUrls';
 import { SaathFooter, SaathHeader } from '../../../src/components/SaathHeaderAndFooter';
 import {
   INVITATION_PHONE_FRAME_CLASS,
@@ -233,17 +234,20 @@ function getHomePreviewPage(page: CardPage): CardPage {
     ...page,
     elements: page.elements.map((element) => {
       if (element.type === 'image') {
-        const preview = HOME_PREVIEW_IMAGES[(element as ImageElement).src];
-        return preview ? { ...element, src: preview } : element;
+        const source = (element as ImageElement).src;
+        const preview = HOME_PREVIEW_IMAGES[source] || HOME_PREVIEW_IMAGES[source.replace(/^https:\/\/wedding-media-3ks\.pages\.dev/, '')];
+        return preview ? { ...element, src: resolveStudioAssetUrl(preview) } : element;
       }
       if (element.type === 'frame') {
-        const preview = HOME_PREVIEW_IMAGES[(element as FrameElement).imageSrc];
-        return preview ? { ...element, imageSrc: preview } : element;
+        const source = (element as FrameElement).imageSrc;
+        const preview = HOME_PREVIEW_IMAGES[source] || HOME_PREVIEW_IMAGES[source.replace(/^https:\/\/wedding-media-3ks\.pages\.dev/, '')];
+        return preview ? { ...element, imageSrc: resolveStudioAssetUrl(preview) } : element;
       }
       if (element.type === 'video') {
         const video = element as VideoElement;
-        const preview = video.posterSrc ? HOME_PREVIEW_IMAGES[video.posterSrc] : undefined;
-        return preview ? { ...element, posterSrc: preview } : element;
+        const source = video.posterSrc || '';
+        const preview = HOME_PREVIEW_IMAGES[source] || HOME_PREVIEW_IMAGES[source.replace(/^https:\/\/wedding-media-3ks\.pages\.dev/, '')];
+        return preview ? { ...element, posterSrc: resolveStudioAssetUrl(preview) } : element;
       }
       return element;
     }),
@@ -528,7 +532,7 @@ export const Homepage: React.FC<HomepageProps> = ({
       name: 'Shubh Vivah', 
       hindi: 'शुभ विवाह निमंत्रण',
       icon: Crown, 
-      image: '/card-studio-assets/images/photo-library/wedding-palace-couple-editorial-01.webp',
+      image: resolveStudioAssetUrl('/card-studio-assets/images/photo-library/wedding-palace-couple-editorial-01.webp'),
       count: `${templates.filter((template) => template.category === 'wedding').length} Royal Designs`,
     },
     { 
@@ -536,7 +540,7 @@ export const Homepage: React.FC<HomepageProps> = ({
       name: 'Griha Pravesh', 
       hindi: 'गृह प्रवेश एवं वास्तु पूजा',
       icon: RoyalKalashIcon, 
-      image: '/card-studio-assets/images/home-category/home-courtyard-kalash-02.webp',
+      image: resolveStudioAssetUrl('/card-studio-assets/images/home-category/home-courtyard-kalash-02.webp'),
       count: `${templates.filter((template) => template.category === 'housewarming').length} Sacred Designs`,
     },
     { 
@@ -544,7 +548,7 @@ export const Homepage: React.FC<HomepageProps> = ({
       name: 'Sangeet & Haldi', 
       hindi: 'संगीत, हल्दी व मेहंदी',
       icon: Music, 
-      image: '/card-studio-assets/images/home-category/sangeet-genda-evening-06.webp',
+      image: resolveStudioAssetUrl('/card-studio-assets/images/home-category/sangeet-genda-evening-06.webp'),
       count: `${templates.filter((template) => template.category === 'sangeet-mehendi').length} Festive Designs`,
     },
     { 
@@ -552,7 +556,7 @@ export const Homepage: React.FC<HomepageProps> = ({
       name: 'Birthday Celebration', 
       hindi: 'जन्मदिन उत्सव',
       icon: Sparkles, 
-      image: '/card-studio-assets/images/home-category/birthday-little-star-08.webp',
+      image: resolveStudioAssetUrl('/card-studio-assets/images/home-category/birthday-little-star-08.webp'),
       count: `${templates.filter((template) => template.category === 'birthday').length} Luxe Designs`,
     },
     { 
@@ -560,7 +564,7 @@ export const Homepage: React.FC<HomepageProps> = ({
       name: 'Godh Bharai', 
       hindi: 'गोद भराई एवं नामकरण',
       icon: Heart, 
-      image: '/card-studio-assets/images/photo-library/godh-blush-home-portrait-14.webp',
+      image: resolveStudioAssetUrl('/card-studio-assets/images/photo-library/godh-blush-home-portrait-14.webp'),
       count: `${templates.filter((template) => template.category === 'baby-shower').length} Pastel Designs`,
     },
     { 
@@ -568,7 +572,7 @@ export const Homepage: React.FC<HomepageProps> = ({
       name: 'Royal Anniversary', 
       hindi: 'विवाह वर्षगांठ',
       icon: Gem, 
-      image: '/card-studio-assets/images/home-category/anniversary-evergreen-together-07.webp',
+      image: resolveStudioAssetUrl('/card-studio-assets/images/home-category/anniversary-evergreen-together-07.webp'),
       count: `${templates.filter((template) => template.category === 'anniversary').length} Jubilee Designs`,
     },
   ];
@@ -751,9 +755,9 @@ export const Homepage: React.FC<HomepageProps> = ({
                 width={768}
                 height={429}
                 fetchPriority="low"
-                srcSet="/card-studio-assets/images/invitation_hero_card.webp 768w"
+                srcSet={`${resolveStudioAssetUrl('/card-studio-assets/images/invitation_hero_card.webp')} 768w`}
                 sizes="256px"
-                src="/card-studio-assets/images/invitation_hero_card.webp"
+                src={resolveStudioAssetUrl('/card-studio-assets/images/invitation_hero_card.webp')}
                 className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent flex items-end p-4">
@@ -772,7 +776,7 @@ export const Homepage: React.FC<HomepageProps> = ({
             >
               {/* Background Cover Image (WebP) */}
               <img
-                src="/card-studio-assets/images/home-preview/royal-lakeside-hero.webp"
+                src={resolveStudioAssetUrl('/card-studio-assets/images/home-preview/royal-lakeside-hero.webp')}
                 alt="Royal Lakeside Wedding Invitation Cover"
                 referrerPolicy="no-referrer"
                 loading="eager"

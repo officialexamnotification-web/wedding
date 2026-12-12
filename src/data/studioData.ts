@@ -1,3 +1,5 @@
+import { resolveCloudflareMediaTree } from '../utils/cloudflareMediaUrls.ts';
+
 export type ThemeCategory =
   | 'all'
   | 'hindu'
@@ -60,7 +62,7 @@ export interface InviteTheme {
   featured?: boolean;
 }
 
-export const STUDIO_THEMES: InviteTheme[] = [
+const STUDIO_THEME_DATA: InviteTheme[] = [
   {
     id: 'kaagaz-paper-walk',
     slug: 'invites/kaagaz-paper-walk',
@@ -1510,6 +1512,8 @@ export const STUDIO_THEMES: InviteTheme[] = [
     featured: true,
   },
 ];
+
+export const STUDIO_THEMES: InviteTheme[] = resolveCloudflareMediaTree(STUDIO_THEME_DATA);
 
 export interface PricingPlan {
   id: string;

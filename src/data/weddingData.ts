@@ -1,3 +1,5 @@
+import { resolveCloudflareMediaTree, resolveCloudflareMediaUrl } from '../utils/cloudflareMediaUrls';
+
 export type Language = 'en' | 'hi';
 
 export type CeremonyId = 'haldi' | 'mehendi' | 'sangeet' | 'pheras';
@@ -77,85 +79,85 @@ export const COUPLE_DEFAULTS = {
   targetIsoDate: '2027-02-12T16:30:00+05:30',
 };
 
-export const ROYAL_COUPLE_PORTRAIT_IMAGE = '/assets/images/royal_couple_portrait_1794923210425.jpg';
-export const BIRTHDAY_STAR_PORTRAIT_IMAGE = '/assets/images/birthday_star_portrait_1794943972434.jpg';
-export const HERO_COURTYARD_IMAGE = '/assets/images/jharokha_courtyard_dusk_1794564897495.jpg';
-export const HAVELI_DOORS_IMAGE = '/assets/images/haveli_carved_doors_1794564897457.jpg';
-export const RAJWADA_AAGMAN_CLOSED_IMAGE = '/assets/covers/rajwada-aagman-cover-poster.jpg';
-export const RAJWADA_AAGMAN_OPEN_IMAGE = '/assets/covers/rajwada-aagman-card-open.jpg';
-export const GENDA_CURTAIN_CLOSED_IMAGE = '/assets/images/genda_curtain_closed_1794743950096.jpg';
-export const GENDA_COURTYARD_OPEN_IMAGE = '/assets/images/genda_courtyard_open_1794743950926.jpg';
-export const IVORY_STATIONERY_HERO_IMAGE = '/assets/covers/shahi-mohar-card-open.jpg';
-export const DEEPOTSAV_CLOSED_IMAGE = '/assets/covers/ghat-deepmala-cover-poster.jpg';
-export const DEEPOTSAV_OPEN_IMAGE = '/assets/covers/ghat-deepmala-card-open.jpg';
-export const ROSHNI_JAALI_CLOSED_IMAGE = '/assets/covers/chiraag-mandap-cover-poster.jpg';
-export const ROSHNI_MANDAP_OPEN_IMAGE = '/assets/covers/chiraag-mandap-card-open.jpg';
-export const TEMPLE_GOPURAM_CLOSED_IMAGE = '/assets/covers/devasthan-kovil-cover-poster.jpg';
-export const TEMPLE_SANCTUM_OPEN_IMAGE = '/assets/covers/devasthan-kovil-card-open.jpg';
-export const GULAB_VEIL_CLOSED_IMAGE = '/assets/covers/pushp-vasant-cover-poster.jpg';
-export const GULAB_GARDEN_OPEN_IMAGE = '/assets/covers/pushp-vasant-card-open.jpg';
-export const BIRTHDAY_CAKE_LIT_IMAGE = '/assets/covers/shama-mahotsav-cover-poster.jpg';
-export const BIRTHDAY_SOIREE_OPEN_IMAGE = '/assets/covers/shama-mahotsav-card-open.jpg';
-export const BIRTHDAY_GIFT_CLOSED_IMAGE = '/assets/covers/khushiyan-potli-cover-poster.jpg';
-export const BIRTHDAY_GARDEN_OPEN_IMAGE = '/assets/covers/khushiyan-potli-card-open.jpg';
-export const BIRTHDAY_COCKTAILS_JAZZ_IMAGE = '/assets/images/birthday_cocktails_jazz_1794746308342.jpg';
-export const BIRTHDAY_DINNER_TOAST_IMAGE = '/assets/images/birthday_dinner_toast_1794746308453.jpg';
-export const INDIAN_BABY_PALNA_CLOSED_IMAGE = '/assets/images/indian_baby_palna_closed_1794747023027.jpg';
-export const INDIAN_BABY_COURTYARD_OPEN_IMAGE = '/assets/images/indian_baby_courtyard_open_1794747023396.jpg';
-export const CHANDA_MAMA_NIGHT_CLOSED_IMAGE = '/assets/images/chanda_mama_night_closed_1794747024642.jpg';
-export const CHANDA_MAMA_COURTYARD_OPEN_IMAGE = '/assets/images/chanda_mama_courtyard_open_1794747025614.jpg';
-export const INDIAN_BABY_KATHPUTLI_IMAGE = '/assets/images/indian_baby_kathputli_party_1794747025762.jpg';
-export const INDIAN_BABY_CAKE_MAKHAN_IMAGE = '/assets/images/indian_baby_cake_makhan_1794747025476.jpg';
-export const BAAL_GOPAL_CLOSED_IMAGE = '/assets/covers/murlidhar-leela-cover-poster.jpg';
-export const BAAL_GOPAL_OPEN_IMAGE = '/assets/covers/murlidhar-leela-card-open.jpg';
-export const SHUBH_AARTI_CLOSED_IMAGE = '/assets/covers/kalash-pravesh-cover-poster.jpg?v=2';
-export const SHUBH_AARTI_OPEN_IMAGE = '/assets/covers/kalash-pravesh-card-open.jpg?v=2';
-export const RANGOLI_UTSAV_CLOSED_IMAGE = '/assets/covers/alpana-utsav-cover-poster.jpg';
-export const RANGOLI_UTSAV_OPEN_IMAGE = '/assets/images/rangoli_utsav_open_1794749385367.jpg';
-export const HINDU_PUJA_AARTI_THALI_IMAGE = '/assets/images/hindu_puja_aarti_thali_1794749385049.jpg';
-export const HINDU_MITHAI_BHOJ_IMAGE = '/assets/images/hindu_mithai_bhoj_1794749386077.jpg';
-export const LADLI_KANYA_CLOSED_IMAGE = '/assets/covers/nandini-jhula-cover-poster.jpg';
-export const LADLI_KANYA_OPEN_IMAGE = '/assets/covers/nandini-jhula-card-open.jpg';
-export const DEVI_KUMKUM_CLOSED_IMAGE = '/assets/covers/kumkum-kanya-cover-poster.jpg';
-export const DEVI_KUMKUM_OPEN_IMAGE = '/assets/covers/kumkum-kanya-card-open.jpg';
-export const GULAB_BAISA_CLOSED_IMAGE = '/assets/covers/gulabi-garh-cover-poster.jpg';
-export const GULAB_BAISA_OPEN_IMAGE = '/assets/covers/gulabi-garh-card-open.jpg';
-export const KANHA_MAKHAN_CLOSED_IMAGE = '/assets/covers/gokul-matki-cover-poster.jpg';
-export const KANHA_MAKHAN_OPEN_IMAGE = '/assets/covers/gokul-matki-card-open.jpg';
-export const VEER_BALAK_CLOSED_IMAGE = '/assets/covers/suryavanshi-tilak-cover-poster.jpg';
-export const VEER_BALAK_OPEN_IMAGE = '/assets/covers/suryavanshi-tilak-card-open.jpg';
-export const GANESH_AASHISH_CLOSED_IMAGE = '/assets/images/ganesh_aashish_closed_1794749900687.jpg';
-export const GANESH_AASHISH_OPEN_IMAGE = '/assets/images/temple_sanctum_open_1794744613883.jpg';
-export const HINDU_GIRL_PAYAL_MEHNDI_IMAGE = '/assets/images/hindu_girl_payal_mehndi_1794749901576.jpg';
-export const PAITHANI_ANTARPAT_CLOSED_IMAGE = '/assets/images/paithani_antarpat_cover_1794751701706.jpg';
-export const PAITHANI_COURTYARD_OPEN_IMAGE = '/assets/images/paithani_wada_courtyard_1794751701047.jpg';
-export const KOHINOOR_CLOSED_IMAGE = '/assets/images/kohinoor_seal_closed_1794831319288.jpg';
-export const KOHINOOR_OPEN_IMAGE = '/assets/images/kohinoor_darbar_open_1794831320409.jpg';
-export const VRINDAVAN_CLOSED_IMAGE = '/assets/covers/braj-madhurima-cover-poster.jpg';
-export const VRINDAVAN_OPEN_IMAGE = '/assets/covers/braj-madhurima-card-open.jpg';
-export const KESARIYA_CLOSED_IMAGE = '/assets/covers/bandhani-saanjh-cover-poster.jpg';
-export const KESARIYA_OPEN_IMAGE = '/assets/covers/bandhani-saanjh-card-open.jpg';
-export const PATTU_ZARI_CLOSED_IMAGE = '/assets/covers/kanchi-kalyanam-cover-poster.jpg';
-export const PATTU_MANDAP_OPEN_IMAGE = '/assets/covers/kanchi-kalyanam-card-open.jpg';
-export const MEHR_CLOSED_IMAGE = '/assets/covers/noor-e-charbagh-cover-poster.jpg';
-export const MEHR_OPEN_IMAGE = '/assets/covers/noor-e-charbagh-card-open.jpg';
-export const KALGI_CLOSED_IMAGE = '/assets/covers/amrit-anand-cover-poster.jpg';
-export const KALGI_OPEN_IMAGE = '/assets/covers/amrit-anand-card-open.jpg';
-export const SAGE_BUNNY_CLOSED_IMAGE = '/assets/covers/sage-green-birthday-cover-poster.jpg';
-export const SAGE_BUNNY_OPEN_IMAGE = '/assets/images/van_upvan_garden_hero_1794943970118.jpg';
-export const BURGUNDY_PAISLEY_CLOSED_IMAGE = '/assets/covers/burgundy-gold-cover-poster.jpg';
-export const BURGUNDY_PAISLEY_OPEN_IMAGE = '/assets/images/burgundy_paisley_darbar_open_1794908679060.jpg';
-export const MAROON_RAJHANS_CLOSED_IMAGE = '/assets/covers/opulent-maroon-ganesha-cover-poster.jpg';
-export const MAROON_RAJHANS_OPEN_IMAGE = '/assets/images/maroon_rajhans_mandap_open_1794908680505.jpg';
-export const PURPLE_FILIGREE_CLOSED_IMAGE = '/assets/covers/ornate-gold-ganesha-cover-poster.jpg';
-export const PURPLE_FILIGREE_OPEN_IMAGE = '/assets/images/purple_filigree_palace_open_1794908682793.jpg';
-export const NAVY_SILVER_CLOSED_IMAGE = '/assets/covers/elegant-navy-ganesha-cover-poster.jpg';
-export const NAVY_SILVER_OPEN_IMAGE = '/assets/images/navy_silver_sangeet_open_1794908684870.jpg';
-export const SHEESH_MAHAL_UNLIT_DOME_IMAGE = '/assets/images/sheesh_mahal_unlit_1795031594306.jpg';
-export const SHEESH_MAHAL_PLUM_DOME_IMAGE = '/assets/images/sheesh_mahal_plum_dome_1794986067708.jpg';
-export const SHEESH_MAHAL_COUPLE_ARCH_IMAGE = '/assets/images/sheesh_mahal_couple_arch_1794986067429.jpg';
+export const ROYAL_COUPLE_PORTRAIT_IMAGE = resolveCloudflareMediaUrl('/assets/images/royal_couple_portrait_1794923210425.jpg');
+export const BIRTHDAY_STAR_PORTRAIT_IMAGE = resolveCloudflareMediaUrl('/assets/images/birthday_star_portrait_1794943972434.jpg');
+export const HERO_COURTYARD_IMAGE = resolveCloudflareMediaUrl('/assets/images/jharokha_courtyard_dusk_1794564897495.jpg');
+export const HAVELI_DOORS_IMAGE = resolveCloudflareMediaUrl('/assets/images/haveli_carved_doors_1794564897457.jpg');
+export const RAJWADA_AAGMAN_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/rajwada-aagman-cover-poster.jpg');
+export const RAJWADA_AAGMAN_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/rajwada-aagman-card-open.jpg');
+export const GENDA_CURTAIN_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/images/genda_curtain_closed_1794743950096.jpg');
+export const GENDA_COURTYARD_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/images/genda_courtyard_open_1794743950926.jpg');
+export const IVORY_STATIONERY_HERO_IMAGE = resolveCloudflareMediaUrl('/assets/covers/shahi-mohar-card-open.jpg');
+export const DEEPOTSAV_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/ghat-deepmala-cover-poster.jpg');
+export const DEEPOTSAV_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/ghat-deepmala-card-open.jpg');
+export const ROSHNI_JAALI_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/chiraag-mandap-cover-poster.jpg');
+export const ROSHNI_MANDAP_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/chiraag-mandap-card-open.jpg');
+export const TEMPLE_GOPURAM_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/devasthan-kovil-cover-poster.jpg');
+export const TEMPLE_SANCTUM_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/devasthan-kovil-card-open.jpg');
+export const GULAB_VEIL_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/pushp-vasant-cover-poster.jpg');
+export const GULAB_GARDEN_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/pushp-vasant-card-open.jpg');
+export const BIRTHDAY_CAKE_LIT_IMAGE = resolveCloudflareMediaUrl('/assets/covers/shama-mahotsav-cover-poster.jpg');
+export const BIRTHDAY_SOIREE_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/shama-mahotsav-card-open.jpg');
+export const BIRTHDAY_GIFT_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/khushiyan-potli-cover-poster.jpg');
+export const BIRTHDAY_GARDEN_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/khushiyan-potli-card-open.jpg');
+export const BIRTHDAY_COCKTAILS_JAZZ_IMAGE = resolveCloudflareMediaUrl('/assets/images/birthday_cocktails_jazz_1794746308342.jpg');
+export const BIRTHDAY_DINNER_TOAST_IMAGE = resolveCloudflareMediaUrl('/assets/images/birthday_dinner_toast_1794746308453.jpg');
+export const INDIAN_BABY_PALNA_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/images/indian_baby_palna_closed_1794747023027.jpg');
+export const INDIAN_BABY_COURTYARD_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/images/indian_baby_courtyard_open_1794747023396.jpg');
+export const CHANDA_MAMA_NIGHT_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/images/chanda_mama_night_closed_1794747024642.jpg');
+export const CHANDA_MAMA_COURTYARD_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/images/chanda_mama_courtyard_open_1794747025614.jpg');
+export const INDIAN_BABY_KATHPUTLI_IMAGE = resolveCloudflareMediaUrl('/assets/images/indian_baby_kathputli_party_1794747025762.jpg');
+export const INDIAN_BABY_CAKE_MAKHAN_IMAGE = resolveCloudflareMediaUrl('/assets/images/indian_baby_cake_makhan_1794747025476.jpg');
+export const BAAL_GOPAL_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/murlidhar-leela-cover-poster.jpg');
+export const BAAL_GOPAL_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/murlidhar-leela-card-open.jpg');
+export const SHUBH_AARTI_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/kalash-pravesh-cover-poster.jpg?v=2');
+export const SHUBH_AARTI_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/kalash-pravesh-card-open.jpg?v=2');
+export const RANGOLI_UTSAV_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/alpana-utsav-cover-poster.jpg');
+export const RANGOLI_UTSAV_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/images/rangoli_utsav_open_1794749385367.jpg');
+export const HINDU_PUJA_AARTI_THALI_IMAGE = resolveCloudflareMediaUrl('/assets/images/hindu_puja_aarti_thali_1794749385049.jpg');
+export const HINDU_MITHAI_BHOJ_IMAGE = resolveCloudflareMediaUrl('/assets/images/hindu_mithai_bhoj_1794749386077.jpg');
+export const LADLI_KANYA_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/nandini-jhula-cover-poster.jpg');
+export const LADLI_KANYA_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/nandini-jhula-card-open.jpg');
+export const DEVI_KUMKUM_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/kumkum-kanya-cover-poster.jpg');
+export const DEVI_KUMKUM_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/kumkum-kanya-card-open.jpg');
+export const GULAB_BAISA_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/gulabi-garh-cover-poster.jpg');
+export const GULAB_BAISA_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/gulabi-garh-card-open.jpg');
+export const KANHA_MAKHAN_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/gokul-matki-cover-poster.jpg');
+export const KANHA_MAKHAN_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/gokul-matki-card-open.jpg');
+export const VEER_BALAK_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/suryavanshi-tilak-cover-poster.jpg');
+export const VEER_BALAK_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/suryavanshi-tilak-card-open.jpg');
+export const GANESH_AASHISH_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/images/ganesh_aashish_closed_1794749900687.jpg');
+export const GANESH_AASHISH_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/images/temple_sanctum_open_1794744613883.jpg');
+export const HINDU_GIRL_PAYAL_MEHNDI_IMAGE = resolveCloudflareMediaUrl('/assets/images/hindu_girl_payal_mehndi_1794749901576.jpg');
+export const PAITHANI_ANTARPAT_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/images/paithani_antarpat_cover_1794751701706.jpg');
+export const PAITHANI_COURTYARD_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/images/paithani_wada_courtyard_1794751701047.jpg');
+export const KOHINOOR_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/images/kohinoor_seal_closed_1794831319288.jpg');
+export const KOHINOOR_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/images/kohinoor_darbar_open_1794831320409.jpg');
+export const VRINDAVAN_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/braj-madhurima-cover-poster.jpg');
+export const VRINDAVAN_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/braj-madhurima-card-open.jpg');
+export const KESARIYA_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/bandhani-saanjh-cover-poster.jpg');
+export const KESARIYA_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/bandhani-saanjh-card-open.jpg');
+export const PATTU_ZARI_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/kanchi-kalyanam-cover-poster.jpg');
+export const PATTU_MANDAP_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/kanchi-kalyanam-card-open.jpg');
+export const MEHR_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/noor-e-charbagh-cover-poster.jpg');
+export const MEHR_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/noor-e-charbagh-card-open.jpg');
+export const KALGI_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/amrit-anand-cover-poster.jpg');
+export const KALGI_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/covers/amrit-anand-card-open.jpg');
+export const SAGE_BUNNY_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/sage-green-birthday-cover-poster.jpg');
+export const SAGE_BUNNY_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/images/van_upvan_garden_hero_1794943970118.jpg');
+export const BURGUNDY_PAISLEY_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/burgundy-gold-cover-poster.jpg');
+export const BURGUNDY_PAISLEY_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/images/burgundy_paisley_darbar_open_1794908679060.jpg');
+export const MAROON_RAJHANS_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/opulent-maroon-ganesha-cover-poster.jpg');
+export const MAROON_RAJHANS_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/images/maroon_rajhans_mandap_open_1794908680505.jpg');
+export const PURPLE_FILIGREE_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/ornate-gold-ganesha-cover-poster.jpg');
+export const PURPLE_FILIGREE_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/images/purple_filigree_palace_open_1794908682793.jpg');
+export const NAVY_SILVER_CLOSED_IMAGE = resolveCloudflareMediaUrl('/assets/covers/elegant-navy-ganesha-cover-poster.jpg');
+export const NAVY_SILVER_OPEN_IMAGE = resolveCloudflareMediaUrl('/assets/images/navy_silver_sangeet_open_1794908684870.jpg');
+export const SHEESH_MAHAL_UNLIT_DOME_IMAGE = resolveCloudflareMediaUrl('/assets/images/sheesh_mahal_unlit_1795031594306.jpg');
+export const SHEESH_MAHAL_PLUM_DOME_IMAGE = resolveCloudflareMediaUrl('/assets/images/sheesh_mahal_plum_dome_1794986067708.jpg');
+export const SHEESH_MAHAL_COUPLE_ARCH_IMAGE = resolveCloudflareMediaUrl('/assets/images/sheesh_mahal_couple_arch_1794986067429.jpg');
 
-export const CEREMONIES: CeremonyItem[] = [
+export const CEREMONIES: CeremonyItem[] = resolveCloudflareMediaTree([
   {
     id: 'haldi',
     indexLabel: '01',
@@ -392,7 +394,7 @@ export const CEREMONIES: CeremonyItem[] = [
       hi: 'अग्नि को साक्षी मानकर लिए जाने वाले सात फेरों में आपका आशीर्वाद ही हमारा सबसे बड़ा उपहार है।',
     },
   },
-];
+]);
 
 export const FAMILY_PROFILES: FamilyGuestProfile[] = [
   {
@@ -499,7 +501,7 @@ export const UI_COPY = {
   },
 };
 
-export const BIRTHDAY_CEREMONIES: CeremonyItem[] = [
+export const BIRTHDAY_CEREMONIES: CeremonyItem[] = resolveCloudflareMediaTree([
   {
     id: 'haldi',
     indexLabel: '01',
@@ -648,7 +650,7 @@ export const BIRTHDAY_CEREMONIES: CeremonyItem[] = [
       hi: 'इलायची चाय और मनपसंद गीतों के साथ देर रात का आनंद।',
     },
   },
-];
+]);
 
 export const BIRTHDAY_SWATCHES: Record<CeremonyId, { name: { en: string; hi: string }; colors: string[] }> = {
   haldi: {
@@ -669,7 +671,7 @@ export const BIRTHDAY_SWATCHES: Record<CeremonyId, { name: { en: string; hi: str
   },
 };
 
-export const BABY_BIRTHDAY_CEREMONIES: CeremonyItem[] = [
+export const BABY_BIRTHDAY_CEREMONIES: CeremonyItem[] = resolveCloudflareMediaTree([
   {
     id: 'haldi',
     indexLabel: '01',
@@ -818,7 +820,7 @@ export const BABY_BIRTHDAY_CEREMONIES: CeremonyItem[] = [
       hi: 'गरमागरम पारंपरिक भोज, मटका कुल्फी और बच्चों के लिए स्नेहिल उपहार पोटली।',
     },
   },
-];
+]);
 
 export const BABY_BIRTHDAY_SWATCHES: Record<CeremonyId, { name: { en: string; hi: string }; colors: string[] }> = {
   haldi: {
@@ -839,7 +841,7 @@ export const BABY_BIRTHDAY_SWATCHES: Record<CeremonyId, { name: { en: string; hi
   },
 };
 
-export const HINDU_BIRTHDAY_CEREMONIES: CeremonyItem[] = [
+export const HINDU_BIRTHDAY_CEREMONIES: CeremonyItem[] = resolveCloudflareMediaTree([
   {
     id: 'haldi',
     indexLabel: '01',
@@ -988,7 +990,7 @@ export const HINDU_BIRTHDAY_CEREMONIES: CeremonyItem[] = [
       hi: 'परिवार सहित सात्विक भोज का आनंद लें और प्रसाद व स्नेह भेंट स्वीकार करें।',
     },
   },
-];
+]);
 
 export const HINDU_BIRTHDAY_SWATCHES: Record<CeremonyId, { name: { en: string; hi: string }; colors: string[] }> = {
   haldi: {
@@ -1009,7 +1011,7 @@ export const HINDU_BIRTHDAY_SWATCHES: Record<CeremonyId, { name: { en: string; h
   },
 };
 
-export const HINDU_GIRL_BIRTHDAY_CEREMONIES: CeremonyItem[] = [
+export const HINDU_GIRL_BIRTHDAY_CEREMONIES: CeremonyItem[] = resolveCloudflareMediaTree([
   {
     id: 'haldi',
     indexLabel: '01',
@@ -1158,7 +1160,7 @@ export const HINDU_GIRL_BIRTHDAY_CEREMONIES: CeremonyItem[] = [
       hi: 'पारिवारिक प्रीतिभोज, केसरिया खीर और सभी बहनों-सखियों के लिए स्नेह पोटली भेंट।',
     },
   },
-];
+]);
 
 export const HINDU_GIRL_BIRTHDAY_SWATCHES: Record<CeremonyId, { name: { en: string; hi: string }; colors: string[] }> = {
   haldi: {
@@ -1179,7 +1181,7 @@ export const HINDU_GIRL_BIRTHDAY_SWATCHES: Record<CeremonyId, { name: { en: stri
   },
 };
 
-export const HINDU_BOY_BIRTHDAY_CEREMONIES: CeremonyItem[] = [
+export const HINDU_BOY_BIRTHDAY_CEREMONIES: CeremonyItem[] = resolveCloudflareMediaTree([
   {
     id: 'haldi',
     indexLabel: '01',
@@ -1328,7 +1330,7 @@ export const HINDU_BOY_BIRTHDAY_CEREMONIES: CeremonyItem[] = [
       hi: 'परिवार सहित सात्विक भोज का आनंद लें और मोदक-मिठाई की स्नेह पोटली स्वीकार करें।',
     },
   },
-];
+]);
 
 export const HINDU_BOY_BIRTHDAY_SWATCHES: Record<CeremonyId, { name: { en: string; hi: string }; colors: string[] }> = {
   haldi: {
@@ -1349,7 +1351,7 @@ export const HINDU_BOY_BIRTHDAY_SWATCHES: Record<CeremonyId, { name: { en: strin
   },
 };
 
-export const PAITHANI_CEREMONIES: CeremonyItem[] = [
+export const PAITHANI_CEREMONIES: CeremonyItem[] = resolveCloudflareMediaTree([
   {
     id: 'haldi',
     indexLabel: '01',
@@ -1510,7 +1512,7 @@ export const PAITHANI_CEREMONIES: CeremonyItem[] = [
       hi: 'गोरज मुहूर्त पर मंगलाष्टक के साथ अंतर्पट खुलने पर अक्षता एवं पुष्पवर्षा से वर-वधू को आशीर्वाद दें।',
     },
   },
-];
+]);
 
 export const PAITHANI_SWATCHES: Record<CeremonyId, { name: { en: string; hi: string }; colors: string[] }> = {
   haldi: {
