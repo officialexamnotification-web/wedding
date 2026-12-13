@@ -1311,3 +1311,62 @@ body.lang-bn .footer-families {
   font-size: 12.5px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
+
+/* The preview phone has a simulated notch, outside the iframe's safe area. */
+.in-preview .top-controls { --notch-clearance: 44px; }
+.top-controls {
+  top: max(var(--notch-clearance, 10px), calc(env(safe-area-inset-top, 0px) + 6px));
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: min(456px, calc(100% - 20px));
+  gap: clamp(3px, 1.25vw, 7px);
+  justify-content: flex-end;
+}
+.top-controls:not(.on-dark) {
+  background: var(--shola-paper);
+  box-shadow: 0 0 0 5px var(--shola-paper), 0 5px 14px #36081b19;
+  border-radius: 24px;
+}
+.top-controls .icon-pill-btn, .top-controls .pill-btn {
+  --size: clamp(28px, 12vw, 40px);
+  min-height: var(--size);
+  height: var(--size);
+  width: var(--size);
+  min-width: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.top-controls .lang-btn { width: clamp(40px, 16vw, 54px); margin-right: auto; }
+.top-controls svg { width: 46%; height: 46%; }
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr) 5px) minmax(0, 1fr);
+  width: min(100%, 356px);
+  box-sizing: border-box;
+  margin-inline: auto;
+  gap: 0;
+  padding: 13px 6px;
+}
+.cd-unit { min-width: 0; }
+.cd-num { font-size: clamp(17px, 6vw, 24px); font-variant-numeric: tabular-nums; }
+.cd-lbl { font-size: clamp(8px, 2.45vw, 9px); letter-spacing: .06em; }
+@media (max-width: 420px) {
+  .section { overflow-wrap: anywhere; }
+  .editorial-title { font-size: clamp(30px, 10vw, 40px); }
+  .editorial-subtitle, .invite-opening, .invite-datetime, .invite-venue,
+  .loc-address, .editorial-action-link { font-size: clamp(13px, 4.2vw, 16px); line-height: 1.45; }
+  .invite-person-name { font-size: clamp(24px, 8vw, 32px); }
+  .celebrations-section, .countdown-section { padding-inline: 4%; }
+  .timeline-row { grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr); }
+  .tl-cell.align-left, .tl-cell.align-right { padding: 12px 6px; }
+  .tl-date { font-size: 9px; letter-spacing: .07em; }
+  .tl-time, .tl-title { font-size: clamp(15px, 4.9vw, 19px); line-height: 1.2; }
+  .tl-subtitle, .tl-venue, .tl-cal-link { font-size: clamp(12px, 3.75vw, 14px); line-height: 1.35; }
+  .countdown-kicker { letter-spacing: .12em; line-height: 1.5; text-wrap: balance; }
+  .location-section { padding-block: 18px 22px; }
+  .loc-city { margin-top: 14px; font-size: clamp(16px, 5vw, 20px); letter-spacing: .16em; }
+  .loc-venue { font-size: clamp(17px, 5.5vw, 21px); line-height: 1.25; text-wrap: balance; }
+  .scratch-coin-wrap { width: min(24vw, 82px); height: min(24vw, 82px); }
+  .scratch-val { font-size: clamp(16px, 5vw, 21px); }
+}
