@@ -1690,7 +1690,7 @@
             data-fallback-src="https://devbhoomi.wedding-media-3ks.pages.dev/assets/divine_gauri_shankar.jpg"
             src="https://devbhoomi.wedding-media-3ks.pages.dev/assets/divine_gauri_shankar.jpg"
             alt="Traditional Pahadi watercolor painting of Lord Shiva and Goddess Parvati inside a carved Himalayan temple archway"
-            loading="lazy"
+            loading="eager" decoding="async" width="896" height="1200"
             referrerPolicy="no-referrer"
           />
         </div>
@@ -1907,7 +1907,7 @@
             data-fallback-src="https://devbhoomi.wedding-media-3ks.pages.dev/assets/closing_diya_peaks.jpg"
             src="https://devbhoomi.wedding-media-3ks.pages.dev/assets/closing_diya_peaks.jpg"
             alt="Two glowing hammered brass diyas on a wooden Himalayan balcony overlooking twilight snow peaks"
-            loading="lazy"
+            loading="eager" decoding="async" width="1200" height="896"
             referrerPolicy="no-referrer"
           />
         </div>
@@ -2704,7 +2704,7 @@
             return `
               <article class="ceremony-band ${bandClass} reveal-item">
                 <div class="watercolor-bleed art-reveal ${revealVariant}${customPhotoClass}">
-                  <img src="${escapeHtml(resolvedImg)}" alt="${String(ev.imageAlt || title).replace(/"/g, '&quot;')}" loading="lazy" referrerPolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackImg}'" />
+                  <img src="${escapeHtml(resolvedImg)}" alt="${String(ev.imageAlt || title).replace(/"/g, '&quot;')}" loading="eager" decoding="async" width="1200" height="896" referrerPolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackImg}'" />
                 </div>
                 <div class="ceremony-body">
                   <h3 class="editorial-title-italic">${escapeHtml(title)}</h3>
@@ -2906,9 +2906,15 @@
         updateCountdown();
       }
 
+      function weddingDate() {
+        const value = state.targetIsoDate.trim();
+        const local = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?$/;
+        return new Date(local.test(value) ? value + (value.length === 10 ? 'T00:00' : '') + '+05:30' : value);
+      }
+
       function updateCountdown() {
-        const target = new Date(state.targetIsoDate + (/T[0-9]{2}:[0-9]{2}(:[0-9]{2})?$/.test(state.targetIsoDate) ? '+05:30' : '')).getTime();
-        const diff = Number.isFinite(target) ? Math.max(0, target - Date.now()) : 0;
+        const target = weddingDate().getTime();
+        const diff = Number.isFinite(target) ? Math.max(0, Math.ceil((target - Date.now()) / 1000)) * 1000 : 0;
         $('cdSecs').textContent = String(Math.floor(diff / 1000) % 60).padStart(2, '0');
         $('cdSecsLbl').textContent = state.lang === 'hi' ? 'सेकंड' : 'Secs';
         $('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
@@ -2917,7 +2923,7 @@
       }
 
       function downloadIcs() {
-        const start = new Date(state.targetIsoDate + (/T[0-9]{2}:[0-9]{2}(:[0-9]{2})?$/.test(state.targetIsoDate) ? '+05:30' : ''));
+        const start = weddingDate();
         const end = new Date(start.getTime() + 4 * 3600000);
         const fmt = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
         const ics = [
@@ -3156,7 +3162,15 @@
       renderAll();
       initRsvp();
       initHeroMotion();
-      setInterval(updateCountdown, 1000);
+      let countdownTimer;
+      function syncClock() {
+        clearTimeout(countdownTimer);
+        updateCountdown();
+        if (!document.hidden) countdownTimer = setTimeout(syncClock, 1000 - Date.now() % 1000);
+      }
+      document.addEventListener('visibilitychange', syncClock);
+      window.addEventListener('pageshow', syncClock);
+      syncClock();
 
       $('ringBellBtn').addEventListener('click', () => awakenGateway(true));
       $('bellHotspot').addEventListener('click', (e) => {
