@@ -41,6 +41,7 @@ import {
   CustomEventItem,
   encodeShareUrl,
   getDefaultCustomization,
+  countdownEventId,
   getLocalMediaShareNotice,
   SECTION_META,
 } from '../data/cardCustomization';
@@ -51,7 +52,7 @@ import {
   storeCustomAudio,
 } from '../utils/mediaUpload';
 import { offlineTranslateInviteFields } from '../utils/offlineTranslate';
-import { isValidTargetDateTime, shiftCustomizationDates } from '../utils/ceremonyDates';
+import { ceremonyTarget, isValidTargetDateTime, shiftCustomizationDates } from '../utils/ceremonyDates';
 import { makeGoogleMapsTarget, reverseVenuePlace, searchVenuePlaces } from '../../card-studio/src/utils/venuePlaces';
 import {
   buildDirectGoogleMapsUrl,
@@ -868,6 +869,13 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
     }
 
     const result = shiftCustomizationDates(current, targetDateDraft);
+    const anchor = countdownEventId(theme);
+    const linked = current.events.find(ev => ev.id === anchor);
+    if (linked && ceremonyTarget(linked.dateEn, linked.time) === current.targetIsoDate) {
+      const hour = Number(targetDateDraft.slice(11, 13));
+      const time = `${String(hour % 12 || 12).padStart(2, '0')}:${targetDateDraft.slice(14, 16)} ${hour >= 12 ? 'PM' : 'AM'}`;
+      result.next.events = result.next.events.map(ev => ev.id === anchor ? { ...ev, time } : ev);
+    }
     if (result.dayDelta === null) {
       onUpdate(theme.id, result.next);
       setDateSyncNotice('Countdown date saved. Check ceremony dates and RSVP deadline manually.');
@@ -1010,6 +1018,15 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
       enabledSections: nextSections,
       updatedAt: Date.now(),
     });
+  };
+
+  const syncCountdownFromEvent = (event: CustomEventItem, field: 'dateEn' | 'dateHi' | 'time') => {
+    if (event.id !== countdownEventId(theme)) return;
+    const target = ceremonyTarget(field === 'dateHi' ? event.dateHi : event.dateEn, event.time);
+    if (target && target !== customization.targetIsoDate) {
+      updateField('targetIsoDate', target);
+      setDateSyncNotice('Countdown updated from the main event. Other events kept their dates.');
+    }
   };
 
   const updateEvent = (idx: number, patch: Partial<CustomEventItem>) => {
@@ -1740,6 +1757,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                             {inputLang === 'hi' && !showBothManual
                               ? 'काउंटडाउन व स्क्रैच तारीख/समय'
                               : 'Countdown & Scratch Date/Time'}
+                            {!theme.standalonePagePath && ' (IST)'}
                           </label>
                           <input
                             type="datetime-local"
@@ -2807,6 +2825,8 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                                       <input
                                         type="text"
                                         value={ev.dateEn}
+                                        onBlur={(e) => { if (e.target.value !== e.target.dataset.original) syncCountdownFromEvent(ev, 'dateEn'); }}
+                                        onFocus={(e) => { e.target.dataset.original = e.target.value; }}
                                         onChange={(e) =>
                                           updateEventBilingualField(idx, ev.id, 'date', 'en', e.target.value)
                                         }
@@ -2822,6 +2842,8 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                                       <input
                                         type="text"
                                         value={ev.dateHi}
+                                        onBlur={(e) => { if (e.target.value !== e.target.dataset.original) syncCountdownFromEvent(ev, 'dateHi'); }}
+                                        onFocus={(e) => { e.target.dataset.original = e.target.value; }}
                                         onChange={(e) =>
                                           updateEventBilingualField(idx, ev.id, 'date', 'hi', e.target.value)
                                         }
@@ -2838,6 +2860,8 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                                     <input
                                       type="text"
                                       value={ev.time}
+                                      onBlur={(e) => { if (e.target.value !== e.target.dataset.original) syncCountdownFromEvent(ev, 'time'); }}
+                                      onFocus={(e) => { e.target.dataset.original = e.target.value; }}
                                       onChange={(e) =>
                                         updateEvent(idx, { time: e.target.value })
                                       }

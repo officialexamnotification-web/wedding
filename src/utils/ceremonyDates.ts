@@ -36,7 +36,7 @@ function cleanDateLabel(value: string): string {
 
 function parseSingleCeremonyDate(value: string): Date | null {
   const cleaned = cleanDateLabel(value);
-  const dayMonth = /^(\d{1,2})\s+([\p{L}.]+)\s+(\d{4})$/u.exec(cleaned);
+  const dayMonth = /^(\d{1,2})\s+([\p{L}\p{M}.]+)\s+(\d{4})$/u.exec(cleaned);
   if (dayMonth) {
     const month = monthIndex(dayMonth[2]);
     return month === null ? null : makeLocalDate(Number(dayMonth[3]), month, Number(dayMonth[1]));
@@ -87,6 +87,20 @@ export function parseCeremonyDateLabel(value: string): Date | null {
   const cleaned = cleanDateLabel(value);
   if (!cleaned) return null;
   return parseCeremonyDateRange(cleaned)?.start || parseSingleCeremonyDate(cleaned);
+}
+
+export function ceremonyTarget(dateLabel: string, time: string): string | null {
+  const date = parseCeremonyDateLabel(dateLabel);
+  const match = /^(\d{1,2}):(\d{2})\s*(am|pm)?$/i.exec(time.trim());
+  if (!date || !match) return null;
+  let hour = Number(match[1]);
+  if (match[3]) {
+    if (hour < 1 || hour > 12) return null;
+    hour = hour % 12 + (match[3].toLowerCase() === 'pm' ? 12 : 0);
+  }
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const iso = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(hour)}:${match[2]}`;
+  return isValidTargetDateTime(iso) ? iso : null;
 }
 
 export function formatCeremonyDateLabel(
@@ -226,7 +240,7 @@ export function shiftCustomizationDates(
 
   const nextTargetDate = new Date(`${nextTargetIso.slice(0, 10)}T12:00:00`);
   const dateLabel = shiftCeremonyDateLabel(customization.dateLabel, dayDelta, 'en');
-  const dateLabelHi = shiftCeremonyDateRange(nextTargetDate, customization.dateLabel, 'hi') ||
+  const dateLabelHi = shiftCeremonyDateLabel(customization.dateLabel, dayDelta, 'hi') ||
     shiftCeremonyDateLabel(customization.dateLabelHi || '', dayDelta, 'hi');
   const rsvpDeadline = shiftCeremonyDateLabel(customization.rsvpDeadline, dayDelta, 'en');
   const rsvpDeadlineHi = rsvpDeadline

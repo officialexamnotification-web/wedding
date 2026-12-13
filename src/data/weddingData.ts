@@ -76,7 +76,7 @@ export const COUPLE_DEFAULTS = {
     en: 'Advik & Ananya (Nephew & Niece)',
     hi: 'नन्हे अद्विक एवं अनन्या (भतीजा व भांजी)',
   },
-  targetIsoDate: '2027-02-12T16:30:00+05:30',
+  targetIsoDate: '2027-02-14T16:00:00+05:30',
 };
 
 export const ROYAL_COUPLE_PORTRAIT_IMAGE = resolveCloudflareMediaUrl('/assets/images/royal_couple_portrait_1794923210425.jpg');

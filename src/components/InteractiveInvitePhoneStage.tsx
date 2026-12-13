@@ -118,7 +118,7 @@ import {
   normalizeIndianWhatsappDigits,
   RsvpValidationErrors,
 } from '../utils/rsvpValidation';
-import { CardCustomization, CardSectionKey } from '../data/cardCustomization';
+import { CardCustomization, CardSectionKey, defaultCountdownTarget } from '../data/cardCustomization';
 import { loadCustomAudioUrl } from '../utils/mediaUpload';
 import { setActiveInviteAudioOwner, subscribeToInviteAudioFocus } from '../utils/inviteAudioCoordinator';
 import { getThemeMusicUrl } from '../data/themeMusic';
@@ -707,14 +707,13 @@ function computeCountdown(targetIso: string) {
   if (!trimmed) {
     return { days: 0, hours: 0, mins: 0, secs: 0 };
   }
-  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
-  const targetMs = dateOnly
-    ? new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3])).getTime()
-    : new Date(trimmed).getTime();
+  // The editor stores Indian wall time. Preserve explicit offsets in older links.
+  const stamp = trimmed.length === 10 ? trimmed + 'T00:00' : trimmed;
+  const targetMs = Date.parse(/(Z|[+-]\d{2}:?\d{2})$/i.test(stamp) ? stamp : stamp + '+05:30');
   if (Number.isNaN(targetMs)) {
     return { days: 0, hours: 0, mins: 0, secs: 0 };
   }
-  const diff = Math.max(0, targetMs - Date.now());
+  const diff = Math.max(0, Math.ceil((targetMs - Date.now()) / 1000) * 1000);
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
   const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
   const mins = Math.floor((diff / (1000 * 60)) % 60);
@@ -895,7 +894,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
     [customization]
   );
 
-  const effectiveTargetIso = customization?.targetIsoDate || COUPLE_DEFAULTS.targetIsoDate;
+  const effectiveTargetIso = customization?.targetIsoDate || defaultCountdownTarget(theme);
 
   const cardLangMode = customization?.cardLangMode || 'both';
   const [stageLang, setStageLang] = useState<Language>(
@@ -2210,7 +2209,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
         isBaby={isBabyBirthday}
         isHindu={isHinduBirthday}
         customDateLabel={dateDisplay}
-        customTargetIso={customization?.targetIsoDate}
+        customTargetIso={effectiveTargetIso}
         customCityLabel={cityDisplay}
         hasCustom={hasCustom}
       />
@@ -2506,9 +2505,11 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
                 ? stageLang === 'en'
                   ? 'Countdown To The Mirror Gala'
                   : 'उत्सव संध्या की प्रतीक्षा'
+                : theme.id === 'paithani'
+                  ? (stageLang === 'en' ? 'Countdown To Antarpat & Saptapadi' : 'अंतरपाट और सप्तपदी की प्रतीक्षा')
                 : stageLang === 'en'
                   ? 'Counting Down To The Baraat'
-                  : 'शुभ मुहूर्त की प्रतीक्षा'}
+                  : 'बारात की प्रतीक्षा'}
       </p>
       <LiveCountdownGrid
         targetIso={effectiveTargetIso}

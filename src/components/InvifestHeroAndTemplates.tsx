@@ -756,7 +756,7 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
                                 : theme.id === 'vrindavan-mandir-walk-in'
                                   ? 'Vrindavan Mandir'
                                   : theme.id === 'tides-of-love-goa'
-                                    ? 'Coastal Story'
+                                    ? 'SAGARIKA'
                                     : 'Seal-Only Video'}
                             </span>
                           </span>

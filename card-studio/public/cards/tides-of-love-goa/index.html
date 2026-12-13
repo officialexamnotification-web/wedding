@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Tides of Love — Goa Beach Save the Date | Nimantran</title>
-  <meta name="description" content="A Goa beach wedding save-the-date with a palm-lined drive, moving ocean scenes and a personalized couple story." />
+  <title>Sagarika — Seaside Wedding Invitation | Nimantran</title>
+  <meta name="description" content="Sagarika is a seaside wedding invitation with rolling ocean scenes, sunset colours and a personal celebration story." />
   <link rel="canonical" href="https://nimantrancards.in/cards/tides-of-love-goa" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Tides of Love — Goa Beach Save the Date" />
-  <meta property="og:description" content="A coastal wedding story with live ocean scenes, a moving dupatta and personalized details." />
+  <meta property="og:title" content="Sagarika — Seaside Wedding Invitation" />
+  <meta property="og:description" content="An original seaside wedding story with rolling ocean scenes, a drifting dupatta and personalized celebration details." />
   <meta property="og:url" content="https://nimantrancards.in/cards/tides-of-love-goa" />
   <meta property="og:image" content="https://nimantrancards.in/cards/tides-of-love-goa/assets/img_beach_tile_2.webp" />
   <style>
@@ -295,10 +295,10 @@
 
       <!-- Section 2: The Road So Far -->
       <div class="section j-shadow story-veil" id="secStory">
-        <div class="caps" id="tRoadLabel" style="font-size:10.5px;letter-spacing:3px;margin-bottom:14px">— THE ROAD SO FAR —</div>
-        <div id="tRoadTitle" style="font-style:italic;font-size:36px;line-height:1.12;margin-bottom:16px">Every road<br/>has led us here</div>
+        <div class="caps" id="tRoadLabel" style="font-size:10.5px;letter-spacing:3px;margin-bottom:14px">— OUR STORY —</div>
+        <div id="tRoadTitle" style="font-style:italic;font-size:36px;line-height:1.12;margin-bottom:16px">A journey<br/>to the shore</div>
         <div id="tRoadCopy" style="font-size:18px;line-height:1.45;max-width:330px;margin:0 auto">
-          Six years, two cities and more road trips than we can count. Now we are taking the most beautiful turn of all, and we would love you beside us when we reach the sea.
+          From the first shared horizon to this joyful new beginning, every step has brought us closer. Join us beside the sea as we celebrate the days ahead with the people we love.
         </div>
       </div>
 
@@ -312,7 +312,7 @@
         <div id="tDateCaps" class="caps" style="font-size:12px;font-weight:600;letter-spacing:2.4px">6 FEBRUARY 2027</div>
         <div id="tDestItalic" style="font-style:italic;font-size:18px;margin-bottom:6px">Goa</div>
         <div style="height:1.5px;width:66px;margin:6px auto;background:#4a7d6d;border-radius:2px"></div>
-        <div id="tFormalNote" style="font-size:13.5px;color:#6b523b;line-height:1.35">Regards,<br/>Formal invitation to follow</div>
+        <div id="tFormalNote" style="font-size:13.5px;color:#6b523b;line-height:1.35">With joy, we invite you<br/>to celebrate our beginning</div>
       </div>
 
       <!-- Section 4: Turquoise Ocean Countdown -->
@@ -327,7 +327,7 @@
           <div class="cd-div"></div>
           <div class="cd-unit"><div class="cd-val" id="cdSec">00</div><div class="cd-lbl">SECONDS</div></div>
         </div>
-        <div id="tCountdownNote" style="font-style:italic;font-size:16px;opacity:0.92">Pack something breezy. We'll see you by the sea.</div>
+        <div id="tCountdownNote" style="font-style:italic;font-size:16px;opacity:0.92">The shore is calling. We can’t wait to celebrate with you.</div>
       </div>
 
       <!-- Section 5: Hold the Date -->
@@ -336,7 +336,7 @@
         <div id="tDateLong" style="font-size:42px;margin:10px 0">6 February 2027</div>
         <div style="height:1px;width:84px;margin:10px auto;background:rgba(246,241,229,0.65)"></div>
         <div id="tDestCaps2" class="caps" style="font-size:12px;letter-spacing:3px;margin-top:10px">GOA</div>
-        <div id="tVenueNote" style="font-style:italic;font-size:17px;opacity:0.86;margin:6px 0 24px">Venue and celebrations to follow</div>
+        <div id="tVenueNote" style="font-style:italic;font-size:17px;opacity:0.86;margin:6px 0 24px">Join us for a celebration by the water</div>
         <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
           <button class="cream-pill" id="btnCalendar" style="min-width:240px" onclick="downloadICS()">📅 ADD TO CALENDAR</button>
           <button class="outline-pill" id="btnMaps" onclick="openMaps()">📍 OPEN IN MAPS</button>
@@ -432,7 +432,7 @@
         </div>
 
         <div class="invite-detail-kicker">Save the Date</div>
-        <div class="invite-detail-title">Meet us in Goa</div>
+        <div class="invite-detail-title">Gather by the shore</div>
         <div class="scratch-date" id="tScratchDate">
           <div class="invite-date-foil"><span id="tScratchDay">06 · FEB</span><span id="tScratchYear">2027 · GOA</span></div>
           <canvas class="scratch-foil" id="tScratchCanvas" aria-label="Scratch the gold foil to reveal the wedding date"></canvas>
@@ -511,12 +511,13 @@
     const tidesMelodyButton = document.getElementById('tFinalMelodyButton');
     let audioOn = true, tidesMelodyPlaying = false, isAutoDriving = false, lastScrollTime = 0, windIntensity = 0, windPhase = 0;
     let isHindi = false;
+    let countdownTargetIso = '2027-02-06T17:30:00';
 
     const languageCopy = {
       en: {
-        saveDate: 'Save the Date', drive: 'BEGIN THE DRIVE ∨', roadLabel: '— THE ROAD SO FAR —',
-        roadTitle: 'Every road<br/>has led us here',
-        roadCopy: 'Six years, two cities and more road trips than we can count. Now we are taking the most beautiful turn of all, and we would love you beside us when we reach the sea.',
+        saveDate: 'Save the Date', drive: 'BEGIN THE DRIVE ∨', roadLabel: '— A JOURNEY IN EVERY TIDE —',
+        roadTitle: 'Our paths<br/>found the shore',
+        roadCopy: 'From our first hello to quiet sunsets and winding coastal roads, every moment brought us closer. Now a new chapter begins by the sea, and we hope you will be there to celebrate with us.',
         and: 'and', gettingMarried: 'are getting married', formalNote: 'Regards,<br/>Formal invitation to follow',
         countdownTitle: 'Until we say yes', days: 'DAYS', hours: 'HOURS', minutes: 'MINUTES', seconds: 'SECONDS',
         countdownNote: "Pack something breezy. We'll see you by the sea.", holdLabel: '— HOLD THE DATE —',
@@ -524,9 +525,9 @@
         withLove: 'With love,', madeWith: 'MADE WITH',
       },
       hi: {
-        saveDate: 'तिथि सुरक्षित रखें', drive: 'यात्रा शुरू करें ∨', roadLabel: '— अब तक का सफ़र —',
-        roadTitle: 'हर राह<br/>हमें यहाँ लाई',
-        roadCopy: 'छह साल, दो शहर और अनगिनत यादगार सफ़र। अब हम अपनी सबसे खूबसूरत मंज़िल की ओर बढ़ रहे हैं—समुद्र किनारे के इस खास पल में आपका साथ चाहते हैं।',
+        saveDate: 'तिथि सुरक्षित रखें', drive: 'यात्रा शुरू करें ∨', roadLabel: '— हर लहर के संग एक सफ़र —',
+        roadTitle: 'हमारी राहें<br/>समंदर तक आईं',
+        roadCopy: 'पहली मुलाक़ात से सुनहरी शामों और तटीय सफ़र तक, हर पल हमें करीब लाया। अब समंदर किनारे एक नई शुरुआत है—इस खुशी में आपका साथ हमारे लिए खास होगा।',
         and: 'और', gettingMarried: 'विवाह के बंधन में बंध रहे हैं', formalNote: 'सप्रेम,<br/>औपचारिक निमंत्रण शीघ्र',
         countdownTitle: 'शुभ मिलन तक', days: 'दिन', hours: 'घंटे', minutes: 'मिनट', seconds: 'सेकंड',
         countdownNote: 'समुद्र किनारे मिलते हैं—खुशियों के साथ।', holdLabel: '— तिथि याद रखें —',
@@ -748,8 +749,8 @@
 
     // Live Countdown
     function tickCountdown() {
-      const chosenDate = new Date(document.getElementById('tDateLong').textContent.trim());
-      const target = (Number.isNaN(chosenDate.getTime()) ? new Date('2027-02-06T17:00:00') : chosenDate).getTime();
+      const chosenDate = new Date(countdownTargetIso);
+      const target = (Number.isNaN(chosenDate.getTime()) ? new Date('2027-02-06T17:30:00') : chosenDate).getTime();
       const diff = Math.max(0, Math.floor((target - Date.now()) / 1000));
       const pad = n => String(n).padStart(2, '0');
       document.getElementById('cdDays').textContent = pad(Math.floor(diff / 86400));
@@ -994,6 +995,10 @@
     }
     function applyStudioCustomization(custom) {
       if (!custom || typeof custom !== 'object') return;
+      if (custom.targetIsoDate && !Number.isNaN(new Date(custom.targetIsoDate).getTime())) {
+        countdownTargetIso = custom.targetIsoDate;
+        tickCountdown();
+      }
       document.getElementById('inGroom').value = custom.primaryName || document.getElementById('inGroom').value;
       document.getElementById('inBride').value = custom.partnerName || document.getElementById('inBride').value;
       document.getElementById('inDate').value = custom.dateLabel || document.getElementById('inDate').value;

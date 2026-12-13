@@ -556,6 +556,7 @@
       { idx:6, r:'vii', en:'BY THE YAMUNA', hi:'यमुना तट पर' }
     ];
     let progress = 0, targetProgress = 0, isHindi = false;
+    let vrindavanCountdownTargetIso = '2027-02-14T19:00:00';
     const video = document.getElementById('templeVideo');
     video.muted = true;
     video.pause();
@@ -912,11 +913,13 @@
       toggleWeddingMelody();
     }
     function parseVrindavanWeddingDate() {
+      const customTarget = new Date(vrindavanCountdownTargetIso);
+      if (!Number.isNaN(customTarget.getTime())) return customTarget;
       const value = document.getElementById('inDates').value.trim().toUpperCase();
       const match = value.match(/(?:\d{1,2}\s*[–-]\s*)?(\d{1,2})\s+([A-Z]+)\s+(\d{4})/);
       const months = { JANUARY:0, FEBRUARY:1, MARCH:2, APRIL:3, MAY:4, JUNE:5, JULY:6, AUGUST:7, SEPTEMBER:8, OCTOBER:9, NOVEMBER:10, DECEMBER:11 };
-      if (!match || months[match[2]] === undefined) return new Date('2027-02-14T17:00:00');
-      return new Date(Number(match[3]), months[match[2]], Number(match[1]), 17, 0, 0);
+      if (!match || months[match[2]] === undefined) return new Date('2027-02-14T19:00:00');
+      return new Date(Number(match[3]), months[match[2]], Number(match[1]), 19, 0, 0);
     }
     function updateVrindavanCountdown() {
       const diff = Math.max(0, Math.floor((parseVrindavanWeddingDate().getTime() - Date.now()) / 1000));
@@ -1124,6 +1127,9 @@
     }
     function applyStudioCustomization(custom) {
       if (!custom || typeof custom !== 'object') return;
+      if (custom.targetIsoDate && !Number.isNaN(new Date(custom.targetIsoDate).getTime())) {
+        vrindavanCountdownTargetIso = custom.targetIsoDate;
+      }
       document.getElementById('inGroom').value = custom.primaryName || document.getElementById('inGroom').value;
       document.getElementById('inBride').value = custom.partnerName || document.getElementById('inBride').value;
       document.getElementById('inDates').value = custom.dateLabel || document.getElementById('inDates').value;
@@ -1132,6 +1138,8 @@
       document.getElementById('inGP').value = custom.groomParentsEn || document.getElementById('inGP').value;
       document.getElementById('inVenue').value = custom.venueName || document.getElementById('inVenue').value;
       applyEdit();
+      updateVrindavanCountdown();
+      updateVrindavanScratchDate();
       const storyCopy = (isHindi ? custom.personalNoteHi : custom.personalNoteEn) || custom.personalNoteEn || custom.personalNoteHi;
       if (storyCopy) document.getElementById('tStoryBody').textContent = storyCopy;
       const photo = document.getElementById('vCouplePhoto');

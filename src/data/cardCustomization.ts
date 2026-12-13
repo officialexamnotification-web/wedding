@@ -1,6 +1,7 @@
 import { InviteTheme, STUDIO_THEMES } from './studioData';
 import { resolveCloudflareMediaUrl } from '../utils/cloudflareMediaUrls';
 import { deflateSync, inflateSync } from 'fflate';
+import { ceremonyTarget } from '../utils/ceremonyDates';
 import {
   BABY_BIRTHDAY_CEREMONIES,
   BIRTHDAY_CEREMONIES,
@@ -230,6 +231,24 @@ export function getBaseCeremoniesForTheme(theme: InviteTheme): CeremonyItem[] {
   if (isBirthday) return BIRTHDAY_CEREMONIES;
   if (theme.id === 'paithani') return PAITHANI_CEREMONIES;
   return CEREMONIES;
+}
+
+export function countdownEventId(theme: InviteTheme) {
+  if (theme.standalonePagePath) return null;
+  // Birthday schedules reuse the wedding IDs. The first slot is the welcome.
+  if (theme.celebrationType === 'birthday') return 'haldi';
+  return theme.id === 'sheesh-mahal' ? 'sangeet' : 'pheras';
+}
+
+export function defaultCountdownTarget(theme: InviteTheme): string {
+  switch (theme.id) {
+    case 'shubho-drishti': return '2027-01-24T19:15';
+    case 'tides-of-love-goa': return '2027-02-06T17:30';
+    case 'vrindavan-mandir-walk-in': return '2027-02-14T19:00';
+    case 'kaagaz-paper-walk': return '2027-11-19T11:00';
+  }
+  const event = getBaseCeremoniesForTheme(theme).find(c => c.id === countdownEventId(theme));
+  return (event && ceremonyTarget(event.date.en, event.time)) || COUPLE_DEFAULTS.targetIsoDate.slice(0, 16);
 }
 
 function getStandaloneThemeEvents(themeId: string): CustomEventItem[] | null {
@@ -511,7 +530,7 @@ export function getDefaultCustomization(
     milestoneLabelHi,
     dateLabel,
     dateLabelHi,
-    targetIsoDate: isBirthday ? '2027-02-28T17:30' : isShubhoDrishti ? '2027-01-24T19:15' : isTidesOfLove ? '2027-02-06T17:30' : isKaagazWalk ? '2027-11-19T11:00' : '2027-02-12T16:30',
+    targetIsoDate: defaultCountdownTarget(theme),
     cityLabel: isNeelamMeenakari || isKaagazWalk ? 'Jaipur' : isVrindavanWalkIn ? 'Vrindavan' : isTidesOfLove ? 'Goa' : isShubhoDrishti ? 'Kolkata' : COUPLE_DEFAULTS.city.en,
     cityLabelHi: isNeelamMeenakari || isKaagazWalk ? 'जयपुर' : isVrindavanWalkIn ? 'वृंदावन' : isTidesOfLove ? 'गोवा' : isShubhoDrishti ? 'কলকাতা' : COUPLE_DEFAULTS.city.hi,
     venueName: isKaagazWalk
@@ -669,6 +688,18 @@ export function loadStoredCustomizations(): Record<string, Partial<CardCustomiza
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return {};
     const map = parsed as Record<string, Partial<CardCustomization>>;
+    // Only upgrade drafts that still have the old demo schedule.
+    for (const theme of STUDIO_THEMES) {
+      const draft = map[theme.id];
+      const anchor = countdownEventId(theme);
+      const previous = theme.celebrationType === 'birthday' ? '2027-02-28T17:30' : '2027-02-12T16:30';
+      if (!anchor || draft?.targetIsoDate !== previous) continue;
+      const base = getDefaultCustomization(theme);
+      const event = Array.isArray(draft.events) ? draft.events.find(e => e?.id === anchor) : undefined;
+      if (draft.dateLabel && draft.dateLabel !== base.dateLabel) continue;
+      if (draft.events && (!event || ceremonyTarget(event.dateEn || '', event.time || '') !== base.targetIsoDate)) continue;
+      draft.targetIsoDate = base.targetIsoDate;
+    }
     if (window.localStorage.getItem(COVER_RESET_MIGRATION_KEY) !== '1') {
       const cleaned = stripCustomCoverImages(map, true);
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));

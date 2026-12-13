@@ -412,7 +412,7 @@ export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
   },
   'tides-of-love-goa': {
     themeId: 'tides-of-love-goa',
-    styleName: 'Goa Tidepool Pearl Seal',
+    styleName: 'Sagarika Pearl Seal',
     motifSummary: 'Ivory pearl held by rolling sea lines inside a deep-ocean ring with sea-glass accents',
     layout: 'orbital-crown',
     fontClass: 'font-italiana',

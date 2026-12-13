@@ -926,13 +926,12 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
               ) : activeTheme.id === 'tides-of-love-goa' ? (
                 <>
                   <p>
-                    Tides of Love is a coastal save-the-date: a palm-lined drive leads into beach
-                    and ocean scenes, with a drifting dupatta and a relaxed sunset palette of deep
-                    sea green, warm sand and pearl ivory. Its story is about the journey to Goa and
-                    the date the couple wants everyone to hold.
+                    Sagarika is a seaside wedding invitation shaped by open horizons, rolling
+                    ocean scenes and a drifting dupatta. Deep sea green, warm sand and pearl ivory
+                    carry the celebration from the first view to the final family invitation.
                   </p>
                   <p>
-                    The Goa Tidepool Pearl monogram gives the couple’s initials their own seal,
+                    The Sagarika Pearl monogram gives the couple’s initials their own seal,
                     surrounded by rolling wave lines and sea-glass details created for this card.
                   </p>
                 </>
@@ -1643,7 +1642,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
           {activeTheme.id === 'vrindavan-mandir-walk-in'
             ? 'Pair the temple walk-in with Braj-inspired ceremony cards for Darshan, Mehendi, Sangeet and the wedding day—all unlocked for ₹0.'
             : activeTheme.id === 'tides-of-love-goa'
-              ? 'Pair this coastal save-the-date with breezy beach celebration cards, travel details and a matching wedding-day invite—all unlocked for ₹0.'
+              ? 'Pair Sagarika with coastal celebration cards, guest travel details and a matching wedding-day invite—all unlocked for ₹0.'
               : activeTheme.id === 'kaagaz-paper-walk'
                 ? 'Pair the Jaipur paper-walk story with matching Haldi, Sangeet and wedding stationery for every celebration.'
               : 'A sunny Pichwai haldi, a Sheesh Mahal sangeet and a Jharokha wedding—every card has its price crossed out and is unlocked for ₹0.'}
