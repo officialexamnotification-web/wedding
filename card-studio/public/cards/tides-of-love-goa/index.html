@@ -253,6 +253,30 @@
       width: 100%; border: none; border-radius: 24px; background: #155d63; color: #fff;
       padding: 13px; font-size: 15px; font-weight: 600; cursor: pointer;
     }
+    @media (max-width: 420px) {
+      .world .section { padding-inline: 6%; overflow-wrap: anywhere; text-wrap: balance; }
+      #tSaveDate { font-size: clamp(27px, 9vw, 36px) !important; }
+      #tCoupleHero, #tDestItalic { font-size: clamp(15px, 4.8vw, 18px) !important; }
+      #secHero .caps, #tHoldLabel, #tRoadLabel, #tDestCaps2, #tHash {
+        font-size: clamp(9px, 2.9vw, 11px) !important; letter-spacing: .12em !important; line-height: 1.55;
+      }
+      #secStory { padding-block: 16px; }
+      #tRoadTitle, #tGroomSand, #tBrideSand, #tCountdownTitle, #tWithLove {
+        font-size: clamp(21px, 7vw, 29px) !important; line-height: 1.18 !important;
+      }
+      #tRoadTitle, #tRoadLabel { margin-bottom: 10px !important; }
+      #tRoadCopy, #tCountdownNote, #tFamilies, #tVenueNote, #tFormalNote, #tGettingMarried {
+        font-size: clamp(12px, 3.85vw, 15px) !important; line-height: 1.5 !important;
+      }
+      #tDateLong { font-size: clamp(18px, 5.8vw, 24px) !important; line-height: 1.22; }
+      #tVenueNote { margin-bottom: 16px !important; }
+      .countdown-row { gap: 1.4vw; margin: 14px 0; }
+      .cd-unit { flex: 1; min-width: 0; }
+      .cd-val { font-size: clamp(20px, 7vw, 29px); font-variant-numeric: tabular-nums; }
+      .cd-lbl { font-size: clamp(8px, 2.45vw, 10px); letter-spacing: .04em; }
+      #secFinalInvite { padding-inline: 6%; overflow-wrap: anywhere; }
+      #secFinalInvite .invite-person { font-size: clamp(20px, 6vw, 25px); }
+    }
   </style>
 </head>
 <body>
@@ -580,15 +604,21 @@
       history.replaceState(null, '', `${location.pathname}${location.search}#${params.toString()}`);
     }
 
+    const scenes = [
+      ['secHero', .44], ['secStory', 1.30], ['secSand', 2.43],
+      ['secCountdown', 3.06], ['secHold', 3.55], ['secClose', 4.28]
+    ].map(([id, position]) => ({ element: document.getElementById(id), position }));
+
     function layoutWorld() {
       const tileH = vp.clientWidth * (1167 / 720);
-      document.getElementById('secHero').style.top = (tileH * 0.44) + 'px';
-      document.getElementById('secStory').style.top = (tileH * 1.30) + 'px';
-      document.getElementById('secSand').style.top = (tileH * 2.43) + 'px';
-      document.getElementById('secCountdown').style.top = (tileH * 3.06) + 'px';
-      document.getElementById('secHold').style.top = (tileH * 3.55) + 'px';
-      document.getElementById('secClose').style.top = (tileH * 4.28) + 'px';
-      document.getElementById('world').style.minHeight = Math.ceil(tileH * 5.02) + 'px';
+      const heights = scenes.map(({ element }) => element.offsetHeight);
+      let bottom = 0;
+      scenes.forEach(({ element, position }, index) => {
+        const top = Math.max(tileH * position, bottom + 32);
+        element.style.top = top + 'px';
+        bottom = top + heights[index];
+      });
+      document.getElementById('world').style.minHeight = Math.ceil(Math.max(tileH * 5.02, bottom + 16)) + 'px';
       updateScroll();
     }
 
@@ -682,6 +712,10 @@
     }, { passive: true });
     vp.addEventListener('pointerdown', () => { isAutoDriving = false; });
     window.addEventListener('resize', layoutWorld);
+    if ('ResizeObserver' in window) {
+      const sceneObserver = new ResizeObserver(layoutWorld);
+      scenes.forEach(({ element }) => sceneObserver.observe(element));
+    }
 
     function beginDrive() {
       startTidesMelody();

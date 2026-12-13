@@ -1509,7 +1509,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
 
                 {activeTab === 'details' && (
                   <>
-                    {/* Shubho Drishti has no framed couple-portrait slot; its photos are managed per event below. */}
+                    {/* Paan Palki has no framed couple-portrait slot; its photos are managed per event below. */}
                     {theme.id !== 'shubho-drishti' && (
                     <div className="rounded-xl border border-[#D8C8AA] bg-white p-4 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">

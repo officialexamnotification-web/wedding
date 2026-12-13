@@ -224,7 +224,7 @@
     $("btnResetCoins").classList.toggle("hidden", !coinCleared.some(Boolean));
     $("scratchStatus").textContent = done
       ? lang === "BN"
-        ? "শুভ দিন উন্মোচিত — দেখা হচ্ছে শুভ দৃষ্টির সন্ধ্যায়!"
+        ? "শুভ দিন উন্মোচিত — দেখা হচ্ছে বিয়ের সন্ধ্যায়!"
         : "Date unveiled — we cannot wait to celebrate with you!"
       : "";
   }
@@ -313,7 +313,7 @@
 
     // ACT I Cover
     $("coverBlessing").textContent = config.blessingHeader;
-    $("coverKicker").textContent = bn ? "শুভ দৃষ্টি" : "Save the date";
+    $("coverKicker").textContent = bn ? "পান পালকি" : "Save the date";
     $("coverBride").textContent = bn ? config.brideNameBn : config.brideNameEn;
     $("coverAmp").textContent = bn ? "ও" : "&";
     $("coverGroom").textContent = bn ? config.groomNameBn : config.groomNameEn;
@@ -390,7 +390,7 @@
     });
 
     // ACT V Countdown Labels
-    $("countdownKicker").textContent = bn ? "শুভ দৃষ্টির প্রহর গণনা" : "COUNTING DOWN TO SHUBHO DRISHTI";
+    $("countdownKicker").textContent = bn ? "বিয়ের প্রহর গণনা" : "COUNTING DOWN TO THE WEDDING";
     $("cdDaysLbl").textContent = bn ? "দিন" : "DAYS";
     $("cdHoursLbl").textContent = bn ? "ঘণ্টা" : "HRS";
     $("cdMinsLbl").textContent = bn ? "মিনিট" : "MINS";
@@ -505,13 +505,13 @@
       $("rsvpSuccessTitle").textContent = bn ? `অসংখ্য ধন্যবাদ, ${name}!` : `Thank you, ${name}!`;
       $("rsvpSuccessMsg").textContent = rsvpAttending
         ? bn
-          ? `${guestCount} জন অতিথির উপস্থিতি নথিভুক্ত হয়েছে। শুভ দৃষ্টির সন্ধ্যায় দেখা হবে!`
+          ? `${guestCount} জন অতিথির উপস্থিতি নথিভুক্ত হয়েছে। বিয়ের সন্ধ্যায় দেখা হবে!`
           : `We have joyfully reserved ${guestCount} seat(s). Cannot wait to celebrate with you!`
         : bn
           ? "আপনার স্নেহ ও আশীর্বাদের জন্য হৃদয় থেকে কৃতজ্ঞতা জানাই।"
           : "Your warm blessings mean the world to both families.";
       const reply = [
-        `Shubho Drishti RSVP: ${rsvpAttending ? "Attending" : "Sending blessings"}`,
+        `Paan Palki RSVP: ${rsvpAttending ? "Attending" : "Sending blessings"}`,
         `Guest: ${name}`,
         rsvpAttending ? `Guests: ${guestCount}` : "",
         selectedEvents.size ? `Events: ${events.filter((event) => selectedEvents.has(event.id)).map((event) => event.titleEn).join(", ")}` : "",
@@ -540,13 +540,13 @@
     }
     const bn = lang === "BN";
     const text = bn
-      ? `শুভ দৃষ্টি — শুভ বিবাহের সাদর আমন্ত্রণ\n\n${config.brideNameBn} ও ${config.groomNameBn}\n${config.weddingDateFullBn} · ${config.cityBn}\nস্থান: ${config.venueNameBn}\n\n${config.balManuharHeadingBn}: ${config.balManuharQuoteBn} — ${config.balManuharKidsBn}\n\n${config.familiesSignOffBn}\n${config.hashtag}`
-      : `Shubho Drishti — Royal Bengali Wedding Invitation\n\n${config.brideNameEn} & ${config.groomNameEn}\n${config.weddingDateFullEn}, ${config.weddingTimeEn}\nVenue: ${config.venueNameEn}\n\n${config.balManuharHeadingEn}: ${config.balManuharQuoteEn} — ${config.balManuharKidsEn}\n\nWith love, ${config.familiesSignOffEn}\n${config.hashtag}`;
+      ? `পান পালকি — শুভ বিবাহের সাদর আমন্ত্রণ\n\n${config.brideNameBn} ও ${config.groomNameBn}\n${config.weddingDateFullBn} · ${config.cityBn}\nস্থান: ${config.venueNameBn}\n\n${config.balManuharHeadingBn}: ${config.balManuharQuoteBn} — ${config.balManuharKidsBn}\n\n${config.familiesSignOffBn}\n${config.hashtag}`
+      : `Paan Palki — Royal Bengali Wedding Invitation\n\n${config.brideNameEn} & ${config.groomNameEn}\n${config.weddingDateFullEn}, ${config.weddingTimeEn}\nVenue: ${config.venueNameEn}\n\n${config.balManuharHeadingEn}: ${config.balManuharQuoteEn} — ${config.balManuharKidsEn}\n\nWith love, ${config.familiesSignOffEn}\n${config.hashtag}`;
 
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `${config.brideNameEn} & ${config.groomNameEn} — Shubho Drishti`,
+          title: `${config.brideNameEn} & ${config.groomNameEn} — Paan Palki`,
           text,
           url: window.location.href
         });
