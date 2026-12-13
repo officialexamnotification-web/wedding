@@ -1538,8 +1538,11 @@
     .hide-maps .ceremony-band a {display:none}
     html,body { scrollbar-width:none }
     html::-webkit-scrollbar,body::-webkit-scrollbar,.top-utility .is-hidden {display:none}
-    html.in-frame .top-utility {top:42px;gap:4px;justify-content:center}
-    html.in-frame .util-btn {min-width:0;min-height:32px;height:32px;padding:0 8px}
+    html.in-frame .top-utility {top:max(9px,env(safe-area-inset-top));gap:4px;justify-content:flex-start;box-sizing:border-box}
+    html.in-frame .util-btn {min-width:26px;min-height:26px;height:26px;padding:0 5px}
+    .top-utility [aria-label="Close"] {order:-1}
+    .top-utility #langToggleBtn {margin-right:auto}
+    .rsvp-art {display:block;width:100%;height:auto;max-width:400px;margin:0 auto 18px;border-radius:12px}
     .chapter,.ceremony-body,.rsvp-section {overflow-wrap:anywhere}
     .countdown-strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:100%;max-width:320px}
     .cd-lbl {letter-spacing:.04em;font-size:9px}
@@ -1848,6 +1851,7 @@
           <path d="M59 6 C64 13 64 24 59 31 C54 24 54 13 59 6 Z" stroke="#9D6B2F" stroke-width="1.2" fill="#9D6B2F" fill-opacity="0.16" />
         </svg>
 
+        <img class="rsvp-art" src="https://devbhoomi.wedding-media-3ks.pages.dev/assets/closing_diya_peaks.jpg" alt="" width="1200" height="896" decoding="async">
         <h2 class="rsvp-heading" id="rsvpTitle">RSVP</h2>
         <p class="rsvp-sub" id="rsvpSubtitle">Kindly respond at your earliest convenience.</p>
 
