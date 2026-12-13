@@ -614,6 +614,28 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
           ? 'w-32 h-36'
           : 'w-[72px] h-[84px]';
 
+  if (themeId === 'devbhoomi-sangam') {
+    return (
+      <svg className={dimensions + " " + className} viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kailash Parinay Monogram">
+            <path d="M70 8 L70 15" stroke="#9D6B2F" strokeWidth="1.35" strokeLinecap="round" />
+            <path d="M64 21.5 C64 16.8 66.6 15 70 15 C73.4 15 76 16.8 76 21.5 L77.5 23.5 H62.5 Z" stroke="#9D6B2F" strokeWidth="1.25" fill="#9D6B2F" fillOpacity="0.14" strokeLinejoin="round" />
+            <circle cx="70" cy="25.4" r="1.35" fill="#9D6B2F" />
+            <path d="M27 112 V52 C27 35 45 30 70 27.5 C95 30 113 35 113 52 V112 Q70 125 27 112 Z" stroke="#1B273A" strokeWidth="1.5" />
+            <path d="M33 107.5 V54 C33 40 48 36 70 33.8 C92 36 107 40 107 54 V107.5 Q70 118 33 107.5 Z" stroke="#9D6B2F" strokeWidth="0.95" strokeDasharray="2.4 2.4" />
+            <path d="M42 103 L55 92 L63 98 L75 89 L84 96 L98 103" stroke="#9D6B2F" strokeWidth="1.05" strokeOpacity="0.58" strokeLinecap="round" strokeLinejoin="round" />
+            <g stroke="#8E2B37" strokeWidth="1.15" strokeLinecap="round">
+              <path d="M51 116.5 Q60.5 123.5 70 124.5 Q79.5 123.5 89 116.5" fill="none" />
+              <circle cx="70" cy="124.5" r="2.4" fill="#8E2B37" fillOpacity="0.24" />
+              <circle cx="61" cy="121.5" r="1.5" fill="#9D6B2F" stroke="none" />
+              <circle cx="79" cy="121.5" r="1.5" fill="#9D6B2F" stroke="none" />
+            </g>
+            <text x="70" y="75" textAnchor="middle" fontFamily="'Cormorant Garamond', Georgia, serif">
+              <tspan fill="#1B273A" fontSize="27" fontWeight="600">{gChar}</tspan><tspan fill="#9D6B2F" fontSize="18.5" fontStyle="italic" fontWeight="500" dx="3" dy="-1">&amp;</tspan><tspan fill="#1B273A" fontSize="27" fontWeight="600" dx="3" dy="1">{bChar}</tspan>
+            </text>
+          </svg>
+    );
+  }
+
   // Resolve balanced palette so every tone maintains strong luxury contrast
   let primaryStroke = meta.lightStroke;
   let secondaryAccent = meta.lightAccent;
