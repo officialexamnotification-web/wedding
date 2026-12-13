@@ -1546,7 +1546,83 @@
     .countdown-strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:100%;max-width:320px}
     .cd-lbl {letter-spacing:.04em;font-size:9px}
     @media(max-width:380px){.editorial-title-italic{font-size:clamp(22px,7vw,27px)}.chapter{padding-inline:16px}}
-  </style>
+  .scratch-coins-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.scratch-coin-wrap {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--shola-ivory);
+  border: 1.5px solid var(--hairline-gold);
+  box-shadow: 0 8px 20px rgba(54, 8, 27, 0.10);
+  touch-action: none;
+  cursor: pointer;
+}
+
+.scratch-under {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scratch-val {
+  font-family: var(--font-cinzel);
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--wine-crimson);
+  line-height: 1.1;
+}
+
+.scratch-lbl {
+  font-family: var(--font-cinzel);
+  font-size: 8.5px;
+  letter-spacing: 1.8px;
+  color: var(--warm-sepia);
+  margin-top: 2px;
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transition: opacity 0.45s ease;
+}
+
+.scratch-canvas.cleared {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scratch-status {
+  margin-top: 14px;
+  min-height: 20px;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--alta-crimson);
+}
+
+.scratch-actions {
+  margin-top: 6px;
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+
+.scratch-section{text-align:center}.scratch-section .hidden{display:none}.scratch-coin-wrap{width:min(22vw,82px);height:min(22vw,82px);border:1px solid #bc995f;background:#fff8ea}.scratch-actions button{padding:8px;color:#654521;background:transparent;border:0;text-decoration:underline;cursor:pointer}
+</style>
 </head>
 <body class="scroll-locked">
   <div class="top-utility" aria-label="Invitation controls">
@@ -1750,6 +1826,43 @@
       </section>
 
       <!-- CHAPTER 4: CELEBRATIONS -->
+<section class="chapter scratch-section" id="scratchSection">
+      <header class="editorial-header">
+        <h2 class="rsvp-heading" id="scratchTitle">Reveal the date</h2>
+        <div class="lotus-divider" aria-hidden="true"></div>
+      </header>
+      <p class="editorial-subtitle" id="scratchSubtitle">Scratch each golden coin to unveil our wedding date</p>
+
+      <div class="scratch-coins-row" id="scratchCoinsRow">
+        <div class="scratch-coin-wrap" data-coin-index="0">
+          <div class="scratch-under">
+            <span class="scratch-val" id="scratchDay">24</span>
+            <span class="scratch-lbl" id="scratchDayLbl">DAY</span>
+          </div>
+          <canvas class="scratch-canvas" width="196" height="196" aria-label="Scratch coin for day"></canvas>
+        </div>
+        <div class="scratch-coin-wrap" data-coin-index="1">
+          <div class="scratch-under">
+            <span class="scratch-val" id="scratchMonth">JAN</span>
+            <span class="scratch-lbl" id="scratchMonthLbl">MONTH</span>
+          </div>
+          <canvas class="scratch-canvas" width="196" height="196" aria-label="Scratch coin for month"></canvas>
+        </div>
+        <div class="scratch-coin-wrap" data-coin-index="2">
+          <div class="scratch-under">
+            <span class="scratch-val" id="scratchYear">2027</span>
+            <span class="scratch-lbl" id="scratchYearLbl">YEAR</span>
+          </div>
+          <canvas class="scratch-canvas" width="196" height="196" aria-label="Scratch coin for year"></canvas>
+        </div>
+      </div>
+
+      <div class="scratch-status" id="scratchStatus"></div>
+      <div class="scratch-actions">
+        <button type="button" class="text-link-btn" id="btnRevealAllCoins">Tap to reveal</button>
+        <button type="button" class="text-link-btn hidden" id="btnResetCoins">Scratch again</button>
+      </div>
+    </section>
       <section id="celebrationsSection" aria-labelledby="celebrationsHeading">
         <div class="celebrations-header reveal-item">
           <h2 class="editorial-title" id="celebrationsHeading">Celebrations</h2>
@@ -2742,6 +2855,7 @@
         setVis('openingNote', s.note !== false);
         setVis('sanctuarySection', s.formal !== false);
         setVis('parentsBlock', s.elders !== false);
+        setVis('scratchSection', s.scratch !== false);
         setVis('countdownStrip', s.countdown !== false);
         setVis('celebrationsSection', s.timeline !== false && state.events.length > 0);
         setVis('venueSection', s.map !== false);
@@ -2754,7 +2868,130 @@
         }
       }
 
+      const coinCleared = [false, false, false];
+  function paintGoldFoil(canvas) {
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.globalCompositeOperation = "source-over";
+    ctx.clearRect(0, 0, w, h);
+
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, "#E5C682");
+    grad.addColorStop(0.45, "#C89B45");
+    grad.addColorStop(0.75, "#DFB864");
+    grad.addColorStop(1, "#9A742E");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle metallic sheen & center rosette
+    ctx.strokeStyle = "rgba(255,248,225,0.45)";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2, w * 0.42, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = "rgba(74, 24, 34, 0.58)";
+    ctx.font = "600 18px Cinzel, Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("✦", w / 2, h / 2);
+  }
+
+  function updateScratchStatus() {
+    const done = coinCleared.every(Boolean);
+    $("btnRevealAllCoins").classList.toggle("hidden", done);
+    $("btnResetCoins").classList.toggle("hidden", !coinCleared.some(Boolean));
+    $("scratchStatus").textContent = done
+      ? state.lang === 'hi'
+        ? "शुभ विवाह की तारीख"
+        : "Date unveiled — we cannot wait to celebrate with you!"
+      : "";
+  }
+
+  function initScratchCoins() {
+    const wraps = document.querySelectorAll(".scratch-coin-wrap");
+    wraps.forEach((wrap, idx) => {
+      const canvas = wrap.querySelector(".scratch-canvas");
+      const ctx = canvas.getContext("2d");
+      paintGoldFoil(canvas);
+
+      let drawing = false;
+      let strokes = 0;
+
+      function scratchAt(clientX, clientY) {
+        if (coinCleared[idx]) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = ((clientX - rect.left) / rect.width) * canvas.width;
+        const y = ((clientY - rect.top) / rect.height) * canvas.height;
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 26, 0, Math.PI * 2);
+        ctx.fill();
+        strokes++;
+        if (strokes > 14) {
+          coinCleared[idx] = true;
+          canvas.classList.add("cleared");
+          updateScratchStatus();
+        }
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (!canvas.dataset.started) strokes = 0;
+        canvas.dataset.started = "1";
+        drawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        scratchAt(e.clientX, e.clientY);
+      });
+      canvas.addEventListener("pointermove", (e) => {
+        if (drawing) scratchAt(e.clientX, e.clientY);
+      });
+      canvas.addEventListener("lostpointercapture", () => { drawing = false; });
+      canvas.addEventListener("pointerup", () => {
+        drawing = false;
+      });
+    });
+
+    $("btnRevealAllCoins").addEventListener("click", () => {
+      document.querySelectorAll(".scratch-canvas").forEach((c, i) => {
+        coinCleared[i] = true;
+        c.classList.add("cleared");
+      });
+      updateScratchStatus();
+    });
+
+    $("btnResetCoins").addEventListener("click", () => {
+      document.querySelectorAll(".scratch-canvas").forEach((c, i) => {
+        coinCleared[i] = false;
+        delete c.dataset.started;
+        c.classList.remove("cleared");
+        paintGoldFoil(c);
+      });
+      updateScratchStatus();
+    });
+  }
+
+
+      function renderScratchDate() {
+        const date = weddingDate();
+        const hi = state.lang === 'hi';
+        const locale = hi ? 'hi-IN' : 'en-IN';
+        const values = Number.isFinite(date.getTime()) ? new Intl.DateTimeFormat(locale, {
+          timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric'
+        }).formatToParts(date) : [];
+        for (const [part, id, label] of [['day','Day','दिन'],['month','Month','महीना'],['year','Year','साल']]) {
+          $('scratch' + id).textContent = values.find(value => value.type === part)?.value || '—';
+          $('scratch' + id + 'Lbl').textContent = hi ? label : part.toUpperCase();
+        }
+        $('scratchTitle').textContent = hi ? 'विवाह की तारीख' : 'Reveal the date';
+        $('scratchSubtitle').textContent = hi ? 'तारीख देखने के लिए सुनहरे सिक्के खुरचें' : 'Scratch the three gold coins to reveal our wedding date.';
+        $('btnRevealAllCoins').textContent = hi ? 'तारीख देखें' : 'Tap to reveal';
+        $('btnResetCoins').textContent = hi ? 'फिर से खुरचें' : 'Scratch again';
+        updateScratchStatus();
+      }
+
       function renderAll() {
+        renderScratchDate();
         const isHi = state.lang === 'hi';
         const c = copy[state.lang];
         const brideFirst = state.familySide === 'bride-first';
@@ -3160,6 +3397,7 @@
         }
       }
       document.addEventListener('visibilitychange',()=>{if(document.hidden) stopAmbientSoundscape()});
+      initScratchCoins();
       applyUrlParams();
       renderAll();
       initRsvp();

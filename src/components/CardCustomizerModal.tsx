@@ -1244,7 +1244,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
 
   const applicableSections = SECTION_META.filter(
     (sec) => !(isBirthday && sec.key === 'formal') &&
-      !(['kaagaz-paper-walk','devbhoomi-sangam'].includes(theme.id) && sec.key === 'scratch')
+      !(theme.id === 'kaagaz-paper-walk' && sec.key === 'scratch')
   );
   const totalSectionsCount = applicableSections.length;
   const enabledCount = applicableSections.filter(

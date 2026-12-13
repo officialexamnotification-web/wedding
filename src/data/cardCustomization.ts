@@ -528,7 +528,7 @@ export function getDefaultCustomization(
 
   const enabledSections: Record<CardSectionKey, boolean> = {
     note: true,
-    scratch: !isKaagazWalk && theme.id !== 'devbhoomi-sangam',
+    scratch: !isKaagazWalk,
     formal: !isBirthday,
     timeline: true,
     countdown: true,
