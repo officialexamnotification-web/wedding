@@ -126,9 +126,11 @@
     }
 
     html.in-frame .top-utility {
-      top: 34px;
+      top: var(--controls-top);
       max-width: 100%;
-      padding: 0 10px;
+      padding: 0 16px;
+      gap: 5px;
+      box-sizing: border-box;
     }
 
     @media (min-width: 768px) {
@@ -410,9 +412,9 @@
     }
 
     html.in-frame .hero-top-invocation {
-      top: 39px;
-      left: 48px;
-      right: 48px;
+      top: calc(var(--controls-top) + 35px);
+      left: 12px;
+      right: 12px;
     }
 
     .hero-mantra {
@@ -1538,8 +1540,8 @@
     .hide-maps .ceremony-band a {display:none}
     html,body { scrollbar-width:none }
     html::-webkit-scrollbar,body::-webkit-scrollbar,.top-utility .is-hidden {display:none}
-    html.in-frame .top-utility {top:max(9px,env(safe-area-inset-top));gap:4px;justify-content:flex-start;box-sizing:border-box}
-    html.in-frame .util-btn {min-width:26px;min-height:26px;height:26px;padding:0 5px}
+    html.in-frame { --controls-top: max(35px, calc(env(safe-area-inset-top) + 6px)); }
+    html.in-frame .util-btn {width:26px;height:26px;min-width:26px;padding:0}
     .top-utility [aria-label="Close"] {order:-1}
     .top-utility #langToggleBtn {margin-right:auto}
     .chapter,.ceremony-body,.rsvp-section {overflow-wrap:anywhere}
@@ -1623,10 +1625,7 @@
 
 .scratch-section{text-align:center}.scratch-section .hidden{display:none}.scratch-coin-wrap{width:min(22vw,82px);height:min(22vw,82px);border:1px solid #bc995f;background:#fff8ea}.scratch-actions button{padding:8px;color:#654521;background:transparent;border:0;text-decoration:underline;cursor:pointer}
 
-    html.in-frame .top-utility {
-      top: max(32px, calc(env(safe-area-inset-top) + 6px));
-      padding-inline: 14px;
-    }
+
     .scratch-section .rsvp-heading { font: 500 clamp(22px, 7vw, 30px)/1.2 Georgia, serif; letter-spacing: 0 }
     #scratchSubtitle { font-size: clamp(12px, 3.5vw, 15px); line-height: 1.45; margin: 8px auto }
     .scratch-coins-row { gap: clamp(5px, 2vw, 12px); align-items: center }
