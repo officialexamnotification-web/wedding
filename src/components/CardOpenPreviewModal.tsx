@@ -68,7 +68,18 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
     };
     const handleEmbeddedClose = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
+      if (theme.id === 'devbhoomi-sangam' && event.source !== fullPreviewFrameRef.current?.contentWindow && event.source !== cardPreviewFrameRef.current?.contentWindow) return;
       switch (event.data?.type) {
+        case 'nimantran:rsvp-submit': {
+          const reply = event.data.payload;
+          if (theme.id !== 'devbhoomi-sangam' || !reply?.guestName) return;
+          void onSubmitRsvp?.({
+            guestName: reply.guestName, guestPhone: reply.phone, guestCount: reply.guestCount,
+            attendanceStatus: reply.attending ? 'attending' : 'declined', blessingNote: reply.message,
+            side: 'both', dietaryPreference: 'no_preference', eventIds: [],
+          });
+          break;
+        }
         case 'nimantran:close-card-preview':
           onClose();
           break;
@@ -87,7 +98,7 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('message', handleEmbeddedClose);
     };
-  }, [theme, onClose, onOpenCustomizer, onOpenShareSuite]);
+  }, [theme, onClose, onOpenCustomizer, onOpenShareSuite, onSubmitRsvp]);
 
   if (!theme) return null;
 
@@ -98,6 +109,7 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
     customization?.dateLabel,
     customization?.cityLabel,
     initialLang,
+    Boolean(onOpenCustomizer || onOpenShareSuite),
   );
 
   useEffect(() => {

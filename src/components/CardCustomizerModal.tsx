@@ -968,6 +968,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
 
   const defaultPortraitImage = isBirthday
     ? BIRTHDAY_STAR_PORTRAIT_IMAGE
+    : theme.id === 'devbhoomi-sangam' ? 'https://devbhoomi.wedding-media-3ks.pages.dev/assets/divine_gauri_shankar.jpg'
     : theme.id === 'kaagaz-paper-walk'
       ? 'https://wedding-media-3ks.pages.dev/cards/kaagaz-paper-walk/assets/couple_portrait.jpg'
     : ROYAL_COUPLE_PORTRAIT_IMAGE;
@@ -1243,7 +1244,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
 
   const applicableSections = SECTION_META.filter(
     (sec) => !(isBirthday && sec.key === 'formal') &&
-      !(theme.id === 'kaagaz-paper-walk' && sec.key === 'scratch')
+      !(['kaagaz-paper-walk','devbhoomi-sangam'].includes(theme.id) && sec.key === 'scratch')
   );
   const totalSectionsCount = applicableSections.length;
   const enabledCount = applicableSections.filter(
@@ -2103,7 +2104,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                       </div>
 
                       {/* Little Ones' Cute Invite ("भतीजा / भांजी की बाल मनुहार" — Wedding Only) */}
-                      {!isBirthday && theme.id !== 'kaagaz-paper-walk' && (
+                      {!isBirthday && !['kaagaz-paper-walk','devbhoomi-sangam'].includes(theme.id) && (
                         <div className="rounded-lg border border-[#E5D7BF] bg-[#FAF6EE] p-3 space-y-2.5">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-xs font-semibold text-[#9E2A2B]">

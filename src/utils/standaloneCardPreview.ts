@@ -53,7 +53,7 @@ export function syncStandaloneCardCustomization(
   frame.contentWindow.postMessage({
     type: 'nimantran:apply-customization',
     customization: {
-      primaryName, primaryNameHi, partnerName, partnerNameHi,
+      familySide: customization.familySide, directionsNoteHi: customization.directionsNoteHi, primaryName, primaryNameHi, partnerName, partnerNameHi,
       dateLabel, dateLabelHi, targetIsoDate, cityLabel, cityLabelHi,
       venueName, venueNameHi, venueMapUrl, directionsNote,
       personalNoteEn, personalNoteHi, parentsBlessingEn, parentsBlessingHi,
@@ -99,12 +99,14 @@ export function getStandaloneCardPreviewSrc(
   dateLabel?: string,
   cityLabel?: string,
   language: Language = 'en',
+  studio = true,
 ) {
   if (!theme.standalonePagePath || typeof window === 'undefined') return null;
 
   const url = new URL(theme.standalonePagePath, window.location.origin);
   url.searchParams.set('embed', '1');
 
+  if (studio && theme.id === 'devbhoomi-sangam') url.searchParams.set('studio', '1');
   const details = new URLSearchParams();
   if (groomName.trim()) details.set('g', groomName.trim());
   if (brideName.trim()) details.set('b', brideName.trim());
@@ -118,7 +120,7 @@ export function getStandaloneCardPreviewSrc(
     details.set(theme.id === 'tides-of-love-goa' ? 'dest' : 'c', cityLabel.trim());
   }
   if (
-    (theme.id === 'vrindavan-mandir-walk-in' || theme.id === 'tides-of-love-goa' || theme.id === 'shubho-drishti' || theme.id === 'kaagaz-paper-walk') &&
+    (theme.id === 'vrindavan-mandir-walk-in' || theme.id === 'tides-of-love-goa' || theme.id === 'shubho-drishti' || theme.id === 'kaagaz-paper-walk' || theme.id === 'devbhoomi-sangam') &&
     language === 'hi'
   ) {
     details.set('lang', 'hi');

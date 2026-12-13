@@ -234,6 +234,7 @@ export function getBaseCeremoniesForTheme(theme: InviteTheme): CeremonyItem[] {
 }
 
 export function countdownEventId(theme: InviteTheme) {
+  if (theme.id === 'devbhoomi-sangam') return 'devbhoomi-wedding';
   if (theme.standalonePagePath) return null;
   // Birthday schedules reuse the wedding IDs. The first slot is the welcome.
   if (theme.celebrationType === 'birthday') return 'haldi';
@@ -245,6 +246,7 @@ export function defaultCountdownTarget(theme: InviteTheme): string {
     case 'shubho-drishti': return '2027-01-24T19:15';
     case 'tides-of-love-goa': return '2027-02-06T17:30';
     case 'vrindavan-mandir-walk-in': return '2027-02-14T19:00';
+    case 'devbhoomi-sangam': return '2027-11-22T09:30';
     case 'kaagaz-paper-walk': return '2027-11-19T11:00';
   }
   const event = getBaseCeremoniesForTheme(theme).find(c => c.id === countdownEventId(theme));
@@ -276,6 +278,53 @@ function getStandaloneThemeEvents(themeId: string): CustomEventItem[] | null {
     makeEvent('shubho-gaye-holud', 'Gaye Holud', 'গায়ে হলুদ', 'Turmeric blessings and a bright family welcome', '23 January 2027', '২৩ জানুয়ারি ২০২৭', '8:00 AM', 'Rajbari Bawali Courtyard', 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ', 'Yellow and ivory traditional attire', '#9A7B35', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-holud.jpg', 'Golden Gaye Holud celebration in a Bengali courtyard', ['#9A7B35', '#E3BB55', '#F7E9C8']),
     makeEvent('shubho-biye', 'Biye', 'শুভ বিবাহ', 'A traditional Bengali wedding beneath the chhadnatala', '24 January 2027', '২৪ জানুয়ারি ২০২৭', '7:15 PM', 'Rajbari Bawali Courtyard', 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ', 'Bengali wedding attire', '#9C1B24', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-biye.jpg', 'Bride and groom at a traditional Bengali wedding ceremony', ['#9C1B24', '#B8893A', '#F7E9C8']),
     makeEvent('shubho-bou-bhaat', 'Bou Bhaat', 'বউ ভাত', 'A warm reception hosted by the newlyweds’ family', '26 January 2027', '২৬ জানুয়ারি ২০২৭', '7:30 PM', 'The Banerjee Family Courtyard', 'ব্যানার্জী পরিবারের প্রাঙ্গণ', 'Festive Bengali attire', '#9E4B28', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-boubhaat.jpg', 'Bengali Bou Bhaat reception and family celebration', ['#9E4B28', '#D3A456', '#F7E9C8']),
+  ];
+  if (themeId === 'devbhoomi-sangam') return [
+    {
+      id: 'devbhoomi-haldi',
+      titleEn: 'Haldi',
+      titleHi: 'हल्दी',
+      dateEn: 'Saturday, 20 November 2027',
+      dateHi: 'शनिवार, 20 नवंबर 2027',
+      time: '10:30 AM',
+      venueEn: 'Deodar Heritage Lodge',
+      venueHi: 'देवदार हेरिटेज लॉज',
+      subtitleEn: '', accentHex: '#852E37', attireEn: 'Soft yellows & ivory',
+      attireHi: 'हल्का पीला एवं क्रीम',
+      image: 'https://devbhoomi.wedding-media-3ks.pages.dev/assets/ceremony_haldi.jpg',
+      imageAlt: 'Sunlit Himalayan stone terrace decorated for Haldi',
+      swatchColors: ['#E8A82A', '#F3D17A', '#FAF3E0'],
+    },
+    {
+      id: 'devbhoomi-sangeet',
+      titleEn: 'Mehendi & Sangeet',
+      titleHi: 'मेहंदी एवं संगीत',
+      dateEn: 'Sunday, 21 November 2027',
+      dateHi: 'रविवार, 21 नवंबर 2027',
+      time: '5:30 PM',
+      venueEn: 'Deodar Heritage Lodge',
+      venueHi: 'देवदार हेरिटेज लॉज',
+      subtitleEn: '', accentHex: '#852E37', attireEn: 'Greens, rose & festive silks',
+      attireHi: 'हरा, गुलाबी एवं उत्सवी परिधान',
+      image: 'https://devbhoomi.wedding-media-3ks.pages.dev/assets/ceremony_sangeet.jpg',
+      imageAlt: 'Twilight Himalayan cedar terrace decorated for Mehendi and Sangeet',
+      swatchColors: ['#5E7A65', '#C7858A', '#D6A456'],
+    },
+    {
+      id: 'devbhoomi-wedding',
+      titleEn: 'The Wedding Ceremony',
+      titleHi: 'पावन विवाह',
+      dateEn: 'Monday, 22 November 2027',
+      dateHi: 'सोमवार, 22 नवंबर 2027',
+      time: '9:30 AM',
+      venueEn: 'Akhand Dhuni Courtyard',
+      venueHi: 'अखंड धुनी प्रांगण',
+      subtitleEn: '', accentHex: '#852E37', attireEn: 'Traditional Indian attire',
+      attireHi: 'पारंपरिक भारतीय परिधान',
+      image: 'https://devbhoomi.wedding-media-3ks.pages.dev/assets/ceremony_mandap.jpg',
+      imageAlt: 'Open-air Himalayan temple courtyard mandap overlooking snow peaks',
+      swatchColors: ['#8E2B37', '#C99645', '#F5E7CF'],
+    },
   ];
   if (themeId === 'kaagaz-paper-walk') return [
     makeEvent('kaagaz-haldi', 'Haldi & Phoolon Ki Holi', 'हल्दी व फूलों की होली', 'The Sunlit Baradari · Marigold yellows & ivory', '19 November 2027', '19 नवंबर 2027', '11:00 AM', 'Surya Bagh Palace, Amer Road', 'सूर्य बाग़ पैलेस, आमेर रोड', 'Marigold yellows, ivory & handloom cottons', '#C67F14', 'https://wedding-media-3ks.pages.dev/cards/kaagaz-paper-walk/assets/zone_mehendi.jpg', 'Sunlit Jaipur courtyard for Haldi and Phoolon Ki Holi', ['#E8A317', '#F4D06F', '#FAF3E0']),
@@ -479,7 +528,7 @@ export function getDefaultCustomization(
 
   const enabledSections: Record<CardSectionKey, boolean> = {
     note: true,
-    scratch: !isKaagazWalk,
+    scratch: !isKaagazWalk && theme.id !== 'devbhoomi-sangam',
     formal: !isBirthday,
     timeline: true,
     countdown: true,
@@ -621,6 +670,16 @@ export function getDefaultCustomization(
     cardLangMode: 'both',
     editorInputLang: 'en',
     enabledSections,
+    ...(theme.id === 'devbhoomi-sangam' ? {
+      dateLabel: '22 November 2027', dateLabelHi: '22 नवंबर 2027',
+      cityLabel: 'Garhwal, Uttarakhand', cityLabelHi: 'गढ़वाल, उत्तराखंड',
+      venueName: 'Akhand Dhuni Courtyard', venueNameHi: 'अखंड धुनी प्रांगण',
+      directionsNote: '', directionsNoteHi: '',
+      personalNoteEn: 'Join us in the mountains of Garhwal as we take our vows with our families beside us.',
+      personalNoteHi: 'गढ़वाल की वादियों में हमारे विवाह के साक्षी बनें और हमें अपना आशीर्वाद दें।',
+      rsvpDeadline: '15 November 2027', rsvpDeadlineHi: '15 नवंबर 2027',
+      songTitle: 'Himalayan Temple Bell & Raag Bhupali Flute',
+    } : {}),
     events: getStandaloneThemeEvents(theme.id) || baseCeremonies.map((c, idx) => ({
       id: c.id,
       titleEn: c.title.en,

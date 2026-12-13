@@ -72,6 +72,13 @@ export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
     darkAccent: '#FFF4DF',
     geometryKind: 'lotus',
   },
+  'devbhoomi-sangam': {
+    themeId: 'devbhoomi-sangam', styleName: 'Kailash Temple Crest',
+    motifSummary: 'A temple arch in alpine blue and brass framing the couple’s initials',
+    layout: 'inline-serif', fontClass: 'font-playfair', canvasFont: 'Georgia, serif',
+    lightStroke: '#263D50', lightAccent: '#AB7933', darkStroke: '#F6D793', darkAccent: '#FFF3D0',
+    geometryKind: 'gopuram',
+  },
   'kaagaz-paper-walk': {
     themeId: 'kaagaz-paper-walk',
     styleName: 'Surya Bagh Scalloped Chhatri Crest',

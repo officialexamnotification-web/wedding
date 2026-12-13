@@ -64,6 +64,20 @@ export interface InviteTheme {
 
 const STUDIO_THEME_DATA: InviteTheme[] = [
   {
+    id: 'devbhoomi-sangam', slug: 'invites/devbhoomi-sangam', indexLabel: '41',
+    name: 'Kailash Parinay', nameHi: 'कैलाश परिणय', regionLabel: 'Garhwal · Uttarakhand',
+    category: 'hindu', tradition: 'hindu', celebrationType: 'wedding', tier: 'Royal Studio',
+    originalPrice: '₹1,999', priceNote: 'FREE · 100% Free Forever',
+    gestureLabel: 'Tap or swipe the temple bell to open',
+    tagline: 'A Himalayan wedding invitation framed by a temple arch and snow peaks.',
+    description: 'Ring the brass bell to open a Garhwal wedding invitation with a Gauri Shankar blessing, illustrated ceremonies and a farewell beneath the peaks.',
+    accentHex: '#852E37', panoramicBgHex: '#FAF3E0', panoramicBorderHex: '#C99645',
+    image: 'https://devbhoomi.wedding-media-3ks.pages.dev/assets/hero_bell_arch.jpg', coverPosterUrl: 'https://devbhoomi.wedding-media-3ks.pages.dev/assets/hero_bell_arch.jpg',
+    imageAlt: 'Himalayan temple gateway with a brass bell', standalonePagePath: '/cards/devbhoomi-sangam/',
+    deliverables: ['Interactive temple bell opening', 'English and Hindi family invitation', 'Personalized portrait and ceremony artwork', 'Wedding countdown, calendar and directions', 'Guest RSVP and WhatsApp sharing'],
+    featured: true,
+  },
+  {
     id: 'kaagaz-paper-walk',
     slug: 'invites/kaagaz-paper-walk',
     indexLabel: '40',

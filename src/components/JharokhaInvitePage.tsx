@@ -146,7 +146,18 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
     if (!activeTheme.standalonePagePath) return;
     const handleStandaloneCardAction = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
+      if (activeTheme.id === 'devbhoomi-sangam' && event.source !== standaloneFrameRef.current?.contentWindow) return;
       switch (event.data?.type) {
+        case 'nimantran:rsvp-submit': {
+          const reply = event.data.payload;
+          if (activeTheme.id !== 'devbhoomi-sangam' || !reply?.guestName) return;
+          void onSubmitRsvp?.({
+            guestName: reply.guestName, guestPhone: reply.phone, guestCount: reply.guestCount,
+            attendanceStatus: reply.attending ? 'attending' : 'declined', blessingNote: reply.message,
+            side: 'both', dietaryPreference: 'no_preference', eventIds: [],
+          });
+          break;
+        }
         case 'nimantran:close-card-preview':
           // Keep the current template detail page underneath the full preview.
           // CardOpenPreviewModal listens to the same message and closes its own
@@ -172,7 +183,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
     };
     window.addEventListener('message', handleStandaloneCardAction);
     return () => window.removeEventListener('message', handleStandaloneCardAction);
-  }, [activeTheme, onNavigateInvitesCatalog, onOpenCustomizer, onOpenShareSuite]);
+  }, [activeTheme, onNavigateInvitesCatalog, onOpenCustomizer, onOpenShareSuite, onSubmitRsvp]);
 
   useEffect(() => {
     if (!showCreateCustomizer || !scrollToCustomizerAfterOpenRef.current) return;
@@ -935,6 +946,8 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
                     surrounded by rolling wave lines and sea-glass details created for this card.
                   </p>
                 </>
+              ) : activeTheme.id === 'devbhoomi-sangam' ? (
+                <p>Kailash Parinay opens with a temple bell. The invitation follows the couple from a hillside Haldi to their wedding in a stone courtyard, ending with a diya against the Himalayan peaks.</p>
               ) : activeTheme.id === 'kaagaz-paper-walk' ? (
                 <>
                   <p>

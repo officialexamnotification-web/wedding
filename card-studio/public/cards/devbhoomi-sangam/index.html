@@ -1,0 +1,3229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kailash Parinay — Aarav &amp; Devika · Himalayan Wedding Invitation</title>
+  <meta name="description" content="Kailash Parinay — a serene Himalayan Hindu wedding invitation set in Garhwal, Uttarakhand. Ring the sacred bronze bell to awaken golden sunrise." />
+  <meta property="og:title" content="Kailash Parinay — Aarav &amp; Devika" />
+  <meta property="og:description" content="Ring the sacred Himalayan temple bell and celebrate our wedding in Uttarakhand." />
+  <meta property="og:image" content="https://devbhoomi.wedding-media-3ks.pages.dev/assets/hero_bell_arch.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F5EEE1;
+      --ink: #242124;
+      --ink-muted: #5C544E;
+      --ink-soft: #7E746A;
+      --alpine: #1B273A;
+      --alpine-hover: #253650;
+      --bronze: #9D6B2F;
+      --buransh: #8E2B37;
+      --wash-haldi: #F3E2BA;
+      --wash-sangeet: #E5EADF;
+      --wash-mandap: #F2E6CE;
+      --hairline: rgba(36, 33, 36, 0.14);
+      --font-serif: 'Cormorant Garamond', 'Noto Serif Devanagari', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', 'Noto Serif Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-deva: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    *::-webkit-scrollbar,
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: #171A21;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100svh;
+      background: #171A21;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    body.scroll-locked {
+      overflow: hidden;
+      height: 100svh;
+    }
+
+    .invite-shell {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background: var(--paper);
+      box-shadow: 0 24px 80px rgba(8, 10, 16, 0.55);
+      min-height: 100svh;
+      overflow-x: clip;
+    }
+
+    html.in-frame,
+    html.in-frame body {
+      background: var(--paper);
+    }
+
+    html.in-frame .invite-shell {
+      max-width: 100%;
+      box-shadow: none;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        background: radial-gradient(circle at 50% 0%, #272E3D 0%, #141820 55%, #0E1117 100%);
+      }
+      .invite-shell {
+        max-width: 500px;
+      }
+      html.in-frame .invite-shell {
+        max-width: 100%;
+      }
+    }
+
+    .paper-scroll {
+      position: relative;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(ellipse 80% 30% at 50% 0%, rgba(255, 252, 245, 0.65), transparent 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    /* Ultra-clean Discreet Corner Utility Controls (clear of Dynamic Island notch) */
+    .top-utility {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    html.in-frame .top-utility {
+      top: 34px;
+      max-width: 100%;
+      padding: 0 10px;
+    }
+
+    @media (min-width: 768px) {
+      .top-utility { max-width: 500px; }
+      html.in-frame .top-utility { max-width: 100%; }
+    }
+
+    .util-btn {
+      pointer-events: auto;
+      height: 28px;
+      min-width: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 248, 236, 0.24);
+      background: rgba(18, 23, 34, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FAF3E6;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: background 180ms ease, opacity 220ms ease;
+      white-space: nowrap;
+    }
+
+    .util-btn--icon {
+      width: 28px;
+      padding: 0;
+    }
+
+    .util-btn:hover { background: rgba(27, 39, 58, 0.8); }
+    .util-btn:focus-visible { outline: 2px solid #F1C978; outline-offset: 2px; }
+    .util-btn.is-hidden { opacity: 0; pointer-events: none; }
+
+    /* =====================================================================
+       SECTION 0: COMPACT SACRED BELL GATEWAY HERO (EXACT VIEWPORT FIT)
+    ===================================================================== */
+    .hero-gate {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      height: 100dvh;
+      max-height: 900px;
+      overflow: hidden;
+      background: #1B202C;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Aspect-locked Living Hero Stage (pixel-locks swinging bell to wooden crossbar) */
+    .hero-scene-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 35%;
+      transform: scale(1.03);
+      filter: brightness(0.58) saturate(0.46) contrast(1.05) hue-rotate(-14deg);
+      transition:
+        filter 2.1s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 2.4s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: filter, transform;
+      z-index: 1;
+    }
+
+    .hero-gate.awakened .hero-scene-stage {
+      filter: brightness(1.0) saturate(1.05) contrast(1.02) hue-rotate(0deg);
+      transform: scale(1);
+    }
+
+    .hero-backdrop-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Dynamic Hanging Temple Bell Rig (mathematically locked to carved crossbar) */
+    .hero-bell-rig {
+      position: absolute;
+      left: 51.1%;
+      top: 26.8%;
+      width: 26.0%;
+      aspect-ratio: 393 / 520;
+      transform: translateX(-50%);
+      perspective: 900px;
+      z-index: 6;
+      pointer-events: auto;
+    }
+
+    .hero-bell-pendulum {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      transform-origin: 50% 7.5%;
+      will-change: transform;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+    }
+
+    .hero-bell-pendulum:focus-visible {
+      outline: 2px dashed rgba(250, 224, 162, 0.85);
+      outline-offset: 6px;
+      border-radius: 50%;
+    }
+
+    .hero-bell-img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 12px 16px rgba(10, 8, 6, 0.36));
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .hero-bell-sheen {
+      position: absolute;
+      inset: 14% 12% 14% 12%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 36% 45%, rgba(255, 228, 158, 0.36) 0%, rgba(255, 200, 108, 0.1) 46%, transparent 72%);
+      mix-blend-mode: screen;
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 3;
+      transition: opacity 0.5s ease;
+    }
+
+    .hero-gate.awakened .hero-bell-sheen {
+      opacity: 0.48;
+    }
+
+    .hero-twilight-veil {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(44, 54, 78, 0.1) 0%, rgba(16, 20, 32, 0.52) 72%),
+        linear-gradient(180deg, rgba(14, 18, 28, 0.56) 0%, rgba(28, 35, 50, 0.14) 40%, rgba(16, 20, 30, 0.78) 100%);
+      transition: opacity 1.9s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-gate.awakened .hero-twilight-veil { opacity: 0.22; }
+
+    .hero-sunbeam {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 68% 42% at 34% 44%, rgba(255, 211, 128, 0.42) 0%, rgba(255, 186, 92, 0.14) 44%, transparent 74%),
+        linear-gradient(180deg, rgba(14, 13, 18, 0.46) 0%, transparent 24%, rgba(18, 16, 16, 0.22) 56%, rgba(16, 13, 14, 0.82) 100%);
+      opacity: 0;
+      transition: opacity 2.1s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .hero-gate.awakened .hero-sunbeam {
+      opacity: 1;
+      animation: sunrayBreath 7.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes sunrayBreath {
+      0% { opacity: 0.86; }
+      100% { opacity: 1; }
+    }
+
+    .mist-layer {
+      position: absolute;
+      left: -20%;
+      right: -20%;
+      bottom: 8%;
+      height: 40%;
+      background:
+        radial-gradient(ellipse 46% 34% at 30% 60%, rgba(232, 236, 246, 0.38), transparent 72%),
+        radial-gradient(ellipse 48% 32% at 72% 52%, rgba(224, 230, 242, 0.34), transparent 72%);
+      filter: blur(18px);
+      animation: mistDrift 16s ease-in-out infinite alternate;
+      transition: opacity 2s ease, transform 2.2s ease;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .hero-gate.awakened .mist-layer {
+      opacity: 0.2;
+      transform: translateY(20px) scale(1.05);
+    }
+
+    @keyframes mistDrift {
+      0% { transform: translateX(-3%) translateY(0); }
+      100% { transform: translateX(3.5%) translateY(-5px); }
+    }
+
+    .hero-atmosphere-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Acoustic Ripples & Soft Aura Centered on Dynamic Bell */
+    .bell-ripple {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      width: 72px;
+      height: 72px;
+      margin: -36px 0 0 -36px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 224, 152, 0.9);
+      box-shadow: 0 0 24px rgba(255, 200, 102, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-bell-pendulum.ringing .bell-ripple-1 { animation: bellWave 1.85s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .hero-bell-pendulum.ringing .bell-ripple-2 { animation: bellWave 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards; }
+    .hero-bell-pendulum.ringing .bell-ripple-3 { animation: bellWave 1.85s cubic-bezier(0.16, 1, 0.3, 1) 0.56s forwards; }
+
+    @keyframes bellWave {
+      0% { transform: scale(0.6); opacity: 0.92; }
+      100% { transform: scale(3.5); opacity: 0; }
+    }
+
+    .bell-glow-hint {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      width: 112%;
+      height: 84%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 214, 134, 0.34) 0%, rgba(255, 194, 102, 0.1) 48%, transparent 72%);
+      animation: softPulse 2.8s ease-in-out infinite;
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-gate.awakened .bell-glow-hint { opacity: 0; }
+
+    @keyframes softPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.52; }
+      50% { transform: translate(-50%, -50%) scale(1.16); opacity: 0.95; }
+    }
+
+    .hero-top-invocation {
+      position: absolute;
+      top: max(46px, calc(env(safe-area-inset-top) + 38px));
+      left: 52px;
+      right: 52px;
+      text-align: center;
+      z-index: 10;
+      color: #FAF4E8;
+      text-shadow: 0 2px 14px rgba(10, 12, 18, 0.78);
+    }
+
+    html.in-frame .hero-top-invocation {
+      top: 39px;
+      left: 48px;
+      right: 48px;
+    }
+
+    .hero-mantra {
+      font-family: var(--font-deva);
+      font-size: clamp(12.5px, 3.8vw, 15.5px);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #FFF6E4;
+      white-space: nowrap;
+    }
+
+    .hero-pre-sub {
+      margin-top: 4px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(13px, 3.8vw, 15.5px);
+      color: rgba(250, 241, 224, 0.88);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .hero-gate.awakened .hero-pre-sub {
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+    }
+
+    .hero-bell-prompt {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 53%;
+      display: flex;
+      justify-content: center;
+      z-index: 14;
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-gate.awakened .hero-bell-prompt {
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+      pointer-events: none;
+    }
+
+    .ring-bell-btn {
+      min-height: 40px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(252, 226, 166, 0.42);
+      background: rgba(18, 24, 36, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFF7E8;
+      font-family: var(--font-sans);
+      font-size: clamp(10px, 3vw, 11px);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 10px 26px rgba(8, 10, 16, 0.46);
+      transition: transform 180ms ease, background 180ms ease;
+      white-space: nowrap;
+    }
+
+    .ring-bell-btn:hover { background: rgba(27, 39, 58, 0.94); transform: translateY(-1px); }
+    .ring-bell-btn:active { transform: scale(0.97); }
+
+    .silent-continue {
+      position: absolute;
+      left: 50%;
+      bottom: max(22px, calc(env(safe-area-inset-bottom) + 16px));
+      transform: translateX(-50%);
+      z-index: 14;
+      min-height: 36px;
+      padding: 6px 12px;
+      background: transparent;
+      border: 0;
+      color: rgba(250, 244, 232, 0.86);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      letter-spacing: 0.02em;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(250, 244, 232, 0.45);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.55s ease;
+    }
+
+    .hero-gate.awakened .silent-continue { opacity: 0; pointer-events: none; }
+
+    /* Compact, Balanced Awakened Hero Lockup (Zero Clipping in Phone Bezel) */
+    .hero-reveal-lockup {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 28px;
+      text-align: center;
+      z-index: 11;
+      color: #FFF8EC;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
+      pointer-events: none;
+    }
+
+    .hero-gate.awakened .hero-reveal-lockup {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .hero-kicker {
+      font-family: var(--font-sans);
+      font-size: clamp(9px, 2.7vw, 10.5px);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #F6DC9F;
+      text-shadow: 0 2px 10px rgba(14, 12, 10, 0.72);
+    }
+
+    .hero-wedding-of {
+      margin-top: 4px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(13.5px, 4vw, 16px);
+      color: rgba(255, 247, 232, 0.9);
+      text-shadow: 0 2px 10px rgba(14, 12, 10, 0.7);
+    }
+
+    .hero-couple-names {
+      margin-top: 2px;
+      padding: 0 4px;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(24px, 8.6vw, 42px);
+      line-height: 1.08;
+      color: #FFFBF2;
+      text-shadow: 0 4px 20px rgba(10, 10, 14, 0.78);
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+
+    .hero-couple-names .amp {
+      font-style: italic;
+      font-weight: 400;
+      color: #F4CE86;
+      padding: 0 4px;
+    }
+
+    .hero-date-place {
+      margin: 7px auto 0;
+      max-width: 245px;
+      font-family: var(--font-sans);
+      font-size: clamp(9px, 2.7vw, 10.5px);
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #FBF1DD;
+      text-shadow: 0 2px 10px rgba(12, 12, 16, 0.8);
+      line-height: 1.48;
+    }
+
+    .hero-scroll-cue {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: 0;
+      color: rgba(255, 247, 232, 0.9);
+      font-family: var(--font-sans);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      min-height: 28px;
+      padding: 2px 8px;
+      text-shadow: 0 2px 10px rgba(10, 10, 14, 0.78);
+    }
+
+    .hero-scroll-cue svg { animation: gentleBounce 2.2s ease-in-out infinite; }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
+    }
+
+    .deckled-edge {
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      height: 28px;
+      z-index: 15;
+      pointer-events: none;
+      transform: translateY(18px);
+      opacity: 0;
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.6s, opacity 0.9s ease 0.6s;
+    }
+
+    .hero-gate.awakened .deckled-edge { transform: translateY(0); opacity: 1; }
+    .deckled-edge svg { display: block; width: 100%; height: 100%; }
+
+    /* =====================================================================
+       COMPACT, AIRY PARCHMENT CHAPTERS
+    ===================================================================== */
+    .chapter {
+      position: relative;
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .chapter-compact {
+      padding: 26px 24px;
+    }
+
+    .sanskrit-heading {
+      font-family: var(--font-deva);
+      font-size: 16.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+
+    .editorial-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(26px, 7vw, 32px);
+      line-height: 1.12;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .editorial-title-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(27px, 7.4vw, 34px);
+      line-height: 1.1;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .editorial-prose {
+      margin: 8px auto 0;
+      max-width: 32ch;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px auto;
+      color: var(--bronze);
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: '';
+      width: 38px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(157, 107, 47, 0.5), transparent);
+    }
+
+    .crest-wrap {
+      margin: 14px auto 8px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .crest-svg {
+      width: 82px;
+      height: 82px;
+      display: block;
+    }
+
+    /* Seamless Watercolor Art Blending + Cinematic Scroll Reveal Choreography */
+    .watercolor-bleed {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .watercolor-bleed img {
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+      --parallax-y: 0px;
+      transform: translate3d(0, var(--parallax-y), 0) scale(1.06);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.96) 11%, rgba(0, 0, 0, 0.96) 89%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.96) 11%, rgba(0, 0, 0, 0.96) 89%, transparent 100%);
+      will-change: transform, opacity, filter, clip-path;
+    }
+
+    .divine-art-frame {
+      position: relative;
+      margin: 12px auto 0;
+      max-width: 340px;
+      overflow: hidden;
+    }
+
+    .divine-art-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      mix-blend-mode: multiply;
+      --parallax-y: 0px;
+      transform: translate3d(0, var(--parallax-y), 0) scale(1.04);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%);
+      will-change: transform, opacity, filter, clip-path;
+    }
+
+    /* Base hidden state for watercolor artwork reveals */
+    .art-reveal {
+      position: relative;
+    }
+
+    .art-reveal img {
+      opacity: 0;
+      transition:
+        opacity 1.2s cubic-bezier(0.19, 1, 0.22, 1),
+        transform 1.45s cubic-bezier(0.19, 1, 0.22, 1),
+        filter 1.3s cubic-bezier(0.19, 1, 0.22, 1),
+        clip-path 1.4s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+
+    /* 1. Sacred Sanctuary Arch Bloom (Gauri & Shankar) */
+    .art-reveal--sanctuary img {
+      clip-path: inset(14% 6% 18% 6% round 110px 110px 8px 8px);
+      filter: blur(8px) saturate(0.65) brightness(1.06);
+      transform: translate3d(0, 32px, 0) scale(1.12);
+    }
+
+    .art-reveal--sanctuary.is-revealed img {
+      opacity: 1;
+      clip-path: inset(0% 0% 0% 0% round 0px);
+      filter: blur(0px) saturate(1) brightness(1);
+      transform: translate3d(0, var(--parallax-y), 0) scale(1.04);
+    }
+
+    /* 2. Marigold Wash Unfurl Top-to-Bottom (Haldi) */
+    .art-reveal--wash-down img {
+      clip-path: inset(0% 0% 38% 0%);
+      filter: blur(8px) saturate(0.62) brightness(1.06);
+      transform: translate3d(0, 34px, 0) scale(1.15);
+    }
+
+    .art-reveal--wash-down.is-revealed img {
+      opacity: 1;
+      clip-path: inset(0% 0% 0% 0%);
+      filter: blur(0px) saturate(1) brightness(1);
+      transform: translate3d(0, var(--parallax-y), 0) scale(1.06);
+    }
+
+    /* 3. Lantern Veil Diagonal Sweep (Mehendi & Sangeet) */
+    .art-reveal--wash-glide img {
+      clip-path: inset(0% 24% 10% 0%);
+      filter: blur(8px) saturate(0.64) brightness(1.04);
+      transform: translate3d(-22px, 26px, 0) scale(1.15);
+    }
+
+    .art-reveal--wash-glide.is-revealed img {
+      opacity: 1;
+      clip-path: inset(0% 0% 0% 0%);
+      filter: blur(0px) saturate(1) brightness(1);
+      transform: translate3d(0, var(--parallax-y), 0) scale(1.06);
+    }
+
+    /* 4. Grand Temple Aperture Bloom (Wedding Mandap) */
+    .art-reveal--wash-bloom img {
+      clip-path: inset(12% 10% 16% 10% round 96px 96px 6px 6px);
+      filter: blur(9px) saturate(0.65) brightness(1.05);
+      transform: translate3d(0, 36px, 0) scale(1.16);
+      transition-duration: 1.3s, 1.55s, 1.4s, 1.5s;
+    }
+
+    .art-reveal--wash-bloom.is-revealed img {
+      opacity: 1;
+      clip-path: inset(0% 0% 0% 0% round 0px);
+      filter: blur(0px) saturate(1) brightness(1);
+      transform: translate3d(0, var(--parallax-y), 0) scale(1.06);
+    }
+
+    /* 5. Twilight Brass Diya Rising Glow (Closing Footer) */
+    .art-reveal--twilight img {
+      clip-path: inset(32% 0% 0% 0%);
+      filter: blur(8px) saturate(0.7) brightness(0.86);
+      transform: translate3d(0, 30px, 0) scale(1.15);
+    }
+
+    .art-reveal--twilight.is-revealed img {
+      opacity: 1;
+      clip-path: inset(0% 0% 0% 0%);
+      filter: blur(0px) saturate(1) brightness(1);
+      transform: translate3d(0, var(--parallax-y), 0) scale(1.06);
+    }
+
+    /* Subtle living candle/diya aura shimmering softly over closing diyas once revealed */
+    .art-reveal--twilight::after {
+      content: '';
+      position: absolute;
+      left: 16%;
+      right: 16%;
+      bottom: 8%;
+      height: 44%;
+      background: radial-gradient(ellipse 62% 52% at 50% 62%, rgba(255, 198, 96, 0.24) 0%, rgba(255, 166, 66, 0.08) 48%, transparent 76%);
+      mix-blend-mode: soft-light;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.4s ease 0.5s;
+    }
+
+    .art-reveal--twilight.is-revealed::after {
+      opacity: 1;
+      animation: diyaGlowBreath 4.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes diyaGlowBreath {
+      0% { opacity: 0.45; transform: scale(0.96); }
+      50% { opacity: 0.92; transform: scale(1.03); }
+      100% { opacity: 0.62; transform: scale(0.99); }
+    }
+
+    /* After reveal transition completes, keep scroll parallax crisp & responsive */
+    .art-reveal.is-settled img {
+      transition: transform 0.22s linear;
+    }
+
+    /* Monogram Crest & Venue Sketch Entrance */
+    .crest-wrap {
+      opacity: 0;
+      transform: translateY(16px) scale(0.9);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.14s, transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.14s;
+    }
+
+    .reveal-item.is-visible .crest-wrap {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .venue-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .venue-item:nth-child(2) {
+      transition-delay: 0.18s;
+    }
+
+    .reveal-item.is-visible .venue-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .venue-sketch {
+      transform: scale(0.92);
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+    }
+
+    .reveal-item.is-visible .venue-sketch {
+      transform: scale(1);
+    }
+
+    /* Staggered Editorial Text Cascade Under Revealed Artworks */
+    .ceremony-body > *,
+    .shloka-block {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible .shloka-block {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.36s;
+    }
+
+    .ceremony-band.is-visible .ceremony-body > *:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.22s; }
+    .ceremony-band.is-visible .ceremony-body > *:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.30s; }
+    .ceremony-band.is-visible .ceremony-body > *:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.38s; }
+    .ceremony-band.is-visible .ceremony-body > *:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.44s; }
+    .ceremony-band.is-visible .ceremony-body > *:nth-child(5) { opacity: 1; transform: translateY(0); transition-delay: 0.50s; }
+    .ceremony-band.is-visible .ceremony-body > *:nth-child(6) { opacity: 1; transform: translateY(0); transition-delay: 0.56s; }
+    .ceremony-band.is-visible .ceremony-body > *:nth-child(7) { opacity: 1; transform: translateY(0); transition-delay: 0.62s; }
+
+    .shloka-block {
+      margin: 16px auto 0;
+      max-width: 32ch;
+      font-family: var(--font-deva);
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: #3A322E;
+    }
+
+    /* Crisp archival framing when user uploads/customizes real photos instead of default watercolors */
+    .art-reveal.is-custom-photo {
+      padding: 6px 18px 4px;
+    }
+
+    .divine-art-frame.is-custom-photo {
+      padding: 0;
+      border-radius: 16px;
+      border: 1px solid rgba(157, 107, 47, 0.34);
+      box-shadow: 0 12px 28px rgba(27, 39, 58, 0.12);
+      background: #FAF5EB;
+    }
+
+    .art-reveal.is-custom-photo img {
+      mix-blend-mode: normal !important;
+      -webkit-mask-image: none !important;
+      mask-image: none !important;
+      border-radius: 14px;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid rgba(157, 107, 47, 0.28);
+      box-shadow: 0 10px 26px rgba(27, 39, 58, 0.12);
+    }
+
+    .divine-art-frame.is-custom-photo img {
+      aspect-ratio: 4 / 5;
+      object-position: center top;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .art-reveal--twilight.is-custom-photo::after {
+      display: none;
+    }
+
+    .parents-blessing-line {
+      margin: 0 auto 10px;
+      max-width: 32ch;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 14.5px;
+      line-height: 1.48;
+      color: var(--ink-muted);
+    }
+
+    .wedding-hashtag-line {
+      margin: 14px auto 0;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--bronze);
+    }
+
+    .ceremony-swatches {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .ceremony-swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(36, 33, 36, 0.22);
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+    }
+
+    /* Couple & Parents Announcement */
+    .couple-lockup {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(30px, 8vw, 38px);
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .couple-lockup .amp {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--bronze);
+      margin: 0 6px;
+      font-size: 0.84em;
+    }
+
+    .parents-grid {
+      margin: 18px auto 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      max-width: 360px;
+    }
+
+    .parent-col {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .parent-col strong {
+      display: block;
+      margin-top: 2px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .announcement-date {
+      margin-top: 20px;
+      font-family: var(--font-serif);
+      font-size: 18.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .announcement-city {
+      margin-top: 2px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+    }
+
+    .countdown-strip {
+      margin: 18px auto 0;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 18px;
+      padding: 10px 4px 0;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .cd-unit { text-align: center; }
+
+    .cd-num {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--alpine);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cd-lbl {
+      display: block;
+      margin-top: 2px;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    /* =====================================================================
+       CELEBRATION BANDS (COMPACT & SEAMLESS)
+    ===================================================================== */
+    .celebrations-header {
+      padding: 28px 24px 10px;
+      text-align: center;
+    }
+
+    .ceremony-band {
+      position: relative;
+      padding-bottom: 36px;
+      text-align: center;
+    }
+
+    .ceremony-band--haldi {
+      background: linear-gradient(180deg, var(--paper) 0%, var(--wash-haldi) 32%, var(--wash-haldi) 82%, var(--paper) 100%);
+    }
+
+    .ceremony-band--sangeet {
+      background: linear-gradient(180deg, var(--paper) 0%, var(--wash-sangeet) 36%, #EFE0D8 84%, var(--paper) 100%);
+    }
+
+    .ceremony-band--mandap {
+      background: linear-gradient(180deg, var(--paper) 0%, var(--wash-mandap) 36%, var(--wash-mandap) 84%, var(--paper) 100%);
+    }
+
+    .ceremony-body {
+      padding: 4px 24px 0;
+    }
+
+    .ceremony-date {
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .ceremony-time {
+      margin-top: 2px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ceremony-venue {
+      margin-top: 10px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .ceremony-attire {
+      margin-top: 3px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .editorial-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 36px;
+      margin-top: 10px;
+      padding: 4px 4px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(36, 33, 36, 0.34);
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .editorial-link:hover {
+      color: var(--buransh);
+      border-color: var(--buransh);
+    }
+
+    .wedding-day-mark {
+      margin: 10px auto 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .wedding-day-num {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 400;
+      line-height: 0.95;
+      color: var(--bronze);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wedding-day-meta {
+      margin-top: 6px;
+      padding: 4px 14px;
+      border-top: 1px solid rgba(157, 107, 47, 0.32);
+      border-bottom: 1px solid rgba(157, 107, 47, 0.32);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       COMPACT VENUE & TRAVEL
+    ===================================================================== */
+    .venue-vignettes {
+      margin-top: 20px;
+      display: grid;
+      gap: 24px;
+    }
+
+    .venue-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .venue-sketch {
+      width: 78px;
+      height: 54px;
+      color: var(--bronze);
+      margin-bottom: 6px;
+    }
+
+    .venue-name {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .venue-tags {
+      margin-top: 3px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+    }
+
+    .venue-address {
+      margin-top: 4px;
+      max-width: 28ch;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .travel-list {
+      margin: 28px auto 0;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      max-width: 360px;
+      display: grid;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .travel-row {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .travel-icon {
+      margin-top: 3px;
+      color: var(--alpine);
+      opacity: 0.78;
+    }
+
+    .travel-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .travel-desc {
+      margin-top: 2px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    /* =====================================================================
+       MINIMAL COMPACT RSVP
+    ===================================================================== */
+    .rsvp-section {
+      padding: 32px 24px 24px;
+      text-align: center;
+    }
+
+    .rsvp-heading {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: 30px;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .rsvp-sub {
+      margin-top: 4px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .rsvp-form {
+      margin: 22px auto 0;
+      max-width: 360px;
+      text-align: left;
+      display: grid;
+      gap: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .field-input {
+      width: 100%;
+      min-height: 38px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(36, 33, 36, 0.3);
+      padding: 6px 2px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ink);
+      border-radius: 0;
+      transition: border-color 180ms ease;
+    }
+
+    .field-input:focus { outline: none; border-bottom-color: var(--alpine); }
+    .field-input::placeholder { color: rgba(92, 84, 78, 0.5); }
+
+    .attend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .attend-option {
+      min-height: 46px;
+      padding: 8px 11px;
+      border: 1px solid rgba(36, 33, 36, 0.22);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 180ms ease, background 180ms ease;
+      font-size: 12px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .attend-option input {
+      accent-color: var(--alpine);
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .attend-option.is-selected {
+      border-color: var(--alpine);
+      background: rgba(27, 39, 58, 0.06);
+    }
+
+    .alpine-cta {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 20px;
+      border: 0;
+      border-radius: 4px;
+      background: var(--alpine);
+      color: #FAF5EA;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 180ms ease, transform 180ms ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .alpine-cta:hover { background: var(--alpine-hover); }
+    .alpine-cta:active { transform: scale(0.99); }
+
+    .rsvp-confirmation {
+      margin: 18px auto 0;
+      max-width: 360px;
+      padding: 18px 16px;
+      border: 1px solid rgba(157, 107, 47, 0.3);
+      background: rgba(255, 251, 243, 0.72);
+      text-align: center;
+    }
+
+    .rsvp-confirmation h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .rsvp-confirmation p {
+      margin-top: 6px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .rsvp-confirm-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* =====================================================================
+       CLOSING TWILIGHT DIYA FOOTER
+    ===================================================================== */
+    .closing-footer {
+      padding: 8px 0 42px;
+      text-align: center;
+    }
+
+    .closing-body {
+      padding: 4px 24px 0;
+    }
+
+    .closing-with-love {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .closing-family {
+      margin-top: 3px;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      color: var(--ink-muted);
+    }
+
+    .closing-actions {
+      margin: 18px auto 0;
+      max-width: 340px;
+    }
+
+    .closing-links {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .closing-link-btn {
+      min-height: 36px;
+      padding: 4px 2px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(36, 33, 36, 0.32);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .closing-link-btn:hover { color: var(--buransh); border-color: var(--buransh); }
+
+    .closing-seal-note {
+      margin-top: 24px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible { opacity: 1; transform: translateY(0); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 14px);
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--alpine);
+      color: #FAF5EA;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 80;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(10, 14, 22, 0.3);
+    }
+
+    .toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal-item,
+      .crest-wrap,
+      .venue-item,
+      .ceremony-body > *,
+      .shloka-block,
+      .art-reveal img {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        clip-path: none !important;
+      }
+    }
+
+    .hide-maps .ceremony-band a {display:none}
+    html,body { scrollbar-width:none }
+    html::-webkit-scrollbar,body::-webkit-scrollbar,.top-utility .is-hidden {display:none}
+    html.in-frame .top-utility {top:42px;gap:4px;justify-content:center}
+    html.in-frame .util-btn {min-width:0;min-height:32px;height:32px;padding:0 8px}
+    .chapter,.ceremony-body,.rsvp-section {overflow-wrap:anywhere}
+    .countdown-strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:100%;max-width:320px}
+    .cd-lbl {letter-spacing:.04em;font-size:9px}
+    @media(max-width:380px){.editorial-title-italic{font-size:clamp(22px,7vw,27px)}.chapter{padding-inline:16px}}
+  </style>
+</head>
+<body class="scroll-locked">
+  <div class="top-utility" aria-label="Invitation controls">
+    <button type="button" class="util-btn" id="langToggleBtn" aria-label="Switch language">
+      <span id="langToggleLabel">हिं</span>
+    </button>
+    <button type="button" class="util-btn util-btn--icon is-hidden" id="audioToggleBtn" aria-label="Toggle sacred sound">
+      <svg id="audioIconOn" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      </svg>
+      <svg id="audioIconOff" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div class="invite-shell">
+    <!-- SECTION 0: SACRED TEMPLE BELL GATEWAY -->
+    <header class="hero-gate" id="heroGate">
+      <div class="hero-scene-stage" id="heroSceneStage">
+        <img
+          class="hero-backdrop-img"
+          src="https://devbhoomi.wedding-media-3ks.pages.dev/assets/hero_arch_clean.jpg"
+          alt="Carved Himalayan cedar temple archway overlooking snowy Garhwal peaks"
+          referrerPolicy="no-referrer"
+        />
+
+        <!-- Dynamic Physics-Driven Hanging Temple Bell -->
+        <div class="hero-bell-rig" id="heroBellRig">
+          <button type="button" class="hero-bell-pendulum" id="bellHotspot" aria-label="Ring the sacred temple bell">
+            <span class="bell-glow-hint" aria-hidden="true"></span>
+            <span class="bell-ripple bell-ripple-1" aria-hidden="true"></span>
+            <span class="bell-ripple bell-ripple-2" aria-hidden="true"></span>
+            <span class="bell-ripple bell-ripple-3" aria-hidden="true"></span>
+            <img
+              class="hero-bell-img"
+              src="https://devbhoomi.wedding-media-3ks.pages.dev/assets/hero_bell_pendant.png"
+              alt="Antique engraved Himalayan bronze temple bell with crimson woven cloth"
+              draggable="false"
+              referrerPolicy="no-referrer"
+            />
+            <span class="hero-bell-sheen" id="bellSheen" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-twilight-veil" aria-hidden="true"></div>
+      <div class="hero-sunbeam" aria-hidden="true"></div>
+      <div class="mist-layer" aria-hidden="true"></div>
+      <canvas class="hero-atmosphere-canvas" id="heroAtmosphereCanvas" aria-hidden="true"></canvas>
+
+      <div class="hero-top-invocation">
+        <p class="hero-mantra" id="heroMantra">॥ श्री गणेशाय नमः ॥</p>
+        <p class="hero-pre-sub" id="heroPreSub">A sacred Himalayan union</p>
+      </div>
+
+      <div class="hero-bell-prompt">
+        <button type="button" class="ring-bell-btn" id="ringBellBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span id="ringBellBtnText">Ring the sacred bell</span>
+        </button>
+      </div>
+
+      <button type="button" class="silent-continue" id="silentContinueBtn">Continue without music</button>
+
+      <div class="hero-reveal-lockup">
+        <p class="hero-kicker" id="heroKicker">Kailash Parinay</p>
+        <p class="hero-wedding-of" id="heroWeddingOf">The wedding of</p>
+        <h1 class="hero-couple-names" id="heroCoupleNames">
+          <span id="heroGroom">Aarav</span><span class="amp">&amp;</span><span id="heroBride">Devika</span>
+        </h1>
+        <p class="hero-date-place" id="heroDatePlace">22 November 2027 · Garhwal, Uttarakhand</p>
+        <button type="button" class="hero-scroll-cue" id="scrollOpenBtn">
+          <span id="scrollCueLabel">Scroll to open</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="deckled-edge" aria-hidden="true">
+        <svg viewBox="0 0 540 28" preserveAspectRatio="none">
+          <path
+            d="M0,28 L0,14 Q18,9 36,12 T76,10 Q98,15 122,10 T170,12 Q196,7 224,13 T278,9 Q306,14 338,10 T394,13 Q424,8 456,12 T506,10 Q524,14 540,11 L540,28 Z"
+            fill="#F5EEE1"
+          />
+        </svg>
+      </div>
+    </header>
+
+    <!-- CONTINUOUS HANDMADE PARCHMENT SCROLL -->
+    <main class="paper-scroll" id="invitationContent">
+      <!-- CHAPTER 1: INVOCATION & MONOGRAM -->
+      <section class="chapter chapter-compact reveal-item">
+        <p class="sanskrit-heading">॥ श्री गणेशाय नमः ॥</p>
+        <div class="ornament-rule" aria-hidden="true">
+          <svg width="14" height="8" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M12 1L15 7L12 13L9 7Z" fill="currentColor" fill-opacity="0.2" />
+          </svg>
+        </div>
+
+        <div class="crest-wrap" aria-label="Couple Monogram Crest">
+          <svg class="crest-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kailash Parinay Monogram">
+            <!-- Brass Temple Bell Crown Finial -->
+            <path d="M70 8 L70 15" stroke="#9D6B2F" stroke-width="1.35" stroke-linecap="round" />
+            <path d="M64 21.5 C64 16.8 66.6 15 70 15 C73.4 15 76 16.8 76 21.5 L77.5 23.5 H62.5 Z" stroke="#9D6B2F" stroke-width="1.25" fill="#9D6B2F" fill-opacity="0.14" stroke-linejoin="round" />
+            <circle cx="70" cy="25.4" r="1.35" fill="#9D6B2F" />
+            <!-- Outer Katyuri Himalayan Arch -->
+            <path d="M27 112 V52 C27 35 45 30 70 27.5 C95 30 113 35 113 52 V112 Q70 125 27 112 Z" stroke="#1B273A" stroke-width="1.5" />
+            <!-- Inner Hairline Dashed Arch -->
+            <path d="M33 107.5 V54 C33 40 48 36 70 33.8 C92 36 107 40 107 54 V107.5 Q70 118 33 107.5 Z" stroke="#9D6B2F" stroke-width="0.95" stroke-dasharray="2.4 2.4" />
+            <!-- Delicate Himalayan Peak Ridge Nestled Safely Below Initials -->
+            <path d="M42 103 L55 92 L63 98 L75 89 L84 96 L98 103" stroke="#9D6B2F" stroke-width="1.05" stroke-opacity="0.58" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Buransh Blossom Base Swag -->
+            <g stroke="#8E2B37" stroke-width="1.15" stroke-linecap="round">
+              <path d="M51 116.5 Q60.5 123.5 70 124.5 Q79.5 123.5 89 116.5" fill="none" />
+              <circle cx="70" cy="124.5" r="2.4" fill="#8E2B37" fill-opacity="0.24" />
+              <circle cx="61" cy="121.5" r="1.5" fill="#9D6B2F" stroke="none" />
+              <circle cx="79" cy="121.5" r="1.5" fill="#9D6B2F" stroke="none" />
+            </g>
+            <!-- Centered Serif Initials with Italic Bronze Ampersand -->
+            <text x="70" y="75" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif">
+              <tspan id="crestG" fill="#1B273A" font-size="27" font-weight="600">A</tspan><tspan fill="#9D6B2F" font-size="18.5" font-style="italic" font-weight="500" dx="3" dy="-1">&amp;</tspan><tspan id="crestB" fill="#1B273A" font-size="27" font-weight="600" dx="3" dy="1">D</tspan>
+            </text>
+          </svg>
+        </div>
+
+        <p class="editorial-prose" id="openingNote">Join us to celebrate our wedding.</p>
+      </section>
+
+      <!-- CHAPTER 2: GAURI & SHANKAR SANCTUARY -->
+      <section class="chapter chapter-compact reveal-item" id="sanctuarySection">
+        <h2 class="editorial-title-italic" id="divineTitle">Gauri &amp; Shankar</h2>
+        <div class="divine-art-frame art-reveal art-reveal--sanctuary" id="divineArtFrame">
+          <img
+            id="divineArtImg"
+            data-fallback-src="https://devbhoomi.wedding-media-3ks.pages.dev/assets/divine_gauri_shankar.jpg"
+            src="https://devbhoomi.wedding-media-3ks.pages.dev/assets/divine_gauri_shankar.jpg"
+            alt="Traditional Pahadi watercolor painting of Lord Shiva and Goddess Parvati inside a carved Himalayan temple archway"
+            loading="lazy"
+            referrerPolicy="no-referrer"
+          />
+        </div>
+        <p class="shloka-block" id="sanctuaryShloka">
+          मंगलं भगवान विष्णुः, मंगलं गरुडध्वजः ।<br />
+          मंगलं पुण्डरीकाक्षः, मंगलाय तनो हरिः ॥
+        </p>
+      </section>
+
+      <!-- CHAPTER 3: COUPLE & PARENTS -->
+      <section class="chapter reveal-item" id="coupleChapter">
+        <svg width="110" height="22" viewBox="0 0 136 28" fill="none" style="margin:0 auto 14px;display:block" aria-hidden="true">
+          <path d="M12 14 H54 M82 14 H124" stroke="#9D6B2F" stroke-width="0.9" stroke-opacity="0.5" />
+          <path d="M68 5 C71 9 71 19 68 23 C65 19 65 9 68 5 Z" stroke="#8E2B37" stroke-width="1.1" fill="#8E2B37" fill-opacity="0.16" />
+          <path d="M59 14 C63 11 73 11 77 14 C73 17 63 17 59 14 Z" stroke="#8E2B37" stroke-width="1.1" fill="#8E2B37" fill-opacity="0.14" />
+          <circle cx="68" cy="14" r="1.8" fill="#9D6B2F" />
+        </svg>
+
+        <p class="parents-blessing-line" id="parentsBlessingLine" hidden></p>
+
+        <h2 class="couple-lockup" id="bodyCoupleNames">
+          <span id="bodyGroom">Aarav</span><span class="amp">&amp;</span><span id="bodyBride">Devika</span>
+        </h2>
+
+        <div class="parents-grid" id="parentsBlock">
+          <div class="parent-col">
+            <span id="groomSonOf">Son of</span>
+            <strong id="groomParentsName">Shri Rajeshwar &amp; Smt. Kavita Rawat</strong>
+          </div>
+          <div class="parent-col">
+            <span id="brideDaughterOf">Daughter of</span>
+            <strong id="brideParentsName">Shri Harish &amp; Smt. Nandini Joshi</strong>
+          </div>
+        </div>
+
+        <p class="announcement-date" id="announcementDate">22 November 2027</p>
+        <p class="announcement-city" id="announcementCity">Garhwal, Uttarakhand</p>
+        <p class="wedding-hashtag-line" id="weddingHashtagLine" hidden></p>
+
+        <div class="countdown-strip" id="countdownStrip" aria-label="Wedding countdown">
+          <div class="cd-unit">
+            <span class="cd-num" id="cdDays">00</span>
+            <span class="cd-lbl" id="cdDaysLbl">Days</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-num" id="cdHours">00</span>
+            <span class="cd-lbl" id="cdHoursLbl">Hours</span>
+          </div>
+          <div class="cd-unit">
+            <span class="cd-num" id="cdMins">00</span>
+            <span class="cd-lbl" id="cdMinsLbl">Mins</span>
+          </div><div class="cd-unit"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl" id="cdSecsLbl">Secs</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 4: CELEBRATIONS -->
+      <section id="celebrationsSection" aria-labelledby="celebrationsHeading">
+        <div class="celebrations-header reveal-item">
+          <h2 class="editorial-title" id="celebrationsHeading">Celebrations</h2>
+          <div class="ornament-rule" aria-hidden="true">
+            <svg width="12" height="8" viewBox="0 0 16 12" fill="none">
+              <path d="M8 1L11 6L8 11L5 6Z" fill="#9D6B2F" fill-opacity="0.55" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="celebrationsContainer"></div>
+      </section>
+
+      <!-- CHAPTER 5: VENUE & TRAVEL -->
+      <section class="chapter reveal-item" id="venueSection" aria-labelledby="venueHeading">
+        <h2 class="editorial-title" id="venueHeading">Venue &amp; travel</h2>
+        <div class="ornament-rule" aria-hidden="true">
+          <svg width="12" height="8" viewBox="0 0 16 12" fill="none">
+            <path d="M8 1L11 6L8 11L5 6Z" fill="#9D6B2F" fill-opacity="0.55" />
+          </svg>
+        </div>
+
+        <div class="venue-vignettes">
+          <div class="venue-item">
+            <svg class="venue-sketch" viewBox="0 0 140 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 76 V52 M14 66 L22 50 L30 66" stroke="#476152" />
+              <path d="M118 76 V56 M111 68 L118 54 L125 68" stroke="#476152" />
+              <path d="M34 46 L70 24 L106 46" stroke="#1B273A" stroke-width="1.6" />
+              <path d="M40 44 V76 H100 V44 M36 58 H104" stroke="#8C5F32" />
+              <rect x="61" y="59" width="18" height="17" stroke="#1B273A" />
+              <path d="M20 76 H120" stroke="#9D6B2F" stroke-opacity="0.45" />
+            </svg>
+            <h3 class="venue-name" id="venueLodgeName">Deodar Heritage Lodge</h3>
+            <p class="venue-tags" id="venueLodgeTags">Haldi · Mehendi &amp; Sangeet</p>
+            <p class="venue-address" id="venueLodgeAddress">Kedar Valley Road, Rudraprayag, Uttarakhand</p>
+            <a class="editorial-link" id="venueLodgeMapLink" href="https://maps.google.com/?q=Triyuginarayan+Uttarakhand" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="openDirections">Open directions</span>
+            </a>
+          </div>
+
+          <div class="venue-item">
+            <svg class="venue-sketch" viewBox="0 0 140 96" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M52 76 V42 C54 27 61 20 70 15 C79 20 86 27 88 42 V76" stroke="#1B273A" stroke-width="1.5" />
+              <path d="M70 9 V15 M66 13 H74" stroke="#8E2B37" />
+              <path d="M56 38 H84 M54 48 H86" stroke="#9D6B2F" stroke-opacity="0.65" />
+              <path d="M62 76 V56 C62 52 78 52 78 56 V76" stroke="#8C5F32" />
+              <path d="M22 76 H118" stroke="#9D6B2F" stroke-opacity="0.45" />
+            </svg>
+            <h3 class="venue-name" id="venueTempleName">Akhand Dhuni Courtyard</h3>
+            <p class="venue-tags" id="venueTempleTags">The Wedding Ceremony</p>
+            <p class="venue-address" id="venueTempleAddress">Triyuginarayan, Rudraprayag, Uttarakhand</p>
+            <a class="editorial-link" id="venueTempleMapLink" href="https://maps.google.com/?q=Triyuginarayan+Temple+Uttarakhand" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="openDirections">Open directions</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="travel-list">
+          <div class="travel-row">
+            <svg class="travel-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+            <div>
+              <h4 class="travel-title" id="travelGetTitle">Getting here</h4>
+              <p class="travel-desc" id="travelGetDesc">Dehradun Airport (DED) · Family shuttles arranged from Rishikesh.</p>
+            </div>
+          </div>
+
+          <div class="travel-row">
+            <svg class="travel-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <div>
+              <h4 class="travel-title" id="travelStayTitle">Where to stay</h4>
+              <p class="travel-desc" id="travelStayDesc">Rooms are held at Deodar Heritage Lodge for out-of-town guests.</p>
+            </div>
+          </div>
+
+          <div class="travel-row">
+            <svg class="travel-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+            </svg>
+            <div>
+              <h4 class="travel-title" id="travelPackTitle">What to pack</h4>
+              <p class="travel-desc" id="travelPackDesc">Pack a warm shawl for crisp mountain mornings &amp; evenings.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 6: MINIMAL RSVP -->
+      <section class="rsvp-section reveal-item" id="rsvpSection" aria-labelledby="rsvpTitle">
+        <svg width="92" height="30" viewBox="0 0 118 40" fill="none" style="margin:0 auto 10px;display:block" aria-hidden="true">
+          <path d="M8 22 C26 14 38 30 52 22 M66 22 C80 30 92 14 110 22" stroke="#8E2B37" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M59 6 C64 13 64 24 59 31 C54 24 54 13 59 6 Z" stroke="#9D6B2F" stroke-width="1.2" fill="#9D6B2F" fill-opacity="0.16" />
+        </svg>
+
+        <h2 class="rsvp-heading" id="rsvpTitle">RSVP</h2>
+        <p class="rsvp-sub" id="rsvpSubtitle">Kindly respond at your earliest convenience.</p>
+
+        <form class="rsvp-form" id="rsvpForm" novalidate>
+          <div class="field-group">
+            <label for="guestName" id="lblName">Your name *</label>
+            <input class="field-input" id="guestName" name="guestName" type="text" required autocomplete="name" placeholder="Full name" />
+          </div>
+
+          <div class="field-group">
+            <label for="guestContact" id="lblContact">Phone or email</label>
+            <input class="field-input" id="guestContact" name="guestContact" type="text" autocomplete="tel" placeholder="+91 or email" />
+          </div>
+
+          <div class="field-group">
+            <label id="lblAttend">Will you attend? *</label>
+            <div class="attend-grid" role="radiogroup" aria-labelledby="lblAttend">
+              <label class="attend-option is-selected" id="optYesLabel">
+                <input type="radio" name="attending" value="yes" checked />
+                <span id="optYesText">Joyfully accepts</span>
+              </label>
+              <label class="attend-option" id="optNoLabel">
+                <input type="radio" name="attending" value="no" />
+                <span id="optNoText">Regretfully declines</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group" id="guestsCountWrap">
+            <label for="guestCount" id="lblCount">Guests</label>
+            <input class="field-input" id="guestCount" name="guestCount" type="number" min="1" max="15" value="2" />
+          </div>
+
+          <div class="field-group">
+            <label for="guestNote" id="lblNote">Note for us</label>
+            <input class="field-input" id="guestNote" name="guestNote" type="text" placeholder="Travel dates or wishes" />
+          </div>
+
+          <button type="submit" class="alpine-cta" id="rsvpSubmitBtn">Send reply</button>
+        </form>
+
+        <div class="rsvp-confirmation" id="rsvpConfirmation" hidden>
+          <h3 id="confirmHeading">Thank you</h3>
+          <p id="confirmSummary"></p>
+          <div class="rsvp-confirm-actions">
+            <button type="button" class="alpine-cta" id="whatsappRsvpBtn">Share on WhatsApp</button>
+            <button type="button" class="closing-link-btn" style="margin:0 auto" id="editReplyBtn">Edit reply</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAPTER 7: CLOSING DIYA FOOTER -->
+      <footer class="closing-footer reveal-item">
+        <div class="watercolor-bleed art-reveal art-reveal--twilight" id="closingArtFrame">
+          <img
+            id="closingArtImg"
+            data-fallback-src="https://devbhoomi.wedding-media-3ks.pages.dev/assets/closing_diya_peaks.jpg"
+            src="https://devbhoomi.wedding-media-3ks.pages.dev/assets/closing_diya_peaks.jpg"
+            alt="Two glowing hammered brass diyas on a wooden Himalayan balcony overlooking twilight snow peaks"
+            loading="lazy"
+            referrerPolicy="no-referrer"
+          />
+        </div>
+
+        <div class="closing-body">
+          <p class="closing-with-love" id="closingWithLove">With love</p>
+          <p class="closing-family" id="closingFamily">The Rawat &amp; Joshi families</p>
+
+          <div class="closing-actions">
+            <button type="button" class="alpine-cta" id="footerRsvpJump">RSVP</button>
+            <div class="closing-links">
+              <a class="closing-link-btn" id="footerDirectionsLink" href="https://maps.google.com/?q=Triyuginarayan+Temple+Uttarakhand" target="_blank" rel="noopener noreferrer">Directions</a>
+              <button type="button" class="closing-link-btn" id="addCalendarBtn">Add to calendar</button>
+            </div>
+          </div>
+
+          <p class="closing-seal-note" id="closingSealNote">Kailash Parinay · Uttarakhand</p>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      if (window.parent && window.parent !== window) {
+        document.documentElement.classList.add('in-frame');
+      }
+      const DEFAULT_ART = {
+        divine: 'https://devbhoomi.wedding-media-3ks.pages.dev/assets/divine_gauri_shankar.jpg',
+        closing: 'https://devbhoomi.wedding-media-3ks.pages.dev/assets/closing_diya_peaks.jpg',
+        events: [
+          'https://devbhoomi.wedding-media-3ks.pages.dev/assets/ceremony_haldi.jpg',
+          'https://devbhoomi.wedding-media-3ks.pages.dev/assets/ceremony_sangeet.jpg',
+          'https://devbhoomi.wedding-media-3ks.pages.dev/assets/ceremony_mandap.jpg',
+        ],
+      };
+
+      const state = {
+        lang: 'en',
+        cardLangMode: 'both',
+        familySide: 'groom-first',
+        awakened: false,
+        soundEnabled: false,
+        audioCtx: null,
+        ambientTimer: null,
+        customAudioEl: null,
+        songUrl: '',
+        songTitle: 'Himalayan Temple Bell & Raag Bhupali Flute',
+        groomEn: 'Aarav',
+        brideEn: 'Devika',
+        groomHi: 'आरव',
+        brideHi: 'देविका',
+        dateEn: '22 November 2027',
+        dateHi: '22 नवंबर 2027',
+        cityEn: 'Garhwal, Uttarakhand',
+        cityHi: 'गढ़वाल, उत्तराखंड',
+        venueEn: 'Akhand Dhuni Courtyard',
+        venueHi: 'अखंड धुनी प्रांगण',
+        lodgeEn: 'Deodar Heritage Lodge',
+        lodgeHi: 'देवदार हेरिटेज लॉज',
+        groomParentsEn: 'Shri Rajeshwar & Smt. Kavita Rawat',
+        groomParentsHi: 'श्री राजेश्वर एवं श्रीमती कविता रावत',
+        brideParentsEn: 'Shri Harish & Smt. Nandini Joshi',
+        brideParentsHi: 'श्री हरीश एवं श्रीमती नंदिनी जोशी',
+        parentsBlessingEn: '',
+        parentsBlessingHi: '',
+        weddingHashtag: '',
+        noteEn: 'Join us to celebrate our wedding.',
+        noteHi: 'हमारे विवाहोत्सव में सपरिवार सादर पधारें।',
+        directionsNoteEn: 'Dehradun Airport (DED) · Family shuttles arranged from Rishikesh.',
+        directionsNoteHi: 'देहरादून हवाई अड्डा (DED) · ऋषिकेश से परिवार शटल उपलब्ध।',
+        venueMapUrl: 'https://maps.google.com/?q=Triyuginarayan+Temple+Uttarakhand',
+        lodgeMapUrl: 'https://maps.google.com/?q=Triyuginarayan+Uttarakhand',
+        targetIsoDate: '2027-11-22T09:30',
+        rsvpDeadlineEn: '',
+        rsvpDeadlineHi: '',
+        rsvpWhatsapp: '',
+        couplePhotoUrl: '',
+        closingPhotoUrl: '',
+        enabledSections: {
+          note: true,
+          formal: true,
+          elders: true,
+          countdown: true,
+          timeline: true,
+          swatches: true,
+          map: true,
+          song: true,
+          rsvp: true,
+        },
+        latestCustomization: null,
+        lastRsvp: null,
+        events: [
+          {
+            id: 'devbhoomi-haldi',
+            bandClass: 'ceremony-band--haldi',
+            titleEn: 'Haldi',
+            titleHi: 'हल्दी',
+            dateEn: 'Saturday, 20th November',
+            dateHi: 'शनिवार, 20 नवंबर',
+            time: '10:30 AM',
+            venueEn: 'Deodar Heritage Lodge',
+            venueHi: 'देवदार हेरिटेज लॉज',
+            attireEn: 'Soft yellows & ivory',
+            attireHi: 'हल्का पीला एवं क्रीम',
+            image: 'https://devbhoomi.wedding-media-3ks.pages.dev/assets/ceremony_haldi.jpg',
+            imageAlt: 'Sunlit Himalayan stone terrace decorated for Haldi',
+            swatchColors: ['#E8A82A', '#F3D17A', '#FAF3E0'],
+            featuredDay: null,
+          },
+          {
+            id: 'devbhoomi-sangeet',
+            bandClass: 'ceremony-band--sangeet',
+            titleEn: 'Mehendi & Sangeet',
+            titleHi: 'मेहंदी एवं संगीत',
+            dateEn: 'Sunday, 21st November',
+            dateHi: 'रविवार, 21 नवंबर',
+            time: '5:30 PM',
+            venueEn: 'Deodar Heritage Lodge',
+            venueHi: 'देवदार हेरिटेज लॉज',
+            attireEn: 'Greens, rose & festive silks',
+            attireHi: 'हरा, गुलाबी एवं उत्सवी परिधान',
+            image: 'https://devbhoomi.wedding-media-3ks.pages.dev/assets/ceremony_sangeet.jpg',
+            imageAlt: 'Twilight Himalayan cedar terrace decorated for Mehendi and Sangeet',
+            swatchColors: ['#5E7A65', '#C7858A', '#D6A456'],
+            featuredDay: null,
+          },
+          {
+            id: 'devbhoomi-wedding',
+            bandClass: 'ceremony-band--mandap',
+            titleEn: 'The Wedding Ceremony',
+            titleHi: 'पावन विवाह',
+            dateEn: 'Monday, 22nd November',
+            dateHi: 'सोमवार, 22 नवंबर',
+            time: '9:30 AM',
+            venueEn: 'Akhand Dhuni Courtyard',
+            venueHi: 'अखंड धुनी प्रांगण',
+            attireEn: 'Traditional Indian attire',
+            attireHi: 'पारंपरिक भारतीय परिधान',
+            image: 'https://devbhoomi.wedding-media-3ks.pages.dev/assets/ceremony_mandap.jpg',
+            imageAlt: 'Open-air Himalayan temple courtyard mandap overlooking snow peaks',
+            swatchColors: ['#8E2B37', '#C99645', '#F5E7CF'],
+            featuredDay: { num: '22', metaEn: 'NOV · MON', metaHi: 'नवंबर · सोम' },
+          },
+        ],
+      };
+
+      function safeImageUrl(raw, fallback) {
+        const val = String(raw || '').trim();
+        if (!val) return fallback;
+        if (/^(?:https?:\/\/|\/|data:image\/|blob:)/i.test(val)) return val;
+        return fallback;
+      }
+
+      function isBuiltInWatercolor(src) {
+        return String(src || '').startsWith('https://devbhoomi.wedding-media-3ks.pages.dev/assets/');
+      }
+
+      const copy = {
+        en: {
+          langSwitch: 'हिं',
+          soundOn: 'Sound',
+          soundOff: 'Muted',
+          preSub: 'A sacred Himalayan union',
+          ringBtn: 'Ring the sacred bell',
+          silentContinue: 'Continue without music',
+          kicker: 'Kailash Parinay',
+          weddingOf: 'The wedding of',
+          scrollCue: 'Scroll to open',
+          divineTitle: 'Gauri & Shankar',
+          sonOf: 'Son of',
+          daughterOf: 'Daughter of',
+          days: 'Days',
+          hours: 'Hours',
+          mins: 'Mins',
+          celebrations: 'Celebrations',
+          attirePrefix: 'Attire: ',
+          openDirections: 'Open directions',
+          venueHeading: 'Venue & travel',
+          lodgeTags: 'Haldi · Mehendi & Sangeet',
+          templeTags: 'The Wedding Ceremony',
+          getTitle: 'Getting here',
+          stayTitle: 'Where to stay',
+          stayDesc: 'Rooms are held at Deodar Heritage Lodge for out-of-town guests.',
+          packTitle: 'What to pack',
+          packDesc: 'Pack a warm shawl for crisp mountain mornings & evenings.',
+          rsvpTitle: 'RSVP',
+          rsvpSub: 'Kindly respond at your earliest convenience.',
+          lblName: 'Your name *',
+          phName: 'Full name',
+          lblContact: 'Phone or email',
+          phContact: '+91 or email',
+          lblAttend: 'Will you attend? *',
+          yesOpt: 'Joyfully accepts',
+          noOpt: 'Regretfully declines',
+          lblCount: 'Guests',
+          lblNote: 'Note for us',
+          phNote: 'Travel dates or wishes',
+          sendReply: 'Send reply',
+          confirmTitle: 'Thank you',
+          whatsappBtn: 'Share on WhatsApp',
+          editReply: 'Edit reply',
+          withLove: 'With love',
+          footerRsvp: 'RSVP',
+          directions: 'Directions',
+          addCalendar: 'Add to calendar',
+          nameRequired: 'Please enter your name.',
+          calendarSaved: 'Date saved for your calendar',
+        },
+        hi: {
+          langSwitch: 'EN',
+          soundOn: 'ध्वनि',
+          soundOff: 'मौन',
+          preSub: 'हिमालय की गोद में पावन मिलन',
+          ringBtn: 'पावन घंटी बजाएँ',
+          silentContinue: 'बिना संगीत आगे बढ़ें',
+          kicker: 'कैलाश परिणय',
+          weddingOf: 'शुभ परिणय उत्सव',
+          scrollCue: 'आमंत्रण खोलें',
+          divineTitle: 'गौरी एवं शंकर',
+          sonOf: 'सुपुत्र',
+          daughterOf: 'सुपुत्री',
+          days: 'दिन',
+          hours: 'घंटे',
+          mins: 'मिनट',
+          celebrations: 'मांगलिक उत्सव',
+          attirePrefix: 'परिधान: ',
+          openDirections: 'दिशा-निर्देश',
+          venueHeading: 'स्थल एवं यात्रा',
+          lodgeTags: 'हल्दी · मेहंदी एवं संगीत',
+          templeTags: 'पावन विवाह',
+          getTitle: 'कैसे पहुँचें',
+          stayTitle: 'ठहरने की व्यवस्था',
+          stayDesc: 'बाहर से पधारे अतिथियों हेतु देवदार लॉज में कक्ष आरक्षित हैं।',
+          packTitle: 'क्या साथ लाएँ',
+          packDesc: 'प्रातः व संध्या की ठंड हेतु गर्म शॉल साथ रखें।',
+          rsvpTitle: 'सस्नेह उत्तर',
+          rsvpSub: 'कृपया अपनी उपस्थिति शीघ्र साझा करें।',
+          lblName: 'आपका नाम *',
+          phName: 'पूरा नाम',
+          lblContact: 'फ़ोन या ईमेल',
+          phContact: '+91 या ईमेल',
+          lblAttend: 'क्या आप पधारेंगे? *',
+          yesOpt: 'सहर्ष पधारेंगे',
+          noOpt: 'हार्दिक शुभकामनाएँ',
+          lblCount: 'अतिथि संख्या',
+          lblNote: 'शुभाशीष या संदेश',
+          phNote: 'यात्रा तिथि या शुभकामनाएँ',
+          sendReply: 'संदेश भेजें',
+          confirmTitle: 'धन्यवाद',
+          whatsappBtn: 'व्हाट्सऐप पर साझा करें',
+          editReply: 'संशोधित करें',
+          withLove: 'सस्नेह',
+          footerRsvp: 'उपस्थिति दर्ज करें',
+          directions: 'दिशा-निर्देश',
+          addCalendar: 'कैलेंडर में जोड़ें',
+          nameRequired: 'कृपया अपना नाम लिखें।',
+          calendarSaved: 'विवाह तिथि कैलेंडर हेतु सेव हो गई',
+        },
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-shown');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('is-shown'), 2600);
+      }
+
+      function ensureAudioContext() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!state.audioCtx) state.audioCtx = new AudioCtx();
+        if (state.audioCtx.state === 'suspended') {
+          state.audioCtx.resume().catch(() => {});
+        }
+        return state.audioCtx;
+      }
+
+      function playBronzeTempleBell() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.34, now);
+        master.gain.exponentialRampToValueAtTime(0.0008, now + 5.0);
+        master.connect(ctx.destination);
+
+        [
+          { freq: 246.94, gain: 0.48, decay: 4.6 },
+          { freq: 494.8, gain: 0.3, decay: 3.7 },
+          { freq: 738.5, gain: 0.2, decay: 2.7 },
+          { freq: 1124.0, gain: 0.12, decay: 1.9 },
+          { freq: 1648.0, gain: 0.07, decay: 1.2 },
+        ].forEach((p) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(p.freq, now);
+          osc.frequency.exponentialRampToValueAtTime(p.freq * 0.996, now + p.decay);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(p.gain, now + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
+          osc.connect(g);
+          g.connect(master);
+          osc.start(now);
+          osc.stop(now + p.decay + 0.1);
+        });
+      }
+
+      function playSereneFluteNote() {
+        if (!state.soundEnabled || !state.audioCtx || state.audioCtx.state !== 'running') return;
+        const ctx = state.audioCtx;
+        const now = ctx.currentTime;
+        const notes = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 392.0, 329.63];
+        const freq = notes[Math.floor(Math.random() * notes.length)];
+
+        const osc = ctx.createOscillator();
+        const sub = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        sub.type = 'triangle';
+        sub.frequency.setValueAtTime(freq * 0.5, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(900, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.044, now + 0.7);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+
+        osc.connect(filter);
+        sub.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        sub.start(now);
+        osc.stop(now + 3.4);
+        sub.stop(now + 3.4);
+      }
+
+      function startAmbientSoundscape() {
+        clearInterval(state.ambientTimer);
+        state.soundEnabled = true;
+        updateAudioButton();
+        if (state.songUrl) {
+          if (!state.customAudioEl) {
+            state.customAudioEl = new Audio();
+            state.customAudioEl.loop = true;
+            state.customAudioEl.volume = 0.65;
+          }
+          if (state.customAudioEl.src !== state.songUrl) {
+            state.customAudioEl.src = state.songUrl;
+          }
+          state.customAudioEl.play().catch(() => {});
+          return;
+        }
+        setTimeout(() => playSereneFluteNote(), 1300);
+        state.ambientTimer = setInterval(() => {
+          if (state.soundEnabled && document.visibilityState === 'visible') {
+            playSereneFluteNote();
+          }
+        }, 3800);
+      }
+
+      function stopAmbientSoundscape() {
+        state.soundEnabled = false;
+        clearInterval(state.ambientTimer);
+        if (state.customAudioEl) {
+          state.customAudioEl.pause();
+        }
+        updateAudioButton();
+      }
+
+      function updateAudioButton() {
+        const btn = $('audioToggleBtn');
+        const c = copy[state.lang];
+        if (!btn) return;
+        const songAllowed = state.enabledSections.song !== false;
+        btn.classList.toggle('is-hidden', !state.awakened || !songAllowed);
+        $('audioIconOn').style.display = state.soundEnabled ? 'block' : 'none';
+        $('audioIconOff').style.display = state.soundEnabled ? 'none' : 'block';
+        btn.setAttribute('aria-label', state.soundEnabled ? c.soundOn : c.soundOff);
+        btn.title = state.songTitle || (state.soundEnabled ? c.soundOn : c.soundOff);
+      }
+
+      /* =====================================================================
+         DYNAMIC TEMPLE BELL PENDULUM PHYSICS & HIMALAYAN ATMOSPHERE ENGINE
+      ===================================================================== */
+      const bellPhysics = {
+        angle: 2.2,
+        velocity: 0,
+        lastSign: 1,
+        sparks: [],
+        motes: [],
+        reducedMotion: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      };
+
+      function syncHeroStage() {
+        const gate = $('heroGate');
+        const stage = $('heroSceneStage');
+        const canvas = $('heroAtmosphereCanvas');
+        if (!gate || !stage) return;
+        const W = gate.clientWidth || 390;
+        const H = gate.clientHeight || 780;
+        const imgW = 768;
+        const imgH = 1376;
+        const coverScale = Math.max(W / imgW, H / imgH);
+        const stageW = imgW * coverScale;
+        const stageH = imgH * coverScale;
+        const stageLeft = (W - stageW) * 0.5;
+        const stageTop = (H - stageH) * 0.3;
+
+        stage.style.width = `${stageW.toFixed(2)}px`;
+        stage.style.height = `${stageH.toFixed(2)}px`;
+        stage.style.left = `${stageLeft.toFixed(2)}px`;
+        stage.style.top = `${stageTop.toFixed(2)}px`;
+
+        if (canvas) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(W * dpr);
+          canvas.height = Math.round(H * dpr);
+        }
+      }
+
+      function spawnBellSparks() {
+        const gate = $('heroGate');
+        const bellEl = $('bellHotspot');
+        if (!gate || !bellEl) return;
+        const gRect = gate.getBoundingClientRect();
+        const bRect = bellEl.getBoundingClientRect();
+        const cx = bRect.left - gRect.left + bRect.width * 0.5;
+        const cy = bRect.top - gRect.top + bRect.height * 0.68;
+
+        for (let i = 0; i < 18; i++) {
+          const a = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.35;
+          const speed = 22 + Math.random() * 62;
+          bellPhysics.sparks.push({
+            x: cx + (Math.random() - 0.5) * 26,
+            y: cy + (Math.random() - 0.5) * 14,
+            vx: Math.cos(a) * speed,
+            vy: Math.sin(a) * speed - 14,
+            r: 1.2 + Math.random() * 2.2,
+            life: 0,
+            maxLife: 0.9 + Math.random() * 0.85,
+          });
+        }
+      }
+
+      function kickBell(direction, power) {
+        const dir = direction || (bellPhysics.lastSign = -bellPhysics.lastSign);
+        const impulse = power || 152;
+        bellPhysics.velocity = Math.max(-240, Math.min(240, bellPhysics.velocity * 0.25 + dir * impulse));
+        const hotspot = $('bellHotspot');
+        if (hotspot) {
+          hotspot.classList.remove('ringing');
+          void hotspot.offsetWidth;
+          hotspot.classList.add('ringing');
+        }
+        spawnBellSparks();
+      }
+
+      function initHeroMotion() {
+        syncHeroStage();
+        window.addEventListener('resize', syncHeroStage, { passive: true });
+
+        // Seed subtle floating Himalayan sunrise light motes
+        const gate = $('heroGate');
+        const W = (gate && gate.clientWidth) || 390;
+        const H = (gate && gate.clientHeight) || 780;
+        bellPhysics.motes = Array.from({ length: 22 }, () => ({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: 0.9 + Math.random() * 1.9,
+          vy: -(6 + Math.random() * 11),
+          driftPhase: Math.random() * Math.PI * 2,
+          driftAmp: 6 + Math.random() * 12,
+          alpha: 0.18 + Math.random() * 0.42,
+        }));
+
+        // Allow directional swipe/flick across the bronze bell
+        const bellEl = $('bellHotspot');
+        if (bellEl) {
+          let dragStartX = null;
+          bellEl.addEventListener('pointerdown', (e) => {
+            dragStartX = e.clientX;
+          });
+          bellEl.addEventListener('pointerup', (e) => {
+            if (dragStartX === null) return;
+            const dx = e.clientX - dragStartX;
+            dragStartX = null;
+            if (Math.abs(dx) > 14) {
+              bellPhysics.justSwiped = true;
+              setTimeout(() => { bellPhysics.justSwiped = false; }, 120);
+              const dir = dx > 0 ? -1 : 1;
+              awakenGateway(true, dir, Math.min(210, 140 + Math.abs(dx) * 0.9));
+            }
+          });
+        }
+
+        if (bellPhysics.reducedMotion) return;
+
+        let lastTs = performance.now();
+        let elapsed = 0;
+
+        function tick(now) {
+          const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+          lastTs = now;
+          elapsed += dt;
+
+          // Multi-harmonic Himalayan mountain breeze keeps bell naturally alive
+          const breezeTorque =
+            21 * Math.sin(elapsed * 1.38) +
+            11 * Math.sin(elapsed * 0.71 + 1.4) +
+            6 * Math.cos(elapsed * 2.12);
+
+          // Real damped pendulum equation: theta'' = -k * theta - c * theta' + breeze
+          const stiffness = 24.5;
+          const damping = 0.78;
+          const accel = -stiffness * bellPhysics.angle - damping * bellPhysics.velocity + breezeTorque;
+          bellPhysics.velocity += accel * dt;
+          bellPhysics.angle += bellPhysics.velocity * dt;
+          bellPhysics.angle = Math.max(-29, Math.min(29, bellPhysics.angle));
+
+          const bellNode = $('bellHotspot');
+          const sheenNode = $('bellSheen');
+          if (bellNode) {
+            const rotY = (bellPhysics.angle * 0.38).toFixed(2);
+            const rotZ = bellPhysics.angle.toFixed(3);
+            bellNode.style.transform = `rotateZ(${rotZ}deg) rotateY(${rotY}deg)`;
+          }
+          if (sheenNode) {
+            const shiftX = Math.max(-18, Math.min(18, -bellPhysics.angle * 0.9));
+            const glowBoost = Math.min(0.85, (state.awakened ? 0.42 : 0.2) + Math.abs(bellPhysics.angle) * 0.024);
+            sheenNode.style.transform = `translateX(${shiftX.toFixed(1)}%)`;
+            sheenNode.style.opacity = glowBoost.toFixed(2);
+          }
+
+          // Render floating mountain light motes + golden bell resonance sparks
+          const canvas = $('heroAtmosphereCanvas');
+          const heroGate = $('heroGate');
+          if (canvas && heroGate && document.visibilityState === 'visible') {
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              const dpr = canvas.width / Math.max(1, heroGate.clientWidth);
+              const cW = heroGate.clientWidth;
+              const cH = heroGate.clientHeight;
+              ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+              ctx.clearRect(0, 0, cW, cH);
+
+              const warmTint = state.awakened;
+              for (let i = 0; i < bellPhysics.motes.length; i++) {
+                const m = bellPhysics.motes[i];
+                m.y += m.vy * dt;
+                if (m.y < -10) {
+                  m.y = cH + 10;
+                  m.x = Math.random() * cW;
+                }
+                const mx = m.x + Math.sin(elapsed * 0.7 + m.driftPhase) * m.driftAmp;
+                const pulse = 0.55 + 0.45 * Math.sin(elapsed * 1.6 + m.driftPhase);
+                const a = m.alpha * pulse * (warmTint ? 0.85 : 0.36);
+                ctx.beginPath();
+                ctx.arc(mx, m.y, m.r, 0, Math.PI * 2);
+                ctx.fillStyle = warmTint
+                  ? `rgba(255, 224, 150, ${a.toFixed(3)})`
+                  : `rgba(220, 232, 250, ${a.toFixed(3)})`;
+                ctx.fill();
+              }
+
+              for (let i = bellPhysics.sparks.length - 1; i >= 0; i--) {
+                const s = bellPhysics.sparks[i];
+                s.life += dt;
+                if (s.life >= s.maxLife) {
+                  bellPhysics.sparks.splice(i, 1);
+                  continue;
+                }
+                s.x += s.vx * dt;
+                s.y += s.vy * dt;
+                s.vx *= 0.965;
+                s.vy = s.vy * 0.965 - 6 * dt;
+                const progress = 1 - s.life / s.maxLife;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r * (0.5 + 0.5 * progress), 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 230, 158, ${(progress * 0.92).toFixed(3)})`;
+                ctx.fill();
+              }
+            }
+          }
+
+          requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      function awakenGateway(withAudio, swipeDir, swipePower) {
+        const gate = $('heroGate');
+        kickBell(swipeDir, swipePower || (withAudio ? 168 : 96));
+        if (withAudio && state.enabledSections.song !== false) {
+          playBronzeTempleBell();
+          startAmbientSoundscape();
+        }
+        if (!state.awakened) {
+          state.awakened = true;
+          gate.classList.add('awakened');
+          document.body.classList.remove('scroll-locked');
+          updateAudioButton();
+        }
+      }
+
+      function getInitial(name) {
+        const clean = String(name || '').trim();
+        return clean ? clean.charAt(0).toUpperCase() : 'A';
+      }
+
+      function extractSurname(parentStr, fallback) {
+        const clean = String(parentStr || '').trim();
+        if (!clean) return fallback;
+        const parts = clean.split(/\s+/);
+        return parts[parts.length - 1] || fallback;
+      }
+
+      function extractDayMeta(dateStr, fallback) {
+        const m = String(dateStr || '').match(/(\d{1,2})/);
+        if (!m) return fallback;
+        const date = new Date(String(dateStr).replace(/([0-9])(st|nd|rd|th)/g,'$1'));
+        if (!Number.isFinite(date.getTime())) return null;
+        const meta = locale => date.toLocaleDateString(locale,{month:'short',weekday:'short'}).toUpperCase();
+        return {num:m[1],metaEn:meta('en-IN'),metaHi:meta('hi-IN')};
+      }
+
+      /* =====================================================================
+         CINEMATIC SCROLL REVEAL OBSERVER & SUBTLE WATERCOLOR PARALLAX
+      ===================================================================== */
+      let sectionObserver = null;
+      let artObserver = null;
+      let parallaxTicking = false;
+
+      function triggerArtReveal(el) {
+        if (!el || el.classList.contains('is-revealed')) return;
+        el.classList.add('is-revealed');
+        setTimeout(() => {
+          el.classList.add('is-settled');
+        }, 1600);
+      }
+
+      function revealVisibleInViewport() {
+        if (!state.awakened) return;
+        const vh = window.innerHeight || 780;
+        document.querySelectorAll('.reveal-item:not(.is-visible)').forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.9 && rect.bottom > 0) {
+            el.classList.add('is-visible');
+            if (sectionObserver) sectionObserver.unobserve(el);
+          }
+        });
+        document.querySelectorAll('.art-reveal:not(.is-revealed)').forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.88 && rect.bottom > 0) {
+            triggerArtReveal(el);
+            if (artObserver) artObserver.unobserve(el);
+          }
+        });
+      }
+
+      function observeRevealElements() {
+        const sections = document.querySelectorAll('.reveal-item:not(.is-visible)');
+        const artworks = document.querySelectorAll('.art-reveal:not(.is-revealed)');
+
+        if (!('IntersectionObserver' in window) || bellPhysics.reducedMotion) {
+          sections.forEach((el) => el.classList.add('is-visible'));
+          artworks.forEach((el) => {
+            el.classList.add('is-revealed', 'is-settled');
+          });
+          return;
+        }
+
+        if (!sectionObserver) {
+          sectionObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  sectionObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+          );
+        }
+
+        if (!artObserver) {
+          artObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  triggerArtReveal(entry.target);
+                  artObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.16, rootMargin: '0px 0px -8% 0px' }
+          );
+        }
+
+        const vh = window.innerHeight || 780;
+        sections.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.88 && rect.bottom > 0 && state.awakened) {
+            el.classList.add('is-visible');
+          } else {
+            sectionObserver.observe(el);
+          }
+        });
+
+        artworks.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.86 && rect.bottom > 0 && state.awakened) {
+            triggerArtReveal(el);
+          } else {
+            artObserver.observe(el);
+          }
+        });
+      }
+
+      function updateArtworkParallax() {
+        parallaxTicking = false;
+        revealVisibleInViewport();
+        if (bellPhysics.reducedMotion) return;
+        const vh = window.innerHeight || 780;
+        const settled = document.querySelectorAll('.art-reveal.is-settled');
+        settled.forEach((box) => {
+          const rect = box.getBoundingClientRect();
+          if (rect.bottom < -40 || rect.top > vh + 40) return;
+          const img = box.querySelector('img');
+          if (!img) return;
+          const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+          const shift = Math.max(-11, Math.min(11, centerOffset * 20));
+          img.style.setProperty('--parallax-y', `${shift.toFixed(2)}px`);
+        });
+      }
+
+      function mapSearch(venue) {
+        return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([venue,state.cityEn].filter(Boolean).join(', '));
+      }
+      function escapeHtml(value) {
+        const node = document.createElement('span');
+        node.textContent = String(value ?? '');
+        return node.innerHTML.replaceAll('"','&quot;');
+      }
+      function renderCelebrations() {
+        const wrap = $('celebrationsContainer');
+        if (!wrap) return;
+        const isHi = state.lang === 'hi';
+        const c = copy[state.lang];
+        const revealVariants = ['art-reveal--wash-down', 'art-reveal--wash-glide', 'art-reveal--wash-bloom'];
+        const showSwatches = state.enabledSections.swatches !== false;
+
+        wrap.innerHTML = state.events
+          .map((ev, index) => {
+            const bandClass =
+              ev.bandClass ||
+              (index === 0 ? 'ceremony-band--haldi' : index === 1 ? 'ceremony-band--sangeet' : 'ceremony-band--mandap');
+            const revealVariant = revealVariants[index % revealVariants.length];
+            const fallbackImg = DEFAULT_ART.events[index % DEFAULT_ART.events.length];
+            const resolvedImg = safeImageUrl(ev.image, fallbackImg);
+            const customPhotoClass = isBuiltInWatercolor(resolvedImg) ? '' : ' is-custom-photo';
+            const title = isHi ? ev.titleHi || ev.titleEn : ev.titleEn;
+            const date = isHi ? ev.dateHi || ev.dateEn : ev.dateEn;
+            const venue = isHi ? ev.venueHi || ev.venueEn : ev.venueEn;
+            const attire = isHi ? ev.attireHi || ev.attireEn : ev.attireEn;
+            const mapHref = ev.id === 'devbhoomi-wedding' ? state.venueMapUrl : mapSearch(ev.venueEn);
+
+            const dayBlock = ev.featuredDay
+              ? `<div class="wedding-day-mark"><span class="wedding-day-num">${ev.featuredDay.num}</span><span class="wedding-day-meta">${isHi ? ev.featuredDay.metaHi : ev.featuredDay.metaEn}</span></div>`
+              : '';
+
+            const swatchesHtml =
+              showSwatches && Array.isArray(ev.swatchColors) && ev.swatchColors.length
+                ? `<div class="ceremony-swatches" aria-label="Dress code palette">${ev.swatchColors
+                    .slice(0, 4)
+                    .map((hex) => `<span class="ceremony-swatch-dot" style="background:${String(hex).replace(/[^#a-zA-Z0-9(),.% ]/g, '')}"></span>`)
+                    .join('')}</div>`
+                : '';
+
+            return `
+              <article class="ceremony-band ${bandClass} reveal-item">
+                <div class="watercolor-bleed art-reveal ${revealVariant}${customPhotoClass}">
+                  <img src="${escapeHtml(resolvedImg)}" alt="${String(ev.imageAlt || title).replace(/"/g, '&quot;')}" loading="lazy" referrerPolicy="no-referrer" onerror="this.onerror=null;this.src='${fallbackImg}'" />
+                </div>
+                <div class="ceremony-body">
+                  <h3 class="editorial-title-italic">${escapeHtml(title)}</h3>
+                  ${dayBlock}
+                  <p class="ceremony-date">${escapeHtml(date)}</p>
+                  <p class="ceremony-time">${escapeHtml(ev.time || '')}</p>
+                  <p class="ceremony-venue">${escapeHtml(venue)}</p>
+                  ${attire ? `<p class="ceremony-attire">${c.attirePrefix}${escapeHtml(attire)}</p>` : ''}
+                  ${swatchesHtml}
+                  <div>
+                    <a class="editorial-link" href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer">
+                      ${c.openDirections}${ev.featuredDay ? ' →' : ''}
+                    </a>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        observeRevealElements();
+      }
+
+      function applySectionVisibility() {
+        const s = state.enabledSections || {};
+        document.body.classList.toggle("hide-maps", s.map === false);
+        const setVis = (id, show) => {
+          const el = $(id);
+          if (el) el.style.display = show ? '' : 'none';
+        };
+        if (s.song === false && state.soundEnabled) stopAmbientSoundscape();
+        setVis('footerDirectionsLink', s.map !== false);
+        setVis('openingNote', s.note !== false);
+        setVis('sanctuarySection', s.formal !== false);
+        setVis('parentsBlock', s.elders !== false);
+        setVis('countdownStrip', s.countdown !== false);
+        setVis('celebrationsSection', s.timeline !== false && state.events.length > 0);
+        setVis('venueSection', s.map !== false);
+        setVis('rsvpSection', s.rsvp !== false);
+        setVis('footerRsvpJump', s.rsvp !== false);
+
+        const langBtn = $('langToggleBtn');
+        if (langBtn) {
+          langBtn.classList.toggle('is-hidden', state.cardLangMode === 'en' || state.cardLangMode === 'hi');
+        }
+      }
+
+      function renderAll() {
+        const isHi = state.lang === 'hi';
+        const c = copy[state.lang];
+        const brideFirst = state.familySide === 'bride-first';
+        const groom = isHi ? state.groomHi || state.groomEn : state.groomEn;
+        const bride = isHi ? state.brideHi || state.brideEn : state.brideEn;
+        const firstPartner = brideFirst ? bride : groom;
+        const secondPartner = brideFirst ? groom : bride;
+        const firstInitial = getInitial(brideFirst ? state.brideEn : state.groomEn);
+        const secondInitial = getInitial(brideFirst ? state.groomEn : state.brideEn);
+
+        const dateStr = isHi ? state.dateHi || state.dateEn : state.dateEn;
+        const cityStr = isHi ? state.cityHi || state.cityEn : state.cityEn;
+        const venueStr = isHi ? state.venueHi || state.venueEn : state.venueEn;
+        const lodgeStr = isHi ? state.lodgeHi || state.lodgeEn : state.lodgeEn;
+
+        document.documentElement.lang = isHi ? 'hi' : 'en';
+        $('langToggleLabel').textContent = c.langSwitch;
+        $('heroPreSub').textContent = c.preSub;
+        $('ringBellBtnText').textContent = c.ringBtn;
+        $('silentContinueBtn').textContent = c.silentContinue;
+        $('heroKicker').textContent = c.kicker;
+        $('heroWeddingOf').textContent = c.weddingOf;
+        $('heroGroom').textContent = firstPartner;
+        $('heroBride').textContent = secondPartner;
+        $('heroDatePlace').textContent = `${dateStr} · ${cityStr}`;
+        $('scrollCueLabel').textContent = c.scrollCue;
+
+        if ($('crestG')) $('crestG').textContent = firstInitial;
+        if ($('crestB')) $('crestB').textContent = secondInitial;
+        $('openingNote').textContent = isHi ? state.noteHi || state.noteEn : state.noteEn;
+
+        // Sanctuary / Framed Portrait Image (customizable via couplePhotoUrl)
+        const divineImg = $('divineArtImg');
+        const divineFrame = $('divineArtFrame');
+        if (divineImg && divineFrame) {
+          const resolvedDivine = safeImageUrl(state.couplePhotoUrl, DEFAULT_ART.divine);
+          const isCustomPortrait = !isBuiltInWatercolor(resolvedDivine);
+          if (divineImg.getAttribute('src') !== resolvedDivine) {
+            divineImg.src = resolvedDivine;
+          }
+          divineImg.alt = isCustomPortrait
+            ? `Portrait of ${firstPartner} and ${secondPartner}`
+            : 'Traditional Pahadi watercolor painting of Lord Shiva and Goddess Parvati inside a carved Himalayan temple archway';
+          divineFrame.classList.toggle('is-custom-photo', isCustomPortrait);
+          $('divineTitle').textContent = isCustomPortrait
+            ? `${firstPartner} & ${secondPartner}`
+            : c.divineTitle;
+        }
+
+        // Closing Footer Image (customizable via closingPhotoUrl)
+        const closingImg = $('closingArtImg');
+        const closingFrame = $('closingArtFrame');
+        if (closingImg && closingFrame) {
+          const resolvedClosing = safeImageUrl(state.closingPhotoUrl, DEFAULT_ART.closing);
+          const isCustomClosing = !isBuiltInWatercolor(resolvedClosing);
+          if (closingImg.getAttribute('src') !== resolvedClosing) {
+            closingImg.src = resolvedClosing;
+          }
+          closingFrame.classList.toggle('is-custom-photo', isCustomClosing);
+        }
+
+        // Parents blessing & couple order
+        const blessingEl = $('parentsBlessingLine');
+        const blessingText = isHi
+          ? state.parentsBlessingHi || state.parentsBlessingEn
+          : state.parentsBlessingEn || state.parentsBlessingHi;
+        if (blessingEl) {
+          blessingEl.textContent = blessingText;
+          blessingEl.hidden = !blessingText || state.enabledSections.elders === false;
+        }
+
+        $('bodyGroom').textContent = firstPartner;
+        $('bodyBride').textContent = secondPartner;
+        const gParents = isHi ? state.groomParentsHi || state.groomParentsEn : state.groomParentsEn;
+        const bParents = isHi ? state.brideParentsHi || state.brideParentsEn : state.brideParentsEn;
+        $('groomSonOf').textContent = brideFirst ? c.daughterOf : c.sonOf;
+        $('brideDaughterOf').textContent = brideFirst ? c.sonOf : c.daughterOf;
+        $('groomParentsName').textContent = brideFirst ? bParents : gParents;
+        $('brideParentsName').textContent = brideFirst ? gParents : bParents;
+        $('announcementDate').textContent = dateStr;
+        $('announcementCity').textContent = cityStr;
+
+        const tagEl = $('weddingHashtagLine');
+        if (tagEl) {
+          const rawTag = String(state.weddingHashtag || '').trim();
+          const fmtTag = rawTag ? (rawTag.startsWith('#') ? rawTag : `#${rawTag}`) : '';
+          tagEl.textContent = fmtTag;
+          tagEl.hidden = !fmtTag;
+        }
+
+        $('cdDaysLbl').textContent = c.days;
+        $('cdHoursLbl').textContent = c.hours;
+        $('cdMinsLbl').textContent = c.mins;
+        $('celebrationsHeading').textContent = c.celebrations;
+
+        $('venueHeading').textContent = c.venueHeading;
+        $('venueLodgeName').textContent = lodgeStr;
+        $('venueLodgeTags').textContent = c.lodgeTags;
+        $('venueTempleName').textContent = venueStr;
+        $('venueTempleTags').textContent = c.templeTags;
+        $('venueLodgeMapLink').href = state.lodgeMapUrl;
+        $('venueTempleMapLink').href = state.venueMapUrl;
+        $('footerDirectionsLink').href = state.venueMapUrl;
+        document.querySelectorAll('[data-i18n="openDirections"]').forEach((el) => {
+          el.textContent = c.openDirections;
+        });
+
+        $('travelGetTitle').textContent = c.getTitle;
+        $('travelGetDesc').textContent = isHi ? state.directionsNoteHi || state.directionsNoteEn : state.directionsNoteEn;
+        $('travelStayTitle').textContent = c.stayTitle;
+        $('travelStayDesc').textContent = c.stayDesc;
+        $('travelPackTitle').textContent = c.packTitle;
+        $('travelPackDesc').textContent = c.packDesc;
+
+        $('rsvpTitle').textContent = c.rsvpTitle;
+        const rsvpDeadline = isHi
+          ? state.rsvpDeadlineHi || state.rsvpDeadlineEn
+          : state.rsvpDeadlineEn || state.rsvpDeadlineHi;
+        $('rsvpSubtitle').textContent = rsvpDeadline
+          ? (isHi ? `कृपया ${rsvpDeadline} तक सूचित करें।` : `Kindly respond by ${rsvpDeadline}.`)
+          : c.rsvpSub;
+        $('lblName').textContent = c.lblName;
+        $('guestName').placeholder = c.phName;
+        $('lblContact').textContent = c.lblContact;
+        $('guestContact').placeholder = c.phContact;
+        $('lblAttend').textContent = c.lblAttend;
+        $('optYesText').textContent = c.yesOpt;
+        $('optNoText').textContent = c.noOpt;
+        $('lblCount').textContent = c.lblCount;
+        $('lblNote').textContent = c.lblNote;
+        $('guestNote').placeholder = c.phNote;
+        $('rsvpSubmitBtn').textContent = c.sendReply;
+        $('confirmHeading').textContent = c.confirmTitle;
+        $('whatsappRsvpBtn').textContent = c.whatsappBtn;
+        $('editReplyBtn').textContent = c.editReply;
+
+        $('closingWithLove').textContent = c.withLove;
+        const gSur = extractSurname(state.groomParentsEn, 'Rawat');
+        const bSur = extractSurname(state.brideParentsEn, 'Joshi');
+        $('closingFamily').textContent = isHi
+          ? `${firstPartner} एवं ${secondPartner} परिवार`
+          : `The ${brideFirst ? bSur : gSur} & ${brideFirst ? gSur : bSur} families`;
+        $('footerRsvpJump').textContent = c.footerRsvp;
+        $('footerDirectionsLink').textContent = c.directions;
+        $('addCalendarBtn').textContent = c.addCalendar;
+        $('closingSealNote').textContent = `${c.kicker} · ${cityStr}`;
+
+        applySectionVisibility();
+        renderCelebrations();
+        updateAudioButton();
+        updateCountdown();
+      }
+
+      function updateCountdown() {
+        const target = new Date(state.targetIsoDate + (/T[0-9]{2}:[0-9]{2}(:[0-9]{2})?$/.test(state.targetIsoDate) ? '+05:30' : '')).getTime();
+        const diff = Number.isFinite(target) ? Math.max(0, target - Date.now()) : 0;
+        $('cdSecs').textContent = String(Math.floor(diff / 1000) % 60).padStart(2, '0');
+        $('cdSecsLbl').textContent = state.lang === 'hi' ? 'सेकंड' : 'Secs';
+        $('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        $('cdHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+        $('cdMins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      }
+
+      function downloadIcs() {
+        const start = new Date(state.targetIsoDate + (/T[0-9]{2}:[0-9]{2}(:[0-9]{2})?$/.test(state.targetIsoDate) ? '+05:30' : ''));
+        const end = new Date(start.getTime() + 4 * 3600000);
+        const fmt = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//NIMANTRAN//Kailash Parinay//EN',
+          'BEGIN:VEVENT',
+          `DTSTART:${fmt(start)}`,
+          `DTEND:${fmt(end)}`,
+          `SUMMARY:${state.groomEn} & ${state.brideEn} — Wedding`,
+          `LOCATION:${state.venueEn}, ${state.cityEn}`,
+          `DESCRIPTION:Kailash Parinay wedding celebration of ${state.groomEn} & ${state.brideEn}.`,
+          'END:VEVENT',
+          'END:VCALENDAR',
+        ].join('\r\n');
+
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${state.groomEn}-${state.brideEn}-kailash-parinay.ics`.toLowerCase().replace(/\s+/g, '-');
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+        showToast(copy[state.lang].calendarSaved);
+      }
+
+      function initRsvp() {
+        const form = $('rsvpForm');
+        const radios = form.querySelectorAll('input[name="attending"]');
+        const syncAttendUi = () => {
+          const val = form.querySelector('input[name="attending"]:checked')?.value || 'yes';
+          $('optYesLabel').classList.toggle('is-selected', val === 'yes');
+          $('optNoLabel').classList.toggle('is-selected', val === 'no');
+          $('guestsCountWrap').style.display = val === 'yes' ? 'block' : 'none';
+        };
+        radios.forEach((r) => r.addEventListener('change', syncAttendUi));
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = $('guestName').value.trim();
+          if (!name) {
+            showToast(copy[state.lang].nameRequired);
+            $('guestName').focus();
+            return;
+          }
+          const contact = $('guestContact').value.trim();
+          const attending = form.querySelector('input[name="attending"]:checked')?.value === 'yes';
+          const guests = attending ? Math.max(1, parseInt($('guestCount').value, 10) || 1) : 0;
+          const note = $('guestNote').value.trim();
+
+          state.lastRsvp = { name, contact, attending, guests, note };
+          form.hidden = true;
+          $('rsvpConfirmation').hidden = false;
+          $('confirmSummary').textContent = attending
+            ? (state.lang === 'hi'
+                ? `${name} जी — ${guests} अतिथियों की उपस्थिति दर्ज हो गई है।`
+                : `Thank you, ${name} — ${guests} guest${guests > 1 ? 's' : ''} confirmed.`)
+            : (state.lang === 'hi'
+                ? `${name} जी — आपकी शुभकामनाओं हेतु धन्यवाद।`
+                : `Thank you for letting us know, ${name}.`);
+
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage(
+              {
+                type: 'nimantran:rsvp-submit',
+                themeId: 'devbhoomi-sangam',
+                payload: { guestName: name, phone: contact, attending, guestCount: guests, message: note },
+              },
+              window.location.origin
+            );
+          }
+        });
+
+        $('editReplyBtn').addEventListener('click', () => {
+          $('rsvpConfirmation').hidden = true;
+          form.hidden = false;
+        });
+
+        $('whatsappRsvpBtn').addEventListener('click', () => {
+          if (!state.lastRsvp) return;
+          const r = state.lastRsvp;
+          const msg = r.attending
+            ? `Namaste! ${r.name} here — confirming ${r.guests} guest(s) for ${state.groomEn} & ${state.brideEn}'s wedding (${state.dateEn}).${r.note ? ' ' + r.note : ''}`
+            : `Namaste! ${r.name} here — sending blessings for ${state.groomEn} & ${state.brideEn}'s wedding.${r.note ? ' ' + r.note : ''}`;
+          const phone = String(state.rsvpWhatsapp || '').replace(/[^\d]/g, '');
+          const waUrl = phone
+            ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+            : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      function applyStudioCustomization(payload) {
+        if (!payload || typeof payload !== 'object') return;
+        const c = payload.customization || payload;
+        state.latestCustomization = c;
+
+        if (c.cardLangMode === 'en' || c.cardLangMode === 'hi' || c.cardLangMode === 'both') {
+          state.cardLangMode = c.cardLangMode;
+          if (c.cardLangMode === 'en') state.lang = 'en';
+          if (c.cardLangMode === 'hi') state.lang = 'hi';
+        }
+        if (payload.language === 'hi' || payload.language === 'en') state.lang = payload.language;
+        if (c.familySide === 'bride-first' || c.familySide === 'groom-first') {
+          state.familySide = c.familySide;
+        }
+
+        if (typeof c.primaryName === 'string' && c.primaryName.trim()) state.groomEn = c.primaryName.trim();
+        if (typeof c.partnerName === 'string' && c.partnerName.trim()) state.brideEn = c.partnerName.trim();
+        if (typeof c.primaryNameHi === 'string') state.groomHi = c.primaryNameHi.trim() || state.groomEn;
+        if (typeof c.partnerNameHi === 'string') state.brideHi = c.partnerNameHi.trim() || state.brideEn;
+        if (typeof c.dateLabel === 'string' && c.dateLabel.trim()) state.dateEn = c.dateLabel.trim();
+        if (typeof c.dateLabelHi === 'string') state.dateHi = c.dateLabelHi.trim() || state.dateEn;
+        if (typeof c.cityLabel === 'string' && c.cityLabel.trim()) state.cityEn = c.cityLabel.trim();
+        if (typeof c.cityLabelHi === 'string') state.cityHi = c.cityLabelHi.trim() || state.cityEn;
+        if (typeof c.venueName === 'string' && c.venueName.trim()) {
+          state.venueEn = c.venueName.trim();
+          state.lodgeEn = c.venueName.trim();
+        }
+        if (typeof c.venueNameHi === 'string' && c.venueNameHi.trim()) {
+          state.venueHi = c.venueNameHi.trim();
+          state.lodgeHi = c.venueNameHi.trim();
+        }
+        if (typeof c.groomParentsEn === 'string') state.groomParentsEn = c.groomParentsEn.trim() || state.groomParentsEn;
+        if (typeof c.groomParentsHi === 'string') state.groomParentsHi = c.groomParentsHi.trim() || state.groomParentsEn;
+        if (typeof c.brideParentsEn === 'string') state.brideParentsEn = c.brideParentsEn.trim() || state.brideParentsEn;
+        if (typeof c.brideParentsHi === 'string') state.brideParentsHi = c.brideParentsHi.trim() || state.brideParentsEn;
+
+        if (!c.parentsBlessingIsDefault) {
+          if (typeof c.parentsBlessingEn === 'string') state.parentsBlessingEn = c.parentsBlessingEn.trim();
+          if (typeof c.parentsBlessingHi === 'string') state.parentsBlessingHi = c.parentsBlessingHi.trim();
+        } else {
+          state.parentsBlessingEn = '';
+          state.parentsBlessingHi = '';
+        }
+
+        if (typeof c.weddingHashtag === 'string') state.weddingHashtag = c.weddingHashtag.trim();
+        if (typeof c.personalNoteEn === 'string' && c.personalNoteEn.trim()) state.noteEn = c.personalNoteEn.trim();
+        if (typeof c.personalNoteHi === 'string' && c.personalNoteHi.trim()) state.noteHi = c.personalNoteHi.trim();
+        if (typeof c.directionsNote === 'string' && c.directionsNote.trim()) state.directionsNoteEn = c.directionsNote.trim();
+        if (typeof c.directionsNoteHi === 'string' && c.directionsNoteHi.trim()) state.directionsNoteHi = c.directionsNoteHi.trim();
+        if (typeof c.venueMapUrl === 'string' && c.venueMapUrl.trim()) {
+          state.venueMapUrl = c.venueMapUrl.trim();
+          state.lodgeMapUrl = c.venueMapUrl.trim();
+        }
+        if (typeof c.rsvpDeadline === 'string') state.rsvpDeadlineEn = c.rsvpDeadline.trim();
+        if (typeof c.rsvpDeadlineHi === 'string') state.rsvpDeadlineHi = c.rsvpDeadlineHi.trim();
+        if (typeof c.rsvpWhatsapp === 'string') state.rsvpWhatsapp = c.rsvpWhatsapp.trim();
+        if (typeof c.targetIsoDate === 'string' && c.targetIsoDate.trim()) state.targetIsoDate = c.targetIsoDate.trim();
+
+        // Images (Sanctuary / Portrait & Closing Footer — always reset cleanly when cleared)
+        if (c.couplePhotoUrl !== undefined) state.couplePhotoUrl = String(c.couplePhotoUrl || '').trim();
+        if (c.closingPhotoUrl !== undefined) state.closingPhotoUrl = String(c.closingPhotoUrl || '').trim();
+
+        // Custom Song Title & Audio URL
+        if (typeof c.songTitle === 'string' && c.songTitle.trim()) state.songTitle = c.songTitle.trim();
+        if (c.songUrl !== undefined) {
+          const nextSong = String(c.songUrl || '').trim();
+          if (nextSong !== state.songUrl) {
+            state.customAudioEl?.pause();
+            state.songUrl = nextSong;
+            if (state.soundEnabled) startAmbientSoundscape();
+          }
+        }
+
+        // Section visibility toggles
+        if (c.enabledSections && typeof c.enabledSections === 'object') {
+          state.enabledSections = { ...state.enabledSections, ...c.enabledSections };
+        }
+
+        // Events & Ceremony Photos (supports adding, removing, editing text & replacing every image)
+        if (Array.isArray(c.events)) {
+          const bands = ['ceremony-band--haldi', 'ceremony-band--sangeet', 'ceremony-band--mandap'];
+          state.events = c.events.map((ev, idx) => {
+
+            const prev = state.events[idx];
+            const fallbackImg = DEFAULT_ART.events[idx % DEFAULT_ART.events.length];
+            const rawImg = ev.imageUrl || ev.image || fallbackImg;
+            return {
+              id: ev.id || `ev-${idx}`,
+              bandClass: bands[idx % bands.length],
+              titleEn: ev.titleEn || ev.title || prev?.titleEn || 'Celebration',
+              titleHi: ev.titleHi || prev?.titleHi || ev.titleEn || 'उत्सव',
+              dateEn: ev.dateEn || ev.date || prev?.dateEn || state.dateEn,
+              dateHi: ev.dateHi || prev?.dateHi || ev.dateEn || state.dateHi,
+              time: ev.time || '',
+              venueEn: ev.venueEn || ev.venue || state.venueEn,
+              venueHi: ev.venueHi || ev.venueEn || state.venueHi,
+              attireEn: ev.attireEn || ev.attire || '',
+              attireHi: ev.attireHi || '',
+              image: safeImageUrl(rawImg, fallbackImg),
+              imageAlt: ev.imageAlt || ev.titleEn || 'Ceremony illustration',
+              swatchColors: Array.isArray(ev.swatchColors) ? ev.swatchColors : prev?.swatchColors || [],
+              featuredDay: ev.id === 'devbhoomi-wedding'
+                ? extractDayMeta(ev.dateEn || state.dateEn, { num: '22', metaEn: 'NOV · MON', metaHi: 'नवंबर · सोम' })
+                : null,
+            };
+          });
+        }
+
+        const first = state.events[0];
+        state.lodgeEn = first?.venueEn || state.venueEn;
+        state.lodgeHi = first?.venueHi || state.lodgeEn;
+        state.lodgeMapUrl = mapSearch(state.lodgeEn);
+        state.venueMapUrl = /^https?:[/][/]/i.test(c.venueMapUrl || '') ? c.venueMapUrl : mapSearch(state.venueEn);
+        state.directionsNoteEn = c.directionsNote || '';
+        state.directionsNoteHi = c.directionsNoteHi || state.directionsNoteEn;
+        renderAll();
+      }
+
+      function applyUrlParams() {
+        const hash = window.location.hash.replace(/^#/, '');
+        const search = window.location.search.replace(/^\?/, '');
+        const params = new URLSearchParams(hash || search);
+        if (params.get('g')) state.groomEn = params.get('g');
+        if (params.get('b')) state.brideEn = params.get('b');
+        if (params.get('d')) state.dateEn = params.get('d');
+        if (params.get('c')) state.cityEn = params.get('c');
+        if (params.get('lang') === 'hi') state.lang = 'hi';
+      }
+
+      if (parent !== window && new URLSearchParams(location.search).has('studio')) {
+        for (const [action,icon,label] of [['close-card-preview','✕','Close'],['open-customizer','✎','Customize'],['open-share-suite','↗','Share']]) {
+          const button = document.createElement('button');
+          button.className='util-btn';
+          button.textContent=icon;
+          button.setAttribute('aria-label',label);
+          button.onclick = () => parent.postMessage({type:'nimantran:'+action}, location.origin);
+          document.querySelector('.top-utility').append(button);
+        }
+      }
+      document.addEventListener('visibilitychange',()=>{if(document.hidden) stopAmbientSoundscape()});
+      applyUrlParams();
+      renderAll();
+      initRsvp();
+      initHeroMotion();
+      setInterval(updateCountdown, 1000);
+
+      $('ringBellBtn').addEventListener('click', () => awakenGateway(true));
+      $('bellHotspot').addEventListener('click', (e) => {
+        if (bellPhysics.justSwiped) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const relX = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+        const dir = relX >= 0 ? -1 : 1;
+        awakenGateway(true, dir, 174);
+      });
+      $('silentContinueBtn').addEventListener('click', () => awakenGateway(false));
+      $('scrollOpenBtn').addEventListener('click', () => $('invitationContent').scrollIntoView({ behavior: 'smooth' }));
+      $('footerRsvpJump').addEventListener('click', () => $('rsvpSection').scrollIntoView({ behavior: 'smooth' }));
+      $('addCalendarBtn').addEventListener('click', downloadIcs);
+      $('langToggleBtn').addEventListener('click', () => {
+        if (state.cardLangMode !== 'both') return;
+        state.lang = state.lang === 'en' ? 'hi' : 'en';
+        renderAll();
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'nimantran:toggle-language', language: state.lang }, window.location.origin);
+        }
+      });
+      $('audioToggleBtn').addEventListener('click', () => {
+        if (state.soundEnabled) stopAmbientSoundscape();
+        else {
+          playBronzeTempleBell();
+          startAmbientSoundscape();
+        }
+      });
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!parallaxTicking) {
+            parallaxTicking = true;
+            requestAnimationFrame(updateArtworkParallax);
+          }
+        },
+        { passive: true }
+      );
+
+      observeRevealElements();
+
+      window.addEventListener('message', (event) => {
+        if (event.origin !== window.location.origin) return;
+        const data = event.data;
+        if (!data || typeof data !== 'object') return;
+        if (
+          data.type === 'nimantran:apply-customization' ||
+          data.type === 'nimantran:customize' ||
+          data.type === 'nimantran:update'
+        ) {
+          applyStudioCustomization(data.customization || data.payload || data);
+        }
+        if (data.type === 'nimantran:set-custom-audio' && data.songAudioUrl) {
+          stopAmbientSoundscape();
+          state.songUrl = data.songAudioUrl;
+        }
+        if (data.type === 'nimantran:set-language') {
+          state.lang = data.language === 'hi' ? 'hi' : 'en';
+          renderAll();
+        }
+      });
+
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'nimantran:card-ready', themeId: 'devbhoomi-sangam' }, window.location.origin);
+      }
+    })();
+  </script>
+</body>
+</html>
