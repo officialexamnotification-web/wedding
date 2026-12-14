@@ -1543,7 +1543,7 @@
     html.in-frame { --controls-top: max(35px, calc(env(safe-area-inset-top) + 6px)); }
     html.in-frame .util-btn {width:26px;height:26px;min-width:26px;padding:0}
     .top-utility [aria-label="Close"] {order:-1}
-    .top-utility #langToggleBtn {margin-right:auto}
+    .top-utility .util-btn { gap: 0; justify-content: center; }
     .chapter,.ceremony-body,.rsvp-section {overflow-wrap:anywhere}
     .countdown-strip {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:100%;max-width:320px}
     .cd-lbl {letter-spacing:.04em;font-size:9px}
@@ -1642,7 +1642,7 @@
     <button type="button" class="util-btn" id="langToggleBtn" aria-label="Switch language">
       <span id="langToggleLabel">हिं</span>
     </button>
-    <button type="button" class="util-btn util-btn--icon is-hidden" id="audioToggleBtn" aria-label="Toggle sacred sound">
+    <button type="button" class="util-btn util-btn--icon" id="audioToggleBtn" aria-label="Toggle sacred sound">
       <svg id="audioIconOn" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
         <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -2082,6 +2082,7 @@
         familySide: 'groom-first',
         awakened: false,
         soundEnabled: false,
+        mutedByGuest: false,
         audioCtx: null,
         ambientTimer: null,
         customAudioEl: null,
@@ -2424,7 +2425,7 @@
         const c = copy[state.lang];
         if (!btn) return;
         const songAllowed = state.enabledSections.song !== false;
-        btn.classList.toggle('is-hidden', !state.awakened || !songAllowed);
+        btn.classList.toggle('is-hidden', !songAllowed);
         btn.setAttribute('aria-pressed', String(state.soundEnabled));
         $('audioIconOn').style.display = state.soundEnabled ? 'block' : 'none';
         $('audioIconOff').style.display = state.soundEnabled ? 'none' : 'block';
@@ -2644,7 +2645,8 @@
       function awakenGateway(withAudio, swipeDir, swipePower) {
         const gate = $('heroGate');
         kickBell(swipeDir, swipePower || (withAudio ? 168 : 96));
-        if (withAudio && state.enabledSections.song !== false) {
+        if (!withAudio && state.soundEnabled) stopAmbientSoundscape();
+        if (withAudio && !state.mutedByGuest && state.enabledSections.song !== false) {
           playBronzeTempleBell();
           startAmbientSoundscape();
         }
@@ -3398,11 +3400,11 @@
       }
 
       if (parent !== window) {
-        for (const [action,icon,label] of [['close-card-preview','✕','Close'],['open-customizer','✎','Customize'],['open-share-suite','↗','Share']]) {
+        for (const [action,label] of [['close-card-preview','Close'],['open-customizer','Customize'],['open-share-suite','Share']]) {
           if (action !== 'close-card-preview' && !new URLSearchParams(location.search).has('studio')) continue;
           const button = document.createElement('button');
           button.className='util-btn';
-          button.textContent=icon;
+          button.type = "button";
           button.setAttribute('aria-label',label);
           button.onclick = () => parent.postMessage({type:'nimantran:'+action}, location.origin);
           document.querySelector('.top-utility').append(button);
@@ -3445,6 +3447,7 @@
         }
       });
       $('audioToggleBtn').addEventListener('click', () => {
+        state.mutedByGuest = state.soundEnabled;
         if (state.soundEnabled) stopAmbientSoundscape();
         else {
           playBronzeTempleBell();
