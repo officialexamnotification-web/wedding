@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Volume2, VolumeX, X } from 'lucide-react';
 import { InviteTheme } from '../data/studioData';
 import { Language } from '../data/weddingData';
 import { CardCustomization } from '../data/cardCustomization';
@@ -68,7 +67,7 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
     };
     const handleEmbeddedClose = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
-      if (theme.id === 'devbhoomi-sangam' && event.source !== fullPreviewFrameRef.current?.contentWindow && event.source !== cardPreviewFrameRef.current?.contentWindow) return;
+      if (event.source !== fullPreviewFrameRef.current?.contentWindow && event.source !== cardPreviewFrameRef.current?.contentWindow) return;
       switch (event.data?.type) {
         case 'nimantran:rsvp-submit': {
           const reply = event.data.payload;
@@ -129,33 +128,6 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
           fullScreenOnMobile ? 'sm:p-5' : 'p-3 sm:p-5'
         } backdrop-blur-sm`}
       >
-        {!previewUrl && <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close card preview"
-          className={`fixed z-[110] grid place-items-center rounded-full bg-[#160E0A]/75 sm:bg-white/10 text-[#F5D68A] sm:text-white/90 border border-[#E6B86A]/35 sm:border-white/15 backdrop-blur-md hover:bg-[#9E2A2B] hover:text-white transition-colors cursor-pointer shadow-lg ${
-            fullScreenOnMobile ? 'top-9 sm:top-4 size-8' : 'top-3.5 sm:top-5 size-9 sm:size-10'
-          } ${
-            fullScreenOnMobile ? 'left-3.5 sm:left-auto sm:right-5' : 'right-3.5 sm:right-5'
-          }`}
-        >
-          <X className={fullScreenOnMobile ? 'h-3.5 w-3.5' : 'h-4 w-4'} />
-        </button>}
-
-        {fullScreenOnMobile && !previewUrl && (
-          <button
-            type="button"
-            onClick={(event) => {
-              event.stopPropagation();
-              setSoundEnabled((enabled) => !enabled);
-            }}
-            aria-label={soundEnabled ? 'Mute invitation sound' : 'Enable invitation sound'}
-            className="fixed top-9 right-3.5 sm:top-4 sm:left-5 sm:right-auto z-[110] grid size-8 place-items-center rounded-full bg-[#160E0A]/75 text-[#F5D68A] border border-[#E6B86A]/35 backdrop-blur-md hover:bg-[#9E2A2B] hover:text-white transition-colors cursor-pointer shadow-lg"
-          >
-            {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-          </button>
-        )}
-
         {/* Mobile previews can use the shared full-screen card stage; desktop keeps the phone chassis. */}
         <motion.div
           initial={{ scale: 0.96, opacity: 0, y: 14 }}
@@ -186,6 +158,9 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
                   className="absolute inset-0 h-full w-full border-0 bg-black"
                 />
               ) : <InteractiveInvitePhoneStage
+                onCloseInline={onClose}
+                onShareCard={onOpenShareSuite && (() => onOpenShareSuite(theme))}
+                onOpenCustomizer={onOpenCustomizer && (() => onOpenCustomizer(theme))}
                 theme={theme}
                 lang={lang}
                 groomName={customization?.primaryName || groomName}
@@ -296,6 +271,9 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
                         className="absolute inset-0 h-full w-full border-0 bg-black"
                       />
                     ) : <InteractiveInvitePhoneStage
+                      onCloseInline={onClose}
+                      onShareCard={onOpenShareSuite && (() => onOpenShareSuite(theme))}
+                      onOpenCustomizer={onOpenCustomizer && (() => onOpenCustomizer(theme))}
                       theme={theme}
                       lang={lang}
                       groomName={customization?.primaryName || groomName}

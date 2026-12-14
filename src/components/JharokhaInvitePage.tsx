@@ -146,7 +146,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
     if (!activeTheme.standalonePagePath) return;
     const handleStandaloneCardAction = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
-      if (activeTheme.id === 'devbhoomi-sangam' && event.source !== standaloneFrameRef.current?.contentWindow) return;
+      if (event.source !== standaloneFrameRef.current?.contentWindow) return;
       switch (event.data?.type) {
         case 'nimantran:rsvp-submit': {
           const reply = event.data.payload;
@@ -159,11 +159,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
           break;
         }
         case 'nimantran:close-card-preview':
-          // Keep the current template detail page underneath the full preview.
-          // CardOpenPreviewModal listens to the same message and closes its own
-          // overlay; navigating to the catalog here incorrectly discarded the
-          // selected template page.
-          if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+          onNavigateInvitesCatalog();
           break;
         case 'nimantran:open-customizer':
           onOpenCustomizer?.(activeTheme);
@@ -803,6 +799,8 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
                         />
                       ) : <InteractiveInvitePhoneStage
                         theme={activeTheme}
+                        onCloseInline={onNavigateInvitesCatalog}
+                        onShareCard={() => onOpenShareSuite?.(activeTheme)}
                         lang={phoneLang}
                         groomName={cleanGroom}
                         brideName={cleanBride}

@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, useId } from 'react';
 import {
+  Pencil,
+  Share2,
   RotateCcw,
   Sparkles,
   MapPin,
@@ -142,6 +144,7 @@ interface InteractiveInvitePhoneStageProps {
   fullPreview?: boolean;
   mobileWebViewScroll?: boolean;
   onOpenFullPreview?: () => void;
+  onShareCard?: () => void;
   onCloseInline?: () => void;
   soundEnabledOverride?: boolean;
   onSoundEnabledChange?: (enabled: boolean) => void;
@@ -815,6 +818,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
   fullPreview = false,
   mobileWebViewScroll = false,
   onOpenFullPreview,
+  onShareCard,
   onCloseInline,
   soundEnabledOverride,
   onSoundEnabledChange,
@@ -6419,31 +6423,6 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               <RotateCcw className="h-3 w-3" />
               <span>{stageLang === 'en' ? 'Replay' : 'दोबारा'}</span>
             </button>
-            {cardLangMode === 'both' && (
-              <>
-                <span className="h-3 w-px bg-white/20" aria-hidden="true" />
-                <button
-                  type="button"
-                  onClick={() => setStageLang((l) => (l === 'en' ? 'hi' : 'en'))}
-                  className="rounded-full px-2.5 py-1 hover:bg-white/10 cursor-pointer whitespace-nowrap"
-                >
-                  {stageLang === 'en' ? 'हिन्दी' : 'EN'}
-                </button>
-              </>
-            )}
-            {onOpenCustomizer && (
-              <>
-                <span className="h-3 w-px bg-white/20" aria-hidden="true" />
-                <button
-                  type="button"
-                  onClick={onOpenCustomizer}
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 hover:bg-white/10 text-[#FDE68A] cursor-pointer whitespace-nowrap"
-                >
-                  <SlidersHorizontal className="h-3 w-3" />
-                  <span>Edit</span>
-                </button>
-              </>
-            )}
             {onOpenFullPreview && (
               <>
                 <span className="h-3 w-px bg-white/20" aria-hidden="true" />
@@ -6457,39 +6436,22 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
                 </button>
               </>
             )}
-            {onCloseInline && (
-              <>
-                <span className="h-3 w-px bg-white/20" aria-hidden="true" />
-                <button
-                  type="button"
-                  onClick={onCloseInline}
-                  aria-label="Close card preview"
-                  className="rounded-full p-1 hover:bg-white/10 cursor-pointer"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              </>
-            )}
+
           </div>
         </div>
       )}
 
-      {/* Keep sound control visible after the opening and while the card is scrolled. */}
-      {bodyOpen && !onSoundEnabledChange && (
-        <button
-          type="button"
-          onClick={(event) => {
-            event.stopPropagation();
-            setSoundEnabled((enabled) => !enabled);
-          }}
-          aria-label={soundEnabled ? 'Mute invitation sound' : 'Enable invitation sound'}
-          title={soundEnabled ? 'Mute invitation sound' : 'Enable invitation sound'}
-          aria-pressed={soundEnabled}
-          className="pointer-events-auto absolute right-3 top-3 z-40 grid size-8 place-items-center rounded-full border border-[#C2933F]/55 bg-[#1B120E]/85 text-[#F5D68A] shadow-lg backdrop-blur-md hover:bg-[#2C211A] cursor-pointer"
-        >
-          {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+      <div className="invite-tools" role="group" aria-label="Invitation controls" onClick={event => event.stopPropagation()}>
+        {onCloseInline && <button type="button" aria-label="Close card preview" onClick={onCloseInline}><X /></button>}
+        {cardLangMode === 'both' && <button type="button" aria-label="Switch language" onClick={() => setStageLang(l => l === 'en' ? 'hi' : 'en')}>
+          {stageLang === 'en' ? 'हिं' : 'EN'}
+        </button>}
+        <button type="button" className="invite-sound" aria-label={soundEnabled ? 'Mute invitation sound' : 'Enable invitation sound'} onClick={() => setSoundEnabled(!soundEnabled)}>
+          {soundEnabled ? <Volume2 /> : <VolumeX />}
         </button>
-      )}
+        {onOpenCustomizer && <button type="button" aria-label="Customize" onClick={onOpenCustomizer}><Pencil /></button>}
+        {onShareCard && <button type="button" aria-label="Share" onClick={onShareCard}><Share2 /></button>}
+      </div>
 
       {/* ==================== STAGE 1: AUTHENTIC THEME-SPECIFIC OPENING MECHANISMS ==================== */}
 
@@ -6528,30 +6490,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
             } ${compact ? 'px-4 pt-9 pb-14' : 'px-6 pt-7 pb-10'}`}
           >
             <div className="flex items-center justify-end gap-1.5">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setSoundEnabled((s) => !s);
-                }}
-                aria-label={soundEnabled ? 'Mute chime' : 'Enable chime'}
-                className="grid size-8 place-items-center rounded-full bg-black/45 text-[#F5D68A] backdrop-blur-sm hover:bg-black/65 cursor-pointer"
-              >
-                {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-              </button>
-              {onCloseInline && (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onCloseInline();
-                  }}
-                  aria-label="Close card preview"
-                  className="grid size-8 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm hover:bg-black/65 cursor-pointer"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
+
+
             </div>
 
             <div className="mb-auto mt-1 text-center">
@@ -6797,30 +6737,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label="Toggle chime"
-              className="grid size-8 place-items-center rounded-full bg-[#24361F]/70 text-[#FCEBB6] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full bg-[#24361F]/70 text-white backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           {/* Soft Turmeric Header Wash for Crisp Readability Over Marigolds */}
@@ -6928,30 +6846,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label="Toggle sound"
-              className="grid size-8 place-items-center rounded-full border border-[#E2BC72]/40 bg-[#120A18]/70 text-[#F5D68A] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close preview"
-                className="grid size-8 place-items-center rounded-full border border-[#E2BC72]/40 bg-[#120A18]/70 text-white backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           {/* Center-Top Editorial Couple Title & Bottom Interactive Brass Diya */}
@@ -7302,30 +7198,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label="Toggle chime"
-              className="grid size-8 place-items-center rounded-full bg-[#260A10]/70 text-[#F5D68A] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full bg-[#260A10]/70 text-white backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           {/* Greeting + Tap-to-Light Brass Lantern Trigger */}
@@ -7383,30 +7257,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label="Toggle temple bell chime"
-              className="grid size-8 place-items-center rounded-full bg-[#1E120A]/75 text-[#F5D68A] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full bg-[#1E120A]/75 text-white backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           <div
@@ -7468,30 +7320,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label="Toggle birthday melody"
-              className="grid size-8 place-items-center rounded-full border border-[#D98A1A]/35 bg-[#FFF7EC]/90 text-[#2D1A12] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#D98A1A]/35 bg-[#FFF7EC]/90 text-[#2D1A12] backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           <div
@@ -7598,30 +7428,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label="Toggle lullaby chime"
-              className="grid size-8 place-items-center rounded-full bg-[#101935]/80 text-[#F2CB78] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full bg-[#101935]/80 text-white backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           <div
@@ -7683,30 +7491,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label="Toggle bansuri chime"
-              className="grid size-8 place-items-center rounded-full border border-[#C9932B]/40 bg-[#072926]/80 text-[#F7C96B] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#C9932B]/40 bg-[#072926]/80 text-white backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           <div
@@ -7823,30 +7609,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label="Toggle aarti chime"
-              className="grid size-8 place-items-center rounded-full border border-[#F7C96B]/35 bg-[#28050A]/80 text-[#F7C96B] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#F7C96B]/35 bg-[#28050A]/80 text-white backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           <div
@@ -7919,30 +7683,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label="Toggle festive chime"
-              className="grid size-8 place-items-center rounded-full border border-[#C98A1A]/35 bg-[#FFF8EB]/90 text-[#331A10] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#C98A1A]/35 bg-[#FFF8EB]/90 text-[#331A10] backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           <div
@@ -8006,30 +7748,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label="Toggle payal santoor chime"
-              className="grid size-8 place-items-center rounded-full border border-[#C99A3B]/40 bg-[#FDF0F2]/90 text-[#3A1121] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#C99A3B]/40 bg-[#FDF0F2]/90 text-[#3A1121] backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           <div
@@ -8143,30 +7863,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label="Toggle temple chime"
-              className="grid size-8 place-items-center rounded-full border border-[#F4B844]/35 bg-[#2B0713]/80 text-[#F4B844] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#F4B844]/35 bg-[#2B0713]/80 text-white backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           <div
@@ -8275,30 +7973,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label="Toggle santoor melody"
-              className="grid size-8 place-items-center rounded-full border border-[#B88635]/35 bg-[#FFF2EE]/90 text-[#3B1822] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#B88635]/35 bg-[#FFF2EE]/90 text-[#3B1822] backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           <div
@@ -8361,30 +8037,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label="Toggle birthday chime"
-              className="grid size-8 place-items-center rounded-full border border-[#C48A1E]/40 bg-[#FDF3E2]/90 text-[#2D160B] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#C48A1E]/40 bg-[#FDF3E2]/90 text-[#2D160B] backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           <div
@@ -8455,30 +8109,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label="Toggle temple bell chime"
-              className="grid size-8 place-items-center rounded-full border border-[#BD8319]/35 bg-[#FFF7E4]/90 text-[#2D150E] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#BD8319]/35 bg-[#FFF7E4]/90 text-[#2D150E] backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           <div
@@ -8607,30 +8239,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label={soundEnabled ? 'Mute chime' : 'Enable chime'}
-              className="grid size-8 place-items-center rounded-full border border-[#C9932A]/45 bg-[#1D142B]/75 text-[#F5D68A] backdrop-blur-sm hover:bg-[#1D142B]/90 cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#C9932A]/45 bg-[#1D142B]/75 text-white backdrop-blur-sm hover:bg-[#1D142B]/90 cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           {/* Closed Antarpat Cover Title & Tap-to-Drop CTA */}
@@ -8752,30 +8362,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label={soundEnabled ? 'Mute chime' : 'Enable chime'}
-              className="grid size-8 place-items-center rounded-full border border-[#E5B966]/45 bg-[#26060D]/80 text-[#F5D68A] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#E5B966]/45 bg-[#26060D]/80 text-white backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           {/* Closed Cover Copy + Clean Tap-to-Open Button */}
@@ -8908,30 +8496,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label={soundEnabled ? 'Mute chime' : 'Enable chime'}
-              className="grid size-8 place-items-center rounded-full border border-[#E6BC63]/45 bg-[#0E1C3D]/82 text-[#F5D68A] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#E6BC63]/45 bg-[#0E1C3D]/82 text-white backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           {/* Cover Copy + Clean Tap-to-Open Button */}
@@ -9024,30 +8590,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label={soundEnabled ? 'Mute chime' : 'Enable chime'}
-              className="grid size-8 place-items-center rounded-full border border-[#E08B15]/45 bg-[#FFF3E0]/92 text-[#2E140B] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#E08B15]/45 bg-[#FFF3E0]/92 text-[#2E140B] backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           {/* Cover Copy + Clean Tap-to-Open Button */}
@@ -9137,30 +8681,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label={soundEnabled ? 'Mute chime' : 'Enable chime'}
-              className="grid size-8 place-items-center rounded-full border border-[#C9962B]/45 bg-[#FAF4E6]/92 text-[#16382C] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#C9962B]/45 bg-[#FAF4E6]/92 text-[#16382C] backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           {/* Cover Copy + Clean Tap-to-Open Button */}
@@ -9234,30 +8756,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label={soundEnabled ? 'Mute chime' : 'Enable chime'}
-              className="grid size-8 place-items-center rounded-full border border-[#C69C4E]/45 bg-[#FAF6EE]/92 text-[#1E2D24] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#C69C4E]/45 bg-[#FAF6EE]/92 text-[#1E2D24] backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           <div
@@ -9359,30 +8859,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label={soundEnabled ? 'Mute chime' : 'Enable chime'}
-              className="grid size-8 place-items-center rounded-full border border-[#C4912A]/45 bg-[#FFF6E8]/92 text-[#2D160B] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-[#C4912A]/45 bg-[#FFF6E8]/92 text-[#2D160B] backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           <div
@@ -9580,30 +9058,8 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               compact ? 'pt-9' : 'pt-4'
             }`}
           >
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                setSoundEnabled((s) => !s);
-              }}
-              aria-label={soundEnabled ? 'Mute chime' : 'Enable chime'}
-              className="grid size-8 place-items-center rounded-full border border-white/30 bg-black/55 text-[#F5D68A] backdrop-blur-sm cursor-pointer"
-            >
-              {soundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-            </button>
-            {onCloseInline && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onCloseInline();
-                }}
-                aria-label="Close card preview"
-                className="grid size-8 place-items-center rounded-full border border-white/30 bg-black/55 text-white backdrop-blur-sm cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
+
+
           </div>
 
           {/* Top Couple / Birthday Name Header Banner Adapted to Each Template Palette */}

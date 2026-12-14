@@ -294,13 +294,14 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
   useEffect(() => {
     const handleStandaloneMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== liveStandaloneFrameRef.current?.contentWindow) return;
+      if (event.data?.type === 'nimantran:close-card-preview') onClose();
       if (event.data?.type === 'nimantran:toggle-language' && customization?.cardLangMode === 'both') {
         setPreviewLang((current) => current === 'en' ? 'hi' : 'en');
       }
     };
     window.addEventListener('message', handleStandaloneMessage);
     return () => window.removeEventListener('message', handleStandaloneMessage);
-  }, [theme?.id, customization?.cardLangMode]);
+  }, [theme?.id, customization?.cardLangMode, onClose]);
 
   useEffect(() => {
     setTargetDateDraft(customization?.targetIsoDate || '');
@@ -3065,6 +3066,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                         />
                       ) : (
                         <InteractiveInvitePhoneStage
+                          onCloseInline={onClose}
                           theme={theme}
                           lang={cardLangMode === 'hi' ? 'hi' : cardLangMode === 'en' ? 'en' : previewLang}
                           groomName={customization.primaryName}

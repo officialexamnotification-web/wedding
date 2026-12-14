@@ -1635,9 +1635,10 @@
     .scratch-actions { margin-top: 12px }
     .scratch-actions button { font-size: 12px; text-underline-offset: 3px }
   </style>
+  <link rel="stylesheet" href="/cards/invite-tools.css">
 </head>
 <body class="scroll-locked">
-  <div class="top-utility" aria-label="Invitation controls">
+  <div class="invite-tools top-utility" aria-label="Invitation controls">
     <button type="button" class="util-btn" id="langToggleBtn" aria-label="Switch language">
       <span id="langToggleLabel">हिं</span>
     </button>
@@ -3395,8 +3396,9 @@
         if (params.get('lang') === 'hi') state.lang = 'hi';
       }
 
-      if (parent !== window && new URLSearchParams(location.search).has('studio')) {
+      if (parent !== window) {
         for (const [action,icon,label] of [['close-card-preview','✕','Close'],['open-customizer','✎','Customize'],['open-share-suite','↗','Share']]) {
+          if (action !== 'close-card-preview' && !new URLSearchParams(location.search).has('studio')) continue;
           const button = document.createElement('button');
           button.className='util-btn';
           button.textContent=icon;

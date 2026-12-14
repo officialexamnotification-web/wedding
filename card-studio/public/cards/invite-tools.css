@@ -1,0 +1,57 @@
+/* Leave the middle third clear for the phone notch. */
+html body .invite-tools {
+  position: absolute !important;
+  inset: max(10px, env(safe-area-inset-top)) 0 auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  box-sizing: border-box;
+  padding: 0 5% !important;
+  margin: 0 !important;
+  transform: none !important;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start !important;
+  gap: 1.25% !important;
+  background: transparent !important;
+  z-index: 85;
+  pointer-events: none;
+}
+html body .invite-tools:is(.top-hud,.top-controls,.top-bar,.top-utility) {
+  position: fixed !important;
+}
+.invite-tools .hud-actions { display: contents !important }
+.invite-tools .monogram { display: none }
+html body .invite-tools button {
+  position: static !important;
+  box-sizing: border-box;
+  flex: 0 0 auto !important;
+  width: min(9.5%, 36px) !important;
+  height: auto !important;
+  aspect-ratio: 1;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid rgb(255 255 255 / 35%) !important;
+  border-radius: 50% !important;
+  background: rgb(22 18 19 / 76%) !important;
+  color: #fff9ec !important;
+  font: 500 12px/1 system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+  align-items: center;
+  justify-content: center;
+  transform: none !important;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.invite-tools[role="group"] button { display: inline-flex }
+.invite-tools button svg { width: 50%; height: 50%; margin: auto }
+html body .invite-tools :is(#btnCloseCard,[aria-label="Close"],[aria-label="Close card preview"]) { order: -2 }
+html body .invite-tools :is(#btnLang,#langToggleBtn,[aria-label="Switch language"]) { order: -1 }
+html body .invite-tools :is(#btnMusic,#btnAudio,#audioToggleBtn,.invite-sound) { margin-left: auto !important; order: 1 }
+html body .invite-tools :is(#btnCustomize,#btnCustomizeCard,[aria-label="Customize"]) { order: 2 }
+html body .invite-tools :is(#btnShare,#btnShareTop,[aria-label="Share"]) { order: 3 }
+html body .invite-tools #btnReplayTop { order: 0 }
+html body .invite-tools #btnLang.lang-btn { width: 14% !important; font-size: 10px !important; aspect-ratio: 1.48; border-radius: 30px !important }
+html body .invite-tools:has(#audioToggleBtn.is-hidden) [aria-label="Customize"] { margin-left: auto !important }
