@@ -75,13 +75,13 @@ export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
   },
   'utsav-pustika': {
     themeId: 'utsav-pustika',
-    styleName: 'Utsav Pustika Mughal Ring Crest',
-    motifSummary: 'Emerald-and-gold double hairline medallion crowned by a Mughal scalloped crest and serif initials',
+    styleName: 'Swarna Parinay · Surya Pustak',
+    motifSummary: 'A Jaipur sunrise above an open golden book, with one initial on each page',
     layout: 'inline-serif',
     fontClass: 'font-display',
     canvasFont: '"Cormorant Garamond", Georgia, serif',
-    lightStroke: '#0C3526',
-    lightAccent: '#C59A45',
+    lightStroke: '#57162A',
+    lightAccent: '#AD7728',
     darkStroke: '#F6EEDB',
     darkAccent: '#DFBE7B',
     geometryKind: 'utsav-pustika-crest',
@@ -628,6 +628,19 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
           ? 'w-32 h-36'
           : 'w-[72px] h-[84px]';
 
+  if (themeId === 'utsav-pustika') {
+    const dark = tone === 'ivory';
+    return (
+      <svg className={dimensions + ' ' + className} viewBox="0 0 140 130" fill="none" role="img" aria-label="Swarna Parinay · Surya Pustak">
+        <path d="M15 44 Q43 38 70 55 Q97 38 125 44 V104 Q97 98 70 115 Q43 98 15 104 Z M70 55 V115 M8 52 V112 Q40 105 70 122 Q100 105 132 112 V52 M49 40 A22 22 0 0 1 91 40 M70 11 V3 M55 15 L51 8 M85 15 L89 8 M43 26 L36 22 M97 26 L104 22 M70 24 L75 34 L70 44 L65 34 Z" stroke={dark ? meta.darkAccent : meta.lightAccent} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+        <g fill={dark ? meta.darkStroke : meta.lightStroke} textAnchor="middle" fontFamily="Georgia,serif" fontSize="37">
+          <text x="42" y="89">{gChar}</text>
+          <text x="98" y="89">{bChar}</text>
+        </g>
+      </svg>
+    );
+  }
+
   if (themeId === 'devbhoomi-sangam') {
     return (
       <svg className={dimensions + " " + className} viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kailash Parinay Monogram">
@@ -687,40 +700,6 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
 
   const renderFrameSvg = () => {
     switch (meta.geometryKind) {
-      case 'utsav-pustika-crest':
-        return (
-          <>
-            {/* Utsav Pustika Mughal Double-Ring Crest */}
-            <circle cx="70" cy="74" r="46" stroke={primaryStroke} strokeWidth="1.5" />
-            <circle cx="70" cy="74" r="39.5" stroke={secondaryAccent} strokeWidth="0.95" strokeOpacity="0.82" />
-            <circle cx="70" cy="74" r="34.5" stroke={secondaryAccent} strokeWidth="0.7" strokeDasharray="2 3" strokeOpacity="0.6" />
-            {/* Scalloped Mughal Crown Accent */}
-            <path
-              d="M52 28 Q61 23 70 15 Q79 23 88 28"
-              stroke={secondaryAccent}
-              strokeWidth="1.35"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              fill="none"
-            />
-            <circle cx="70" cy="11.5" r="2.1" fill={secondaryAccent} />
-            <circle cx="52" cy="28" r="1.4" fill={secondaryAccent} />
-            <circle cx="88" cy="28" r="1.4" fill={secondaryAccent} />
-            {/* Side Diamond Stars */}
-            <path d="M16 74 L19.5 71 L23 74 L19.5 77 Z" fill={secondaryAccent} />
-            <path d="M117 74 L120.5 71 L124 74 L120.5 77 Z" fill={secondaryAccent} />
-            {/* Bottom Lotus Point */}
-            <path
-              d="M56 121 Q63 125 70 128.5 Q77 125 84 121"
-              stroke={secondaryAccent}
-              strokeWidth="1.2"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <circle cx="70" cy="131.5" r="1.7" fill={secondaryAccent} />
-          </>
-        );
-
       case 'ram-bow-lotus':
         return (
           <>

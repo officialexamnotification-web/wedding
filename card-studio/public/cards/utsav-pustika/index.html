@@ -24,7 +24,7 @@
       --btn-gold: #E4B558;
       --btn-gold-text: #280912;
       --serif: "Cormorant Garamond", Georgia, serif;
-      --script: "Great Vibes", "Cormorant Garamond", cursive;
+      --script: "Great Vibes", "Cormorant Garamond", Georgia, serif;
       --caps: "Cinzel", Georgia, serif;
       --hi: "Noto Serif Devanagari", serif;
       --sans: "Plus Jakarta Sans", -apple-system, sans-serif;
@@ -120,31 +120,8 @@
       cursor: pointer;
     }
 
-    .brand-ring {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--gold-soft);
-      background: rgba(42, 10, 20, 0.88);
-      display: grid;
-      place-items: center;
-      font-family: var(--caps);
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      color: var(--gold);
-      position: relative;
-      box-shadow: inset 0 0 0 2px rgba(236, 200, 125, 0.14);
-    }
-
-    .brand-ring::after {
-      content: "";
-      position: absolute;
-      inset: 3px;
-      border-radius: 5px;
-      border: 0.75px solid rgba(236, 200, 125, 0.3);
-    }
-
+    .brand-ring { width: 40px; color: var(--gold); }
+    .brand-ring svg, .folio-mark svg { display:block; width:100%; }
     .brand-couple {
       font-family: var(--serif);
       font-style: italic;
@@ -423,7 +400,6 @@
     @media (max-width: 340px) {
       .top-bar { padding: 10px 10px 2px; }
       body.is-embed .top-bar { padding-top: 28px; }
-      .brand-ring { width: 28px; height: 28px; font-size: 11px; }
       .brand-couple { font-size: 13.5px; }
       .icon-circle-btn { width: 28px; height: 28px; }
       .plate-header { padding: 4px 12px 0; }
@@ -438,7 +414,7 @@
       .nav-arrow-btn { width: 28px; height: 28px; }
       .invitation-pill-btn { padding: 6px 10px; font-size: 11px; gap: 4px; }
       .floating-lang-btn { right: 10px; bottom: 56px; width: 32px; height: 32px; font-size: 11.5px; }
-      .formal-sticky-top { padding: 30px 10px 8px; }
+
     }
 
     /* ---------- Formal Jaipur Jharokha Patrika Overlay ---------- */
@@ -468,8 +444,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px 10px;
-      background: linear-gradient(180deg, #2E0A15 65%, rgba(46, 10, 21, 0) 100%);
+      padding: max(51px, calc(env(safe-area-inset-top) + 47px)) 14px 10px;
+      background:#320d1a;
     }
 
     .play-invite-btn {
@@ -492,57 +468,22 @@
     }
 
     .formal-container {
-      max-width: 460px;
-      margin: 0 auto;
-      padding: 4px 18px 86px;
+      width:100%;
+      padding-bottom: max(36px, env(safe-area-inset-bottom));
+      background:#270914;
+      overflow-wrap:anywhere;
     }
-
-    .arch-card {
-      position: relative;
-      border: 1px solid rgba(236, 200, 125, 0.38);
-      border-top: none;
-      border-radius: 0 0 18px 18px;
-      padding: 0 22px 34px;
-      text-align: center;
-      background: linear-gradient(180deg, rgba(72, 18, 35, 0.48) 0%, rgba(36, 8, 17, 0.78) 100%);
+    .folio-intro {
+      padding: 16px max(6%, calc((100% - 450px)/2)) 32px;
+      text-align:center;
+      background: radial-gradient(ellipse at 50% 8%, #581c2b, transparent 54%),
+                  linear-gradient(#320d1a,#230812);
     }
-
-    .arch-svg-crown {
-      width: calc(100% + 46px);
-      margin-left: -23px;
-      display: block;
-      margin-bottom: -8px;
+    .folio-mark {
+      color:var(--gold);
+      width:clamp(80px,26vw,112px);
+      margin:0 auto 14px;
     }
-
-    .formal-crest {
-      width: 78px;
-      height: 78px;
-      margin: 4px auto 16px;
-      border-radius: 16px;
-      border: 1px solid var(--gold-soft);
-      display: grid;
-      place-items: center;
-      position: relative;
-      background: rgba(38, 9, 18, 0.75);
-      box-shadow: inset 0 0 0 4px rgba(236, 200, 125, 0.12);
-    }
-
-    .formal-crest::after {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border-radius: 11px;
-      border: 0.75px solid rgba(236, 200, 125, 0.32);
-    }
-
-    .formal-crest-initials {
-      font-family: var(--serif);
-      font-size: 26px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: var(--cream);
-    }
-
     .formal-invocation {
       font-family: var(--hi);
       font-size: 13.5px;
@@ -553,11 +494,12 @@
 
     .formal-lead {
       font-family: var(--serif);
-      font-size: 16.5px;
-      line-height: 1.55;
+      font-size: clamp(14px,4vw,17px);
+      text-wrap: balance;
+      line-height: 1.45;
       color: var(--cream-muted);
-      max-width: 280px;
-      margin: 0 auto 16px;
+      max-width: 31ch;
+      margin: 0 auto 22px;
     }
 
     .formal-script-name {
@@ -653,14 +595,11 @@
 
     /* Sections inside Formal Sheet below the main Arch */
     .formal-section {
-      margin-top: 28px;
-      padding: 22px 20px;
-      border-radius: 14px;
-      border: 1px solid var(--gold-line);
-      background: rgba(52, 12, 25, 0.66);
-      text-align: center;
+      padding: 28px max(5%, calc((100% - 460px)/2));
+      border-top:1px solid rgba(236,200,125,.15);
+      text-align:center;
     }
-
+    .formal-section:nth-of-type(even) { background:#310d19; }
     .formal-section.is-hidden { display: none; }
 
     .formal-sec-heading {
@@ -982,7 +921,7 @@
 <style>
 html body .invite-tools button.is-hidden, #formalMainCard[hidden] {display:none!important}
 html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(safe-area-inset-top) + 42px)) }
-.formal-sheet {scrollbar-width:none; padding-top:max(48px,calc(env(safe-area-inset-top) + 44px))}
+.formal-sheet {scrollbar-width:none; background:#320d1a}
 .formal-sheet::-webkit-scrollbar {display:none}
 .schedule-item img {display:block;width:100%;aspect-ratio: 1.65; object-fit:cover;border-radius:10px;margin-bottom:12px}
 .schedule-item-top {flex-wrap:wrap}
@@ -999,7 +938,7 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
     <!-- Minimal Top Bar -->
     <header class="top-bar">
       <div class="brand-mark" id="brandHomeBtn" title="Return to Folio I">
-        <span class="brand-ring" id="topInitials">R·A</span>
+        <span class="brand-ring" id="topInitials"></span>
         <span class="brand-couple" id="topCouple">raghav &amp; ananya</span>
       </div>
       <div class="top-actions">
@@ -1077,18 +1016,8 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
     </div>
 
     <div class="formal-container">
-      <!-- Jaipur Jharokha & Lotus-Finial Patrika Card -->
-      <article class="arch-card" id="formalMainCard">
-        <svg class="arch-svg-crown" viewBox="0 0 420 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M1 95 V78 L34 62 L62 62 C88 46 118 46 144 32 C170 18 192 24 210 6 C228 24 250 18 276 32 C302 46 332 46 358 62 L386 62 L419 78 V95" stroke="#ECC87D" stroke-opacity="0.54" stroke-width="1.3"/>
-          <path d="M10 95 V83 L38 69 L65 69 C90 54 120 54 146 40 C172 26 193 32 210 16 C227 32 248 26 274 40 C300 54 330 54 355 69 L382 69 L410 83 V95" stroke="#ECC87D" stroke-opacity="0.26" stroke-width="0.9"/>
-          <polygon points="210,1 215,9 210,16 205,9" fill="#ECC87D" fill-opacity="0.7"/>
-        </svg>
-
-        <div class="formal-crest">
-          <span class="formal-crest-initials" id="formalInitials">R·A</span>
-        </div>
-
+      <article class="folio-intro" id="formalMainCard">
+        <div class="folio-mark" id="formalInitials"></div>
         <div class="formal-invocation" id="formalInvocation">॥ श्री गणेशाय नमः ॥</div>
         <p class="formal-lead" id="formalLead">With the blessings of our elders, you are invited to the wedding of</p>
 
@@ -1194,6 +1123,12 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
       const iso = state.targetIsoDate || DEFAULT_STATE.targetIsoDate;
       const dt = new Date(iso.replace(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?)$/, '$1+05:30'));
       return Number.isNaN(dt.getTime()) ? new Date(DEFAULT_STATE.targetIsoDate) : dt;
+    }
+    function updateFolioMark(id, initials) {
+      const mark = document.getElementById(id);
+      if (!mark.firstElementChild) mark.innerHTML = '<svg viewBox="0 0 140 130" fill="none" aria-hidden="true"><path d="M15 44 Q43 38 70 55 Q97 38 125 44 V104 Q97 98 70 115 Q43 98 15 104 Z M70 55 V115 M8 52 V112 Q40 105 70 122 Q100 105 132 112 V52 M49 40 A22 22 0 0 1 91 40 M70 11 V3 M55 15 L51 8 M85 15 L89 8 M43 26 L36 22 M97 26 L104 22 M70 24 L75 34 L70 44 L65 34 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g fill="#fff2d6" font-family="Georgia,serif" text-anchor="middle" font-size="37"><text x="42" y="89"></text><text x="98" y="89"></text></g></svg>';
+      const letters = initials.split('·');
+      mark.querySelectorAll('text').forEach((node,i) => node.textContent = letters[i] || '');
     }
     const defaultEventImages = ["https://wedding-media-3ks.pages.dev/assets/images/mehendi_haldi_painting_1794564897730.jpg","https://wedding-media-3ks.pages.dev/assets/images/sangeet_palace_night_1794564898780.jpg","https://wedding-media-3ks.pages.dev/assets/images/mandap_pheras_courtyard_1794564899328.jpg"];
     const tools = document.createElement('div');
@@ -1775,7 +1710,7 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
       document.body.classList.toggle('lang-hi', isHi);
 
       const c = getOrderedCouple();
-      document.getElementById('topInitials').textContent = c.initials;
+      updateFolioMark('topInitials', c.initials);
       document.getElementById('topCouple').textContent = c.coupleLower;
       document.getElementById('invitationPillLabel').textContent = isHi ? 'पत्रिका' : 'Patrika';
       document.getElementById('playInviteLabel').textContent = isHi ? '3D पुस्तिका' : '3D Chronicle';
@@ -1789,7 +1724,7 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
       document.getElementById('mapDrawerBtn').style.display = state.enabledSections.map === false ? 'none' : '';
 
       // Formal Arch Card
-      document.getElementById('formalInitials').textContent = c.initials;
+      updateFolioMark('formalInitials', c.initials);
       document.getElementById('formalInvocation').textContent = '॥ श्री गणेशाय नमः ॥';
       document.getElementById('formalLead').textContent = isHi
         ? `${state.parentsBlessingHi || state.parentsBlessingEn}, आपको हमारे शुभ विवाह में सादर आमंत्रित करते हैं`

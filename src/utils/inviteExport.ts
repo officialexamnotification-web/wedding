@@ -164,22 +164,19 @@ function drawTemplateMonogramOnCanvas(
     ctx.ellipse(0, 0, radius * 0.7, radius * 0.91, 0, 0, Math.PI * 2);
     ctx.stroke();
   } else if (kind === 'utsav-pustika-crest') {
-    // Utsav Pustika Double-Ring Mughal Arch Crest
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = Math.max(1.8, radius * 0.032);
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 0.92, 0, Math.PI * 2);
-    ctx.stroke();
+    ctx.scale(radius / 70, radius / 70);
+    ctx.translate(-70, -65);
     ctx.strokeStyle = accent;
-    ctx.lineWidth = Math.max(1.0, radius * 0.018);
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 0.78, 0, Math.PI * 2);
-    ctx.stroke();
-    // Crown jewel dot
-    ctx.fillStyle = accent;
-    ctx.beginPath();
-    ctx.arc(0, -radius * 1.02, Math.max(3, radius * 0.05), 0, Math.PI * 2);
-    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.stroke(new Path2D('M15 44 Q43 38 70 55 Q97 38 125 44 V104 Q97 98 70 115 Q43 98 15 104 Z M70 55 V115 M8 52 V112 Q40 105 70 122 Q100 105 132 112 V52 M49 40 A22 22 0 0 1 91 40 M70 11 V3 M55 15 L51 8 M85 15 L89 8 M43 26 L36 22 M97 26 L104 22 M70 24 L75 34 L70 44 L65 34 Z'));
+    ctx.fillStyle = stroke;
+    ctx.font = '37px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(firstInitial, 42, 89);
+    ctx.fillText(secondInitial, 98, 89);
+    ctx.restore();
+    return;
   } else {
     // Arches, lotus seals, gopurams, palna & jharokha frames
     ctx.beginPath();
