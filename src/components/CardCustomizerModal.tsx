@@ -1518,10 +1518,10 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#9E2A2B]">
-                            1. Framed Portrait Photo (अपना पोर्ट्रेट फोटो लगाएं)
+                            {theme.id === 'utsav-pustika' ? '1. The Bride & Groom (वर एवं वधू)' : '1. Framed Portrait Photo (अपना पोर्ट्रेट फोटो लगाएं)'}
                           </h3>
                           <p className="text-[11px] text-[#5C4B3D] mt-0.5">
-                            Replaces the default photo inside the rounded portrait frame. Cover &amp; background template artwork are inbuilt and cannot be changed.
+                            {theme.id === 'utsav-pustika' ? 'Open Patrika to see this photo at the top, just below the invocation. The cover stays unchanged.' : 'Replaces the default photo inside the rounded portrait frame. Cover & background template artwork are inbuilt and cannot be changed.'}
                           </p>
                         </div>
                         {customization.couplePhotoUrl && (
@@ -1565,7 +1565,11 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                               />
                             </label>
                             <span className="text-[11px] text-[#6D5A49]">
-                              Only updates the framed portrait card inside your invite
+                              {theme.id === 'utsav-pustika' ? (
+                                <button type="button" className="hidden lg:inline underline" onClick={() =>
+                                  liveStandaloneFrameRef.current?.contentWindow?.postMessage({ type: 'nimantran:show-portrait' }, window.location.origin)
+                                }>View photo in Patrika</button>
+                              ) : 'Only updates the framed portrait card inside your invite'}
                             </span>
                           </div>
 

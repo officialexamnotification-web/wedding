@@ -75,8 +75,8 @@ export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
   },
   'utsav-pustika': {
     themeId: 'utsav-pustika',
-    styleName: 'Swarna Parinay · Surya Pustak',
-    motifSummary: 'A Jaipur sunrise above an open golden book, with one initial on each page',
+    styleName: 'Swarna Parinay · Swarna Milan',
+    motifSummary: 'Two interlocking wedding bands crowned with a faceted diamond, each holding one initial',
     layout: 'inline-serif',
     fontClass: 'font-display',
     canvasFont: '"Cormorant Garamond", Georgia, serif',
@@ -631,11 +631,11 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
   if (themeId === 'utsav-pustika') {
     const dark = tone === 'ivory';
     return (
-      <svg className={dimensions + ' ' + className} viewBox="0 0 140 130" fill="none" role="img" aria-label="Swarna Parinay · Surya Pustak">
-        <path d="M15 44 Q43 38 70 55 Q97 38 125 44 V104 Q97 98 70 115 Q43 98 15 104 Z M70 55 V115 M8 52 V112 Q40 105 70 122 Q100 105 132 112 V52 M49 40 A22 22 0 0 1 91 40 M70 11 V3 M55 15 L51 8 M85 15 L89 8 M43 26 L36 22 M97 26 L104 22 M70 24 L75 34 L70 44 L65 34 Z" stroke={dark ? meta.darkAccent : meta.lightAccent} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-        <g fill={dark ? meta.darkStroke : meta.lightStroke} textAnchor="middle" fontFamily="Georgia,serif" fontSize="37">
-          <text x="42" y="89">{gChar}</text>
-          <text x="98" y="89">{bChar}</text>
+      <svg className={dimensions + ' ' + className} viewBox="0 0 140 130" fill="none" role="img" aria-label="Swarna Parinay · Swarna Milan">
+        <path d="M70 54 A35 35 0 1 0 70 96 M73 91 A35 35 0 0 0 73 59 M70 54 A35 35 0 1 1 70 96 M67 59 A35 35 0 0 0 67 91 M20 54 A30 30 0 0 0 30 103 M120 54 A30 30 0 0 1 110 103 M70 42 L53 25 L60 17 H80 L87 25 Z M53 25 H87 M60 17 L65 25 L70 42 L75 25 L80 17 M65 25 L70 17 L75 25 M70 5 V11 M44 18 L49 21 M96 18 L91 21 M70 108 L73 113 L70 118 L67 113 Z" stroke={dark ? meta.darkAccent : meta.lightAccent} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+        <g fill={dark ? meta.darkStroke : meta.lightStroke} textAnchor="middle" fontFamily="Georgia,serif" fontSize="31">
+          <text x="36" y="85">{gChar}</text>
+          <text x="104" y="85">{bChar}</text>
         </g>
       </svg>
     );

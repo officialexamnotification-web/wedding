@@ -591,7 +591,9 @@
       border-radius: 114px 114px 8px 8px;
     }
 
-    .formal-portrait-wrap.is-hidden { display: none; }
+    .couple-portrait { margin: 0 auto 22px; }
+    #portraitHeading { font: 500 11px/1.6 var(--caps); letter-spacing:.14em; text-transform:uppercase; margin:0; }
+    .couple-portrait .formal-portrait-wrap {margin:10px auto 0; width:min(78%,220px,36vh)}
 
     /* Sections inside Formal Sheet below the main Arch */
     .formal-section {
@@ -919,7 +921,7 @@
   </style>
 <link rel="stylesheet" href="/cards/invite-tools.css">
 <style>
-html body .invite-tools button.is-hidden, #formalMainCard[hidden] {display:none!important}
+html body .invite-tools button.is-hidden, #formalMainCard.portrait-only > :not(#portraitSection) {display:none!important}
 html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(safe-area-inset-top) + 42px)) }
 .formal-sheet {scrollbar-width:none; background:#320d1a}
 .formal-sheet::-webkit-scrollbar {display:none}
@@ -1019,6 +1021,12 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
       <article class="folio-intro" id="formalMainCard">
         <div class="folio-mark" id="formalInitials"></div>
         <div class="formal-invocation" id="formalInvocation">॥ श्री गणेशाय नमः ॥</div>
+      <section class="couple-portrait" id="portraitSection" aria-labelledby="portraitHeading">
+        <h2 class="formal-sec-heading" id="portraitHeading">The Bride &amp; Groom</h2>
+        <div class="formal-portrait-wrap">
+          <img id="formalPortraitImg" alt="Couple portrait" />
+        </div>
+      </section>
         <p class="formal-lead" id="formalLead">With the blessings of our elders, you are invited to the wedding of</p>
 
         <div class="formal-script-name" id="formalFirstName">Raghav Malhotra</div>
@@ -1040,10 +1048,8 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
         <div class="formal-date" id="formalDate">22 November 2027</div>
         <div class="formal-venue" id="formalVenue">Chandra Mahal Bagh, Jaipur</div>
 
-        <div class="formal-portrait-wrap is-hidden" id="formalPortraitWrap">
-          <img id="formalPortraitImg" alt="Couple portrait" />
-        </div>
       </article>
+
 
       <!-- Countdown -->
       <section class="formal-section" id="dateReveal">
@@ -1124,9 +1130,14 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
       const dt = new Date(iso.replace(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?)$/, '$1+05:30'));
       return Number.isNaN(dt.getTime()) ? new Date(DEFAULT_STATE.targetIsoDate) : dt;
     }
+    const defaultPortrait = 'https://wedding-media-3ks.pages.dev/assets/images/royal_couple_portrait_1794923210425.jpg';
+    const portrait = document.getElementById('formalPortraitImg');
+    portrait.onerror = () => {
+      if (portrait.src !== defaultPortrait) portrait.src = defaultPortrait;
+    };
     function updateFolioMark(id, initials) {
       const mark = document.getElementById(id);
-      if (!mark.firstElementChild) mark.innerHTML = '<svg viewBox="0 0 140 130" fill="none" aria-hidden="true"><path d="M15 44 Q43 38 70 55 Q97 38 125 44 V104 Q97 98 70 115 Q43 98 15 104 Z M70 55 V115 M8 52 V112 Q40 105 70 122 Q100 105 132 112 V52 M49 40 A22 22 0 0 1 91 40 M70 11 V3 M55 15 L51 8 M85 15 L89 8 M43 26 L36 22 M97 26 L104 22 M70 24 L75 34 L70 44 L65 34 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g fill="#fff2d6" font-family="Georgia,serif" text-anchor="middle" font-size="37"><text x="42" y="89"></text><text x="98" y="89"></text></g></svg>';
+      if (!mark.firstElementChild) mark.innerHTML = '<svg viewBox="0 0 140 130" fill="none" aria-hidden="true"><path d="M70 54 A35 35 0 1 0 70 96 M73 91 A35 35 0 0 0 73 59 M70 54 A35 35 0 1 1 70 96 M67 59 A35 35 0 0 0 67 91 M20 54 A30 30 0 0 0 30 103 M120 54 A30 30 0 0 1 110 103 M70 42 L53 25 L60 17 H80 L87 25 Z M53 25 H87 M60 17 L65 25 L70 42 L75 25 L80 17 M65 25 L70 17 L75 25 M70 5 V11 M44 18 L49 21 M96 18 L91 21 M70 108 L73 113 L70 118 L67 113 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g fill="#fff2d6" font-family="Georgia,serif" text-anchor="middle" font-size="31"><text x="36" y="85"></text><text x="104" y="85"></text></g></svg>';
       const letters = initials.split('·');
       mark.querySelectorAll('text').forEach((node,i) => node.textContent = letters[i] || '');
     }
@@ -1746,17 +1757,14 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
       document.getElementById('formalVenue').textContent = isHi ? (state.venueNameHi || state.venueName) : state.venueName;
 
       // Optional Custom Couple Portrait inside Formal Card
-      const pWrap = document.getElementById('formalPortraitWrap');
-      const pImg = document.getElementById('formalPortraitImg');
-      if (state.couplePhotoUrl && /^(https?:|data:image\/|\/)/i.test(state.couplePhotoUrl)) {
-        pImg.src = state.couplePhotoUrl;
-        pWrap.classList.remove('is-hidden');
-      } else {
-        pWrap.classList.add('is-hidden');
-      }
+      document.getElementById('portraitHeading').textContent = isHi ? 'वर एवं वधू' : 'The Bride & Groom';
+      portrait.alt = c.first + ' & ' + c.second;
+      const photo = state.couplePhotoUrl?.trim();
+      const src = /^(https?:|data:image\/|\/)/i.test(photo) ? photo : defaultPortrait;
+      if (portrait.getAttribute('src') !== src) portrait.src = src;
 
       // Section Toggles
-      document.getElementById('formalMainCard').hidden = state.enabledSections.formal === false;
+      document.getElementById('formalMainCard').classList.toggle('portrait-only', state.enabledSections.formal === false);
       document.getElementById('dateReveal').classList.toggle('is-hidden', state.enabledSections.scratch === false);
       paintDate();
       document.getElementById('audioToggleBtn').classList.toggle('is-hidden',state.enabledSections.song === false);
@@ -2095,6 +2103,13 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
     window.addEventListener('message', (event) => {
       if (event.origin !== location.origin || event.source !== parent) return;
       const data = event.data;
+      if (data?.type === 'nimantran:show-portrait' && new URLSearchParams(location.search).has('editor')) {
+        document.getElementById('openFormalBtn').click();
+        const section = document.getElementById('portraitSection');
+        formalSheet.scrollTop = section.getBoundingClientRect().top - formalSheet.getBoundingClientRect().top
+          + formalSheet.scrollTop - formalSheet.querySelector('.formal-sticky-top').offsetHeight;
+        return;
+      }
       if (data?.type === 'nimantran:set-custom-audio' && data.songAudioUrl) {
         applyCustomizationPayload({songUrl:data.songAudioUrl});
         return;

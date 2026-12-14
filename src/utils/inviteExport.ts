@@ -168,13 +168,13 @@ function drawTemplateMonogramOnCanvas(
     ctx.translate(-70, -65);
     ctx.strokeStyle = accent;
     ctx.lineWidth = 2;
-    ctx.stroke(new Path2D('M15 44 Q43 38 70 55 Q97 38 125 44 V104 Q97 98 70 115 Q43 98 15 104 Z M70 55 V115 M8 52 V112 Q40 105 70 122 Q100 105 132 112 V52 M49 40 A22 22 0 0 1 91 40 M70 11 V3 M55 15 L51 8 M85 15 L89 8 M43 26 L36 22 M97 26 L104 22 M70 24 L75 34 L70 44 L65 34 Z'));
+    ctx.stroke(new Path2D('M70 54 A35 35 0 1 0 70 96 M73 91 A35 35 0 0 0 73 59 M70 54 A35 35 0 1 1 70 96 M67 59 A35 35 0 0 0 67 91 M20 54 A30 30 0 0 0 30 103 M120 54 A30 30 0 0 1 110 103 M70 42 L53 25 L60 17 H80 L87 25 Z M53 25 H87 M60 17 L65 25 L70 42 L75 25 L80 17 M65 25 L70 17 L75 25 M70 5 V11 M44 18 L49 21 M96 18 L91 21 M70 108 L73 113 L70 118 L67 113 Z'));
     ctx.fillStyle = stroke;
-    ctx.font = '37px Georgia, serif';
+    ctx.font = '31px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
-    ctx.fillText(firstInitial, 42, 89);
-    ctx.fillText(secondInitial, 98, 89);
+    ctx.fillText(firstInitial, 36, 85);
+    ctx.fillText(secondInitial, 104, 85);
     ctx.restore();
     return;
   } else {
