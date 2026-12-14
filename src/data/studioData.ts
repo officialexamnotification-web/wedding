@@ -56,6 +56,7 @@ export interface InviteTheme {
   imageAlt: string;
   coverVideoUrl?: string;
   coverPosterUrl?: string;
+  openedImage?: string;
   standalonePagePath?: string;
   sealConfig?: WaxSealConfig;
   deliverables: string[];
@@ -84,10 +85,10 @@ const STUDIO_THEME_DATA: InviteTheme[] = [
     accentHex: '#3A0E1B',
     panoramicBgHex: '#2A0A14',
     panoramicBorderHex: '#ECC87D',
-    image: 'https://swarna.wedding-media-3ks.pages.dev/assets/swarna-parinay.jpg',
-    coverPosterUrl: 'https://swarna.wedding-media-3ks.pages.dev/assets/swarna-parinay.jpg',
+    image: 'https://swarna-live.wedding-media-3ks.pages.dev/assets/swarna-jaipur.jpg',
+    coverPosterUrl: 'https://swarna-live.wedding-media-3ks.pages.dev/assets/swarna-jaipur.jpg',
     imageAlt:
-      'Open royal burgundy and cream 3D paper-craft wedding pop-up chronicle featuring a Jaipur pink-sandstone haveli gateway, brass ghanti, octagram rangoli, and heritage elephants',
+      'Jaipur wedding couple before a pink haveli with a brass bell, palm trees and a golden sun',
     standalonePagePath: '/cards/utsav-pustika/',
     deliverables: [
       'True Three.js 3D pop-up chronicle with folding paper-craft page turns across 5 Jaipur folios',
@@ -167,8 +168,8 @@ const STUDIO_THEME_DATA: InviteTheme[] = [
     panoramicBgHex: '#36081B',
     panoramicBorderHex: '#D5AF69',
     panoramicLightText: true,
-    image: 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/cover-plum-saree.jpg',
-    coverPosterUrl: 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/cover-plum-saree.jpg',
+    image: 'https://palki.wedding-media-3ks.pages.dev/assets/palki-leaves.jpg',
+    coverPosterUrl: 'https://palki.wedding-media-3ks.pages.dev/assets/palki-leaves.jpg',
     imageAlt: 'Wine-plum Bengali wedding invitation with ivory stationery and traditional paan leaves',
     standalonePagePath: '/cards/shubho-drishti/',
     deliverables: [
@@ -201,7 +202,8 @@ const STUDIO_THEME_DATA: InviteTheme[] = [
     panoramicBgHex: '#07194F',
     panoramicBorderHex: '#E2B23C',
     panoramicLightText: true,
-    image: '/assets/covers/neelam-meenakari-cover-poster.jpg',
+    image: '/assets/covers/neelam-meenakari-gate-cover.jpg',
+    openedImage: '/assets/covers/neelam-meenakari-cover-poster.jpg',
     coverPosterUrl: '/assets/covers/neelam-meenakari-gate-cover.jpg',
     imageAlt:
       'Sapphire-blue Indian wedding invitation with gold enamelwork, marigold garlands, peacocks, and a bride and groom beneath a mandap',
@@ -1429,7 +1431,8 @@ const STUDIO_THEME_DATA: InviteTheme[] = [
     panoramicBgHex: '#FFF4DF',
     panoramicBorderHex: '#D49A32',
     panoramicLightText: false,
-    image: '/assets/covers/ram-janaki-swayamvar-cover.png',
+    image: '/assets/covers/ram-janaki-swayamvar-gate-cover.jpg',
+    openedImage: '/assets/covers/ram-janaki-swayamvar-cover.png',
     coverPosterUrl: '/assets/covers/ram-janaki-swayamvar-gate-cover.jpg',
     imageAlt: 'Ram and Sita exchanging flower garlands in a grand golden palace courtyard beneath a shower of rose petals',
     coverVideoUrl: 'https://wedding-media-3ks.pages.dev/assets/videos/ram-janaki-swayamvar-cover.mp4',
@@ -1546,10 +1549,9 @@ const STUDIO_THEME_DATA: InviteTheme[] = [
     accentHex: '#4A8176',
     panoramicBgHex: '#DDEFE9',
     panoramicBorderHex: '#72A99B',
-    image: '/cards/tides-of-love-goa/assets/img_beach_tile_2.webp',
-    coverPosterUrl: '/cards/tides-of-love-goa/assets/img_beach_tile_2.webp',
-    coverVideoUrl: '/cards/tides-of-love-goa/assets/beach_tile_2_loop.mp4',
-    imageAlt: 'Aerial view of a palm-lined Goa coast meeting turquoise ocean waves',
+    image: 'https://sagarika.wedding-media-3ks.pages.dev/assets/sagarika-drive.jpg',
+    coverPosterUrl: 'https://sagarika.wedding-media-3ks.pages.dev/assets/sagarika-drive.jpg',
+    imageAlt: 'A vintage wedding car on a palm-lined road in Goa',
     standalonePagePath: '/cards/tides-of-love-goa/',
     deliverables: [
       'Aerial beach-road and live ocean-wave scenes',

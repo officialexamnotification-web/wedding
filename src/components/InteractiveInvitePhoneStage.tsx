@@ -1978,7 +1978,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
                                                                       ? NAVY_SILVER_OPEN_IMAGE
                                                                       : theme.id === 'sheesh-mahal'
                                                                         ? SHEESH_MAHAL_PLUM_DOME_IMAGE
-                                                                        : theme.image;
+                                                                        : theme.openedImage || theme.image;
   const effectiveHeroImage = heroImageSrc;
 
   // ========== MODULAR PER-THEME STAGE 2 BODY BLOCKS ==========
@@ -9034,7 +9034,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
 
           {theme.id === 'ram-janaki-swayamvar' && isOpened && bodyOpen && (
             <img
-              src={theme.image}
+              src={theme.openedImage || theme.image}
               alt={theme.imageAlt}
               draggable={false}
               className="pointer-events-none absolute inset-0 z-10 h-full w-full object-cover select-none"

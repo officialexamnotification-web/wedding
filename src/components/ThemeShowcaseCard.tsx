@@ -720,12 +720,6 @@ const ThemeShowcaseCardInner: React.FC<ThemeShowcaseCardProps> = ({
                         onError={() => setImgError(true)}
                         className="h-full w-full object-cover animate-ken-burns-slow"
                       />
-                      {theme.id === 'shubho-drishti' && (
-                        <>
-                          <img aria-hidden="true" draggable={false} src="https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/paan-leaf-dark.png" className="pointer-events-none absolute left-[1%] top-[17%] z-10 w-[52%] -rotate-2 object-contain" />
-                          <img aria-hidden="true" draggable={false} src="https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/paan-leaf-dark.png" className="pointer-events-none absolute right-[1%] top-[17%] z-10 w-[52%] rotate-2 scale-x-[-1] object-contain" />
-                        </>
-                      )}
                       <LivingSceneMotionOverlay
                         themeId={theme.id}
                         compact={true}

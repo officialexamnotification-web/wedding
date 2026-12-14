@@ -6,6 +6,9 @@ const SHARE_KEY_PREFIX = 'nimantran/share-links/';
 const CODE_PATTERN = /^[A-Za-z0-9_-]{12}$/;
 
 const coverSizes = {
+  '/assets/sagarika-drive.jpg': [768, 1376],
+  '/assets/swarna-jaipur.jpg': [900, 1600],
+  '/assets/palki-leaves.jpg': [768, 1376],
   '/assets/swarna-parinay.jpg': [900,1260],
   '/assets/covers/alpana-utsav-cover-poster.jpg': [720, 1280],
   '/assets/covers/amrit-anand-cover-poster.jpg': [720, 1280],
