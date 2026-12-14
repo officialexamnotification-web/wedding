@@ -883,7 +883,9 @@ export function encodeShareUrl(
 
   try {
     const origin = useProductionOrigin ? SITE_ORIGIN : window.location.origin;
-    const basePath = `/${theme.slug.replace(/^\/+/, '')}${isSharePage ? '/share' : ''}`;
+    // Standalone /cards/ pages need the invitation wrapper to decode shared settings.
+    const slug = theme.slug.replace(/^\/?cards\//, 'invites/');
+    const basePath = `/${slug.replace(/^\/+/, '')}${isSharePage ? '/share' : ''}`;
     const url = new URL(`${origin}${basePath}`);
     const shareParams = new URLSearchParams();
 

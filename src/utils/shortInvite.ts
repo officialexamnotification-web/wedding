@@ -12,7 +12,10 @@ export function shortInvite(url: string, theme: InviteTheme, custom: CardCustomi
   const title = theme.celebrationType === 'birthday'
     ? custom.primaryName + ' · Birthday Invitation'
     : names.filter(Boolean).join(' & ') || theme.name;
-  const image = resolveCloudflareMediaUrl(theme.coverPosterUrl || theme.image);
+  const cover = new URL(resolveCloudflareMediaUrl(theme.coverPosterUrl || theme.image));
+  cover.search = '';
+  cover.hash = '';
+  const image = cover.href;
   const body = JSON.stringify({ url, title, image });
   const cached = links.get(body);
   if (cached) return cached;
