@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="preload" as="image" fetchpriority="high" href="https://swarna-live.wedding-media-3ks.pages.dev/assets/swarna-jaipur.jpg">
+  <link rel="preload" as="script" href="/cards/utsav-pustika/lib/three.iife.min.js?v=18">
+  <link rel="preload" as="script" href="/cards/utsav-pustika/scene.js?v=20">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Swarna Parinay — Royal Jaipur 3D Pop-Up Chronicle | NIMANTRAN</title>
@@ -89,6 +92,14 @@
       height: 100%;
       z-index: 1;
       touch-action: none;
+    }
+
+    #stage3d:not(.scene-ready)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: #350f1c url("https://swarna-live.wedding-media-3ks.pages.dev/assets/swarna-jaipur.jpg") center 42% / contain no-repeat;
     }
 
     #stage3d canvas {
@@ -1117,7 +1128,7 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
   <audio id="customSongAudio" loop preload="none"></audio>
 
   <script src="/cards/utsav-pustika/lib/three.iife.min.js?v=18"></script>
-  <script src="/cards/utsav-pustika/scene.js?v=19"></script>
+  <script src="/cards/utsav-pustika/scene.js?v=20"></script>
   <script>
     (function () {
     const PopUpStorybookEngine = window.PopUpStorybookEngine;

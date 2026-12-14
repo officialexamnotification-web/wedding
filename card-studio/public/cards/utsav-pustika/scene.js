@@ -1315,13 +1315,24 @@
       this._initLighting();
       this._initSharedMaterials();
       this._buildBookBase();
-      this._buildAllPlates();
+      this.plates = new Array(5);
+      this._ensurePlate(0);
       this._buildTurningPage();
       this._buildCelebrationPetals();
       this._buildAmbientMotes();
       this._applyPlateState(0, 1);
       this._bindEvents();
       this._startLoop();
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (this.disposed) return;
+        this.container.classList.add('scene-ready');
+        const warmNext = () => {
+          if (this.disposed || this.plates[1]) return;
+          this._ensurePlate(1);
+        };
+        if (window.requestIdleCallback) window.requestIdleCallback(warmNext);
+        else setTimeout(warmNext, 350);
+      }));
     }
 
     _initRenderer() {
@@ -2635,18 +2646,14 @@
 
     // ---------- Build All 5 Architectural Diorama Plates ----------
 
-    _buildAllPlates() {
-      this.plates = [
-        this._createPlate1Welcome(),
-        this._createPlate2Mehendi(),
-        this._createPlate3Sangeet(),
-        this._createPlate4Wedding(),
-        this._createPlate5Finale(),
-      ];
-      for (const plate of this.plates) {
-        plate.root.visible = false;
-        this.bookRoot.add(plate.root);
-      }
+    _ensurePlate(index) {
+      if (this.plates[index]) return;
+      const create = [this._createPlate1Welcome, this._createPlate2Mehendi,
+        this._createPlate3Sangeet, this._createPlate4Wedding, this._createPlate5Finale];
+      const plate = create[index].call(this);
+      plate.root.visible = false;
+      this.bookRoot.add(plate.root);
+      this.plates[index] = plate;
     }
 
     _makePlateTextures(index) {
@@ -4533,7 +4540,7 @@
 
     _applyPlateState(plateIndex, popAmount = 1) {
       for (let i = 0; i < this.plates.length; i++) {
-        this._setPlatePopAmount(i, i === plateIndex ? popAmount : 0);
+        if (this.plates[i]) this._setPlatePopAmount(i, i === plateIndex ? popAmount : 0);
       }
       const p = this.plates[plateIndex];
       this.topBedMat.map = p.textures.top;
@@ -4564,6 +4571,7 @@
       }
       if (clamped === this.currentPlate) return false;
 
+      this._ensurePlate(clamped);
       this.targetPlate = clamped;
       this.flipDir = clamped > this.currentPlate ? 1 : -1;
       this.flipProgress = 0;
@@ -4667,6 +4675,7 @@
 
       if (needsPlateTex) {
         for (let i = 0; i < this.plates.length; i++) {
+          if (!this.plates[i]) continue;
           this.plates[i].textures.top.dispose();
           this.plates[i].textures.bottom.dispose();
           this.plates[i].textures = this._makePlateTextures(i);
