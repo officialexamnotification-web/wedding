@@ -11,8 +11,6 @@ import {
   AlertCircle,
   SlidersHorizontal,
   Share2,
-  Flame,
-  Sparkles,
 } from 'lucide-react';
 import { InviteTheme, STUDIO_THEMES } from '../data/studioData';
 import { CardCustomization, SITE_DOMAIN } from '../data/cardCustomization';
@@ -685,30 +683,6 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
         {/* RIGHT COLUMN: STICKY TITANIUM PHONE MOCKUP WITH LIVE TAP-TO-OPEN CARD */}
         <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-6 lg:self-start">
           <div className="mx-auto w-full max-w-[300px] sm:max-w-[320px] lg:max-w-[265px]">
-            {activeTheme.id === 'jashn-birthday' && (
-              <div className="mb-3 lg:-mt-4 flex flex-col items-center">
-                <div
-                  className="relative inline-flex items-center gap-2 rounded-full border-2 border-[#F5C16C] bg-gradient-to-r from-[#2A1316] via-[#6B1D24] to-[#2A1316] px-4 py-1.5 text-[#FFF3C4] shadow-[0_0_0_3px_rgba(245,193,108,0.28),0_8px_24px_-4px_rgba(163,18,47,0.5)]"
-                  role="note"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -inset-1 rounded-full bg-gradient-to-r from-amber-400/25 via-yellow-300/35 to-amber-400/25 blur-md animate-pulse"
-                  />
-                  <Flame className="relative z-10 h-4 w-4 shrink-0 text-[#FCD34D] fill-[#F59E0B] animate-pulse" />
-                  <span className="relative z-10 text-[11px] sm:text-xs font-extrabold tracking-[0.16em] uppercase text-[#FFF6D6] drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]">
-                    {phoneLang === 'hi'
-                      ? 'मोमबत्तियाँ जलाने के लिए टैप करें'
-                      : 'TAP TO IGNITE THE CANDLES'}
-                  </span>
-                  <Sparkles className="relative z-10 h-3.5 w-3.5 shrink-0 text-[#FCD34D]" />
-                </div>
-                <span
-                  aria-hidden="true"
-                  className="mt-1 h-2.5 w-2.5 rotate-45 border-r-2 border-b-2 border-[#D97706] opacity-85"
-                />
-              </div>
-            )}
             <div className="@container relative">
               {/* Outer Titanium Shell */}
               <div
