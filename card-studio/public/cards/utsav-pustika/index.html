@@ -391,16 +391,6 @@
       color: var(--gold);
     }
 
-    .plate-counter {
-      font-family: var(--sans);
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.05em;
-      color: var(--cream-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
 
     .invitation-pill-btn {
       display: inline-flex;
@@ -446,7 +436,6 @@
       .bottom-dock { padding: 8px 9px 12px; gap: 4px; }
       .dock-left { gap: 4px; }
       .nav-arrow-btn { width: 28px; height: 28px; }
-      .plate-counter { font-size: 10px; letter-spacing: 0.04em; }
       .invitation-pill-btn { padding: 6px 10px; font-size: 11px; gap: 4px; }
       .floating-lang-btn { right: 10px; bottom: 56px; width: 32px; height: 32px; font-size: 11.5px; }
       .formal-sticky-top { padding: 30px 10px 8px; }
@@ -1055,7 +1044,6 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
             <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
           </svg>
         </button>
-        <span class="plate-counter" id="plateCounter">01 · Welcome</span>
       </div>
 
       <button class="invitation-pill-btn" id="openFormalBtn">
@@ -1649,7 +1637,6 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
             isHi ? `स्वागत समारोह · ${dateFull}` : `Welcome · ${dateFull}`,
             city,
           ],
-          shortLabel: isHi ? 'स्वागत' : 'Welcome',
           showRsvp: false,
           detailTitle: isHi ? 'शुभ विवाह निमंत्रण' : 'The Wedding Storybook',
           detailBody: isHi
@@ -1660,7 +1647,7 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
 
       if ((index >= 1 && index <= 3 && (!rawEvs[index-1] || state.enabledSections.timeline === false)) ||
           (index === 4 && state.enabledSections.rsvp === false)) {
-        return {overline:'', title:c.coupleLower, metaLines:[dateFull, city], shortLabel:city,
+        return {overline:'', title:c.coupleLower, metaLines:[dateFull, city],
           showRsvp:false, detailTitle:dateFull, detailBody:venue};
       }
       if (index >= 1 && index <= 3) {
@@ -1675,7 +1662,6 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
             ev.time ? `${eDate} · ${ev.time}` : eDate,
             eVenue,
           ],
-          shortLabel: eName,
           showRsvp: false,
           eventObj: ev,
           detailTitle: eName,
@@ -1691,7 +1677,6 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
           isHi ? `कृपया ${deadline} तक उत्तर दें` : `Please reply by ${deadline}`,
           `${venue}`,
         ],
-        shortLabel: isHi ? 'आशीर्वाद' : 'RSVP',
         showRsvp: state.enabledSections.rsvp !== false,
         detailTitle: isHi ? 'उत्तर एवं आशीर्वाद' : 'Kindly Reply',
         detailBody: isHi
@@ -1761,7 +1746,6 @@ html body .top-bar {padding-top:4px!important; margin-top: max(46px, calc(env(sa
         rsvpBtn.textContent = isHi ? 'अपना उत्तर भेजें' : 'Send your reply';
         rsvpBtn.classList.toggle('is-hidden', !info.showRsvp);
 
-        document.getElementById('plateCounter').textContent = `0${activePlate + 1} · ${info.shortLabel || '05'}`;
         document.getElementById('prevPlateBtn').disabled = activePlate === 0;
         document.getElementById('nextPlateBtn').disabled = activePlate === 4;
 
