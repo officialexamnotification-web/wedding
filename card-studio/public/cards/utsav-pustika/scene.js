@@ -1248,8 +1248,6 @@
       this.flipDuration = 1.08;
 
       // Grand 3D origami entrance on first load so user sees immediate pop-up magic!
-      this.introProgress = 0;
-      this.introDone = false;
 
       this.doorOpenProgress = 0;
       this.doorTargetOpen = 0;
@@ -1270,7 +1268,7 @@
       this.orbitYaw = 0;
       this.orbitTargetYaw = 0;
       this.orbitVelYaw = 0;
-      this.baseElevRad = THREE.MathUtils.degToRad(47);
+      this.baseElevRad = THREE.MathUtils.degToRad(19);
       this.orbitElev = this.baseElevRad;
       this.orbitTargetElev = this.baseElevRad;
       this.baseCamDist = 11.5;
@@ -1321,7 +1319,7 @@
       this._buildTurningPage();
       this._buildCelebrationPetals();
       this._buildAmbientMotes();
-      this._applyPlateState(0, 0.02);
+      this._applyPlateState(0, 1);
       this._bindEvents();
       this._startLoop();
     }
@@ -1389,12 +1387,13 @@
       const isPortrait = aspect < 0.72;
 
       // Crisp studio diorama framing: full book fits cleanly with generous top-header and bottom-dock clearance
-      const distForWidth = (5.56 / 2) / tanHalfH;
+      const distForWidth = (5.94 / 2) / tanHalfH;
       const distForHeight = (6.45 / 2) / tanHalfV;
       const dist = Math.max(distForWidth, distForHeight);
 
-      // Steeper 47° studio angle reveals BOTH the upright 3D architecture AND the full floor illustrations clearly!
-      const elevRad = THREE.MathUtils.degToRad(isPortrait ? 47 : 44);
+      // Keep the facade upright and leave room below the chapter heading.
+      const elevRad = THREE.MathUtils.degToRad(19);
+      this.camera.setViewOffset(aspect * h, h, 0, -h * (isPortrait ? 0.065 : 0.035), aspect * h, h);
       const targetY = isPortrait ? 0.56 : 0.36;
       const targetZ = isPortrait ? -0.1 : 0.0;
 
@@ -4558,7 +4557,6 @@
     goToPlate(nextIndex) {
       const clamped = THREE.MathUtils.clamp(nextIndex, 0, this.plates.length - 1);
       if (clamped === this.currentPlate && !this.isFlipping) return false;
-      this.introDone = true;
       if (this.isFlipping) {
         this.currentPlate = this.targetPlate;
         this._applyPlateState(this.currentPlate, 1);
@@ -4673,7 +4671,7 @@
           this.plates[i].textures.bottom.dispose();
           this.plates[i].textures = this._makePlateTextures(i);
         }
-        if (!this.isFlipping) this._applyPlateState(this.currentPlate, this.introDone ? 1 : Math.max(0.05, this.introProgress));
+        if (!this.isFlipping) this._applyPlateState(this.currentPlate, 1);
       }
       if (needsBannerTex) this._refreshFinaleBanner();
     }
@@ -4959,17 +4957,6 @@
     }
 
     _updateAnimation(dt, elapsed) {
-      // Grand Opening 3D Origami Unfold on initial card load
-      if (!this.introDone && !this.isFlipping) {
-        this.introProgress = Math.min(1, this.introProgress + dt * 1.15);
-        this._setPlatePopAmount(0, this.introProgress);
-        if (this.introProgress >= 1) {
-          this.introDone = true;
-          this._setPlatePopAmount(0, 1);
-          this._burstPetals(1.25, -0.5, 0.72);
-        }
-      }
-
       // Full persistent 360° 3D orbit (with smooth inertia) + wide spherical camera elevation + smooth zoom + vertical lift!
       const damp5 = 1 - Math.exp(-5.5 * dt);
       const damp8 = 1 - Math.exp(-8.5 * dt);
@@ -5057,7 +5044,7 @@
       if (active && active.animate) active.animate(elapsed, dt);
 
       // Unique category-specific 3D touch kinematics for every prop type!
-      if (!this.isFlipping && this.introDone && this.activeTouchProps.length > 0) {
+      if (!this.isFlipping && this.activeTouchProps.length > 0) {
         for (let i = this.activeTouchProps.length - 1; i >= 0; i--) {
           const obj = this.activeTouchProps[i];
           const ud = obj.userData;
