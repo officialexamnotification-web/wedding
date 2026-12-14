@@ -265,8 +265,12 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
 
   const invitationMessage = (url: string, headerLabel: string, guestNote?: string) => {
     const hasPreview = url.startsWith('https://nimantrancards.in/i/');
-    const greeting = isBirthday ? 'Join us for a birthday celebration!' : 'Join us for our wedding!';
-    const details = [customization.dateLabel, customization.cityLabel].filter(Boolean).join(' · ');
+    const greeting = isBirthday ? 'Birthday invite' : 'Wedding invite';
+    const shortDate = customization.dateLabel.replace(
+      /\b(January|February|March|April|June|July|August|September|October|November|December)\b/gi,
+      month => month.slice(0, 3),
+    );
+    const details = [shortDate, customization.cityLabel].filter(Boolean).join(' · ');
     return [
       guestNote ? 'Dear ' + guestNote + ',' : '',
       hasPreview ? greeting : headerLabel + ' — ' + greeting,
