@@ -406,7 +406,7 @@
       <div class="hud-actions">
         <button class="glass-btn" id="btnCloseCard" type="button" onclick="closeCard()" aria-label="Back to templates" title="Back to templates">×</button>
         <button class="glass-btn" id="btnLang" onclick="toggleLang()">हिं</button>
-        <button class="glass-btn" id="btnAudio" onclick="toggleAudio()" aria-label="Play wedding melody" title="Play wedding melody">🔇</button>
+        <button class="glass-btn" id="btnAudio" aria-pressed="false" onclick="toggleAudio()" aria-label="Play wedding melody" title="Play wedding melody">🔇</button>
         <button class="glass-btn" id="btnCustomizeCard" onclick="openEdit()" aria-label="Customize invitation" title="Customize invitation">✎</button>
         <button class="glass-btn pill" id="btnShare" onclick="shareInvite()" aria-label="Share invitation" title="Share invitation">↗</button>
       </div>
@@ -995,16 +995,19 @@
       if (vrindavanMelody.paused) vrindavanMelody.play().then(() => {
         document.getElementById('vMelodyButton').textContent = isHindi ? 'Ⅱ संगीत रोकें' : 'Ⅱ Pause wedding melody';
         document.getElementById('btnAudio').textContent = '🔊';
+        document.getElementById('btnAudio').setAttribute('aria-pressed', 'true');
       }).catch(() => {});
       else {
         vrindavanMelody.pause();
         document.getElementById('vMelodyButton').textContent = isHindi ? '▶ विवाह संगीत सुनें' : '▶ Play wedding melody';
         document.getElementById('btnAudio').textContent = '🔇';
+        document.getElementById('btnAudio').setAttribute('aria-pressed', 'false');
       }
     }
     vrindavanMelody.addEventListener('ended', () => {
       document.getElementById('vMelodyButton').textContent = isHindi ? '▶ विवाह संगीत सुनें' : '▶ Play wedding melody';
       document.getElementById('btnAudio').textContent = '🔇';
+      document.getElementById('btnAudio').setAttribute('aria-pressed', 'false');
     });
     updateVrindavanCountdown(); setInterval(updateVrindavanCountdown, 1000);
     updateVrindavanScratchDate();

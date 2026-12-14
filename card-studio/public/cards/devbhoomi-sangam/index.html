@@ -2425,6 +2425,7 @@
         if (!btn) return;
         const songAllowed = state.enabledSections.song !== false;
         btn.classList.toggle('is-hidden', !state.awakened || !songAllowed);
+        btn.setAttribute('aria-pressed', String(state.soundEnabled));
         $('audioIconOn').style.display = state.soundEnabled ? 'block' : 'none';
         $('audioIconOff').style.display = state.soundEnabled ? 'none' : 'block';
         btn.setAttribute('aria-label', state.soundEnabled ? c.soundOn : c.soundOff);

@@ -597,6 +597,8 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                         weddingDateLabel={customization.dateLabel}
                         cityLabel={customization.cityLabel}
                         compact={true}
+                        onCloseInline={() => onBackToThemePage(theme)}
+                        onShareCard={handleNativeShare}
                         customization={effectivePhoneCustomization}
                         guestFamilyGreeting={
                           applyParivarToPhone && guestFamilyInput.trim()

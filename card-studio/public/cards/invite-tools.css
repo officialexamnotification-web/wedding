@@ -1,12 +1,12 @@
 /* Leave the middle third clear for the phone notch. */
 html body .invite-tools {
   position: absolute !important;
-  inset: max(10px, env(safe-area-inset-top)) 0 auto !important;
+  inset: max(12px, calc(env(safe-area-inset-top) + 5px)) 0 auto !important;
   width: 100% !important;
   max-width: none !important;
   height: auto !important;
   box-sizing: border-box;
-  padding: 0 5% !important;
+  padding: 0 4.5% !important;
   margin: 0 !important;
   transform: none !important;
   display: flex;
@@ -26,7 +26,7 @@ html body .invite-tools button {
   position: static !important;
   box-sizing: border-box;
   flex: 0 0 auto !important;
-  width: min(9.5%, 36px) !important;
+  width: min(9.5%, 38px) !important;
   height: auto !important;
   aspect-ratio: 1;
   min-width: 0 !important;
@@ -36,6 +36,7 @@ html body .invite-tools button {
   border: 1px solid rgb(255 255 255 / 35%) !important;
   border-radius: 50% !important;
   background: rgb(22 18 19 / 76%) !important;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 18%);
   color: #fff9ec !important;
   font: 500 12px/1 system-ui, sans-serif !important;
   letter-spacing: 0 !important;
@@ -55,3 +56,40 @@ html body .invite-tools :is(#btnShare,#btnShareTop,[aria-label="Share"]) { order
 html body .invite-tools #btnReplayTop { order: 0 }
 html body .invite-tools #btnLang.lang-btn { width: 14% !important; font-size: 10px !important; aspect-ratio: 1.48; border-radius: 30px !important }
 html body .invite-tools:has(#audioToggleBtn.is-hidden) [aria-label="Customize"] { margin-left: auto !important }
+
+/* Use the same line icons in the React stage and embedded documents. */
+html body .invite-tools button:not(#btnLang, #langToggleBtn, #btnReplayTop, [aria-label="Switch language"]) {
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+.invite-tools button:not(#btnReplayTop) svg { display: none !important }
+.invite-tools button::before {
+  content: var(--tool-content, none);
+  display: block;
+  width: 51%;
+  aspect-ratio: 1;
+  margin: auto;
+  background: currentColor;
+  mask: var(--tool-icon) center / contain no-repeat;
+  -webkit-mask: var(--tool-icon) center / contain no-repeat;
+}
+.invite-tools :is(#btnCloseCard,[aria-label="Close"],[aria-label="Close card preview"]) {
+  --tool-content: "";
+  --tool-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%206L18%2018M18%206L6%2018%22%2F%3E%3C%2Fsvg%3E");
+}
+.invite-tools :is(#btnCustomize,#btnCustomizeCard,[aria-label="Customize"]) {
+  --tool-content: "";
+  --tool-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2016L16%204Q18%202%2020%204Q22%206%2020%208L8%2020L3%2021ZM14%206L18%2010%22%2F%3E%3C%2Fsvg%3E");
+}
+.invite-tools :is(#btnShare,#btnShareTop,[aria-label="Share"]) {
+  --tool-content: "";
+  --tool-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%2011L16%206M8%2013L16%2018M8%2012a3%203%200%201%201-6%200a3%203%200%201%201%206%200M22%205a3%203%200%201%201-6%200a3%203%200%201%201%206%200M22%2019a3%203%200%201%201-6%200a3%203%200%201%201%206%200%22%2F%3E%3C%2Fsvg%3E");
+}
+.invite-tools :is(#btnMusic,#btnAudio,#audioToggleBtn,.invite-sound) {
+  --tool-content: "";
+  --tool-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%209H7L12%205V19L7%2015H3ZM16%209Q19%2012%2016%2015M19%206Q25%2012%2019%2018%22%2F%3E%3C%2Fsvg%3E");
+}
+.invite-tools :is(#btnMusic,#btnAudio,#audioToggleBtn,.invite-sound)[aria-pressed="false"] {
+  --tool-content: "";
+  --tool-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%209H7L12%205V19L7%2015H3ZM16%2010L21%2015M21%2010L16%2015%22%2F%3E%3C%2Fsvg%3E");
+}

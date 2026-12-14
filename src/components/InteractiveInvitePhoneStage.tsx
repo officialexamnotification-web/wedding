@@ -6446,7 +6446,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
         {cardLangMode === 'both' && <button type="button" aria-label="Switch language" onClick={() => setStageLang(l => l === 'en' ? 'hi' : 'en')}>
           {stageLang === 'en' ? 'हिं' : 'EN'}
         </button>}
-        <button type="button" className="invite-sound" aria-label={soundEnabled ? 'Mute invitation sound' : 'Enable invitation sound'} onClick={() => setSoundEnabled(!soundEnabled)}>
+        <button type="button" className="invite-sound" aria-pressed={soundEnabled} aria-label={soundEnabled ? 'Mute invitation sound' : 'Enable invitation sound'} onClick={() => setSoundEnabled(!soundEnabled)}>
           {soundEnabled ? <Volume2 /> : <VolumeX />}
         </button>
         {onOpenCustomizer && <button type="button" aria-label="Customize" onClick={onOpenCustomizer}><Pencil /></button>}
@@ -9584,7 +9584,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
       )}
 
       {/* Floating bottom Preview & Customize bar inside compact phone screen before opening */}
-      {compact && !isOpened && (onOpenFullPreview || onOpenCustomizer) && (
+      {compact && !isOpened && onOpenFullPreview && (
         <div className="absolute bottom-[2.5%] left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5">
           {onOpenFullPreview && (
             <button
@@ -9600,20 +9600,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
               <span>Full Preview</span>
             </button>
           )}
-          {onOpenCustomizer && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onOpenCustomizer();
-              }}
-              aria-label={`Customize ${theme.name}`}
-              className="flex h-8 items-center gap-1.5 rounded-lg border border-[#F5D68A]/55 ring-1 ring-inset ring-white/15 bg-[#9E2A2B]/94 px-3 text-[11.5px] font-medium whitespace-nowrap shrink-0 text-[#FAF6EE] shadow-[0_6px_20px_rgba(0,0,0,0.32)] backdrop-blur-sm transition-transform duration-150 active:scale-[0.96] cursor-pointer"
-            >
-              <SlidersHorizontal className="h-3 w-3" />
-              <span>Customize</span>
-            </button>
-          )}
+
         </div>
       )}
     </div>
