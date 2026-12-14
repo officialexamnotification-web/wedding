@@ -263,15 +263,15 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
     }, 2200);
   };
 
-  const buildWhatsappHref = (url: string, headerLabel: string, guestNote?: string) => {
-    const occasion = isBirthday ? `${rawGroom}'s celebration` : `the wedding of ${headerLabel}`;
-    const lines = [
-      `You're invited to ${occasion}.`,
-      guestNote ? `For: ${guestNote}` : '',
-      `${customization.dateLabel} · ${customization.cityLabel}`,
-      `Open invite: ${url}`,
-    ].filter(Boolean);
-    return `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`;
+  const invitationMessage = (url: string, headerLabel: string, guestNote?: string) => {
+    const hasPreview = url.startsWith('https://nimantrancards.in/i/');
+    const greeting = isBirthday ? 'Join us for a birthday celebration!' : 'Join us for our wedding!';
+    const details = [customization.dateLabel, customization.cityLabel].filter(Boolean).join(' · ');
+    return [
+      guestNote ? 'Dear ' + guestNote + ',' : '',
+      hasPreview ? greeting : headerLabel + ' — ' + greeting,
+      details,
+    ].filter(Boolean).join('\n');
   };
 
   const openWhatsappShare = async (url: string, headerLabel: string, guestNote?: string) => {
@@ -284,7 +284,8 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
       setShareLinkError(error instanceof Error ? error.message : 'Could not prepare this invite link.');
       return;
     }
-    const whatsappUrl = buildWhatsappHref(shareUrl, headerLabel, guestNote);
+    const message = invitationMessage(shareUrl, headerLabel, guestNote);
+    const whatsappUrl = 'https://wa.me/?text=' + encodeURIComponent(message + '\n\n' + shareUrl);
     if (popup && !popup.closed) popup.location.href = whatsappUrl;
     else window.location.assign(whatsappUrl);
   };
@@ -301,9 +302,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
       try {
         await navigator.share({
           title: `${groomFirstLabel} — NIMANTRAN`,
-          text: isBirthday
-            ? `You're invited to ${rawGroom}'s celebration on ${customization.dateLabel}`
-            : `You're warmly invited to the wedding of ${groomFirstLabel} (${customization.dateLabel})`,
+          text: invitationMessage(shareUrl, groomFirstLabel) + '\n',
           url: shareUrl,
         });
         return;

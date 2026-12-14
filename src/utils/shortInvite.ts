@@ -6,9 +6,12 @@ const links = new Map<string, Promise<string>>();
 
 export function shortInvite(url: string, theme: InviteTheme, custom: CardCustomization) {
   if (import.meta.env.DEV) return Promise.resolve(url);
+  const params = new URLSearchParams(new URL(url).hash.slice(1));
+  const names = [custom.primaryName, custom.partnerName];
+  if (params.get('side') === 'bride') names.reverse();
   const title = theme.celebrationType === 'birthday'
     ? custom.primaryName + ' · Birthday Invitation'
-    : [custom.primaryName, custom.partnerName].filter(Boolean).join(' & ') + ' · ' + theme.name;
+    : names.filter(Boolean).join(' & ') || theme.name;
   const image = resolveCloudflareMediaUrl(theme.coverPosterUrl || theme.image);
   const body = JSON.stringify({ url, title, image });
   const cached = links.get(body);
