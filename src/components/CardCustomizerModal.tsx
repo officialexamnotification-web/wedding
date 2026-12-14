@@ -1,3 +1,4 @@
+import { shortInvite } from '../utils/shortInvite';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -1110,9 +1111,9 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
       await flushPendingTranslations(inputLang);
     }
     const shareCustomization = latestCustomRef.current || customization;
-    const url = encodeShareUrl(theme, shareCustomization, {
+    const url = await shortInvite(encodeShareUrl(theme, shareCustomization, {
       useProductionOrigin: !import.meta.env.DEV,
-    });
+    }), theme, shareCustomization);
     setMediaNotice(getLocalMediaShareNotice(shareCustomization));
     setShareUrlPreview(url);
     try {
@@ -1347,7 +1348,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
           </div>
 
           <div className="border-b border-[#D8C8AA] bg-[#F7F1E5] px-4 py-1.5 text-[10px] leading-snug text-[#6D5A49] sm:px-6 sm:text-[11px]">
-            Invite details are compressed into this URL, not encrypted. Anyone with the link can open it.{' '}
+            Creating a short link saves invite details in private Vercel storage. Names and cover may appear in link previews. Anyone with the link can open it.{' '}
             <a href="/privacy/" className="font-medium underline underline-offset-2 hover:text-[#9E2A2B]">Privacy</a>
           </div>
 

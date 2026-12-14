@@ -1,3 +1,4 @@
+import { shortInvite } from '../utils/shortInvite';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   ArrowLeft,
@@ -230,13 +231,13 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
     const side = sideValue === 'groom' || sideValue === 'bride' ? sideValue : undefined;
     const guestFamily = readShareParam('guest') || undefined;
     const allowedEventIds = readShareParam('events')?.split(',').filter(Boolean);
-    return encodeShareUrl(theme, customization, {
+    return shortInvite(encodeShareUrl(theme, customization, {
       side,
       guestFamily,
       allowedEventIds,
       useProductionOrigin: !import.meta.env.DEV,
       isSharePage: parsed.pathname.endsWith('/share'),
-    });
+    }), theme, customization);
   };
 
   const handleCopy = async (text: string, targetId: string) => {
@@ -735,7 +736,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                       {personalizedMainUrl}
                     </p>
                     <p className="mt-1 text-[10px] leading-snug text-[#6D5A49]">
-                      Invite details are compressed into this URL, not encrypted. Anyone with the link can view them. Local uploads stay on your device.{' '}
+                      Creating a short link saves invite details in private Vercel storage. Names and cover may appear in link previews. Anyone with the link can view them. Local uploads stay on your device.{' '}
                       <a href="/privacy/" className="underline underline-offset-2 hover:text-[#9E2A2B]">Privacy</a>
                     </p>
                   </div>
