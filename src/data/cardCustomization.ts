@@ -234,6 +234,7 @@ export function getBaseCeremoniesForTheme(theme: InviteTheme): CeremonyItem[] {
 }
 
 export function countdownEventId(theme: InviteTheme) {
+  if (theme.id === 'utsav-pustika') return 'swarna-vivah';
   if (theme.id === 'devbhoomi-sangam') return 'devbhoomi-wedding';
   if (theme.standalonePagePath) return null;
   // Birthday schedules reuse the wedding IDs. The first slot is the welcome.
@@ -246,6 +247,7 @@ export function defaultCountdownTarget(theme: InviteTheme): string {
     case 'shubho-drishti': return '2027-01-24T19:15';
     case 'tides-of-love-goa': return '2027-02-06T17:30';
     case 'vrindavan-mandir-walk-in': return '2027-02-14T19:00';
+    case 'utsav-pustika': return '2027-11-22T19:00';
     case 'devbhoomi-sangam': return '2027-11-22T09:30';
     case 'kaagaz-paper-walk': return '2027-11-19T11:00';
   }
@@ -278,6 +280,11 @@ function getStandaloneThemeEvents(themeId: string): CustomEventItem[] | null {
     makeEvent('shubho-gaye-holud', 'Gaye Holud', 'গায়ে হলুদ', 'Turmeric blessings and a bright family welcome', '23 January 2027', '২৩ জানুয়ারি ২০২৭', '8:00 AM', 'Rajbari Bawali Courtyard', 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ', 'Yellow and ivory traditional attire', '#9A7B35', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-holud.jpg', 'Golden Gaye Holud celebration in a Bengali courtyard', ['#9A7B35', '#E3BB55', '#F7E9C8']),
     makeEvent('shubho-biye', 'Biye', 'শুভ বিবাহ', 'A traditional Bengali wedding beneath the chhadnatala', '24 January 2027', '২৪ জানুয়ারি ২০২৭', '7:15 PM', 'Rajbari Bawali Courtyard', 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ', 'Bengali wedding attire', '#9C1B24', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-biye.jpg', 'Bride and groom at a traditional Bengali wedding ceremony', ['#9C1B24', '#B8893A', '#F7E9C8']),
     makeEvent('shubho-bou-bhaat', 'Bou Bhaat', 'বউ ভাত', 'A warm reception hosted by the newlyweds’ family', '26 January 2027', '২৬ জানুয়ারি ২০২৭', '7:30 PM', 'The Banerjee Family Courtyard', 'ব্যানার্জী পরিবারের প্রাঙ্গণ', 'Festive Bengali attire', '#9E4B28', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-boubhaat.jpg', 'Bengali Bou Bhaat reception and family celebration', ['#9E4B28', '#D3A456', '#F7E9C8']),
+  ];
+  if (themeId === 'utsav-pustika') return [
+    makeEvent('swarna-haldi', 'Haldi Utsav', 'हल्दी उत्सव', 'Sunlit marigold courtyard, brass urli floral shower & folk dhol melodies', '20 November 2027', '20 नवंबर 2027', '11:00 AM', 'Kesar Aangan, Chandra Mahal Bagh', 'केसर आँगन, चंद्र महल बाग', 'Marigold yellow, ivory silk & saffron accents', '#E89C28', 'https://wedding-media-3ks.pages.dev/assets/images/mehendi_haldi_painting_1794564897730.jpg', 'Sunlit Jaipur marigold courtyard with brass urli and heritage swing for Haldi Utsav', ['#E89C28', '#F7D06B', '#C84B28']),
+    makeEvent('swarna-sangeet', 'Sangeet Mehfil', 'संगीत महफ़िल', 'Sapphire-mosaic mirror court, folk kalbeliya & celebratory dance', '21 November 2027', '21 नवंबर 2027', '7:30 PM', 'Sheesh Mehfil, Chandra Mahal Bagh', 'शीश महफ़िल, चंद्र महल बाग', 'Royal sapphire, ruby velvet & antique zari', '#183066', 'https://wedding-media-3ks.pages.dev/assets/images/sangeet_palace_night_1794564898780.jpg', 'Sapphire-indigo Jaipur mirror court stage with ruby drapes for Sangeet Mehfil', ['#183066', '#9E1B44', '#ECC87D']),
+    makeEvent('swarna-vivah', 'Shubh Vivah', 'पावन विवाह', 'Sacred pheras beneath the rose-sandstone Jaipur mandap & royal banquet', '22 November 2027', '22 नवंबर 2027', '7:00 PM', 'Vedi Chowk, Chandra Mahal Bagh', 'वेदी चौक, चंद्र महल बाग', 'Classic Rajasthani heritage & festive gold', '#8E1630', 'https://wedding-media-3ks.pages.dev/assets/images/mandap_pheras_courtyard_1794564899328.jpg', 'Rose-sandstone Jaipur wedding mandap with sacred havan fire and chhatri pavilions', ['#8E1630', '#ECC87D', '#FBF3E4']),
   ];
   if (themeId === 'devbhoomi-sangam') return [
     {
@@ -670,6 +677,16 @@ export function getDefaultCustomization(
     cardLangMode: 'both',
     editorInputLang: 'en',
     enabledSections,
+    ...(theme.id === 'utsav-pustika' ? {
+      dateLabel: '20 – 22 November 2027', dateLabelHi: '20 – 22 नवंबर 2027',
+      cityLabel: 'Jaipur', cityLabelHi: 'जयपुर',
+      venueName: 'Chandra Mahal Bagh', venueNameHi: 'चंद्र महल बाग',
+      directionsNote: '', directionsNoteHi: '', venueMapUrl: '',
+      rsvpDeadline: '05 November 2027', rsvpDeadlineHi: '05 नवंबर 2027',
+      songTitle: 'Swarna Parinay',
+      personalNoteEn: "Amidst Jaipur's rose-sandstone arches, marigold-lit courtyards, and starlit stepwells, we warmly invite you to bless the beginning of our forever.",
+      personalNoteHi: 'जयपुर के गुलाबी झरोखों, गेंदे से सजे आँगन और चाँदनी बावड़ी की छटा में, हम आपको अपने पावन विवाहोत्सव में स्नेह एवं आशीर्वाद हेतु आमंत्रित करते हैं।',
+    } : {}),
     ...(theme.id === 'devbhoomi-sangam' ? {
       dateLabel: '22 November 2027', dateLabelHi: '22 नवंबर 2027',
       cityLabel: 'Garhwal, Uttarakhand', cityLabelHi: 'गढ़वाल, उत्तराखंड',

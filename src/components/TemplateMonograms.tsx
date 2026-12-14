@@ -55,6 +55,7 @@ export interface MonogramStyleMeta {
     | 'ocean-pearl'
     | 'patrika-katha-crest'
     | 'meenakari-medallion'
+    | 'utsav-pustika-crest'
     | 'ram-bow-lotus';
 }
 
@@ -71,6 +72,19 @@ export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
     darkStroke: '#F0D69A',
     darkAccent: '#FFF4DF',
     geometryKind: 'lotus',
+  },
+  'utsav-pustika': {
+    themeId: 'utsav-pustika',
+    styleName: 'Utsav Pustika Mughal Ring Crest',
+    motifSummary: 'Emerald-and-gold double hairline medallion crowned by a Mughal scalloped crest and serif initials',
+    layout: 'inline-serif',
+    fontClass: 'font-display',
+    canvasFont: '"Cormorant Garamond", Georgia, serif',
+    lightStroke: '#0C3526',
+    lightAccent: '#C59A45',
+    darkStroke: '#F6EEDB',
+    darkAccent: '#DFBE7B',
+    geometryKind: 'utsav-pustika-crest',
   },
   'devbhoomi-sangam': {
     themeId: 'devbhoomi-sangam', styleName: 'Kailash Temple Crest',
@@ -673,6 +687,40 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
 
   const renderFrameSvg = () => {
     switch (meta.geometryKind) {
+      case 'utsav-pustika-crest':
+        return (
+          <>
+            {/* Utsav Pustika Mughal Double-Ring Crest */}
+            <circle cx="70" cy="74" r="46" stroke={primaryStroke} strokeWidth="1.5" />
+            <circle cx="70" cy="74" r="39.5" stroke={secondaryAccent} strokeWidth="0.95" strokeOpacity="0.82" />
+            <circle cx="70" cy="74" r="34.5" stroke={secondaryAccent} strokeWidth="0.7" strokeDasharray="2 3" strokeOpacity="0.6" />
+            {/* Scalloped Mughal Crown Accent */}
+            <path
+              d="M52 28 Q61 23 70 15 Q79 23 88 28"
+              stroke={secondaryAccent}
+              strokeWidth="1.35"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              fill="none"
+            />
+            <circle cx="70" cy="11.5" r="2.1" fill={secondaryAccent} />
+            <circle cx="52" cy="28" r="1.4" fill={secondaryAccent} />
+            <circle cx="88" cy="28" r="1.4" fill={secondaryAccent} />
+            {/* Side Diamond Stars */}
+            <path d="M16 74 L19.5 71 L23 74 L19.5 77 Z" fill={secondaryAccent} />
+            <path d="M117 74 L120.5 71 L124 74 L120.5 77 Z" fill={secondaryAccent} />
+            {/* Bottom Lotus Point */}
+            <path
+              d="M56 121 Q63 125 70 128.5 Q77 125 84 121"
+              stroke={secondaryAccent}
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              fill="none"
+            />
+            <circle cx="70" cy="131.5" r="1.7" fill={secondaryAccent} />
+          </>
+        );
+
       case 'ram-bow-lotus':
         return (
           <>

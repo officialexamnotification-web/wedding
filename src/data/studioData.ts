@@ -64,6 +64,41 @@ export interface InviteTheme {
 
 const STUDIO_THEME_DATA: InviteTheme[] = [
   {
+    id: 'utsav-pustika',
+    slug: 'invites/utsav-pustika',
+    indexLabel: '42',
+    name: 'Swarna Parinay',
+    nameHi: 'स्वर्ण परिणय',
+    regionLabel: 'Jaipur · 3D Pop-Up Chronicle',
+    category: 'royal',
+    tradition: 'hindu',
+    celebrationType: 'wedding',
+    tier: 'Royal Studio',
+    originalPrice: '₹2,499',
+    priceNote: 'FREE · 100% Free Forever',
+    gestureLabel: 'Ring the brass ghanti to open the Jaipur 3D chronicle',
+    tagline:
+      'An original royal burgundy & rose-sandstone 3D pop-up wedding chronicle unfolding five handcrafted Jaipur heritage folios.',
+    description:
+      'An interactive WebGL 3D pop-up wedding chronicle set in Jaipur featuring five folding paper-craft folios (Swagat Dwar, Kesar Aangan Haldi, Sheesh Mehfil Sangeet, Vedi Chowk Vivah, and Amber Bavdi Stepwell RSVP), interactive brass ghanti, Jaipur jharokha patrika sheet, bilingual English & हिन्दी switch, and WhatsApp RSVP.',
+    accentHex: '#3A0E1B',
+    panoramicBgHex: '#2A0A14',
+    panoramicBorderHex: '#ECC87D',
+    image: 'https://swarna.wedding-media-3ks.pages.dev/assets/swarna-parinay.jpg',
+    coverPosterUrl: 'https://swarna.wedding-media-3ks.pages.dev/assets/swarna-parinay.jpg',
+    imageAlt:
+      'Open royal burgundy and cream 3D paper-craft wedding pop-up chronicle featuring a Jaipur pink-sandstone haveli gateway, brass ghanti, octagram rangoli, and heritage elephants',
+    standalonePagePath: '/cards/utsav-pustika/',
+    deliverables: [
+      'True Three.js 3D pop-up chronicle with folding paper-craft page turns across 5 Jaipur folios',
+      'Interactive hanging brass ghanti that opens the pink-sandstone haveli doors with bell audio',
+      'Five original scenes: Swagat Dwar, Kesar Aangan Haldi, Sheesh Mehfil, Vedi Chowk & Amber Bavdi',
+      'Jaipur Jharokha formal patrika card with bilingual English & हिन्दी switch',
+      'Live countdown, venue map, calendar download & WhatsApp RSVP',
+    ],
+    featured: true,
+  },
+  {
     id: 'devbhoomi-sangam', slug: 'invites/devbhoomi-sangam', indexLabel: '41',
     name: 'Kailash Parinay', nameHi: 'कैलाश परिणय', regionLabel: 'Garhwal · Uttarakhand',
     category: 'hindu', tradition: 'hindu', celebrationType: 'wedding', tier: 'Royal Studio',

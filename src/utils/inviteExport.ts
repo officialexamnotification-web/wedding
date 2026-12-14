@@ -163,6 +163,23 @@ function drawTemplateMonogramOnCanvas(
     ctx.beginPath();
     ctx.ellipse(0, 0, radius * 0.7, radius * 0.91, 0, 0, Math.PI * 2);
     ctx.stroke();
+  } else if (kind === 'utsav-pustika-crest') {
+    // Utsav Pustika Double-Ring Mughal Arch Crest
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = Math.max(1.8, radius * 0.032);
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.92, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = Math.max(1.0, radius * 0.018);
+    ctx.beginPath();
+    ctx.arc(0, 0, radius * 0.78, 0, Math.PI * 2);
+    ctx.stroke();
+    // Crown jewel dot
+    ctx.fillStyle = accent;
+    ctx.beginPath();
+    ctx.arc(0, -radius * 1.02, Math.max(3, radius * 0.05), 0, Math.PI * 2);
+    ctx.fill();
   } else {
     // Arches, lotus seals, gopurams, palna & jharokha frames
     ctx.beginPath();
