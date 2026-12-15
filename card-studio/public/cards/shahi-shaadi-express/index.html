@@ -3,7 +3,7 @@
 <head>
   <meta name="description" content="Board a royal wedding train, visit five Jaipur celebrations and save a personalized boarding pass.">
   <link rel="canonical" href="https://nimantrancards.in/cards/shahi-shaadi-express">
-  <meta property="og:image" content="https://express43.wedding-media-3ks.pages.dev/assets/cover_express.jpg">
+  <meta property="og:image" content="https://express-cover.wedding-media-3ks.pages.dev/express-ride.jpg">
   <link rel="stylesheet" href="/cards/invite-tools.css">
   <style>html body .invite-tools button[hidden]{display:none!important} html body header.top-bar { margin-top:38px } .invite-tools button{display:flex!important} [hidden]{display:none!important}</style>
   <meta charset="UTF-8" />
@@ -225,21 +225,7 @@
       min-width: 0;
       pointer-events: auto;
     }
-    .crest-ring {
-      width: 30px;
-      height: 30px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      border: 1.25px solid rgba(244, 214, 135, 0.72);
-      background: rgba(8, 28, 21, 0.88);
-      display: grid;
-      place-items: center;
-      font-family: var(--serif);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      color: var(--gold-bright);
-    }
+    .crest-ring { width: clamp(46px,14vw,64px); flex:none } .crest-ring svg {display:block;width:100%} body:has(.modal-backdrop.open,.patrika-overlay.open) .invite-tools {visibility:hidden} html body .invite-tools:has(#btnAudio[hidden]) [aria-label="Customize"]{margin-left:auto!important}
     .brand-names {
       font-family: var(--serif);
       font-style: italic;
@@ -853,7 +839,20 @@
   <div class="hud-top">
     <header class="top-bar">
       <div class="brand-mark">
-        <div class="crest-ring" id="topCrest">A·A</div>
+        <div class="crest-ring" id="topCrest"><svg viewBox="0 0 140 112" fill="none" role="img" aria-label="Shahi Shaadi Express">
+          <g stroke="#e0b258" stroke-width="2">
+            <path fill="#12372e" d="M35 45 2 34q4 22 31 32l-20-5q7 15 31 17h52q24-2 31-17l-20 5q27-10 31-32l-33 11Z"/>
+            <path d="M9 44l23 9m99-9-23 9"/>
+            <circle cx="70" cy="57" r="45" fill="#10352c"/>
+            <circle cx="70" cy="57" r="39" stroke-width="1"/>
+            <path fill="#edc676" d="M70 25Q54 23 52 11L63 16 70 3 77 16 88 11Q86 23 70 25ZM70 92l7 7-7 8-7-8Z"/>
+          </g>
+          <g fill="#fff0c7" font-family="Georgia, serif" font-size="32" text-anchor="middle">
+            <text x="51" y="68">A</text>
+            <text x="70" y="62" font-size="14" fill="#efc775">&amp;</text>
+            <text x="89" y="68">M</text>
+          </g>
+        </svg></div>
         <div class="brand-names" id="topCoupleName">Aarav &amp; Ananya</div>
       </div>
       <div class="top-actions">
@@ -864,9 +863,7 @@
           <svg id="iconSoundOn" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
           <svg id="iconSoundOff" style="display:none" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
         </button>
-        <button class="icon-btn" id="btnVenueMap" type="button" title="Venue Directions" aria-label="Open Venue Map">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-        </button>
+
       </div>
     </header>
 
@@ -1059,11 +1056,11 @@
       bar.className='invite-tools';
       document.body.append(bar);
       bar.append(document.getElementById('btnLang'),document.getElementById('btnAudio'));
-      if(isEmbed && !qs.has('editor')) for(const [action,label,symbol] of [['close-card-preview','Close','×'],['open-customizer','Customize','✎'],['open-share-suite','Share','↗']]){
+      if(isEmbed && !qs.has('editor')) for(const [action,label] of [['close-card-preview','Close'],['open-customizer','Customize'],['open-share-suite','Share']]){
         if(label!=='Close'&&!qs.has('studio')) continue;
         const button=document.createElement('button');
         button.setAttribute('aria-label',label);
-        button.textContent=symbol;
+
         button.onclick=()=>send(action);
         bar.append(button);
       }
@@ -1208,6 +1205,7 @@
       const customTrack=new Audio();
       customTrack.loop=true;
       const audio = window.ShahiExpressAudio ? new window.ShahiExpressAudio() : null;
+      document.getElementById('btnAudio').setAttribute('aria-pressed', String(Boolean(audio && !audio.muted)));
       let engine = null;
       let toastTimer = 0;
       let autoRideRaf = 0;
@@ -1338,7 +1336,8 @@
         const coupleDisplay = STATE.brideFirst ? [bName,gName].join(" & ") : `${gName} & ${bName}`;
         const crest = STATE.brideFirst ? initialsOf(STATE.brideEn, STATE.groomEn) : initialsOf(STATE.groomEn, STATE.brideEn);
 
-        $('topCrest').textContent = crest;
+        const letters = $('topCrest').querySelectorAll('text');
+        [letters[0].textContent, letters[2].textContent] = crest.split(String.fromCharCode(183));
         $('topCoupleName').textContent = coupleDisplay;
         $('ticketCouple').textContent = coupleDisplay;
         $('ticketCity').textContent = compactVenueLabel(isHi ? STATE.cityHi : STATE.cityEn);
@@ -1630,6 +1629,7 @@
         if (!audio) return;
         const nextMuted = !audio.muted;
         audio.setMuted(nextMuted);
+        $('btnAudio').setAttribute('aria-pressed',String(!nextMuted));
         if(nextMuted)customTrack.pause();
         else if(customTrack.src)customTrack.play().catch(()=>{});
         $('iconSoundOn').style.display = nextMuted ? 'none' : '';
@@ -1637,7 +1637,7 @@
         if (!nextMuted) audio.playStationBell();
       });
 
-      $('btnVenueMap').addEventListener('click', () => openPatrika(false));
+
 
       $('btnLang').addEventListener('click', () => {
         STATE.lang = STATE.lang === 'en' ? 'hi' : 'en'; send('toggle-language');
@@ -1741,7 +1741,7 @@
         STATE.wasDisabled=STATE.soundDisabled;
         bar.querySelector('#btnLang').hidden=['en','hi'].includes(payload.cardLangMode);
         STATE.sections=sections;
-        for(const [key,selector] of Object.entries({note:'#patrikaNote,#children',timeline:'#patrikaStationList,#patrikaScheduleTitle',map:'#btnMapsLink,#btnVenueMap',countdown:'.countdown-row',rsvp:'#rsvpSection,#btnFinaleRsvp',song:'#btnAudio',formal:'#patrikaCouple,#portrait,#venueText',elders:'#parents,#blessing',scratch:'#dateReveal',swatches:'.swatch'})){
+        for(const [key,selector] of Object.entries({note:'#patrikaNote,#children',timeline:'#patrikaStationList,#patrikaScheduleTitle',map:'#btnMapsLink',countdown:'.countdown-row',rsvp:'#rsvpSection,#btnFinaleRsvp',song:'#btnAudio',formal:'#patrikaCouple,#portrait,#venueText',elders:'#parents,#blessing',scratch:'#dateReveal',swatches:'.swatch'})){
           document.querySelectorAll(selector).forEach(el=>el.hidden=sections[key]===false);
         }
         STATE.parents=(STATE.brideFirst?[payload.brideParentsEn,payload.groomParentsEn]:[payload.groomParentsEn,payload.brideParentsEn]).filter(Boolean).join(' & ');

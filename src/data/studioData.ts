@@ -80,8 +80,8 @@ const STUDIO_THEME_DATA: InviteTheme[] = [
     gestureLabel: 'Scroll to ride the wedding train',
     tagline: 'Ride a royal steam train through five Jaipur wedding celebrations.',
     description: 'Follow the wedding train from Swagat Junction through Haldi, Sangeet and Vivah to Aashirwad Terminus. Open a personal boarding pass at each station.',
-    image: 'https://express43.wedding-media-3ks.pages.dev/assets/cover_express.jpg?v=40',
-    coverPosterUrl: 'https://express43.wedding-media-3ks.pages.dev/assets/cover_express.jpg?v=40',
+    image: 'https://express-cover.wedding-media-3ks.pages.dev/express-ride.jpg',
+    coverPosterUrl: 'https://express-cover.wedding-media-3ks.pages.dev/express-ride.jpg',
     imageAlt:
       'Elevated top-down view of the Maharaja Express emerald, crimson and gold steam train on brass tracks inside a sunlit Jaipur pink-sandstone railway corridor flanked by bride, groom and festive wedding guests',
     standalonePagePath: '/cards/shahi-shaadi-express/',

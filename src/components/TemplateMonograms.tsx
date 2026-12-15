@@ -642,6 +642,25 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
           ? 'w-32 h-36'
           : 'w-[72px] h-[84px]';
 
+  if (themeId === 'shahi-shaadi-express') {
+    return (
+        <svg className={dimensions + ' ' + className} viewBox="0 0 140 112" fill="none" role="img" aria-label="Shahi Shaadi Express">
+          <g stroke="#e0b258" strokeWidth="2">
+            <path fill="#12372e" d="M35 45 2 34q4 22 31 32l-20-5q7 15 31 17h52q24-2 31-17l-20 5q27-10 31-32l-33 11Z"/>
+            <path d="M9 44l23 9m99-9-23 9"/>
+            <circle cx="70" cy="57" r="45" fill="#10352c"/>
+            <circle cx="70" cy="57" r="39" strokeWidth="1"/>
+            <path fill="#edc676" d="M70 25Q54 23 52 11L63 16 70 3 77 16 88 11Q86 23 70 25ZM70 92l7 7-7 8-7-8Z"/>
+          </g>
+          <g fill="#fff0c7" fontFamily="Georgia, serif" fontSize="32" textAnchor="middle">
+            <text x="51" y="68">{gChar}</text>
+            <text x="70" y="62" fontSize="14" fill="#efc775">&amp;</text>
+            <text x="89" y="68">{bChar.toUpperCase()}</text>
+          </g>
+        </svg>
+    );
+  }
+
   if (themeId === 'utsav-pustika') {
     const dark = tone === 'ivory';
     return (
@@ -1480,36 +1499,7 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
           </>
         );
 
-      case 'shahi-express-crest':
-        return (
-          <>
-            {/* Heritage Royal Brass Medallion Crest */}
-            <circle cx="70" cy="74" r="46" stroke={primaryStroke} strokeWidth="1.5" />
-            <circle cx="70" cy="74" r="39.5" stroke={secondaryAccent} strokeWidth="0.95" strokeOpacity="0.82" />
-            <circle cx="70" cy="74" r="34.5" stroke={secondaryAccent} strokeWidth="0.7" strokeDasharray="2 3" strokeOpacity="0.6" />
-            <path
-              d="M52 28 Q61 23 70 15 Q79 23 88 28"
-              stroke={secondaryAccent}
-              strokeWidth="1.35"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              fill="none"
-            />
-            <circle cx="70" cy="11.5" r="2.1" fill={secondaryAccent} />
-            <circle cx="52" cy="28" r="1.4" fill={secondaryAccent} />
-            <circle cx="88" cy="28" r="1.4" fill={secondaryAccent} />
-            <path d="M16 74 L19.5 71 L23 74 L19.5 77 Z" fill={secondaryAccent} />
-            <path d="M117 74 L120.5 71 L124 74 L120.5 77 Z" fill={secondaryAccent} />
-            <path
-              d="M56 121 Q63 125 70 128.5 Q77 125 84 121"
-              stroke={secondaryAccent}
-              strokeWidth="1.2"
-              strokeLinecap="round"
-              fill="none"
-            />
-            <circle cx="70" cy="131.5" r="1.7" fill={secondaryAccent} />
-          </>
-        );
+
 
       case 'patrika-katha-crest':
         return (

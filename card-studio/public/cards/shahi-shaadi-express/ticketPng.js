@@ -135,15 +135,15 @@
       detailEn: '',
       detailHi: '',
       swatches: ['#FAF1DE', '#B31B34', '#EBC05C'],
-      bannerImg: 'https://express43.wedding-media-3ks.pages.dev/assets/cover_express.jpg',
+      bannerImg: 'https://express-cover.wedding-media-3ks.pages.dev/express-ride.jpg',
     };
     const stopCode = st.code || `0${activeIdx + 1}`;
     const totalStops = stations.length || 5;
 
     const artY = cardY + 138;
     const artH = 340;
-    const coverImg = (await loadImage(st.bannerImg || 'https://express43.wedding-media-3ks.pages.dev/assets/cover_express.jpg'))
-      || (await loadImage('https://express43.wedding-media-3ks.pages.dev/assets/cover_express.jpg'));
+    const coverImg = (await loadImage(st.bannerImg || 'https://express-cover.wedding-media-3ks.pages.dev/express-ride.jpg'))
+      || (await loadImage('https://express-cover.wedding-media-3ks.pages.dev/express-ride.jpg'));
     ctx.save();
     ctx.beginPath();
     ctx.rect(cardX + 2, artY, cardW - 4, artH);
