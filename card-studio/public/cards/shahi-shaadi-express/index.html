@@ -1004,7 +1004,7 @@
           With the blessings of our elders and families, we joyfully invite you aboard our Royal Wedding Express to celebrate five unforgettable stops in the Pink City of Jaipur.
         </p>
 
-        <p class="patrika-parents" id="parents"></p>
+        <p class="patrika-parents" id="blessing"></p><p class="patrika-parents" id="children"></p><p class="patrika-parents" id="venueText"></p><p class="patrika-parents" id="parents"></p>
         <details id="dateReveal"><summary>Reveal the date · तारीख देखें</summary><strong id="dateValue"></strong></details>
         <div class="countdown-row">
           <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Days</div></div>
@@ -1046,7 +1046,7 @@
   <!-- Local Bundled Three.js + Heritage Audio + 9:16 Ticket PNG + Scroll-Driven 3D Engine -->
   <script src="/cards/utsav-pustika/lib/three.iife.min.js"></script>
   <script src="/cards/shahi-shaadi-express/audio.js?v=41"></script>
-  <script src="/cards/shahi-shaadi-express/ticketPng.js?v=41"></script>
+  <script src="/cards/shahi-shaadi-express/ticketPng.js?v=42"></script>
   <script src="/cards/shahi-shaadi-express/scene.js?v=41"></script>
   <script>
     (function () {
@@ -1202,6 +1202,8 @@
         ],
       };
 
+      const originalStops=STATE.stations.slice();
+      const originalNote=[STATE.storyEn,STATE.storyHi];
       const portraitDefault=document.getElementById('portrait').src;
       const customTrack=new Audio();
       customTrack.loop=true;
@@ -1267,7 +1269,7 @@
 
       function scrollToStation(idx, smooth = true) {
         const clamped = Math.max(0, Math.min(STATE.stations.length - 1, idx));
-        const targetTop = (clamped / (STATE.stations.length - 1)) * getMaxScroll();
+        const targetTop = (clamped / Math.max(1, STATE.stations.length - 1)) * getMaxScroll();
         vp.scrollTo({ top: targetTop, behavior: smooth ? 'smooth' : 'auto' });
       }
 
@@ -1329,12 +1331,12 @@
 
       function renderUI() {
         const isHi = STATE.lang === 'hi';
-        document.body.className = `plate-mood-${STATE.currentPlate}${isHi ? ' lang-hi' : ''}${isEmbed ? ' is-embed' : ''}`;
+        document.body.className = `plate-mood-${STATE.currentPlate===STATE.stations.length-1?4:Math.min(3,STATE.currentPlate)}${isHi ? ' lang-hi' : ''}${isEmbed ? ' is-embed' : ''}`;
 
         const gName = isHi ? STATE.groomHi : STATE.groomEn;
         const bName = isHi ? STATE.brideHi : STATE.brideEn;
-        const coupleDisplay = `${gName} & ${bName}`;
-        const crest = initialsOf(STATE.groomEn, STATE.brideEn);
+        const coupleDisplay = STATE.brideFirst ? [bName,gName].join(" & ") : `${gName} & ${bName}`;
+        const crest = STATE.brideFirst ? initialsOf(STATE.brideEn, STATE.groomEn) : initialsOf(STATE.groomEn, STATE.brideEn);
 
         $('topCrest').textContent = crest;
         $('topCoupleName').textContent = coupleDisplay;
@@ -1381,7 +1383,7 @@
           $('teDressRow').innerHTML = `${swHtml}<span class="te-dress-text">${escapeText(isHi ? st.dressHi : st.dressEn)}</span>`;
         }
 
-        $('plateOverline').textContent = isHi ? st.overlineHi : st.overlineEn;
+         $('plateOverline').textContent = (isHi?'पड़ाव ':'Station ')+stopCode+' / '+totalStops;
         $('plateTitle').textContent = isHi ? st.titleHi : st.titleEn;
         const shortDate = compactDateLabel(isHi ? st.dateHi : st.dateEn);
         const shortTime = compactTimeLabel(st.time);
@@ -1406,7 +1408,13 @@
         $('patrikaNote').textContent = isHi ? STATE.storyHi : STATE.storyEn;
         $('patrikaKicker').textContent = isHi ? 'शाही शादी एक्सप्रेस · विवाह पत्रिका' : 'SHAHI SHAADI EXPRESS · ROYAL WEDDING PATRIKA';
         $('patrikaScheduleTitle').textContent = isHi ? 'शाही रेल यात्रा कार्यक्रम' : 'Royal Train Itinerary';
-        $('rsvpTitle').textContent = isHi ? 'उपस्थिति की पुष्टि · RSVP' : 'Confirm Your Berth · RSVP';
+        const fields=STATE.fields||{};
+        const localized=key=>(isHi && fields[key+'Hi']) || fields[key+'En'] || fields[key] || '';
+        $('rsvpTitle').textContent = [isHi?'उत्तर दें':'RSVP',localized('rsvpDeadline')].filter(Boolean).join(' · ');
+        $('blessing').textContent=localized('parentsBlessing');
+        $('children').textContent=[localized('littleOnesLine'),localized('littleOnesNames')].filter(Boolean).join(' — ');
+        $('venueText').textContent=[isHi?STATE.venueHi:STATE.venueEn,isHi?STATE.cityHi:STATE.cityEn,localized('directionsNote'),fields.weddingHashtag].filter(Boolean).join(' · ');
+        $('btnAudio').title=fields.songTitle||'Train sounds';
         $('btnMapsLink').href = STATE.mapUrl;
 
         const list = $('patrikaStationList');
@@ -1435,7 +1443,7 @@
           engine.updateCustomization({
             city: STATE.cityEn.toUpperCase(),
             initials: crest,
-            coupleLine: `${STATE.groomEn} & ${STATE.brideEn}`.toLowerCase(),
+            coupleLine: coupleDisplay.toLowerCase(),
             couplePhotoUrl: STATE.couplePhotoUrl,
           });
         }
@@ -1480,7 +1488,7 @@
       window.addEventListener('wheel', unlockTrainAudio, { passive: true });
       window.addEventListener('keydown', unlockTrainAudio, { passive: true });
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden && audio) audio.silenceMotion();
+        if (document.hidden){customTrack.pause();audio?.silenceMotion();}
       });
 
       // Mount Continuous Scroll-Driven 3D Railway Engine
@@ -1490,15 +1498,14 @@
           onFrameProgress: (p, moveAmp, dt) => {
             if (bgStrip) {
               const h = window.innerHeight || 700;
-              bgStrip.style.transform = `translate3d(0, ${(-p * 4 * h).toFixed(2)}px, 0)`;
+              bgStrip.style.transform = `translate3d(0, ${(-p * (STATE.stations.length-1) * h).toFixed(2)}px, 0)`;
             }
             if (audio) {
               audio.updateMotion(moveAmp || 0, dt || 0.016);
             }
           },
           onPlateChange: (idx) => {
-            STATE.currentPlate = idx;
-            renderUI();
+            // Station text follows the edited itinerary independently of the five scenery zones.
             const now = performance.now();
             if (audio && now - lastStationSoundAt > 950) {
               lastStationSoundAt = now;
@@ -1528,6 +1535,8 @@
         unlockTrainAudio();
         const p = Math.max(0, Math.min(1, vp.scrollTop / getMaxScroll()));
         engine.setScrollProgress(p);
+        const index=Math.round(p*(STATE.stations.length-1));
+        if(index!==STATE.currentPlate){ STATE.currentPlate=index;renderUI(); }
       }
       vp.addEventListener('scroll', syncScrollToEngine, { passive: true });
       window.addEventListener('resize', syncScrollToEngine, { passive: true });
@@ -1700,6 +1709,8 @@
       // Live Nimantran Studio Customizer Bridge
       function applyCustomization(payload) {
         if (!payload || typeof payload !== 'object') return;
+        STATE.fields=payload;
+        STATE.brideFirst=payload.familySide==='bride-first';
         const gEn = payload.primaryName || payload.groomName;
         const bEn = payload.partnerName || payload.brideName;
         const gHi = payload.primaryNameHi || payload.groomNameHi;
@@ -1714,9 +1725,10 @@
         if (payload.venueNameHi) STATE.venueHi = String(payload.venueNameHi).trim();
         STATE.mapUrl = /^https?:\/\//i.test(payload.venueMapUrl || '') ? payload.venueMapUrl : 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(STATE.venueEn+', '+STATE.cityEn);
         STATE.phone=String(payload.rsvpWhatsapp||'').replace(/\D/g,'');
+        if(STATE.phone.length===10)STATE.phone='91'+STATE.phone;
         const sections=payload.enabledSections||{};
         STATE.soundDisabled=sections.song===false;
-        if(STATE.soundDisabled){customTrack.pause();audio?.setMuted(true)}
+        if(STATE.soundDisabled && !STATE.wasDisabled){STATE.previouslyMuted=audio?.muted;customTrack.pause();audio?.setMuted(true)}
         const track=payload.songUrl||'';
         if(track!==customTrack.getAttribute('src')){
           customTrack.pause();
@@ -1725,27 +1737,57 @@
         }
         $('portrait').src=payload.couplePhotoUrl||portraitDefault;
         $('rsvpTitle').textContent='RSVP · '+(STATE.lang==='hi'?payload.rsvpDeadlineHi:payload.rsvpDeadline);
+        if(!STATE.soundDisabled && STATE.wasDisabled)audio?.setMuted(Boolean(STATE.previouslyMuted));
+        STATE.wasDisabled=STATE.soundDisabled;
         bar.querySelector('#btnLang').hidden=['en','hi'].includes(payload.cardLangMode);
         STATE.sections=sections;
-        for(const [key,selector] of Object.entries({note:'#patrikaNote',timeline:'#patrikaStationList,#patrikaScheduleTitle',map:'#btnMapsLink,#btnVenueMap',countdown:'.countdown-row',rsvp:'#rsvpSection,#btnFinaleRsvp',song:'#btnAudio',formal:'#patrikaCouple',elders:'#parents',scratch:'#dateReveal',swatches:'.swatch'})){
+        for(const [key,selector] of Object.entries({note:'#patrikaNote,#children',timeline:'#patrikaStationList,#patrikaScheduleTitle',map:'#btnMapsLink,#btnVenueMap',countdown:'.countdown-row',rsvp:'#rsvpSection,#btnFinaleRsvp',song:'#btnAudio',formal:'#patrikaCouple,#portrait,#venueText',elders:'#parents,#blessing',scratch:'#dateReveal',swatches:'.swatch'})){
           document.querySelectorAll(selector).forEach(el=>el.hidden=sections[key]===false);
         }
-        STATE.parents=[payload.groomParentsEn,payload.brideParentsEn].filter(Boolean).join(' & ');
-        STATE.parentsHi=[payload.groomParentsHi,payload.brideParentsHi].filter(Boolean).join(' एवं ');
+        STATE.parents=(STATE.brideFirst?[payload.brideParentsEn,payload.groomParentsEn]:[payload.groomParentsEn,payload.brideParentsEn]).filter(Boolean).join(' & ');
+        STATE.parentsHi=(STATE.brideFirst?[payload.brideParentsHi,payload.groomParentsHi]:[payload.groomParentsHi,payload.brideParentsHi]).filter(Boolean).join(' एवं ');
         if (payload.dateLabel || payload.weddingDate) STATE.dateEn = String(payload.dateLabel || payload.weddingDate).trim();
         if (payload.dateLabelHi) STATE.dateHi = String(payload.dateLabelHi).trim();
         if (payload.targetIsoDate) STATE.weddingIso = String(payload.targetIsoDate).trim().replace(/^(\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?)$/, '$1+05:30');
-        if (payload.personalNoteEn || payload.story) STATE.storyEn = String(payload.personalNoteEn || payload.story).trim();
-        if (payload.personalNoteHi) STATE.storyHi = String(payload.personalNoteHi).trim();
-        if (payload.guestName) STATE.guestName = String(payload.guestName).trim();
+        STATE.storyEn=payload.personalNoteEn ?? originalNote[0];
+        STATE.storyHi=payload.personalNoteHi || STATE.storyEn;
+        if(payload.guestName){STATE.guestName=String(payload.guestName);$('rsvpGuest').value=STATE.guestName;}
         if (payload.couplePhotoUrl !== undefined) STATE.couplePhotoUrl = String(payload.couplePhotoUrl || '');
-        if (Array.isArray(payload.events) && payload.events.length) {
-          payload.events.slice(0, 5).forEach((ev, idx) => {
-            if (STATE.stations[idx]) {
-              const station=STATE.stations[idx]=normalizeEvent(ev, STATE.stations[idx]);
-              const image=document.querySelector('[data-zone="'+idx+'"] img');
-              if(image && image.src!==station.bannerImg) image.src=station.bannerImg;
+        if(Array.isArray(payload.events)){
+          const events=payload.events;
+          const rail=document.querySelector('.chapter-dot').parentElement;
+          STATE.stations=events.length ? events.map((ev,i)=>{
+            const originalIndex=['express-swagat','express-haldi','express-sangeet','express-vivah','express-blessings'].indexOf(ev.id);
+            const fallback=originalStops[originalIndex<0?Math.min(i,4):originalIndex];
+            return {...normalizeEvent(ev,fallback),code:String(i+1).padStart(2,'0'),
+              detailHi:ev.subtitleEn||'',detailEn:ev.subtitleEn||'',
+              swatches:(ev.swatchColors||[]).filter(c=>/^#[0-9a-f]{3,8}$/i.test(c)),
+              dressEn:ev.attireEn||'',dressHi:ev.attireHi||ev.attireEn||'',
+              venueEn:ev.venueEn||STATE.venueEn,venueHi:ev.venueHi||ev.venueEn||STATE.venueHi,
+              dateHi:ev.dateHi||ev.dateEn,titleHi:ev.titleHi||ev.titleEn,stationHi:ev.titleHi||ev.titleEn};
+          }) : [{...originalStops[0],titleEn:STATE.groomEn+' & '+STATE.brideEn,titleHi:STATE.groomHi+' & '+STATE.brideHi,dateEn:STATE.dateEn,dateHi:STATE.dateHi,venueEn:STATE.venueEn,venueHi:STATE.venueHi,time:'',detailEn:'',detailHi:''}];
+          if(!events.length){$('patrikaStationList').hidden=true;$('patrikaScheduleTitle').hidden=true;}
+          const last=STATE.stations.length-1;
+          STATE.currentPlate=Math.round(vp.scrollTop/getMaxScroll()*last);
+          rail.replaceChildren(...STATE.stations.map((stop,i)=>{
+            const dot=document.createElement('button');
+            dot.type='button';dot.className='chapter-dot';dot.dataset.station=i;
+            dot.setAttribute('aria-label',stop.stationEn);
+            dot.onclick=()=>{setAutoRide(false);scrollToStation(i)};
+            return dot;
+          }));
+          while(bgStrip.children.length>last+1)bgStrip.lastElementChild.remove();
+          STATE.stations.forEach((station,i)=>{
+            let zone=bgStrip.children[i];
+            if(!zone){
+              zone=bgStrip.firstElementChild.cloneNode(true);
+              bgStrip.append(zone);
             }
+            zone.dataset.zone=i===0?'0':i===last?'4':'1';
+            zone.style.top=Math.max(0,i*100-6)+'%';
+            const image=zone.querySelector('img');
+            image.alt=station.stationEn;
+            if(image.getAttribute('src')!==station.bannerImg)image.src=station.bannerImg;
           });
         }
         if (payload.cardLangMode === 'hi' || payload.language === 'hi') STATE.lang = 'hi';
@@ -1760,7 +1802,7 @@
         if (!data || typeof data !== 'object') return;
         if(data.type==='nimantran:set-custom-audio' && data.songAudioUrl)customTrack.src=data.songAudioUrl;
         if (data.type === 'nimantran:apply-customization') applyCustomization(data.customization || data.payload || data.data || data);
-        if (data.type === 'nimantran:set-language' && (data.language === 'hi' || data.language === 'en')) {
+        if (data.type === 'nimantran:set-language' && (!STATE.fields?.cardLangMode || STATE.fields.cardLangMode==='both') && (data.language === 'hi' || data.language === 'en')) {
           STATE.lang = data.language;
           renderUI();
         }

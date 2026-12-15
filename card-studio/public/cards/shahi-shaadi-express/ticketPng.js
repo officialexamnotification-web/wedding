@@ -165,8 +165,9 @@
     ctx.restore();
 
     // Couple Name over art
-    const gName = isHi ? (state.groomHi || state.groomEn) : state.groomEn;
-    const bName = isHi ? (state.brideHi || state.brideEn) : state.brideEn;
+    let gName = isHi ? (state.groomHi || state.groomEn) : state.groomEn;
+    let bName = isHi ? (state.brideHi || state.brideEn) : state.brideEn;
+    if(state.brideFirst) [gName,bName]=[bName,gName];
     ctx.textAlign = 'center';
     ctx.fillStyle = '#F7DF9A';
     ctx.font = '500 24px "Tiro Devanagari Hindi", serif';

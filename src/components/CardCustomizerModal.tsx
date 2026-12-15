@@ -2442,7 +2442,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                           </div>
                         </div>
 
-                        {!customization.songAudioKey && !customization.songUrl && (
+                        {theme.id !== 'shahi-shaadi-express' && !customization.songAudioKey && !customization.songUrl && (
                           <div className="pt-1">
                             <span className="block text-[11px] font-medium text-[#6D5A49] mb-1.5">
                               Or choose a built-in acoustic chime style:

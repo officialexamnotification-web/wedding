@@ -8,6 +8,8 @@ const audioSyncVersions = new WeakMap<HTMLIFrameElement, number>();
 export function syncStandaloneCardCustomization(
   frame: HTMLIFrameElement | null,
   customization: CardCustomization | undefined,
+  guestName?: string,
+  allowedEventIds?: string[],
 ) {
   if (!frame?.contentWindow || !customization) return;
   const audioVersion = (audioSyncVersions.get(frame) || 0) + 1;
@@ -65,7 +67,10 @@ export function syncStandaloneCardCustomization(
       familySignOffHi: `${partnerNameHi || 'কনে'} ও ${primaryNameHi || 'বর'}-এর পরিবার`,
       songTitle, songUrl, songAudioKey, hasCustomAudioKey: Boolean(songAudioKey), songPresetId: customization.songPresetId,
       rsvpDeadline, rsvpDeadlineHi, rsvpWhatsapp,
-      events, enabledSections, cardLangMode,
+      guestName,
+      events: customization.themeId === 'shahi-shaadi-express' && allowedEventIds?.length
+        ? events.filter(event => allowedEventIds.includes(event.id)) : events,
+      enabledSections, cardLangMode,
     },
   }, window.location.origin);
 

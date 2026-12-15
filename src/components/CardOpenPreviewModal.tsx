@@ -112,9 +112,9 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
   );
 
   useEffect(() => {
-    syncStandaloneCardCustomization(fullPreviewFrameRef.current, customization);
-    syncStandaloneCardCustomization(cardPreviewFrameRef.current, customization);
-  }, [customization, previewUrl]);
+    syncStandaloneCardCustomization(fullPreviewFrameRef.current, customization, guestFamilyGreeting, allowedEventIds);
+    syncStandaloneCardCustomization(cardPreviewFrameRef.current, customization, guestFamilyGreeting, allowedEventIds);
+  }, [customization, previewUrl, guestFamilyGreeting, allowedEventIds]);
 
   return (
     <AnimatePresence>
@@ -154,7 +154,7 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
                   src={previewUrl}
                   scrolling="yes"
                   allow="autoplay; fullscreen"
-                  onLoad={() => syncStandaloneCardCustomization(fullPreviewFrameRef.current, customization)}
+                  onLoad={() => syncStandaloneCardCustomization(fullPreviewFrameRef.current, customization, guestFamilyGreeting, allowedEventIds)}
                   className="absolute inset-0 h-full w-full border-0 bg-black"
                 />
               ) : <InteractiveInvitePhoneStage
@@ -267,7 +267,7 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
                         src={previewUrl}
                         scrolling="yes"
                         allow="autoplay; fullscreen"
-                        onLoad={() => syncStandaloneCardCustomization(cardPreviewFrameRef.current, customization)}
+                        onLoad={() => syncStandaloneCardCustomization(cardPreviewFrameRef.current, customization, guestFamilyGreeting, allowedEventIds)}
                         className="absolute inset-0 h-full w-full border-0 bg-black"
                       />
                     ) : <InteractiveInvitePhoneStage

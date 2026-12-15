@@ -274,8 +274,8 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
     phoneLang,
   );
   useEffect(() => {
-    syncStandaloneCardCustomization(standaloneFrameRef.current, customization);
-  }, [customization, standalonePreviewSrc]);
+    syncStandaloneCardCustomization(standaloneFrameRef.current, customization, guestFamilyGreeting, allowedEventIds);
+  }, [customization, standalonePreviewSrc, guestFamilyGreeting, allowedEventIds]);
   const groomInitial = cleanGroom[0].toUpperCase();
   const brideInitial = cleanBride[0].toUpperCase();
   const crestFirstInitial = isBirthday ? (celebrantName[0] || 'A').toUpperCase() : groomInitial;
@@ -768,7 +768,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
                           src={standalonePreviewSrc}
                           scrolling="yes"
                           allow="autoplay; fullscreen"
-                          onLoad={() => syncStandaloneCardCustomization(standaloneFrameRef.current, customization)}
+                          onLoad={() => syncStandaloneCardCustomization(standaloneFrameRef.current, customization, guestFamilyGreeting, allowedEventIds)}
                           className="absolute inset-0 h-full w-full border-0 bg-black"
                         />
                       ) : <InteractiveInvitePhoneStage
