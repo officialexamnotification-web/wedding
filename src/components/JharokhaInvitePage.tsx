@@ -148,7 +148,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
       switch (event.data?.type) {
         case 'nimantran:rsvp-submit': {
           const reply = event.data.payload;
-          if (!['devbhoomi-sangam','utsav-pustika'].includes(activeTheme.id) || !reply?.guestName) return;
+          if (!['devbhoomi-sangam','utsav-pustika','shahi-shaadi-express'].includes(activeTheme.id) || !reply?.guestName) return;
           void onSubmitRsvp?.({
             guestName: reply.guestName, guestPhone: reply.phone, guestCount: reply.guestCount,
             attendanceStatus: reply.attending ? 'attending' : 'declined', blessingNote: reply.message,
@@ -918,6 +918,8 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
                     surrounded by rolling wave lines and sea-glass details created for this card.
                   </p>
                 </>
+              ) : activeTheme.id === 'shahi-shaadi-express' ? (
+                <p>Scroll to guide the steam train through Jaipur or tap Ride for an automatic journey. Tap the ticket at any stop to save a boarding pass. Open Patrika for the itinerary, directions and RSVP.</p>
               ) : activeTheme.id === 'utsav-pustika' ? (
                 <p>Ring the brass bell to open a Jaipur wedding book. Turn the pages from a marigold courtyard to an evening of music, then meet the couple beneath the mandap. Open the patrika for the full schedule and venue.</p>
               ) : activeTheme.id === 'devbhoomi-sangam' ? (

@@ -163,6 +163,15 @@ function drawTemplateMonogramOnCanvas(
     ctx.beginPath();
     ctx.ellipse(0, 0, radius * 0.7, radius * 0.91, 0, 0, Math.PI * 2);
     ctx.stroke();
+  } else if (kind === 'shahi-express-crest') {
+    ctx.strokeStyle = accent;
+    for (const ratio of [0.66, 0.57, 0.49]) {
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * ratio, 0, 2 * Math.PI);
+      ctx.stroke();
+    }
+    ctx.scale(radius / 70, radius / 70);
+    ctx.stroke(new Path2D('M-18 -46 Q-9 -51 0 -59 Q9 -51 18 -46 M-14 47 Q-7 51 0 55 Q7 51 14 47'));
   } else if (kind === 'utsav-pustika-crest') {
     ctx.scale(radius / 70, radius / 70);
     ctx.translate(-70, -65);

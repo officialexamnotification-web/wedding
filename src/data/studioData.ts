@@ -65,6 +65,36 @@ export interface InviteTheme {
 
 const STUDIO_THEME_DATA: InviteTheme[] = [
   {
+    id: 'shahi-shaadi-express',
+    slug: 'invites/shahi-shaadi-express',
+    indexLabel: '43',
+    name: 'Shahi Shaadi Express',
+    nameHi: 'शाही शादी एक्सप्रेस',
+    regionLabel: 'Jaipur · Maharaja Heritage Train',
+    category: 'royal',
+    tradition: 'hindu',
+    celebrationType: 'wedding',
+    tier: 'Royal Studio',
+    originalPrice: '₹2,699',
+    priceNote: 'FREE · 100% Free Forever',
+    gestureLabel: 'Scroll to ride the wedding train',
+    tagline: 'Ride a royal steam train through five Jaipur wedding celebrations.',
+    description: 'Follow the wedding train from Swagat Junction through Haldi, Sangeet and Vivah to Aashirwad Terminus. Open a personal boarding pass at each station.',
+    image: 'https://express43.wedding-media-3ks.pages.dev/assets/cover_express.jpg?v=40',
+    coverPosterUrl: 'https://express43.wedding-media-3ks.pages.dev/assets/cover_express.jpg?v=40',
+    imageAlt:
+      'Elevated top-down view of the Maharaja Express emerald, crimson and gold steam train on brass tracks inside a sunlit Jaipur pink-sandstone railway corridor flanked by bride, groom and festive wedding guests',
+    standalonePagePath: '/cards/shahi-shaadi-express/',
+    deliverables: [
+      'Personalized Maharaja Express boarding pass with draggable perforated tear-off stub & 9:16 PNG download',
+      'Scroll through the five stations or turn on Auto Ride',
+      'Wedding stations: Swagat Junction, Sarson & Haldi Halt, Sangeet Night Bazaar, Vivah Palace Terminal & Aashirwad Terminus',
+      'Live interactive sky-rocket fireworks over the illuminated Lake Palace + Web Audio train soundscape',
+      'Bilingual English & हिन्दी toggle, departure countdown, venue map, calendar (.ics) & WhatsApp RSVP',
+    ],
+    featured: true,
+  },
+  {
     id: 'utsav-pustika',
     slug: 'invites/utsav-pustika',
     indexLabel: '42',

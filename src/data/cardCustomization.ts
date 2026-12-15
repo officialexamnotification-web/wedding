@@ -247,6 +247,7 @@ export function defaultCountdownTarget(theme: InviteTheme): string {
     case 'shubho-drishti': return '2027-01-24T19:15';
     case 'tides-of-love-goa': return '2027-02-06T17:30';
     case 'vrindavan-mandir-walk-in': return '2027-02-14T19:00';
+    case 'shahi-shaadi-express':
     case 'utsav-pustika': return '2027-11-22T19:00';
     case 'devbhoomi-sangam': return '2027-11-22T09:30';
     case 'kaagaz-paper-walk': return '2027-11-19T11:00';
@@ -280,6 +281,13 @@ function getStandaloneThemeEvents(themeId: string): CustomEventItem[] | null {
     makeEvent('shubho-gaye-holud', 'Gaye Holud', 'গায়ে হলুদ', 'Turmeric blessings and a bright family welcome', '23 January 2027', '২৩ জানুয়ারি ২০২৭', '8:00 AM', 'Rajbari Bawali Courtyard', 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ', 'Yellow and ivory traditional attire', '#9A7B35', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-holud.jpg', 'Golden Gaye Holud celebration in a Bengali courtyard', ['#9A7B35', '#E3BB55', '#F7E9C8']),
     makeEvent('shubho-biye', 'Biye', 'শুভ বিবাহ', 'A traditional Bengali wedding beneath the chhadnatala', '24 January 2027', '২৪ জানুয়ারি ২০২৭', '7:15 PM', 'Rajbari Bawali Courtyard', 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ', 'Bengali wedding attire', '#9C1B24', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-biye.jpg', 'Bride and groom at a traditional Bengali wedding ceremony', ['#9C1B24', '#B8893A', '#F7E9C8']),
     makeEvent('shubho-bou-bhaat', 'Bou Bhaat', 'বউ ভাত', 'A warm reception hosted by the newlyweds’ family', '26 January 2027', '২৬ জানুয়ারি ২০২৭', '7:30 PM', 'The Banerjee Family Courtyard', 'ব্যানার্জী পরিবারের প্রাঙ্গণ', 'Festive Bengali attire', '#9E4B28', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-boubhaat.jpg', 'Bengali Bou Bhaat reception and family celebration', ['#9E4B28', '#D3A456', '#F7E9C8']),
+  ];
+  if (themeId === 'shahi-shaadi-express') return [
+    makeEvent('express-swagat', 'Swagat Junction · Welcome & Tilak', 'स्वागत जंक्शन · तिलक उत्सव', 'Marigold garlands, brass aarti thali & warm Jaipur hospitality on arrival', '20 November 2027', '20 नवंबर 2027', '4:00 PM Onwards', 'Swagat Courtyard, Chandra Mahal Palace', 'स्वागत प्रांगण, चंद्र महल पैलेस', 'Pastel silks & festive Jaipur accents', '#8E1B2B', 'https://express43.wedding-media-3ks.pages.dev/assets/station_1_swagat.jpg', 'Jaipur pink sandstone railway station platform decorated with marigold garlands for royal wedding welcome', ['#8E1B2B', '#C89D48', '#FAF2E0']),
+    makeEvent('express-haldi', 'Sarson & Haldi Halt', 'सरसों व हल्दी हॉल्ट', 'Golden mustard fields, brass marigold urlis, folk dhol & floral showers', '21 November 2027', '21 नवंबर 2027', '11:00 AM to 2:30 PM', 'Kesar Aangan, Chandra Mahal Palace', 'केसर आँगन, चंद्र महल पैलेस', 'Mustard yellow, ivory & handloom cottons', '#E89C28', 'https://express43.wedding-media-3ks.pages.dev/assets/station_2_haldi.jpg', 'Sunlit golden Rajasthan mustard fields leading into a marigold Haldi courtyard pavilion', ['#E89C28', '#F7D06B', '#FAF2E0']),
+    makeEvent('express-sangeet', 'Sangeet Night Bazaar', 'संगीत नाइट बाज़ार', 'Glowing Jaipur night bazaar, royal folk dance & family performances', '21 November 2027', '21 नवंबर 2027', '7:30 PM Onwards', 'Sheesh Mahal Terrace, Jaipur', 'शीश महल टेरेस, जयपुर', 'Royal emerald, sapphire & antique zari', '#134131', 'https://express43.wedding-media-3ks.pages.dev/assets/station_3_sangeet.jpg', 'Twilight lantern-lit Rajasthan night bazaar and palace terrace for Sangeet celebration', ['#134131', '#183066', '#F4DB96']),
+    makeEvent('express-vivah', 'Vivah Palace Terminal · Pheras', 'विवाह पैलेस टर्मिनल · पावन फेरे', 'Lakeside sandstone mandap, sacred Vedic pheras & celebratory sky-rockets', '22 November 2027', '22 नवंबर 2027', '7:00 PM Onwards', 'Lake Mandap, Chandra Mahal Palace', 'लेक मंडप, चंद्र महल पैलेस', 'Heirloom bridal silks & traditional royal attire', '#7E1725', 'https://express43.wedding-media-3ks.pages.dev/assets/station_4_vivah.jpg', 'Illuminated Rajasthan Lake Palace wedding mandap at night beneath starry skies', ['#7E1725', '#0D2D22', '#F4DB96']),
+    makeEvent('express-blessings','Aashirwad Terminus','आशीर्वाद','A farewell with our families','22 November 2027','22 नवंबर 2027','10:00 PM','Chandra Mahal Palace','चंद्र महल पैलेस','Festive attire','#814328','https://express43.wedding-media-3ks.pages.dev/assets/station_5_aashirwad.jpg','Jaipur palace courtyard',['#814328','#DCB983']),
   ];
   if (themeId === 'utsav-pustika') return [
     makeEvent('swarna-haldi', 'Haldi Utsav', 'हल्दी उत्सव', 'Sunlit marigold courtyard, brass urli floral shower & folk dhol melodies', '20 November 2027', '20 नवंबर 2027', '11:00 AM', 'Kesar Aangan, Chandra Mahal Bagh', 'केसर आँगन, चंद्र महल बाग', 'Marigold yellow, ivory silk & saffron accents', '#E89C28', 'https://wedding-media-3ks.pages.dev/assets/images/mehendi_haldi_painting_1794564897730.jpg', 'Sunlit Jaipur marigold courtyard with brass urli and heritage swing for Haldi Utsav', ['#E89C28', '#F7D06B', '#C84B28']),
@@ -677,6 +685,16 @@ export function getDefaultCustomization(
     cardLangMode: 'both',
     editorInputLang: 'en',
     enabledSections,
+    ... (theme.id === 'shahi-shaadi-express' ? {
+      dateLabel: '20 – 22 November 2027', dateLabelHi: '20 – 22 नवंबर 2027',
+      cityLabel: 'Jaipur', cityLabelHi: 'जयपुर',
+      venueName: 'Chandra Mahal Palace', venueNameHi: 'चंद्र महल पैलेस',
+      directionsNote: '', directionsNoteHi: '', venueMapUrl: '',
+      rsvpDeadline: '05 November 2027', rsvpDeadlineHi: '05 नवंबर 2027',
+      songTitle: 'Shahi Shaadi Express',
+      personalNoteEn: "Amidst Jaipur's rose-sandstone arches, marigold-lit courtyards, and starlit stepwells, we warmly invite you to bless the beginning of our forever.",
+      personalNoteHi: 'जयपुर के गुलाबी झरोखों, गेंदे से सजे आँगन और चाँदनी बावड़ी की छटा में, हम आपको अपने पावन विवाहोत्सव में स्नेह एवं आशीर्वाद हेतु आमंत्रित करते हैं।',
+    } : {}),
     ...(theme.id === 'utsav-pustika' ? {
       dateLabel: '20 – 22 November 2027', dateLabelHi: '20 – 22 नवंबर 2027',
       cityLabel: 'Jaipur', cityLabelHi: 'जयपुर',
