@@ -720,25 +720,16 @@
     .patrika-frame .patrika-kicker { font-size:9px; margin:10px auto; letter-spacing:.18em; }
     .portrait-arch {
       position:relative;
-      margin:14px -4px 22px; /* Leave 10px inside the 14px page padding. */
-      box-shadow:0 6px 16px #58360e1a;
+      width:min(92%,340px);
+      aspect-ratio:300/410;
+      margin:14px auto 20px;
     }
     .portrait-arch #portrait {
-      display:block; width:100%; height:auto; aspect-ratio: 9 / 10;
-      object-fit:cover; object-position:50% 65%;
+      position:absolute; inset:8% 11% auto;
+      width:78%; height:84%;
+      object-fit:cover; object-position:center;
     }
-    .portrait-arch::before {
-      content:''; position:absolute; inset:5px; pointer-events:none;
-      border:1px solid #ffe3a1;
-      border-radius:50% 50% 10px 10px / 19% 19% 10px 10px;
-      box-shadow:0 0 0 1px #73481570, inset 0 0 0 3px #61350838, inset 0 0 0 4px #ffe3a199;
-    }
-    .portrait-arch::after {
-      content:''; position:absolute; left:50%; bottom:2px;
-      width:12px; height:12px; transform:translate(-50%,50%) rotate(45deg);
-      background:#103b2c; border:2px solid #fef4db;
-      box-shadow:0 0 0 1px #b8843a;
-    }
+    .raj-frame { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
     #dateReveal { margin:24px auto 18px; border-top:1px solid #caa66b77; padding-top:16px; }
     #dateHeading, #patrikaScheduleTitle { font: italic 600 clamp(24px,7vw,30px)/1.2 var(--serif); color:#103b2c; margin:0 0 12px; text-transform:none; letter-spacing:0; }
     #patrikaScheduleTitle { margin-top:28px; }
@@ -997,6 +988,58 @@
         <h2 class="patrika-couple" id="patrikaCouple">Aarav &amp; Ananya</h2>
         <div class="portrait-arch" id="portraitFrame">
           <img id="portrait" loading="lazy" alt="Wedding couple" src="https://wedding-media-3ks.pages.dev/assets/images/royal_couple_portrait_1794923210425.jpg">
+          <svg class="raj-frame" viewBox="0 0 300 410" aria-hidden="true">
+            <defs>
+              <linearGradient id="brass" x2="1" y2=".35">
+                <stop stop-color="#75411d"/><stop offset=".18" stop-color="#d5a458"/><stop offset=".34" stop-color="#ffde92"/><stop offset=".56" stop-color="#ad6a2c"/><stop offset=".8" stop-color="#eabc70"/><stop offset="1" stop-color="#79441a"/>
+              </linearGradient>
+              <pattern id="jali" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="#ac7238"/>
+                <path d="M0 6Q5 5 6 0Q7 5 12 6Q7 7 6 12Q5 7 0 6" fill="#87491d" stroke="#f2c47a" stroke-width=".8"/>
+                <circle cx="6" cy="6" r="1.6" fill="#ffd692"/>
+              </pattern>
+              <g id="finial" fill="#c39350" stroke="#935126" stroke-width=".45">
+                <path d="M0 0Q3 10 14 9Q4 6 8 4Q12 0 17 6Q21 10 32 5Q23 5 19 2Q13-3 9 2L5 3Z"/>
+                <path d="M0 0Q3 10 14 9Q4 6 8 4Q12 0 17 6Q21 10 32 5Q23 5 19 2Q13-3 9 2L5 3Z" transform="matrix(0 1 1 0 0 0)"/>
+                <circle cx="5" cy="5" r="2.1" fill="#b54c37"/>
+              </g>
+              <g id="rose">
+                <path d="M0 0Q-16-2-17-13Q-4-13 0 0M0 0Q10-16 17-10Q12-1 0 0M0 0Q-15 0-12 12Q-5 12 0 0" fill="#365421" stroke="#8d993d"/>
+                <g fill="#ac1c37" stroke="#641025" stroke-width=".6">
+                  <circle cy="-5" r="5"/><circle cx="5" cy="-1" r="5"/><circle cx="3" cy="5" r="5"/><circle cx="-4" cy="5" r="5"/><circle cx="-5" cy="-2" r="5"/>
+                </g>
+                <path d="M-6 0Q-2-9 5-4Q9 2 2 5Q-6 6-4 0Q-2-4 2-2Q4 1 0 2" fill="#8f102a" stroke="#f06c70"/>
+              </g>
+              <g id="side">
+                <use href="#finial" x="1" y="1"/>
+                <use href="#finial" transform="translate(1 409) scale(1 -1)"/>
+                <path d="M37 143Q32 88 69 88Q64 64 100 66Q105 49 124 52Q140 50 150 36" fill="none" stroke="#653514" stroke-width="13"/>
+                <path d="M37 143Q32 88 69 88Q64 64 100 66Q105 49 124 52Q140 50 150 36" fill="none" stroke="url(#brass)" stroke-width="10"/>
+                <g stroke="#78471e" fill="url(#brass)">
+                  <rect x="19" y="139" width="22" height="237"/>
+                  <path d="M16 137h28v8H16zM17 149h26v4H17zM16 363h28v10H16zM17 357h26v4H17z"/>
+                  <rect x="23" y="157" width="14" height="196" fill="url(#jali)"/>
+                  <path d="M21 242v-28q0-9 9-16q9 7 9 16v28Z" fill="#75401f" stroke="#f3cc80"/>
+                  <path d="M24 237h12l-6-5zM30 232q-6-5 0-12q6 7 0 12"/>
+                </g>
+                <use href="#rose" transform="translate(38 62) rotate(-34)"/>
+                <use href="#rose" transform="translate(55 47) scale(.8)"/>
+                <use href="#rose" transform="translate(33 83) scale(.68)"/>
+                <use href="#rose" transform="translate(52 358)"/>
+                <use href="#rose" transform="translate(70 369) scale(.7)"/>
+                <use href="#rose" transform="translate(37 341) scale(.78)"/>
+              </g>
+            </defs>
+            <path fill="url(#jali)" fill-rule="evenodd" d="M12 12H288V398H12Z M37 143Q32 88 69 88Q64 64 100 66Q105 49 124 52Q140 50 150 36Q160 50 176 52Q195 49 200 66Q236 64 231 88Q268 88 263 143V373H37Z"/>
+            <g fill="none" stroke="url(#brass)">
+              <rect x="12" y="12" width="276" height="386" stroke-width="5"/>
+              <rect x="18" y="18" width="264" height="374" stroke-width="3"/>
+              <path d="M20 374H280" stroke-width="7"/>
+            </g>
+            <use href="#side"/><use href="#side" transform="translate(300 0) scale(-1 1)"/>
+            <path d="M150 1l10 13-10 17-10-17Z" fill="url(#brass)" stroke="#824819"/>
+            <path d="M150 8l4 6-4 7-4-7Z" fill="#7a1728"/>
+          </svg>
         </div>
         <p class="patrika-parents" id="patrikaNote">
           With the blessings of our elders and families, we joyfully invite you aboard our Royal Wedding Express to celebrate five unforgettable stops in the Pink City of Jaipur.
