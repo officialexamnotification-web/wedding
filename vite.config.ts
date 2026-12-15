@@ -95,6 +95,44 @@ const siteSeoFiles: Plugin = {
   },
 };
 
+const invitePages: Plugin = {
+  name: 'invite-html',
+  apply: 'build',
+  enforce: 'post',
+  generateBundle: {
+    order: 'post',
+    handler(_, bundle) {
+      const home = bundle['index.html'];
+      if (home?.type !== 'asset') throw new Error('Missing built homepage');
+      const shell = String(home.source);
+      for (const theme of STUDIO_THEMES) {
+        if (!theme.slug.startsWith('invites/')) continue;
+        const url = siteOrigin + '/' + theme.slug;
+        const title = escapeXml(theme.name + ' (' + theme.nameHi + ') — Free Digital Invite | NIMANTRAN');
+        const description = escapeXml(theme.name + ' — ' + theme.tagline);
+        const image = escapeXml(new URL(theme.coverPosterUrl || theme.image, siteOrigin).href);
+        const intro = [
+          '<main style="max-width:44rem;margin:3rem auto;padding:1rem">',
+          '<h1>' + escapeXml(theme.name) + '</h1>',
+          '<p>' + escapeXml(theme.description) + '</p>',
+          '<ul>' + theme.deliverables.map(item => '<li>' + escapeXml(item) + '</li>').join('') + '</ul>',
+          '<a href="/">Explore all invitation templates</a></main>',
+        ].join('');
+        const source = shell
+          .replace(/<title>.*?<\/title>/, () => '<title>' + title + '</title>')
+          .replace(/(<link rel="canonical" href="|<meta property="og:url" content=")[^"]*/g, '$1' + url)
+          .replace(/(<meta\s+(?:name="description"|property="og:description")\s+content=")[^"]*/g, (_, prefix) => prefix + description)
+          .replace(/<meta property="og:title"[^>]*>/, () => '<meta property="og:title" content="' + title + '"><meta property="og:image" content="' + image + '">')
+          .replace('<div id="root"></div>', () => '<div id="root">' + intro + '</div>');
+        if (!source.includes('rel="canonical" href="' + url + '"') || !source.includes(intro) || !source.includes(description)) {
+          throw new Error('Incomplete template HTML for ' + theme.slug);
+        }
+        this.emitFile({ type: 'asset', fileName: theme.slug + '.html', source });
+      }
+    },
+  },
+};
+
 const standaloneCardPages: Plugin = {
   name: 'standalone-card-pages',
   configureServer(server) {
@@ -139,7 +177,7 @@ const cardStudioRouteFallback: Plugin = {
 
 export default defineConfig(() => {
   return {
-    plugins: [cardStudioRouteFallback, siteSeoFiles, standaloneCardPages, react(), tailwindcss()],
+    plugins: [cardStudioRouteFallback, siteSeoFiles, standaloneCardPages, invitePages, react(), tailwindcss()],
     publicDir: path.resolve(projectRoot, 'card-studio/public'),
     resolve: {
       alias: {

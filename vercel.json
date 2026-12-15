@@ -18,7 +18,8 @@
     { "source": "/card-studio/admin/(.*)", "destination": "/card-studio/index.html" },
     { "source": "/card-studio/jyotish-studio", "destination": "/card-studio/index.html" },
     { "source": "/card-studio/jyotish-studio/(.*)", "destination": "/card-studio/index.html" },
-    { "source": "/invites/(.*)", "destination": "/index.html" }
+    { "source": "/invites/:slug", "destination": "/invites/:slug.html" },
+    { "source": "/invites/:slug/share", "destination": "/index.html" }
   ],
   "headers": [
     {
