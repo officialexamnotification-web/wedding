@@ -682,25 +682,28 @@
        SLIDE-UP FORMAL JAIPUR PATRIKA & RSVP SHEET
        ============================================================ */
     .patrika-overlay {
-      position: fixed; inset: 0; z-index: 50; background: rgba(4, 14, 10, 0.84);
-      display: none; align-items: flex-end; justify-content: center;
+      position: fixed; inset: 0; z-index: 50; display: none;
+      background: linear-gradient(#faf3e4,#f1e3c7); color: var(--ink);
     }
-    .patrika-overlay.open { display: flex; }
+    .patrika-overlay.open { display: block; }
     .patrika-sheet {
-      width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
-      background: linear-gradient(180deg, #faf3e4 0%, #f1e3c7 100%); color: var(--ink);
-      border-top-left-radius: 28px; border-top-right-radius: 28px; border-top: 3px solid var(--gold);
-      box-shadow: 0 -22px 60px rgba(0, 0, 0, 0.6);
-      padding: 18px 20px max(28px, env(safe-area-inset-bottom));
-      position: relative; animation: sheetRise 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      height: 100%; width: 100%; overflow: hidden auto; overscroll-behavior: contain;
+      scrollbar-width: none; padding-bottom: max(20px, env(safe-area-inset-bottom));
     }
-    @keyframes sheetRise { from { transform: translateY(100%); } to { transform: translateY(0); } }
-    .sheet-bar { width: 44px; height: 4px; border-radius: 99px; background: rgba(140, 102, 46, 0.42); margin: 0 auto 14px; }
-    .sheet-close-btn {
-      position: sticky; top: 0; float: right; width: 34px; height: 34px; border-radius: 50%;
-      border: 1px solid rgba(140, 102, 46, 0.35); background: #f6ead4; color: var(--ink);
-      font-size: 18px; cursor: pointer; display: grid; place-items: center; z-index: 4;
+    .patrika-sheet::-webkit-scrollbar { display: none; }
+    .patrika-toolbar {
+      position: sticky; top: 0; z-index: 4; display: flex; justify-content: space-between;
+      padding: max(36px, env(safe-area-inset-top)) 5% 9px;
+      background: #faf3e4; border-bottom: 1px solid #ba8a3838;
     }
+    .patrika-toolbar button {
+      border: 1px solid #bd984f; border-radius: 99px; padding: 0 11px; min-height: 34px;
+      color: #103b2c; background: transparent; font: 600 11px var(--sans); cursor: pointer;
+    }
+    #btnClosePatrika { background: #103b2c; color: #fff5da; }
+    .patrika-frame { max-width: 540px; margin: 10px auto; width: 94%; overflow-wrap: anywhere; }
+    .patrika-frame .patrika-couple { font-size: clamp(25px,8vw,34px); text-wrap: balance; }
+    .patrika-frame .patrika-parents:empty { display: none; }
     .patrika-frame { border: 1px solid rgba(186, 138, 56, 0.45); border-radius: 16px; padding: 16px 14px; text-align: center; background: rgba(255, 251, 242, 0.68); }
     .patrika-invocation { font-family: var(--hindi), var(--serif); font-size: 13px; color: var(--crimson); letter-spacing: 0.04em; margin-bottom: 4px; }
     .patrika-kicker { font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px; }
@@ -714,7 +717,16 @@
     .station-list { display: flex; flex-direction: column; gap: 8px; text-align: left; }
     .station-card {
       background: #fffaf0; border: 1px solid rgba(186, 138, 56, 0.34); border-radius: 10px;
-      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer;
+      width: 100%; padding: 8px; display: grid; grid-template-columns: 34% minmax(0,1fr);
+      align-items: center; gap: 10px; cursor: pointer; text-align: left; font-family: inherit;
+    }
+    .station-card img { width: 100%; height: 100%; min-height: 100px; object-fit: cover; border-radius: 6px; }
+    .station-card .st-jump { display: block; margin-top: 7px; }
+    .station-card .st-dress { display: flex; flex-wrap: wrap; }
+    .station-card .st-dress span:last-child { flex-basis: 100%; }
+    @media (max-width: 280px) {
+      .station-card { grid-template-columns: 1fr; }
+      .station-card img { height: 112px; }
     }
     .station-card:hover { border-color: var(--crimson); }
     .st-name { font-family: var(--serif); font-size: 17px; font-weight: 700; color: #103b2c; line-height: 1.15; }
@@ -931,8 +943,10 @@
   <!-- SLIDE-UP FORMAL JAIPUR PATRIKA & RSVP SHEET -->
   <div class="patrika-overlay" id="patrikaOverlay" role="dialog" aria-modal="true" aria-label="Formal Wedding Patrika">
     <div class="patrika-sheet">
-      <div class="sheet-bar"></div>
-      <button class="sheet-close-btn" id="btnClosePatrika" type="button" aria-label="Close Patrika">×</button>
+      <div class="patrika-toolbar">
+        <button id="btnClosePatrika" type="button">Back to train</button>
+        <button id="btnSaveCalendar" type="button">+ Calendar</button>
+      </div>
       <div class="patrika-frame">
         <div class="patrika-invocation" id="patrikaInvocation">॥ श्री गणेशाय नमः ॥</div>
         <div class="patrika-kicker" id="patrikaKicker">SHAHI SHAADI EXPRESS · ROYAL WEDDING PATRIKA</div>
@@ -955,7 +969,6 @@
         <div class="patrika-actions">
           <button class="btn-patrika gold" id="btnOpenTicketFromPatrika" type="button">Open Boarding Pass Ticket (i)</button>
           <a class="btn-patrika" id="btnMapsLink" href="https://maps.google.com/?q=City+Palace+Jaipur" target="_blank" rel="noopener noreferrer">Venue Map ↗</a>
-          <button class="btn-patrika" id="btnSaveCalendar" type="button">Save to Calendar</button>
         </div>
 
         <div class="rsvp-box" id="rsvpSection">
@@ -1255,7 +1268,8 @@
           stationHi: safe.titleHi || fallback.stationHi,
           detailEn: safe.subtitleEn || fallback.detailEn,
           dressHi: safe.attireHi || safe.attireEn || fallback.dressHi,
-          bannerImg: safe.image || fallback.bannerImg,
+          defaultBanner: fallback.bannerImg,
+          bannerImg: safe.image || safe.imageUrl || fallback.bannerImg,
           titleEn: compactTitleLabel(safe.titleEn || safe.title || safe.name || fallback.titleEn),
           titleHi: compactTitleLabel(safe.titleHi || fallback.titleHi),
           dateEn: String(safe.date || safe.dateEn || fallback.dateEn),
@@ -1341,6 +1355,8 @@
         });
 
         // Patrika Sheet Content
+        $('btnClosePatrika').textContent = isHi ? '\u2190 \u0930\u0947\u0932 \u092f\u093e\u0924\u094d\u0930\u093e' : '\u2190 Back to train';
+        $('btnSaveCalendar').textContent = isHi ? '+ \u0915\u0948\u0932\u0947\u0902\u0921\u0930' : '+ Calendar';
         $('patrikaCouple').textContent = coupleDisplay;
         $('parents').textContent=(isHi?STATE.parentsHi:STATE.parents)||'';
         $('dateValue').textContent=isHi?STATE.dateHi:STATE.dateEn;
@@ -1359,7 +1375,8 @@
         const list = $('patrikaStationList');
         list.innerHTML = '';
         STATE.stations.forEach((s, idx) => {
-          const item = document.createElement('div');
+          const item = document.createElement('button');
+          item.type = 'button';
           item.className = 'station-card';
           const swHtml = (s.swatches || []).map((c) => `<span class="swatch" style="background:${c}"></span>`).join('');
           item.innerHTML = `
@@ -1367,9 +1384,18 @@
               <div class="st-name">${s.code}. ${escapeText(isHi ? s.stationHi : s.stationEn)}</div>
               <div class="st-sub">${escapeText(isHi ? s.dateHi : s.dateEn)} · ${escapeText(s.time)} · ${escapeText(isHi ? s.venueHi : s.venueEn)}</div>
               <div class="st-dress">${swHtml}<span>${escapeText(isHi ? s.dressHi : s.dressEn)}</span></div>
+              <span class="st-jump">${isHi ? 'देखें →' : 'RIDE TO →'}</span>
             </div>
-            <span class="st-jump">${isHi ? 'देखें →' : 'RIDE TO →'}</span>
           `;
+          const photo = new Image();
+          photo.alt = '';
+          photo.decoding = 'async';
+          photo.onerror = () => {
+            photo.onerror = null;
+            photo.src = s.defaultBanner || s.bannerImg;
+          };
+          photo.src = s.bannerImg;
+          item.prepend(photo);
           item.addEventListener('click', () => {
             closePatrika();
             scrollToStation(idx, true);
@@ -1409,6 +1435,8 @@
       function openPatrika(scrollToRsvp = false) {
         setAutoRide(false);
         $('patrikaOverlay').classList.add('open');
+        document.querySelector('.patrika-sheet').scrollTop = 0;
+        $('btnClosePatrika').focus({preventScroll:true});
         if (scrollToRsvp) {
           window.setTimeout(() => { $('rsvpSection')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 120);
         }
