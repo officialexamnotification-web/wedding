@@ -701,9 +701,9 @@
       color: #103b2c; background: transparent; font: 600 11px var(--sans); cursor: pointer;
     }
     #btnClosePatrika { background: #103b2c; color: #fff5da; }
-    .patrika-frame { max-width: 540px; margin: 10px auto; width: 94%; overflow-wrap: anywhere; }
+    .patrika-frame { margin: 0 auto; width: 100%; overflow-wrap: anywhere; }
     .patrika-frame .patrika-parents:empty { display: none; }
-    .patrika-frame { border: 1px solid rgba(186, 138, 56, 0.45); border-radius: 16px; padding: 16px 14px; text-align: center; background: rgba(255, 251, 242, 0.68); }
+    .patrika-frame { padding: 16px 14px; text-align: center; background: rgba(255, 251, 242, 0.68); }
     .patrika-invocation { font-family: var(--hindi), var(--serif); font-size: 13px; color: var(--crimson); letter-spacing: 0.04em; margin-bottom: 4px; }
     .patrika-kicker { font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px; }
     .patrika-couple { font-family: var(--serif); font-style: italic; font-size: 32px; font-weight: 600; color: #103b2c; line-height: 1.05; margin: 2px 0 6px; }
@@ -718,7 +718,27 @@
     }
     .patrika-frame #blessing { font-style: italic; color:#784829; }
     .patrika-frame .patrika-kicker { font-size:9px; margin:10px auto; letter-spacing:.18em; }
-    .patrika-frame #portrait { box-shadow:0 0 0 3px #fff9ea,0 0 0 4px #caa66b,0 6px 18px #50260024; }
+    .portrait-arch {
+      position:relative;
+      margin:14px -14px 22px;
+      box-shadow:0 6px 16px #58360e1a;
+    }
+    .portrait-arch #portrait {
+      display:block; width:100%; height:auto; aspect-ratio: 9 / 10;
+      object-fit:cover; object-position:50% 65%;
+    }
+    .portrait-arch::before {
+      content:''; position:absolute; inset:5px; pointer-events:none;
+      border:1px solid #ffe3a1;
+      border-radius:50% 50% 10px 10px / 19% 19% 10px 10px;
+      box-shadow:0 0 0 1px #73481570, inset 0 0 0 3px #61350838, inset 0 0 0 4px #ffe3a199;
+    }
+    .portrait-arch::after {
+      content:''; position:absolute; left:50%; bottom:2px;
+      width:12px; height:12px; transform:translate(-50%,50%) rotate(45deg);
+      background:#103b2c; border:2px solid #fef4db;
+      box-shadow:0 0 0 1px #b8843a;
+    }
     #dateReveal { margin:24px auto 18px; border-top:1px solid #caa66b77; padding-top:16px; }
     #dateHeading, #patrikaScheduleTitle { font: italic 600 clamp(24px,7vw,30px)/1.2 var(--serif); color:#103b2c; margin:0 0 12px; text-transform:none; letter-spacing:0; }
     #patrikaScheduleTitle { margin-top:28px; }
@@ -975,7 +995,10 @@
         <div class="patrika-invocation" id="patrikaInvocation">॥ श्री गणेशाय नमः ॥</div>
         <div class="patrika-kicker" id="patrikaKicker">SHAHI SHAADI EXPRESS</div>
         <h2 class="patrika-couple" id="patrikaCouple">Aarav &amp; Ananya</h2>
-        <img id="portrait" loading="lazy" style="width:74%;border-radius:16px;margin:12px auto" alt="Wedding couple" src="https://wedding-media-3ks.pages.dev/assets/images/royal_couple_portrait_1794923210425.jpg"><p class="patrika-parents" id="patrikaNote">
+        <div class="portrait-arch" id="portraitFrame">
+          <img id="portrait" loading="lazy" alt="Wedding couple" src="https://wedding-media-3ks.pages.dev/assets/images/royal_couple_portrait_1794923210425.jpg">
+        </div>
+        <p class="patrika-parents" id="patrikaNote">
           With the blessings of our elders and families, we joyfully invite you aboard our Royal Wedding Express to celebrate five unforgettable stops in the Pink City of Jaipur.
         </p>
 
@@ -1815,7 +1838,7 @@
         STATE.wasDisabled=STATE.soundDisabled;
         bar.querySelector('#btnLang').hidden=['en','hi'].includes(payload.cardLangMode);
         STATE.sections=sections;
-        for(const [key,selector] of Object.entries({note:'#patrikaNote,#children',timeline:'#patrikaStationList,#patrikaScheduleTitle',map:'#btnMapsLink',countdown:'.countdown-row',rsvp:'#rsvpSection,#btnFinaleRsvp',song:'#btnAudio',formal:'#patrikaCouple,#portrait,#venueText',elders:'#parents,#blessing',scratch:'#dateReveal',swatches:'.swatch'})){
+        for(const [key,selector] of Object.entries({note:'#patrikaNote,#children',timeline:'#patrikaStationList,#patrikaScheduleTitle',map:'#btnMapsLink',countdown:'.countdown-row',rsvp:'#rsvpSection,#btnFinaleRsvp',song:'#btnAudio',formal:'#patrikaCouple,#portraitFrame,#portrait,#venueText',elders:'#parents,#blessing',scratch:'#dateReveal',swatches:'.swatch'})){
           document.querySelectorAll(selector).forEach(el=>el.hidden=sections[key]===false);
         }
         STATE.parents=(STATE.brideFirst?[payload.brideParentsEn,payload.groomParentsEn]:[payload.groomParentsEn,payload.brideParentsEn]).filter(Boolean).join(' & ');
