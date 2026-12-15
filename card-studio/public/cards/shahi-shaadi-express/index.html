@@ -702,13 +702,37 @@
     }
     #btnClosePatrika { background: #103b2c; color: #fff5da; }
     .patrika-frame { max-width: 540px; margin: 10px auto; width: 94%; overflow-wrap: anywhere; }
-    .patrika-frame .patrika-couple { font-size: clamp(25px,8vw,34px); text-wrap: balance; }
     .patrika-frame .patrika-parents:empty { display: none; }
     .patrika-frame { border: 1px solid rgba(186, 138, 56, 0.45); border-radius: 16px; padding: 16px 14px; text-align: center; background: rgba(255, 251, 242, 0.68); }
     .patrika-invocation { font-family: var(--hindi), var(--serif); font-size: 13px; color: var(--crimson); letter-spacing: 0.04em; margin-bottom: 4px; }
     .patrika-kicker { font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 6px; }
     .patrika-couple { font-family: var(--serif); font-style: italic; font-size: 32px; font-weight: 600; color: #103b2c; line-height: 1.05; margin: 2px 0 6px; }
-    .patrika-parents { font-size: 12px; color: var(--ink-soft); line-height: 1.48; max-width: 360px; margin: 0 auto 12px; }
+    .patrika-parents { max-width:360px; margin:0 auto; }
+    .patrika-frame .patrika-couple {
+      font: italic 600 clamp(28px,9vw,42px)/1.14 var(--serif);
+      margin: 12px auto 6px;
+    }
+    .patrika-frame .patrika-parents {
+      font: 500 clamp(15px,4.6vw,18px)/1.48 var(--serif);
+      color:#493426; text-wrap: pretty; margin-bottom: 16px;
+    }
+    .patrika-frame #blessing { font-style: italic; color:#784829; }
+    .patrika-frame .patrika-kicker { font-size:9px; margin:10px auto; letter-spacing:.18em; }
+    .patrika-frame #portrait { box-shadow:0 0 0 3px #fff9ea,0 0 0 4px #caa66b,0 6px 18px #50260024; }
+    #dateReveal { margin:24px auto 18px; border-top:1px solid #caa66b77; padding-top:16px; }
+    #dateHeading, #patrikaScheduleTitle { font: italic 600 clamp(24px,7vw,30px)/1.2 var(--serif); color:#103b2c; margin:0 0 12px; text-transform:none; letter-spacing:0; }
+    #patrikaScheduleTitle { margin-top:28px; }
+    .date-ticket {
+      position:relative; display:grid; place-items:center; overflow:hidden;
+      background:#103b2c; color:#ffe5a0; aspect-ratio:3.6; width:100%;
+      border-radius:10px; box-shadow:0 4px 12px #4223061c;
+      mask:radial-gradient(circle at left,transparent 6px,black 7px) left/51% 100% no-repeat,
+           radial-gradient(circle at right,transparent 6px,black 7px) right/51% 100% no-repeat;
+    }
+    #dateValue { font:600 clamp(16px,5.4vw,25px)/1.15 var(--serif); padding-inline:10px; }
+    #dateFoil {position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; touch-action:none;}
+    #dateAction {background:none; border:none; color:#80511a; font:600 11px var(--sans); padding:10px 14px; text-decoration:underline; text-underline-offset:4px; cursor:pointer;}
+    body.lang-hi .patrika-frame :is(.patrika-couple,.patrika-parents,#dateHeading,#patrikaScheduleTitle,#dateValue) {font-family:var(--hindi),serif;font-style:normal;line-height:1.5;}
     .countdown-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px auto; max-width: 260px; }
     .cd-box { background: #0d3326; color: var(--gold-bright); border-radius: 10px; padding: 8px 4px; border: 1px solid rgba(217, 169, 78, 0.45); }
     .cd-num { font-family: var(--display); font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
@@ -949,14 +973,21 @@
       </div>
       <div class="patrika-frame">
         <div class="patrika-invocation" id="patrikaInvocation">॥ श्री गणेशाय नमः ॥</div>
-        <div class="patrika-kicker" id="patrikaKicker">SHAHI SHAADI EXPRESS · ROYAL WEDDING PATRIKA</div>
+        <div class="patrika-kicker" id="patrikaKicker">SHAHI SHAADI EXPRESS</div>
         <h2 class="patrika-couple" id="patrikaCouple">Aarav &amp; Ananya</h2>
         <img id="portrait" loading="lazy" style="width:74%;border-radius:16px;margin:12px auto" alt="Wedding couple" src="https://wedding-media-3ks.pages.dev/assets/images/royal_couple_portrait_1794923210425.jpg"><p class="patrika-parents" id="patrikaNote">
           With the blessings of our elders and families, we joyfully invite you aboard our Royal Wedding Express to celebrate five unforgettable stops in the Pink City of Jaipur.
         </p>
 
         <p class="patrika-parents" id="blessing"></p><p class="patrika-parents" id="children"></p><p class="patrika-parents" id="venueText"></p><p class="patrika-parents" id="parents"></p>
-        <details id="dateReveal"><summary>Reveal the date · तारीख देखें</summary><strong id="dateValue"></strong></details>
+        <section id="dateReveal">
+          <h3 id="dateHeading">Save the Date</h3>
+          <div class="date-ticket">
+            <strong id="dateValue" aria-live="polite"></strong>
+            <canvas id="dateFoil" width="720" height="200" aria-hidden="true"></canvas>
+          </div>
+          <button type="button" id="dateAction" aria-controls="dateValue">Tap to reveal</button>
+        </section>
         <div class="countdown-row">
           <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Days</div></div>
           <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Hours</div></div>
@@ -1281,6 +1312,81 @@
         };
       }
 
+      const foil = $('dateFoil');
+      const ink = foil.getContext('2d');
+      let pointer = null, prevPoint, covered = new Set();
+      function resetFoil() {
+        pointer = null;
+        covered.clear();
+        foil.hidden = false;
+        $('dateValue').setAttribute('aria-hidden','true');
+        $('dateAction').textContent = STATE.lang === 'hi' ? 'तारीख देखें' : 'Tap to reveal';
+        ink.globalCompositeOperation = 'source-over';
+        const gold = ink.createLinearGradient(0,0,700,200);
+        ['#b98036','#efca79','#ffeab1','#dba752','#ffda89'].forEach((c,i)=>gold.addColorStop(i/4,c));
+        ink.fillStyle = gold;
+        ink.fillRect(0,0,720,200);
+        ink.fillStyle = '#fff8d644';
+        for(let x=-200;x<720;x+=14){
+          ink.beginPath(); ink.moveTo(x,0); ink.lineTo(x+2,0); ink.lineTo(x+202,200); ink.lineTo(x+200,200); ink.fill();
+        }
+        ink.lineWidth=2;
+        ink.strokeStyle='#86561b';
+        ink.setLineDash([6,6]);
+        ink.strokeRect(14,14,692,172);
+        ink.setLineDash([]);
+        ink.fillStyle='#583115';
+        ink.textAlign='center';
+        ink.textBaseline='middle';
+        ink.font='italic 600 48px Georgia, serif';
+        ink.fillText(STATE.lang === 'hi' ? 'यहाँ स्क्रैच करें' : 'Scratch here',360,102);
+      }
+      function revealDate() {
+        pointer = null;
+        foil.hidden = true;
+        $('dateValue').removeAttribute('aria-hidden');
+        $('dateAction').textContent = STATE.lang === 'hi' ? 'फिर से स्क्रैच करें' : 'Scratch again';
+      }
+      function drawScratch(e) {
+        if (e.pointerId !== pointer) return;
+        const r=foil.getBoundingClientRect();
+        const x=(e.clientX-r.left)*720/r.width, y=(e.clientY-r.top)*200/r.height;
+        const [a,b]=prevPoint || [x,y];
+        ink.globalCompositeOperation='destination-out';
+        ink.lineWidth=104;
+        ink.lineCap='round';
+        ink.beginPath(); ink.moveTo(a,b); ink.lineTo(x,y); ink.stroke();
+        prevPoint=[x,y];
+        // Count distinct foil cells near the stroke, including fast swipes.
+        const steps=Math.ceil(Math.hypot(x-a,y-b)/20) || 1;
+        for(let i=0;i<=steps;i++){
+          const cx=(a+(x-a)*i/steps)/20, cy=(b+(y-b)*i/steps)/20;
+          for(let j=Math.max(0,Math.floor(cy)-3);j<Math.min(10,cy+3);j++)
+            for(let k=Math.max(0,Math.floor(cx)-3);k<Math.min(36,cx+3);k++)
+              if((j+.5-cy)**2+(k+.5-cx)**2<6.76) covered.add(j*36+k);
+        }
+        if(covered.size>=110) revealDate();
+      }
+      foil.onpointerdown=e=>{
+        if(!e.isPrimary || e.button!==0) return;
+        pointer=e.pointerId; prevPoint=null;
+        foil.setPointerCapture(pointer); drawScratch(e);
+      };
+      foil.onpointermove=drawScratch;
+      foil.onlostpointercapture=e=>{ if(e.pointerId===pointer) pointer=null; };
+      $('dateAction').onclick=()=>foil.hidden ? resetFoil() : revealDate();
+      function paintDate(isHi) {
+        const target=new Date(STATE.weddingIso);
+        const date=Number.isFinite(target.getTime())
+          ? target.toLocaleDateString(isHi?'hi-IN':'en-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'})
+          : isHi ? STATE.dateHi : STATE.dateEn;
+        $('dateHeading').textContent=isHi?'शुभ विवाह की तिथि':'Save the Date';
+        if($('dateValue').textContent!==date || foil.lang!==STATE.lang){
+          $('dateValue').textContent=date;
+          foil.lang=STATE.lang;
+          resetFoil();
+        }
+      }
       function renderUI() {
         const isHi = STATE.lang === 'hi';
         document.body.className = `plate-mood-${STATE.currentPlate===STATE.stations.length-1?4:Math.min(3,STATE.currentPlate)}${isHi ? ' lang-hi' : ''}${isEmbed ? ' is-embed' : ''}`;
@@ -1359,9 +1465,9 @@
         $('btnSaveCalendar').textContent = isHi ? '+ \u0915\u0948\u0932\u0947\u0902\u0921\u0930' : '+ Calendar';
         $('patrikaCouple').textContent = coupleDisplay;
         $('parents').textContent=(isHi?STATE.parentsHi:STATE.parents)||'';
-        $('dateValue').textContent=isHi?STATE.dateHi:STATE.dateEn;
+        paintDate(isHi);
         $('patrikaNote').textContent = isHi ? STATE.storyHi : STATE.storyEn;
-        $('patrikaKicker').textContent = isHi ? 'शाही शादी एक्सप्रेस · विवाह पत्रिका' : 'SHAHI SHAADI EXPRESS · ROYAL WEDDING PATRIKA';
+        $('patrikaKicker').textContent = isHi ? 'शाही शादी एक्सप्रेस · विवाह पत्रिका' : 'SHAHI SHAADI EXPRESS';
         $('patrikaScheduleTitle').textContent = isHi ? 'शाही रेल यात्रा कार्यक्रम' : 'Royal Train Itinerary';
         const fields=STATE.fields||{};
         const localized=key=>(isHi && fields[key+'Hi']) || fields[key+'En'] || fields[key] || '';
