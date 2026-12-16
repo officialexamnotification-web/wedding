@@ -195,6 +195,15 @@
     }
 
     /* Unified Top HUD Stack (Notch-Safe) */
+    /* Leave the rounded corners and the center camera cutout clear. */
+    :root { --express-tools-top: max(clamp(14px,5vw,22px),calc(env(safe-area-inset-top) + 6px)); }
+    html body .invite-tools {
+      position:fixed !important;
+      top:var(--express-tools-top) !important;
+      padding-inline:5.5% !important;
+      gap:1.25% !important;
+    }
+    html body .invite-tools button { width:min(9.2%,38px) !important; }
     .hud-top {
       position: fixed;
       top: 0;
@@ -204,7 +213,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      padding: max(54px, calc(env(safe-area-inset-top) + 50px)) 5% 24px;
+      padding: calc(var(--express-tools-top) + min(8.2vw,38px) + 10px) 5% 24px;
       pointer-events: none;
       background: linear-gradient(#0c0905aa, #0c090570 74%, transparent);
     }
@@ -693,7 +702,7 @@
     .patrika-sheet::-webkit-scrollbar { display: none; }
     .patrika-toolbar {
       position: sticky; top: 0; z-index: 4; display: flex; justify-content: space-between;
-      padding: max(36px, env(safe-area-inset-top)) 5% 9px;
+      padding: max(clamp(36px,14vw,56px),calc(env(safe-area-inset-top) + 6px)) 5% 9px;
       background: #faf3e4; border-bottom: 1px solid #ba8a3838;
     }
     .patrika-toolbar button {
@@ -720,16 +729,14 @@
     .patrika-frame .patrika-kicker { font-size:9px; margin:10px auto; letter-spacing:.18em; }
     .portrait-arch {
       position:relative;
-      width:min(92%,340px);
-      aspect-ratio:300/410;
+      width:min(84%,274px);
+      aspect-ratio:4/5;
       margin:14px auto 20px;
     }
     .portrait-arch #portrait {
-      position:absolute; inset:8% 11% auto;
-      width:78%; height:84%;
-      object-fit:cover; object-position:center;
+      position:absolute; inset:8% 11% auto; width:78%; height:84%; object-fit:cover;
     }
-    .raj-frame { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+    .raj-frame { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; filter:drop-shadow(0 2px 2px #63360f38); }
     #dateReveal { margin:24px auto 18px; border-top:1px solid #caa66b77; padding-top:16px; }
     #dateHeading, #patrikaScheduleTitle { font: italic 600 clamp(24px,7vw,30px)/1.2 var(--serif); color:#103b2c; margin:0 0 12px; text-transform:none; letter-spacing:0; }
     #patrikaScheduleTitle { margin-top:28px; }
@@ -988,7 +995,7 @@
         <h2 class="patrika-couple" id="patrikaCouple">Aarav &amp; Ananya</h2>
         <div class="portrait-arch" id="portraitFrame">
           <img id="portrait" loading="lazy" alt="Wedding couple" src="https://wedding-media-3ks.pages.dev/assets/images/royal_couple_portrait_1794923210425.jpg">
-          <svg class="raj-frame" viewBox="0 0 300 410" aria-hidden="true">
+          <svg class="raj-frame" viewBox="0 0 300 410" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="brass" x2="1" y2=".35">
                 <stop stop-color="#75411d"/><stop offset=".18" stop-color="#d5a458"/><stop offset=".34" stop-color="#ffde92"/><stop offset=".56" stop-color="#ad6a2c"/><stop offset=".8" stop-color="#eabc70"/><stop offset="1" stop-color="#79441a"/>
@@ -1010,6 +1017,7 @@
                 </g>
                 <path d="M-6 0Q-2-9 5-4Q9 2 2 5Q-6 6-4 0Q-2-4 2-2Q4 1 0 2" fill="#8f102a" stroke="#f06c70"/>
               </g>
+              <pattern id="beads" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.7" fill="url(#brass)" stroke="#693812" stroke-width=".6"/></pattern>
               <g id="side">
                 <use href="#finial" x="1" y="1"/>
                 <use href="#finial" transform="translate(1 409) scale(1 -1)"/>
@@ -1036,6 +1044,8 @@
               <rect x="18" y="18" width="264" height="374" stroke-width="3"/>
               <path d="M20 374H280" stroke-width="7"/>
             </g>
+            <rect x="8" y="8" width="284" height="394" fill="none" stroke="#734619" stroke-width="1.5"/>
+            <path d="M20 388H280M20 20H280" fill="none" stroke="url(#beads)" stroke-width="8"/>
             <use href="#side"/><use href="#side" transform="translate(300 0) scale(-1 1)"/>
             <path d="M150 1l10 13-10 17-10-17Z" fill="url(#brass)" stroke="#824819"/>
             <path d="M150 8l4 6-4 7-4-7Z" fill="#7a1728"/>
