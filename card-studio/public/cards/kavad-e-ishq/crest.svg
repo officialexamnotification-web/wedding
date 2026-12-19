@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 148">
+  <defs>
+    <linearGradient id="brass" x2="0" y2="1">
+      <stop stop-color="#ad6a24"/><stop offset=".32" stop-color="#ffe6a3"/>
+      <stop offset=".72" stop-color="#d39840"/><stop offset="1" stop-color="#79401a"/>
+    </linearGradient>
+    <radialGradient id="lac"><stop stop-color="#a22623"/><stop offset="1" stop-color="#590f1b"/></radialGradient>
+    <g id="suka" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 85Q1 57 28 35M12 61Q-1 56 5 43Q16 47 12 61M18 48Q9 34 18 24Q26 34 18 48" fill="#226859" stroke="#bc8032" stroke-width="2"/>
+      <path d="M39 39Q45 4 65 16Q74 24 62 32Q62 46 40 48L14 78L23 52Z" fill="#105447" stroke="url(#brass)" stroke-width="2.6"/>
+      <path d="M26 49Q35 23 52 33Q44 45 26 49Z" fill="#5f9770" stroke="#ffe3a0" stroke-width="1.6"/>
+      <path d="M67 21Q76 21 74 31L65 27Z" fill="#bb3431" stroke="#cc8834"/>
+      <circle cx="60" cy="22" r="3" fill="#ffdf95"/><circle cx="60" cy="22" r="1.5"/>
+      <path d="M50 25Q54 32 63 33M16 85Q19 122 70 129M22 108Q4 106 6 93Q19 93 22 108M44 125Q28 132 24 118Q37 115 44 125" fill="#216452" stroke="#c18739" stroke-width="2"/>
+      <circle cx="53" cy="134" r="2.8" fill="#c9943e"/>
+    </g>
+  </defs>
+  <use href="#suka"/><use href="#suka" transform="translate(160) scale(-1 1)"/>
+  <path id="seal" d="M80 29Q92 43 112 43Q117 54 133 54Q133 68 146 80Q133 91 133 103Q116 103 111 115Q92 114 80 128Q68 114 49 115Q44 103 27 103Q27 91 14 80Q27 68 27 54Q43 54 48 43Q68 43 80 29Z" fill="url(#lac)" stroke="url(#brass)" stroke-width="4"/>
+  <use href="#seal" transform="translate(8 8) scale(.9)"/>
+  <path d="M80 40Q57 39 57 29Q71 29 80 40Q89 29 103 29Q103 39 80 40M80 2Q67 15 80 29Q93 15 80 2M80 145L73 135L80 123L87 135Z" fill="#ac2432" stroke="#d39b48" stroke-width="2"/>
+  <path d="M57 55Q80 55 80 44Q80 55 103 55M57 104Q80 104 80 115Q80 104 103 104" stroke="#f6d28a" stroke-width="2" fill="none"/>
+  <circle cx="80" cy="54" r="2.6" fill="#ffd778"/><circle cx="80" cy="105" r="2.6" fill="#ffd778"/>
+</svg>

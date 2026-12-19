@@ -55,7 +55,7 @@ export interface MonogramStyleMeta {
     | 'ocean-pearl'
     | 'patrika-katha-crest'
     | 'meenakari-medallion'
-    | 'kavad-arch'
+    | 'kavad-suka'
     | 'shahi-express-crest'
     | 'utsav-pustika-crest'
     | 'ram-bow-lotus';
@@ -76,11 +76,11 @@ export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
     geometryKind: 'lotus',
   },
   'kavad-e-ishq': {
-    themeId: 'kavad-e-ishq', styleName: 'Mewar Kavad Arch',
-    motifSummary: 'Gold temple arch with twin initials on red lacquer',
+    themeId: 'kavad-e-ishq', styleName: 'Mewar Suka Milan',
+    motifSummary: 'A pair of green parrots framing a lotus bud and gold-edged red lacquer seal',
     layout: 'inline-serif', fontClass: 'font-display', canvasFont: 'Georgia, serif',
     lightStroke: '#761d17', lightAccent: '#c68f34', darkStroke: '#fff6da', darkAccent: '#fad27e',
-    geometryKind: 'kavad-arch',
+    geometryKind: 'kavad-suka',
   },
   'shahi-shaadi-express': {
     themeId: 'shahi-shaadi-express',
@@ -651,9 +651,13 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
           : 'w-[72px] h-[84px]';
 
   if (themeId === 'kavad-e-ishq') return (
-    <svg className={dimensions + ' ' + className} viewBox="0 0 100 100" aria-label="Kavad-e-Ishq" role="img">
-      <path d="M5 95V34H15Q15 20 38 15L50 4 62 15Q85 20 85 34H95V95Z" fill="#761d17" stroke="#fad27e" strokeWidth="3"/>
-      <text x="50" y="69" fill="#fff6da" fontFamily="Georgia, serif" fontSize="31" textAnchor="middle">{gChar}&amp;{bChar.toUpperCase()}</text>
+    <svg className={dimensions + ' ' + className} viewBox="0 0 160 148" aria-label="Kavad-e-Ishq" role="img">
+      <image href="/cards/kavad-e-ishq/crest.svg" width="160" height="148"/>
+      <g fill="#fff2cd" fontFamily="Georgia,serif" fontWeight="400" textAnchor="middle" fontSize="41">
+      <text x="52" y="94">{Array.from(gChar)[0]}</text>
+      <text x="80" y="86" fill="#ffdb8c" fontSize="20" fontStyle="italic">&amp;</text>
+      <text x="108" y="94">{Array.from(bChar.toUpperCase())[0]}</text>
+      </g>
     </svg>
   );
   if (themeId === 'shahi-shaadi-express') {

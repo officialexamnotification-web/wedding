@@ -7,12 +7,6 @@
     const t = clamp((x - edge0) / (edge1 - edge0), 0, 1);
     return t * t * (3 - 2 * t);
   }
-  function easeOutBack(t) {
-    const c1 = 0.95;
-    const c3 = c1 + 1;
-    const u = clamp(t, 0, 1) - 1;
-    return 1 + c3 * u * u * u + c1 * u * u;
-  }
   function sampleSpline(arr, contIdx) {
     const i = clamp(Math.floor(contIdx), 0, arr.length - 2);
     const f = smoothstep(0, 1, clamp(contIdx - i, 0, 1));
@@ -701,24 +695,18 @@
     });
 
     // ── Exact Full-Resolution UV-Sliced cover_kavad.jpg Textures (Zero Blurry Downscale!) ──
-    const coverTexLoader = new THREE.TextureLoader();
-    function makeCrispDoorSliceTex(uStart, uEnd, vBottom, vTop) {
-      const tex = coverTexLoader.load('https://kavad44.wedding-media-3ks.pages.dev/assets/cover_kavad.jpg');
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.minFilter = THREE.LinearMipmapLinearFilter;
-      tex.magFilter = THREE.LinearFilter;
-      tex.generateMipmaps = true;
-      tex.anisotropy = maxAniso;
-      tex.wrapS = THREE.ClampToEdgeWrapping;
-      tex.wrapT = THREE.ClampToEdgeWrapping;
-      tex.repeat.set(uEnd - uStart, vTop - vBottom);
-      tex.offset.set(uStart, vBottom);
-      return tex;
+    // One photograph, one texture. The frame and hinged panels share exact UV edges.
+    let coverReady = false;
+    const paint = new THREE.TextureLoader().load('https://kavad44.wedding-media-3ks.pages.dev/assets/cover_kavad.jpg', () => { coverReady = true; });
+    paint.colorSpace = THREE.SRGBColorSpace;
+    paint.anisotropy = maxAniso;
+    function cropFace(mesh, left, top, right, bottom) {
+      const uv = mesh.geometry.attributes.uv;
+      for (let i = 0; i < uv.count; i++) {
+        uv.setXY(i, left + uv.getX(i) * (right-left), 1-bottom + uv.getY(i) * (bottom-top));
+      }
+      uv.needsUpdate = true;
     }
-    // Exact outer cabinet bounds inside 768x1376 cover_kavad.jpg: x=[0.110..0.897], y=[0.156..0.786]
-    // Three.js UV y is inverted (v = 1 - y_img): bottom=0.214, top=0.844
-    const frontTexL = makeCrispDoorSliceTex(0.110, 0.500, 0.214, 0.844);
-    const frontTexR = makeCrispDoorSliceTex(0.500, 0.890, 0.214, 0.844);
 
     // ── Artisanal Geometry Builders ──
     function makeOrganicFlame(height = 0.14, radius = 0.036, coreColor = 0xfff3b8, outerColor = 0xff8d18) {
@@ -1100,8 +1088,11 @@
     // ZONE 0: EXACT REAL CHITTORGARH KAVAD GATE (Zero Blurry Overlay!)
     // Matches exact aspect ratio of painted cabinet in cover_kavad.jpg (605 x 867 => 0.698)
     // ════════════════════════════════════════════════════════════════
-    const kH = 3.04;
-    const kW = kH * 0.698;
+    const imageH = 2 * (6.9 - 0.072) * Math.tan(Math.PI / 9);
+    const imageW = imageH * 768 / 1376;
+    const jamb = 0.155, lintel = 0.188, sill = 0.762;
+    const kH = imageH * (sill - lintel);
+    const kW = imageW * (1 - 2*jamb);
     const kD = 0.62;
     const FLOOR_Y = -1.46;
 
@@ -1117,7 +1108,7 @@
 
     // Shrine Shell (Only real full-res painted door wings + slim dark walnut side depth revealed while swinging open!)
     const shrineShell = new THREE.Group();
-    shrineShell.position.set(0, -0.02, 0);
+    shrineShell.position.set(0, FLOOR_Y + kH / 2 - kavadExterior.position.y, 0);
     kavadExterior.add(shrineShell);
 
     const inner0L = createHeritageKavadWingTex({ woodHex: '#4F140E', nicheHex: '#691A12', accentHex: '#236647', motif: 'kalash', side: 'L' });
@@ -1128,7 +1119,7 @@
       hDoor: kH,
       thick: 0.06,
       side: 'L',
-      frontTex: frontTexL,
+      frontTex: paint,
       innerTex: inner0L,
       frameColor: 0x2b1108,
       hasHinges: false,
@@ -1142,7 +1133,7 @@
       hDoor: kH,
       thick: 0.06,
       side: 'R',
-      frontTex: frontTexR,
+      frontTex: paint,
       innerTex: inner0R,
       frameColor: 0x2b1108,
       hasHinges: false,
@@ -1150,6 +1141,25 @@
     });
     door0RObj.pivot.position.set(kW * 0.5, 0, 0.04);
     shrineShell.add(door0RObj.pivot);
+
+    function framePiece(left, top, right, bottom) {
+      const trim = new THREE.Mesh(
+        new THREE.PlaneGeometry(imageW * (right-left), imageH * (bottom-top)),
+        new THREE.MeshBasicMaterial({map: paint, toneMapped: false})
+      );
+      cropFace(trim, left, top, right, bottom);
+      trim.position.set(imageW * ((left+right)/2 - 0.5), imageH * (lintel+sill-top-bottom)/2, 0.072);
+      shrineShell.add(trim);
+    }
+    framePiece(0, 0, 1, lintel);
+    framePiece(0, sill, 1, 1);
+    framePiece(0, lintel, jamb, sill);
+    framePiece(1-jamb, lintel, 1, sill);
+    [door0LObj, door0RObj].forEach(({pivot}, index) => {
+      pivot.traverse(mesh => {
+        if (mesh.material?.map === paint) cropFace(mesh, index ? 0.5 : jamb, lintel, index ? 1-jamb : 0.5, sill);
+      });
+    });
 
     registerHit(door0LObj.pivot, 'door');
     registerHit(door0RObj.pivot, 'door');
@@ -1540,6 +1550,28 @@
         bumpScale: 0.014,
       });
 
+      // Extend the jambs into a continuous wall with a stepped stone threshold.
+      function trim(x, y, z, width, height, depth, material) {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), material);
+        mesh.position.set(x,y,z);
+        gate.add(mesh);
+      }
+      const floor = -gateH / 2;
+      const stone = new THREE.MeshStandardMaterial({color: 0x965833, roughness: 0.84});
+      const shadow = new THREE.MeshBasicMaterial({color: 0x2a100a});
+      for (const side of [-1,1]) {
+        trim(side*(gateW/2+2.1),0,-0.09,4,gateH,0.15,frameMat);
+        trim(side*(gateW/2+0.15),0,0.03,0.022,gateH,0.2,goldTrimMat);
+        trim(side*(gateW/2+0.26),0,0.02,0.045,gateH,0.15,goldTrimMat);
+      }
+      trim(0,gateH/2+2,-0.08,10,4,0.14,frameMat);
+      trim(0,gateH/2+0.16,0,10,0.035,0.24,goldTrimMat);
+      trim(0,floor-0.035,0,10,0.12,0.44,stone);
+      trim(0,floor+0.022,0.21,10,0.018,0.045,goldTrimMat);
+      trim(0,floor-0.11,0.13,10,0.04,0.74,shadow);
+      trim(0,floor-0.18,0.18,10,0.11,0.95,stone);
+      trim(0,floor-0.25,0.23,10,0.04,1.1,shadow);
+
       const frameHeader = new THREE.Mesh(new THREE.BoxGeometry(gateW + 0.36, 0.14, 0.24), frameMat);
       frameHeader.position.set(0, gateH * 0.5 + 0.04, 0);
       gate.add(frameHeader);
@@ -1554,12 +1586,12 @@
         gate.add(post);
       });
 
-      const dL = buildCarvedWoodDoor({ wDoor: gateW * 0.44, hDoor: gateH - 0.08, thick: 0.065, side: 'L', frameColor: frameCol, frontTex: texL, innerTex: texR, hasHinges: true });
-      dL.pivot.position.set(-gateW * 0.48, 0, 0);
+      const dL = buildCarvedWoodDoor({ wDoor: gateW * 0.5, hDoor: gateH - 0.08, thick: 0.065, side: 'L', frameColor: frameCol, frontTex: texL, innerTex: texR, hasHinges: true });
+      dL.pivot.position.set(-gateW * 0.5, 0, 0);
       gate.add(dL.pivot);
 
-      const dR = buildCarvedWoodDoor({ wDoor: gateW * 0.44, hDoor: gateH - 0.08, thick: 0.065, side: 'R', frameColor: frameCol, frontTex: texR, innerTex: texL, hasHinges: true });
-      dR.pivot.position.set(gateW * 0.48, 0, 0);
+      const dR = buildCarvedWoodDoor({ wDoor: gateW * 0.5, hDoor: gateH - 0.08, thick: 0.065, side: 'R', frameColor: frameCol, frontTex: texR, innerTex: texL, hasHinges: true });
+      dR.pivot.position.set(gateW * 0.5, 0, 0);
       gate.add(dR.pivot);
 
       registerHit(dL.pivot, 'door');
@@ -1569,9 +1601,9 @@
       return { gate, dL: dL.pivot, dR: dR.pivot };
     }
 
-    const gate1 = makeCorridorDoubleGate(-16.2, 0x0f3223, emeraldTexL, emeraldTexR);
-    const gate2 = makeCorridorDoubleGate(-28.2, 0x0f1b3d, indigoTexL, indigoTexR);
-    const gate3 = makeCorridorDoubleGate(-40.2, 0x450c11, sanctumTexL, sanctumTexR);
+    const gate1 = makeCorridorDoubleGate(-13.8, 0x0f3223, emeraldTexL, emeraldTexR);
+    const gate2 = makeCorridorDoubleGate(-25.8, 0x0f1b3d, indigoTexL, indigoTexR);
+    const gate3 = makeCorridorDoubleGate(-37.8, 0x450c11, sanctumTexL, sanctumTexR);
 
     // ════════════════════════════════════════════════════════════════
     // 3D ARTISANAL RAJASTHANI CHARACTER BUILDER (Bride, Groom & 6-8 Family/Folk)
@@ -4026,7 +4058,7 @@
       rimLight.color.copy(mA.rim).lerp(mB.rim, blendT);
 
       if (typeof opts.onProgressFrame === 'function') {
-        opts.onProgressFrame(currentProgress, contStage, pointerX, pointerY);
+        opts.onProgressFrame(currentProgress, contStage, pointerX, pointerY, coverReady);
       }
 
       const stage = getCurrentStage(currentProgress);
@@ -4049,80 +4081,59 @@
         global.KavadAudio.updateHingeMotion(speed * 0.9, stage);
       }
 
-      // 1. Unlatch Exterior Doors & Unfurl Walk-Through Palace Corridor
-      const unlatch = smoothstep(0.01, 0.08, currentProgress);
-      latchPivot.rotation.z = -unlatch * 1.45;
-      latchPivot.scale.setScalar(1 - unlatch * 0.35);
-      latchPivot.visible = unlatch < 0.98;
-      mauliRibbon.scale.x = Math.max(0.01, 1 - unlatch);
-      mauliRibbon.visible = unlatch < 0.92;
-
-      corridorGroup.visible = currentProgress > 0.012;
-
-      // At Stage 0 closed (<= 0.015), hide 3D cabinet doors so native razor-sharp cover_kavad.jpg shows directly with zero double frame!
-      // The instant progress advances (> 0.015), both exact full-resolution painted doors swing wide open in 3D!
-      const isSwinging0 = currentProgress > 0.015;
-      door0LObj.pivot.visible = isSwinging0;
-      door0RObj.pivot.visible = isSwinging0;
-      latchPivot.visible = currentProgress < 0.015;
-      latchRingMat.opacity = 0.14 + Math.sin(elapsed * 3.0) * 0.1;
-      const open0 = easeOutBack(smoothstep(0.02, 0.18, currentProgress));
-      door0LObj.pivot.rotation.y = -clamp(open0, 0, 1.05) * (Math.PI * 0.64);
-      door0RObj.pivot.rotation.y = clamp(open0, 0, 1.05) * (Math.PI * 0.64);
-
-      const open1 = easeOutBack(smoothstep(0.32, 0.48, currentProgress));
-      const ang1 = THREE.MathUtils.lerp(0.04, Math.PI * 0.68, clamp(open1, 0, 1.04));
-      gate1.dL.rotation.y = -ang1;
-      gate1.dR.rotation.y = ang1;
-
-      const open2 = easeOutBack(smoothstep(0.57, 0.73, currentProgress));
-      const ang2 = THREE.MathUtils.lerp(0.04, Math.PI * 0.68, clamp(open2, 0, 1.04));
-      gate2.dL.rotation.y = -ang2;
-      gate2.dR.rotation.y = ang2;
-
-      const open3 = easeOutBack(smoothstep(0.82, 0.98, currentProgress));
-      const ang3 = THREE.MathUtils.lerp(0.04, Math.PI * 0.68, clamp(open3, 0, 1.04));
-      gate3.dL.rotation.y = -ang3;
-      gate3.dR.rotation.y = ang3;
+      // Swing inward around fixed jambs. Reverse scroll retraces the same arc.
+      const swing = smoothstep(0.004, 0.122, currentProgress) * Math.PI / 2;
+      door0LObj.pivot.rotation.y = swing;
+      door0RObj.pivot.rotation.y = -swing;
+      latchPivot.visible = currentProgress < 0.005;
+      latchRingMat.opacity = 0.12 + Math.sin(elapsed * 3) * 0.08;
+      corridorGroup.visible = currentProgress > 0.001;
+      [gate1, gate2, gate3].forEach((gate, i) => {
+        const angle = smoothstep(0.36, 0.665, contStage - i - 1) * Math.PI / 2;
+        gate.dL.rotation.y = angle;
+        gate.dR.rotation.y = -angle;
+      });
 
       // 2. First-Person Walk-Through Camera & Frustum Cleanup
       const isPortrait = camera.aspect < 0.72;
-      const targetCamZ = sampleSpline(isPortrait ? CAM_Z_PORTRAIT : CAM_Z_LANDSCAPE, contStage);
+      const walk = smoothstep(0.087, 0.25, currentProgress);
+      const track = isPortrait ? CAM_Z_PORTRAIT : CAM_Z_LANDSCAPE;
+      const startZ = 0.072 + (6.9 - 0.072) * Math.min(1, (768/1376) / camera.aspect);
+      const targetCamZ = contStage < 1 ? THREE.MathUtils.lerp(startZ, track[1], walk) : sampleSpline(track, contStage);
       const targetLookZ = sampleSpline(LOOK_Z_STAGES, contStage);
 
       // Gentle subtle architectural stride cadence & threshold doorway lens breath while walking
       const moveWeight = smoothstep(0.04, 0.35, speed);
       const stepBob = Math.sin(currentProgress * Math.PI * 22) * 0.032 * moveWeight;
       const doorwayPulse = Math.pow(Math.abs(Math.sin(contStage * Math.PI)), 1.6) * 2.2;
-      const targetFov = 40 + doorwayPulse;
+      const targetFov = 40 + doorwayPulse * walk;
       if (Math.abs(camera.fov - targetFov) > 0.05) {
         camera.fov = THREE.MathUtils.damp(camera.fov, targetFov, 7.0, dt);
         camera.updateProjectionMatrix();
       }
 
-      const targetCamY = (currentProgress < 0.08 ? 0.14 : -0.2) + stepBob - pointerY * 0.12;
-      camera.position.z = THREE.MathUtils.damp(camera.position.z, targetCamZ, 12.8, dt);
-      camera.position.y = THREE.MathUtils.damp(camera.position.y, targetCamY, 10.0, dt);
-      camera.position.x = THREE.MathUtils.damp(camera.position.x, pointerX * 0.28, 10.0, dt);
-
-      const lookY = currentProgress < 0.08 ? -0.32 : -0.36;
-      camera.lookAt(pointerX * -0.04, lookY, targetLookZ);
+      const eye = FLOOR_Y + kH/2 - imageH * (1-lintel-sill)/2;
+      const targetCamY = THREE.MathUtils.lerp(eye, -0.2 + stepBob - pointerY * 0.12, walk);
+      camera.position.z = targetCamZ;
+      camera.position.y = targetCamY;
+      camera.position.x = pointerX * 0.28 * walk;
+      camera.lookAt(pointerX * -0.04 * walk, THREE.MathUtils.lerp(eye, -0.36, walk), targetLookZ);
 
       // Strict Room-by-Room Isolation:
       // 1) When settled in ANY event, NO closed/next gate photobombs the background!
       // 2) Next gate appears & swings open ONLY when stepping forward out of current event, and hides once passed!
       const cz = camera.position.z;
-      kavadExterior.visible = cz > 0.35;
+      kavadExterior.visible = coverReady && cz > 0.075;
       diyaLight.visible = kavadExterior.visible;
 
-      chamber1.visible = currentProgress > 0.06 && cz > -7.8;
-      gate1.gate.visible = cz < -7.6 && cz > -16.4;
+      chamber1.visible = currentProgress > 0.001 && cz > -7.8;
+      gate1.gate.visible = cz < -7.6 && cz > -13.8;
 
       chamber2.visible = cz < -12.0 && cz > -19.8;
-      gate2.gate.visible = cz < -19.6 && cz > -28.4;
+      gate2.gate.visible = cz < -19.6 && cz > -25.8;
 
       chamber3.visible = cz < -24.0 && cz > -31.8;
-      gate3.gate.visible = cz < -31.6 && cz > -40.4;
+      gate3.gate.visible = cz < -31.6 && cz > -37.8;
 
       chamber4.visible = cz < -36.0;
 

@@ -1703,7 +1703,11 @@ html body .invite-tools button{width:min(9%,38px)!important;display:flex!importa
 html body .invite-tools #btnLang{font-size:12px!important}
 #hudCouple{background:none;border:none;box-shadow:none;transform:none}
 #hudCouple:before,#hudCouple:after{display:none}
-#hudCouple svg{width:100%;height:100%;display:block}
+#hudCouple{width:clamp(52px,16vw,68px);height:48px}
+#smArchCrest,#smWaxCrest{background:none;border:0;box-shadow:none;border-radius:0;letter-spacing:0}
+#smArchCrest{width:88px;height:82px}
+#smWaxCrest{width:42px;height:39px}
+:is(#hudCouple,#smArchCrest,#smWaxCrest) svg{width:100%;height:100%;display:block;letter-spacing:0}
 #smScroll{scrollbar-width:none;overflow-wrap:anywhere}
 #smScroll::-webkit-scrollbar{display:none}
 #portrait[hidden]{display:none}#portrait{display:block;width:83%;aspect-ratio:4/5;object-fit:cover;margin:16px auto;border-radius:48% 48% 14px 14px;outline:1px solid #c68f34;outline-offset:5px}
@@ -1732,7 +1736,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
   <header class="hud-top">
     <div class="hud-bar">
       <div class="hud-brand">
-        <div class="hud-couple" id="hudCouple" aria-label="Couple monogram"><svg viewBox="0 0 100 100"><path d="M5 95V34H15Q15 20 38 15L50 4 62 15Q85 20 85 34H95V95Z" fill="#761d17" stroke="#fad27e" stroke-width="3"/><text x="50" y="69" fill="#fff6da" font-family="Georgia, serif" font-size="31" text-anchor="middle"><tspan id="monoG">A</tspan>&amp;<tspan id="monoB">M</tspan></text></svg></div>
+        <div class="hud-couple" id="hudCouple" aria-label="Couple monogram"><svg viewBox="0 0 160 148"><image href="/cards/kavad-e-ishq/crest.svg" width="160" height="148"/><g fill="#fff2cd" font-family="Georgia,serif" font-weight="400" text-anchor="middle" font-size="41"><text x="52" y="94" id="monoG">A</text><text x="80" y="86" fill="#ffdb8c" font-size="20" font-style="italic">&amp;</text><text x="108" y="94" id="monoB">M</text></g></svg></div>
       </div>
       <div class="hud-actions">
         <button class="icon-btn" id="btnSound" type="button" title="Sound Effects On / Off">🔊</button>
@@ -2079,7 +2083,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
   <script src="/cards/utsav-pustika/lib/three.iife.min.js"></script>
   <script src="/cards/kavad-e-ishq/audio.js?v=67"></script>
   <script src="/cards/kavad-e-ishq/ticketPng.js?v=60"></script>
-  <script src="/cards/kavad-e-ishq/scene.js?v=67"></script>
+  <script src="/cards/kavad-e-ishq/scene.js?v=68"></script>
   <script>
     (function () {
       if (window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === '1') {
@@ -2296,10 +2300,16 @@ body .hud-bottom .dock{width:min(100%,420px)}
         return v.toLowerCase().includes(c.toLowerCase()) ? v : `${v}, ${c}`;
       }
 
-      function initialsPair() {
-        const g = (STATE.groom || 'A').trim()[0] || 'A';
-        const b = (STATE.bride || 'M').trim()[0] || 'M';
-        return `${g.toUpperCase()}·${b.toUpperCase()}`;
+      function renderSeal(id, brideFirst) {
+        const seal = document.getElementById('hudCouple').querySelector('svg').cloneNode(true);
+        const letters = seal.querySelectorAll('text[id]');
+        letters.forEach(letter => letter.removeAttribute('id'));
+        if (brideFirst) {
+          const first = letters[0].textContent;
+          letters[0].textContent = letters[1].textContent;
+          letters[1].textContent = first;
+        }
+        document.getElementById(id).replaceChildren(seal);
       }
 
       function formatFullName(first, parents, fallbackSurname) {
@@ -2348,7 +2358,12 @@ body .hud-bottom .dock{width:min(100%,420px)}
       ];
       let lastScrimIdx = -1;
 
-      function syncBackdropLayers(progress, contStage, ptrX = 0, ptrY = 0) {
+      function syncBackdropLayers(progress, contStage, ptrX = 0, ptrY = 0, hasDoors = false) {
+        // Switch rooms behind the closed leaves, before the next courtyard is exposed.
+        if (hasDoors) {
+          const room = Math.floor(contStage);
+          contStage = room === 0 ? 1 : room + Math.min(1, Math.max(0, (contStage - room - 0.30) / 0.08));
+        }
         const idxA = Math.min(3, Math.floor(contStage));
         const idxB = Math.min(4, idxA + 1);
         const rawT = Math.max(0, Math.min(1, contStage - idxA));
@@ -2535,8 +2550,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
             onInteract: () => {
               ensureAudioActive();
             },
-            onProgressFrame: (prog, contStage, ptrX, ptrY) => {
-              syncBackdropLayers(prog, contStage, ptrX, ptrY);
+            onProgressFrame: (prog, contStage, ptrX, ptrY, hasDoors) => {
+              syncBackdropLayers(prog, contStage, ptrX, ptrY, hasDoors);
             },
             onStageChange: (st) => {
               STATE.activeStage = st;
@@ -2826,7 +2841,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
         const bFull = hi ? formatFullName(bName, bParents, 'सिंघानिया') : formatFullName(bName, bParents, 'Singhania');
 
         // Top Bar
-        document.getElementById('smWaxCrest').textContent = initialsPair();
+        renderSeal('smWaxCrest', STATE.familySide === 'bride-first');
         document.getElementById('smTopKicker').textContent = hi
           ? 'शाही मोहर पत्रिका · कावड़-ए-इश्क़'
           : 'Shahi Patrika · Kavad-e-Ishq';
@@ -2844,9 +2859,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
 
         // 1. Formal Scalloped Mughal Jharokha Arch Card (respects familySide order)
         const brideFirst = STATE.familySide === 'bride-first';
-        document.getElementById('smArchCrest').textContent = brideFirst
-          ? `${(STATE.bride || 'M').trim()[0].toUpperCase()}·${(STATE.groom || 'A').trim()[0].toUpperCase()}`
-          : initialsPair();
+        renderSeal('smArchCrest', brideFirst);
         document.getElementById('smLblSonOf').textContent = brideFirst
           ? (hi ? 'सुपुत्री' : 'DAUGHTER OF')
           : (hi ? 'सुपुत्र' : 'SON OF');
