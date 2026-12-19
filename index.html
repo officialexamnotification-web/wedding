@@ -4,6 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
+      // This shell also serves individual invites. Only prioritize the homepage cover here.
+      if (location.pathname === '/' && !location.search && !location.hash) {
+        const origin = 'https://home-covers-v1.wedding-media-3ks.pages.dev';
+        const connect = document.createElement('link');
+        connect.rel = 'preconnect';
+        connect.href = origin;
+        document.head.appendChild(connect);
+        const cover = document.createElement('link');
+        cover.rel = 'preload';
+        cover.as = 'image';
+        cover.type = 'image/webp';
+        cover.fetchPriority = 'high';
+        cover.referrerPolicy = 'no-referrer';
+        cover.imageSrcset = origin + '/kavad-e-ishq-sm.webp 400w, ' + origin + '/kavad-e-ishq.webp 600w';
+        cover.imageSizes = '(max-width: 640px) 380px, 600px';
+        if (!('imageSrcset' in HTMLLinkElement.prototype)) cover.href = origin + '/kavad-e-ishq.webp';
+        document.head.appendChild(cover);
+      }
+    </script>
+    <script>
       (function () {
         try {
           var desc = Object.getOwnPropertyDescriptor(window, 'fetch') || Object.getOwnPropertyDescriptor(Window.prototype, 'fetch');

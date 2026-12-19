@@ -158,21 +158,21 @@ const standaloneCardPages: Plugin = {
   },
 };
 
+// Match Vercel's Card Studio rewrites before Vite's homepage fallback.
+function installStudioRoutes(server: Pick<import('vite').ViteDevServer, 'middlewares'>) {
+  server.middlewares.use((req, _res, next) => {
+    const { pathname, search } = new URL(req.url || '/', 'http://localhost');
+    if (/^\/card-studio(?:\/(?:admin|jyotish-studio)(?:\/.*)?)?\/?$/.test(pathname)) {
+      req.url = '/card-studio/index.html' + search;
+    }
+    next();
+  });
+}
+
 const cardStudioRouteFallback: Plugin = {
   name: 'card-studio-route-fallback',
-  configureServer(server) {
-    server.middlewares.use((req, _res, next) => {
-      const requestUrl = req.url || '';
-      const [pathname, query] = requestUrl.split('?');
-      if (/^\/card-studio\/?$/.test(pathname)) {
-        req.url = `/card-studio/index.html${query ? `?${query}` : ''}`;
-      }
-      if (/^\/card-studio\/(?:admin|jyotish-studio)(?:\/.*)?\/?$/.test(pathname)) {
-        req.url = `/card-studio/index.html${query ? `?${query}` : ''}`;
-      }
-      next();
-    });
-  },
+  configureServer: installStudioRoutes,
+  configurePreviewServer: installStudioRoutes,
 };
 
 export default defineConfig(() => {

@@ -1,3 +1,4 @@
+import { homeCover } from '../utils/homeCover';
 import React, { useState, useRef, useMemo, useEffect } from 'react';
 import {
   ArrowRight,
@@ -281,10 +282,10 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
             Weddings &amp; Celebrations
           </h1>
 
-          <p className="mt-3 text-[#80858c] text-[15px] sm:text-[16.5px] leading-[1.5] max-w-[640px] mx-auto">
+          <p className="mt-3 text-[#61656c] text-[15px] sm:text-[16.5px] leading-[1.5] max-w-[640px] mx-auto">
             Handcrafted 3D palace doors, silk weaves &amp; Hindi–English warmth
             <br className="hidden sm:inline" /> for your entire family —{' '}
-            <span className="line-through text-[#a0a5ad] whitespace-nowrap">₹499–₹2,000</span>{' '}
+            <span className="line-through text-[#61656c] whitespace-nowrap">₹499–₹2,000</span>{' '}
             <span className="font-semibold text-[#15803D] whitespace-nowrap">100% FREE (₹0).</span>
           </p>
 
@@ -319,7 +320,7 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
                 placeholder="Groom"
                 className="w-24 rounded-full border border-[#e2e2e2] bg-[#fafafa] px-2.5 py-0.5 text-center font-semibold text-[#111315] focus:border-[#111315] focus:outline-none"
               />
-              <span className="text-[#a0a5ad]">&amp;</span>
+              <span className="text-[#61656c]">&amp;</span>
               <input
                 type="text"
                 value={brideName}
@@ -354,9 +355,10 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
                         className="hero-wall-card group"
                       >
                         <img
-                          src={theme.coverPosterUrl || theme.image}
+                          {...homeCover(theme)}
                           alt={theme.imageAlt}
-                          loading={cardIdx < 3 ? 'eager' : 'lazy'}
+                          loading={colIdx < 2 && cardIdx === 0 ? 'eager' : 'lazy'}
+                          fetchPriority={colIdx === 0 && cardIdx === 0 ? 'high' : 'auto'}
                           decoding="async"
                           draggable={false}
                           referrerPolicy="no-referrer"
@@ -411,7 +413,7 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
               The Nimantran that turned every tap into a celebration.
             </h2>
 
-            <p className="mt-5 text-[#767676] text-[15.5px] leading-[1.62] max-w-[430px] max-[920px]:mx-auto">
+            <p className="mt-5 text-[#61656c] text-[15.5px] leading-[1.62] max-w-[430px] max-[920px]:mx-auto">
               <span className="font-semibold text-[#141619]">{sindooriTheme.name}</span> &amp;{' '}
               <span className="font-semibold text-[#141619]">{palaceTheme.name}</span>, our heirloom
               silk &amp; royal courtyard wedding invites, became an instant favourite among modern
@@ -443,19 +445,19 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 max-[920px]:justify-center">
               <div>
                 <div className="text-[22px] font-semibold text-[#141619] leading-none">10M+</div>
-                <div className="mt-1 text-[12.5px] text-[#8a8a8a]">Reel views</div>
+                <div className="mt-1 text-[12.5px] text-[#61656c]">Reel views</div>
               </div>
               <span className="h-8 w-px bg-[#ececec]" />
               <div>
                 <div className="text-[22px] font-semibold text-[#141619] leading-none">4.9★</div>
-                <div className="mt-1 text-[12.5px] text-[#8a8a8a]">On Google</div>
+                <div className="mt-1 text-[12.5px] text-[#61656c]">On Google</div>
               </div>
               <span className="h-8 w-px bg-[#ececec]" />
               <div>
                 <div className="text-[22px] font-semibold text-[#15803D] leading-none">
                   <s className="text-[14px] text-[#999] font-normal mr-1.5">₹1,999</s>FREE
                 </div>
-                <div className="mt-1 text-[12.5px] text-[#8a8a8a]">Every template ₹0</div>
+                <div className="mt-1 text-[12.5px] text-[#61656c]">Every template ₹0</div>
               </div>
             </div>
           </div>
@@ -519,7 +521,7 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
                     >
                       <div className="relative h-full w-full overflow-hidden rounded-[26.5px] bg-[#FAF4EC]">
                         <img
-                          src={fanTheme.coverPosterUrl || fanTheme.image}
+                          {...homeCover(fanTheme)}
                           alt={fanTheme.imageAlt}
                           loading="lazy"
                           decoding="async"
@@ -663,7 +665,6 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
           <div className="mt-8 grid grid-cols-3 max-[960px]:grid-cols-2 max-[620px]:grid-cols-1 gap-5">
             {visibleThemes.map((theme) => {
                 const custom = getCustomization(theme);
-                const coverSrc = theme.coverPosterUrl || theme.image;
                 const cleanGroom = custom.data.primaryName?.trim() || groomName || 'Aarav';
                 const cleanBride = custom.data.partnerName?.trim() || brideName || 'Meera';
                 const catLabel =
@@ -706,7 +707,7 @@ export const InvifestHeroAndTemplates: React.FC<InvifestHeroAndTemplatesProps> =
                         <div className="absolute left-1/2 top-[13%] z-10 w-[53%] aspect-[9/19] -translate-x-1/2 rounded-[26px] bg-[#141416] p-[5px] shadow-[0_24px_48px_-14px_rgba(20,14,10,0.58)] ring-1 ring-black/15 transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:scale-[1.02]">
                           <div className="relative h-full w-full overflow-hidden rounded-[21px] bg-[#1a1210]">
                             <img
-                              src={coverSrc}
+                              {...homeCover(theme)}
                               alt={`${theme.name} — ${catLabel} invitation website template`}
                               loading="lazy"
                               decoding="async"

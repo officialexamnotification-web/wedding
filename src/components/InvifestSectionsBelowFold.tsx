@@ -1,3 +1,4 @@
+import { homeCover } from '../utils/homeCover';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   ArrowRight,
@@ -356,7 +357,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
         <div id="studio" className="sr-only" />
         <div className="max-w-[1080px] mx-auto px-5 sm:px-8">
           <div className="max-w-[680px]">
-            <div className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#9a6d1f]">
+            <div className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#825919]">
               What we make
             </div>
             <h2 className="mt-2.5 text-[26px] sm:text-[38px] leading-[1.13] font-semibold tracking-[-0.02em] text-[#141619] font-sans">
@@ -380,7 +381,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-[12px] tracking-[0.14em] text-[#9a8f82]">
+                    <span className="font-mono text-[12px] tracking-[0.14em] text-[#706253]">
                       {item.num}
                     </span>
                     <div className="flex items-center gap-2">
@@ -393,7 +394,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                       </span>
                     </div>
                   </div>
-                  <div className="mt-4 text-[13px] font-medium text-[#8a7e70]">{item.title}</div>
+                  <div className="mt-4 text-[13px] font-medium text-[#706253]">{item.title}</div>
                   <h3 className="mt-1 text-[21px] sm:text-[24px] leading-[1.22] font-semibold tracking-[-0.015em] text-[#141619]">
                     {item.headline}
                   </h3>
@@ -470,7 +471,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                 </div>
 
                 <div className="rounded-2xl bg-[#fbf7f2] border border-[#ece3d5] p-5">
-                  <div className="text-[12px] text-[#8a7e70]">Live Parivar Preview for:</div>
+                  <div className="text-[12px] text-[#706253]">Live Parivar Preview for:</div>
                   <div className="mt-0.5 text-[18px] font-semibold text-[#141619]">
                     Dear {aanganGuestFamily || 'Family'}
                   </div>
@@ -526,7 +527,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
               <br />
               Reinvented.
             </h2>
-            <p className="mt-5 text-[#767676] text-[16px] leading-[1.6] max-w-[380px]">
+            <p className="mt-5 text-[#61656c] text-[16px] leading-[1.6] max-w-[380px]">
               Traditional enough for the elders. Effortless enough for everyone else — and now{' '}
               <span className="line-through">₹499–₹2,000</span>{' '}
               <strong className="text-[#15803D]">100% Free</strong>.
@@ -574,7 +575,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                       }`}
                     >
                       <img
-                        src={tLeft.coverPosterUrl || tLeft.image}
+                        {...homeCover(tLeft)}
                         alt=""
                         loading="lazy"
                         decoding="async"
@@ -591,7 +592,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                       }`}
                     >
                       <img
-                        src={tRight.coverPosterUrl || tRight.image}
+                        {...homeCover(tRight)}
                         alt=""
                         loading="lazy"
                         decoding="async"
@@ -607,7 +608,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                     >
                       <div className="relative h-full w-full overflow-hidden rounded-[6px] bg-[#FAF4EC]">
                         <img
-                          src={tCenter.coverPosterUrl || tCenter.image}
+                          {...homeCover(tCenter)}
                           alt={feat.title}
                           loading="lazy"
                           decoding="async"
@@ -627,7 +628,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                     <h3 className="text-[22px] sm:text-[26px] font-semibold text-[#141619] leading-[1.2] font-sans">
                       {feat.title}
                     </h3>
-                    <p className="mt-2.5 text-[#767676] text-[15px] leading-[1.6] max-w-[460px]">
+                    <p className="mt-2.5 text-[#61656c] text-[15px] leading-[1.6] max-w-[460px]">
                       {feat.desc}
                     </p>
                   </div>
@@ -684,7 +685,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                         <div className="w-[98px] h-[192px] rounded-[20px] bg-[#161618] p-[4px] shadow-[0_18px_36px_-12px_rgba(0,0,0,0.45)] transition-transform duration-300 group-hover/sphone:-translate-y-1.5">
                           <div className="w-full h-full rounded-[16px] overflow-hidden relative bg-[#FAF4EC]">
                             <img
-                              src={phoneTheme.coverPosterUrl || phoneTheme.image}
+                              {...homeCover(phoneTheme)}
                               alt={phoneTheme.imageAlt}
                               loading="lazy"
                               decoding="async"
@@ -702,10 +703,10 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
 
               <div className="mt-6 px-1">
                 <h3 className="text-[22px] font-semibold text-[#141619] leading-snug font-sans">
-                  <span className="text-[#a8a8a8] font-medium mr-1.5">01 -</span>
+                  <span className="text-[#61656c] font-medium mr-1.5">01 -</span>
                   Pick a template
                 </h3>
-                <p className="mt-2.5 text-[#767676] text-[14.5px] leading-[1.6]">
+                <p className="mt-2.5 text-[#61656c] text-[14.5px] leading-[1.6]">
                   Browse our collection of {themes.length} handcrafted wedding &amp; celebration invite
                   templates — all unlocked 100% Free.
                 </p>
@@ -717,7 +718,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
               <div className="bg-white border border-[#efefef] rounded-[18px] h-[300px] relative overflow-hidden flex items-center justify-center p-4">
                 <div className="w-full max-w-[260px] space-y-2.5">
                   <div className="rounded-xl border border-[#ececec] bg-[#fafafa] px-3.5 py-2.5">
-                    <div className="text-[10px] uppercase tracking-wider text-[#9a9a9a] font-medium">
+                    <div className="text-[10px] uppercase tracking-wider text-[#61656c] font-medium">
                       Bride &amp; Groom
                     </div>
                     <div className="mt-0.5 text-[14px] font-semibold text-[#1a1a1a] h-[20px] flex items-center">
@@ -727,7 +728,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     <div className="rounded-xl border border-[#ececec] bg-[#fafafa] px-3.5 py-2.5">
-                      <div className="text-[10px] uppercase tracking-wider text-[#9a9a9a] font-medium">
+                      <div className="text-[10px] uppercase tracking-wider text-[#61656c] font-medium">
                         Wedding Date
                       </div>
                       <div className="mt-0.5 text-[13px] font-semibold text-[#1a1a1a]">
@@ -735,7 +736,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                       </div>
                     </div>
                     <div className="rounded-xl border border-[#ececec] bg-[#fafafa] px-3.5 py-2.5">
-                      <div className="text-[10px] uppercase tracking-wider text-[#9a9a9a] font-medium">
+                      <div className="text-[10px] uppercase tracking-wider text-[#61656c] font-medium">
                         Venue
                       </div>
                       <div className="mt-0.5 text-[13px] font-semibold text-[#1a1a1a] truncate">
@@ -745,7 +746,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                   </div>
                   <div className="flex items-center justify-between pt-1 px-1">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[10px] text-[#9a9a9a] font-medium mr-1">Theme</span>
+                      <span className="text-[10px] text-[#61656c] font-medium mr-1">Theme</span>
                       {['#7a1f2b', '#c9a34e', '#1f3a2e', '#2b2d42'].map((sw, idx) => (
                         <span
                           key={sw}
@@ -770,10 +771,10 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
 
               <div className="mt-6 px-1">
                 <h3 className="text-[22px] font-semibold text-[#141619] leading-snug font-sans">
-                  <span className="text-[#a8a8a8] font-medium mr-1.5">02 -</span>
+                  <span className="text-[#61656c] font-medium mr-1.5">02 -</span>
                   Personalize with your details
                 </h3>
-                <p className="mt-2.5 text-[#767676] text-[14.5px] leading-[1.6]">
+                <p className="mt-2.5 text-[#61656c] text-[14.5px] leading-[1.6]">
                   Add your names, dates, venues, photos, and love story — customize every detail in
                   real time.
                 </p>
@@ -787,7 +788,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                   <div className="rounded-2xl rounded-tl-sm bg-[#e7f8ee] border border-[#c9ecd6] p-2.5 shadow-sm">
                     <div className="rounded-xl bg-white overflow-hidden border border-[#e6e6e6] flex items-center gap-2.5 p-2">
                       <img
-                        src={themes[0].coverPosterUrl || themes[0].image}
+                        {...homeCover(themes[0])}
                         alt={themes[0].imageAlt}
                         loading="lazy"
                         decoding="async"
@@ -803,7 +804,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                         <div className="text-[12px] font-semibold text-[#1a1a1a] truncate">
                           {groomName || 'Aarav'} &amp; {brideName || 'Ananya'}&apos;s Wedding
                         </div>
-                        <div className="text-[10.5px] text-[#7a7a7a] truncate">
+                        <div className="text-[10.5px] text-[#61656c] truncate">
                           Tap to open 3D invite · Dec 14
                         </div>
                       </div>
@@ -833,10 +834,10 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
 
               <div className="mt-6 px-1">
                 <h3 className="text-[22px] font-semibold text-[#141619] leading-snug font-sans">
-                  <span className="text-[#a8a8a8] font-medium mr-1.5">03 -</span>
+                  <span className="text-[#61656c] font-medium mr-1.5">03 -</span>
                   Share one link on WhatsApp &amp; track RSVPs
                 </h3>
-                <p className="mt-2.5 text-[#767676] text-[14.5px] leading-[1.6]">
+                <p className="mt-2.5 text-[#61656c] text-[14.5px] leading-[1.6]">
                   Get one link for all your events. Share it on WhatsApp and track RSVPs
                   effortlessly.
                 </p>
@@ -853,7 +854,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
         <div className="max-w-[1080px] mx-auto px-5 sm:px-8">
           <div className="relative overflow-hidden rounded-[28px] border border-[#2a221b] text-[#fbf5ec] shadow-[0_32px_70px_-34px_rgba(18,13,9,0.65)] [background:radial-gradient(120%_75%_at_75%_0%,#2c2219_0%,#16110d_55%,#0d0a08_100%)]">
             <img
-              src={themes[0].coverPosterUrl || themes[0].image}
+              {...homeCover(themes[0])}
               alt=""
               aria-hidden="true"
               loading="lazy"
@@ -908,7 +909,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
         <div id="pricing" className="sr-only" />
         <div className="max-w-[1080px] mx-auto px-5 sm:px-8">
           <div className="text-center max-w-[680px] mx-auto">
-            <div className="font-dancing text-[24px] text-[#9b9b9b]">The difference</div>
+            <div className="font-dancing text-[24px] text-[#61656c]">The difference</div>
             <h2 className="mt-1 text-[26px] sm:text-[38px] leading-[1.15] font-semibold text-[#141619] font-sans">
               What Cards and Video Invites Can&apos;t Do
               <br className="hidden sm:inline" /> (But These Templates Can)
@@ -919,7 +920,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
             <div className="min-w-[680px] rounded-[26px] border border-[#e9e9e9] overflow-hidden bg-white shadow-[0_24px_60px_-35px_rgba(0,0,0,0.12)]">
               {/* Table Header */}
               <div className="grid grid-cols-[1.25fr_1fr_1fr_1.15fr] border-b border-[#ededed] text-[15px] font-semibold">
-                <div className="p-6 text-[#8b8b8b] font-medium">Feature</div>
+                <div className="p-6 text-[#61656c] font-medium">Feature</div>
                 <div className="p-6 text-center text-[#565656]">Printed Cards</div>
                 <div className="p-6 text-center text-[#565656]">WhatsApp Videos</div>
                 <div className="p-6 text-center bg-[#141518] text-white flex items-center justify-center gap-2">
@@ -953,7 +954,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                       >
                         <span className="absolute w-4 aspect-[9/19] -translate-x-1.5 -rotate-8 rounded-[4px] bg-[#161618] p-[1px] overflow-hidden">
                           <img
-                            src={rowThemeAlt.coverPosterUrl || rowThemeAlt.image}
+                            {...homeCover(rowThemeAlt)}
                             alt=""
                             loading="lazy"
                             decoding="async"
@@ -963,7 +964,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                         </span>
                         <span className="relative z-10 w-[18px] aspect-[9/19] translate-x-1 rotate-3 rounded-[4px] bg-[#161618] p-[1px] overflow-hidden shadow-xs">
                           <img
-                            src={rowTheme.coverPosterUrl || rowTheme.image}
+                            {...homeCover(rowTheme)}
                             alt=""
                             loading="lazy"
                             decoding="async"
@@ -974,8 +975,8 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                       </span>
                       <span>{row.label}</span>
                     </div>
-                    <div className="p-5 sm:p-6 text-center text-[#8a8a8a]">{row.values[0]}</div>
-                    <div className="p-5 sm:p-6 text-center text-[#8a8a8a]">{row.values[1]}</div>
+                    <div className="p-5 sm:p-6 text-center text-[#61656c]">{row.values[0]}</div>
+                    <div className="p-5 sm:p-6 text-center text-[#61656c]">{row.values[1]}</div>
                     <div className="p-5 sm:p-6 text-center bg-[#141518] text-white font-semibold flex items-center justify-center gap-2 h-full">
                       <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#22c55e]/20 text-[#4ade80] shrink-0">
                         <Check className="w-3.5 h-3.5" strokeWidth={2.8} />
@@ -996,7 +997,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
       <section id="testimonials" className="py-12 sm:py-20 bg-white">
         <div className="max-w-[1080px] mx-auto px-5 sm:px-8">
           <div className="text-center max-w-[680px] mx-auto">
-            <div className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#9a6d1f]">
+            <div className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#825919]">
               From our Google reviews
             </div>
             <h2 className="mt-2 text-[26px] sm:text-[38px] leading-[1.15] font-semibold text-[#141619] font-sans">
@@ -1031,7 +1032,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                 </blockquote>
                 <figcaption className="mt-5 pt-4 border-t border-[#ece3d5] flex items-center justify-between text-[13.5px]">
                   <span className="font-semibold text-[#141619]">{rev.name}</span>
-                  <span className="text-[12px] text-[#8a7e70]">Google review</span>
+                  <span className="text-[12px] text-[#706253]">Google review</span>
                 </figcaption>
               </figure>
             ))}
@@ -1049,7 +1050,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
         <div className="max-w-[1080px] mx-auto px-5 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="max-w-[620px]">
-              <div className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#9a6d1f]">
+              <div className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#825919]">
                 Nimantran Journal
               </div>
               <h2 className="mt-2 text-[26px] sm:text-[40px] leading-[1.14] font-semibold tracking-[-0.02em] text-[#141619] font-sans">
@@ -1075,7 +1076,7 @@ export const InvifestSectionsBelowFold: React.FC<InvifestSectionsBelowFoldProps>
                 className="group flex flex-col justify-between rounded-[22px] bg-white border border-[#ece3d5] p-6 transition-all duration-300 hover:border-[#cbb899] hover:-translate-y-0.5 hover:shadow-[0_22px_44px_-26px_rgba(32,22,10,0.2)] text-left cursor-pointer"
               >
                 <div>
-                  <div className="flex items-center gap-2 text-[11.5px] font-medium text-[#8a7e70]">
+                  <div className="flex items-center gap-2 text-[11.5px] font-medium text-[#706253]">
                     <span className="px-2.5 py-0.5 rounded-full bg-[#f6efe4] text-[#7a5a20] border border-[#eadbc2]">
                       {post.category}
                     </span>
