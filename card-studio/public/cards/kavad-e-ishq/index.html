@@ -2085,7 +2085,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
   <script src="/cards/utsav-pustika/lib/three.iife.min.js"></script>
   <script src="/cards/kavad-e-ishq/audio.js?v=67"></script>
   <script src="/cards/kavad-e-ishq/ticketPng.js?v=61"></script>
-  <script src="/cards/kavad-e-ishq/scene.js?v=69"></script>
+  <script src="/cards/kavad-e-ishq/scene.js?v=71"></script>
   <script>
     (function () {
       if (window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === '1') {
@@ -2499,9 +2499,11 @@ body .hud-bottom .dock{width:min(100%,420px)}
           }
         }
 
-        if (['family','musician','pandit'].includes(meta.roleKey)) {
-          name = rel;
-          rel = '';
+        if (['family','musician','pandit','prop'].includes(meta.roleKey)) {
+          const names = STATE.propNames || {};
+          const en = names[meta.id + '_en']?.trim();
+          const hindi = names[meta.id + '_hi']?.trim();
+          name = (hi ? hindi || en : en || hindi) || (hi ? meta.nameHi : meta.nameEn) || name;
         }
         const ROLE_ICONS = {
           crown: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l1-10-6 4-4-7-4 7-6-4 1 10zm2 2h14v1.5H5V20z"/></svg>',
@@ -3353,6 +3355,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
         if (data.personalNoteEn !== undefined) STATE.personalNoteEn = String(data.personalNoteEn || '').trim();
         if (data.personalNoteHi !== undefined) STATE.personalNoteHi = String(data.personalNoteHi || '').trim();
 
+        STATE.propNames = data.kavadPropNames || {};
+        hidePropNotify();
         if ('weddingHashtag' in data) {
           const tag = String(data.weddingHashtag || '').trim().replace(/^#+/,'');
           STATE.hashtag = tag ? '#' + tag : '';

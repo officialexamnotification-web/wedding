@@ -1537,8 +1537,8 @@
 
     // Build Transition Double-Gates (Only summoned while stepping forward between ceremonies!)
     const gateH = 2.86;
-    const gateW = 2.1;
-    function makeCorridorDoubleGate(gateZ, frameCol, texL, texR) {
+    const gateW = kW * (gateH - 0.08) / kH;
+    function makeCorridorDoubleGate(gateZ, frameCol, texL, texR, runnerTex) {
       const gate = new THREE.Group();
       gate.position.set(0, FLOOR_Y + gateH * 0.5, gateZ);
 
@@ -1586,24 +1586,54 @@
         gate.add(post);
       });
 
-      const dL = buildCarvedWoodDoor({ wDoor: gateW * 0.5, hDoor: gateH - 0.08, thick: 0.065, side: 'L', frameColor: frameCol, frontTex: texL, innerTex: texR, hasHinges: true });
-      dL.pivot.position.set(-gateW * 0.5, 0, 0);
-      gate.add(dL.pivot);
+      // Match the painted entrance exactly. The casing stays fixed while
+      // the front and back of each solid leaf rotate around its jamb.
+      const height = gateH - 0.08;
+      const scale = height / kH;
+      const faceZ = 0.072;
+      function wing(left, innerTex) {
+        const { pivot } = buildCarvedWoodDoor({
+          wDoor: gateW / 2, hDoor: height, thick: 0.09,
+          side: left ? 'L' : 'R', frameColor: 0x381c0e,
+          frontTex: paint, innerTex, cleanFace: true, hasHinges: false,
+        });
+        pivot.position.set((left ? -1 : 1) * gateW / 2, 0, faceZ - 0.047);
+        pivot.traverse(mesh => {
+          if (mesh.material?.map === paint)
+            cropFace(mesh, left ? jamb : 0.5, lintel, left ? 0.5 : 1-jamb, sill);
+        });
+        gate.add(pivot);
+        registerHit(pivot, 'door');
+        return pivot;
+      }
+      const dL = wing(true, texL);
+      const dR = wing(false, texR);
+      function casing(l,t,r,b) {
+        const edge = new THREE.Mesh(new THREE.PlaneGeometry(imageW*scale*(r-l), imageH*scale*(b-t)),
+          new THREE.MeshBasicMaterial({map:paint, toneMapped:false}));
+        cropFace(edge,l,t,r,b);
+        edge.position.set(imageW*scale*((l+r)/2-0.5), imageH*scale*(lintel+sill-t-b)/2, 0.135);
+        gate.add(edge);
+      }
+      casing(0,0,1,lintel);
+      casing(0,lintel,jamb,sill);
+      casing(1-jamb,lintel,1,sill);
+      casing(0,sill,1,sill+0.018);
 
-      const dR = buildCarvedWoodDoor({ wDoor: gateW * 0.5, hDoor: gateH - 0.08, thick: 0.065, side: 'R', frameColor: frameCol, frontTex: texR, innerTex: texL, hasHinges: true });
-      dR.pivot.position.set(gateW * 0.5, 0, 0);
-      gate.add(dR.pivot);
-
-      registerHit(dL.pivot, 'door');
-      registerHit(dR.pivot, 'door');
+      const runner = new THREE.Mesh(new THREE.PlaneGeometry(gateW, 12),
+        new THREE.MeshStandardMaterial({map: runnerTex, roughness: 0.96}));
+      runner.rotation.x = -Math.PI/2;
+      runner.position.set(0,FLOOR_Y+0.012,gateZ-2);
+      runner.receiveShadow = true;
+      corridorGroup.add(runner);
       gate.visible = false;
       corridorGroup.add(gate);
-      return { gate, dL: dL.pivot, dR: dR.pivot };
+      return { gate, dL, dR, runner };
     }
 
-    const gate1 = makeCorridorDoubleGate(-13.8, 0x0f3223, emeraldTexL, emeraldTexR);
-    const gate2 = makeCorridorDoubleGate(-25.8, 0x0f1b3d, indigoTexL, indigoTexR);
-    const gate3 = makeCorridorDoubleGate(-37.8, 0x450c11, sanctumTexL, sanctumTexR);
+    const gate1 = makeCorridorDoubleGate(-13.8, 0x0f3223, emeraldTexL, emeraldTexR, mehendiWalkTex);
+    const gate2 = makeCorridorDoubleGate(-25.8, 0x0f1b3d, indigoTexL, indigoTexR, sangeetWalkTex);
+    const gate3 = makeCorridorDoubleGate(-37.8, 0x450c11, sanctumTexL, sanctumTexR, vivahWalkTex);
 
     // ════════════════════════════════════════════════════════════════
     // 3D ARTISANAL RAJASTHANI CHARACTER BUILDER (Bride, Groom & 6-8 Family/Folk)
@@ -2500,7 +2530,7 @@
     tableKalash.position.set(0, 0.178, -0.075);
     haldiBajot.add(tableKalash);
     registerHit(haldiBajot, 'havan', {
-      stage: 1, roleKey: 'prop',
+      id: 'haldiBajot', stage: 1, roleKey: 'prop',
       nameEn: 'Haldi & Kanku Thaal', nameHi: 'हल्दी एवं कंकू थाल',
       relationEn: 'Ceremonial Bajot', relationHi: 'पूजा बाजोट एवं कलश',
       actionEn: 'Saffron turmeric paste & auspicious kumkum', actionHi: 'शुभ हल्दी, कुंकुम एवं मंगल कलश',
@@ -2833,7 +2863,7 @@
     swingSeatPivot.add(mehendiGroom.root);
 
     registerHit(swingSeatPivot, 'couple', {
-      stage: 2, roleKey: 'prop',
+      id: 'swingSeatPivot', stage: 2, roleKey: 'prop',
       nameEn: 'Floral Mehendi Jhoola', nameHi: 'पुष्प मेहंदी झूला',
       relationEn: 'Marigold & Rosewood Swing', relationHi: 'गेंदे के फूलों से सजा झूला',
       actionEn: 'Traditional emerald bagh swing for the couple', actionHi: 'वर-वधू के लिए सजा हरित प्रांगण झूला',
@@ -2878,7 +2908,7 @@
       mehendiPatla.add(cone);
     }
     registerHit(mehendiPatla, 'havan', {
-      stage: 2, roleKey: 'prop',
+      id: 'mehendiPatla', stage: 2, roleKey: 'prop',
       nameEn: 'Henna & Cones Thaal', nameHi: 'मेहंदी एवं कोन थाल',
       relationEn: 'Bridal Mehendi Patla', relationHi: 'सोजत मेहंदी पटला',
       actionEn: 'Fresh organic Sojat henna cones', actionHi: 'ताज़ी सोजत मेहंदी की कोन',
@@ -2908,7 +2938,7 @@
     mDrum.position.set(0, 0.125, 0);
     dholkiPatla.add(mDrum);
     registerHit(dholkiPatla, 'dholak', {
-      stage: 2, roleKey: 'prop',
+      id: 'dholkiPatla', stage: 2, roleKey: 'prop',
       nameEn: 'Mehendi Dholki', nameHi: 'मेहंदी ढोलकी',
       relationEn: 'Folk Rhythm Drum', relationHi: 'पारंपरिक लोक वाद्य',
       actionEn: 'Playing wedding banna-banni folk songs', actionHi: 'बन्ना-बन्नी गीतों की थाप',
@@ -3156,7 +3186,7 @@
     );
     ravanhathaGrp.add(bowArc);
     registerHit(ravanhathaGrp, 'ravanhatha', {
-      stage: 3, roleKey: 'prop',
+      id: 'ravanhathaGrp', stage: 3, roleKey: 'prop',
       nameEn: 'Rajasthani Ravanhatha', nameHi: 'राजस्थानी रावणहत्था',
       relationEn: 'Ancient Bowed Folk Fiddle', relationHi: 'पारंपरिक लोक सारंगी वाद्य',
       actionEn: 'Soulful Mewar desert melody', actionHi: 'मेवाड़ की सुरीली लोक धुन',
@@ -3196,7 +3226,7 @@
       dholakGrp.add(hoop);
     });
     registerHit(dholakGrp, 'dholak', {
-      stage: 3, roleKey: 'prop',
+      id: 'dholakGrp', stage: 3, roleKey: 'prop',
       nameEn: 'Sheesham Dholak', nameHi: 'शीशम ढोलक',
       relationEn: 'Rhythmic Wedding Drum', relationHi: 'उत्सव की थाप',
       actionEn: 'Heartbeat of the Sangeet dance floor', actionHi: 'संगीत संध्या की मधुर ताल',
@@ -3248,7 +3278,7 @@
       tablaGroup.add(syahi);
     });
     registerHit(tablaGroup, 'dholak', {
-      stage: 3, roleKey: 'prop',
+      id: 'tablaGroup', stage: 3, roleKey: 'prop',
       nameEn: 'Copper Tabla Jodi', nameHi: 'ताम्र तबला जोड़ी',
       relationEn: 'Classical Percussion', relationHi: 'शास्त्रीय संगत वाद्य',
       actionEn: 'Live teen-taal accompaniment', actionHi: 'संगीत महफ़िल की तीनताल संगत',
@@ -3495,7 +3525,7 @@
     bellCup.position.y = -0.11;
     bellPivot.add(bellCup);
     registerHit(bellPivot, 'bell', {
-      stage: 4, roleKey: 'prop',
+      id: 'bellPivot', stage: 4, roleKey: 'prop',
       nameEn: 'Sacred Temple Ghanti', nameHi: 'पावन मंदिर घंटी',
       relationEn: 'Brass Mandap Bell', relationHi: 'पीतल की मंगल घंटी',
       actionEn: 'Ring for auspicious blessings', actionHi: 'शुभ आशीर्वाद हेतु घंटी बजाएँ',
@@ -3556,7 +3586,7 @@
       havanFlames.push(fl);
     }
     registerHit(havanStep1, 'havan', {
-      stage: 4, roleKey: 'prop',
+      id: 'havanStep1', stage: 4, roleKey: 'prop',
       nameEn: 'Sacred Havan Kund', nameHi: 'पावन हवन कुंड',
       relationEn: 'Vedic Agni Witness', relationHi: 'सप्तपदी साक्षी अग्निदेव',
       actionEn: 'Seven sacred vows around the holy fire', actionHi: 'अग्नि को साक्षी मानकर सात फेरे',
@@ -3603,7 +3633,7 @@
     shankh.position.set(0.075, 0.17, 0.02);
     aartiStand.add(shankh);
     registerHit(aartiStand, 'bell', {
-      stage: 4, roleKey: 'prop',
+      id: 'aartiStand', stage: 4, roleKey: 'prop',
       nameEn: 'Aarti Thali & Shankh', nameHi: 'आरती थाली एवं शंख',
       relationEn: 'Brass Puja Stand', relationHi: 'मंगल आरती एवं शंखनाद',
       actionEn: 'Auspicious conch & glowing brass diya', actionHi: 'शुभ शंखनाद एवं अखंड ज्योति',
@@ -4092,7 +4122,7 @@
       latchRingMat.opacity = 0.12 + Math.sin(elapsed * 3) * 0.08;
       corridorGroup.visible = currentProgress > 0.001;
       [gate1, gate2, gate3].forEach((gate, i) => {
-        const angle = smoothstep(0.36, 0.665, contStage - i - 1) * Math.PI / 2;
+        const angle = smoothstep(0.41, 0.73, contStage - i - 1) * Math.PI / 2;
         gate.dL.rotation.y = angle;
         gate.dR.rotation.y = -angle;
       });
@@ -4130,15 +4160,20 @@
       diyaLight.visible = kavadExterior.visible;
 
       chamber1.visible = currentProgress > 0.001 && cz > -7.8;
+      // Keep the carpet underfoot after the camera passes the jamb.
+      for (const {gate, runner} of [gate1, gate2, gate3]) {
+        const distance = cz - gate.position.z;
+        runner.visible = distance < 6.2 && distance > -8;
+      }
       gate1.gate.visible = cz < -7.6 && cz > -13.8;
 
-      chamber2.visible = cz < -12.0 && cz > -19.8;
+      chamber2.visible = cz < -8.0 && cz > -19.8;
       gate2.gate.visible = cz < -19.6 && cz > -25.8;
 
-      chamber3.visible = cz < -24.0 && cz > -31.8;
+      chamber3.visible = cz < -20.0 && cz > -31.8;
       gate3.gate.visible = cz < -31.6 && cz > -37.8;
 
-      chamber4.visible = cz < -36.0;
+      chamber4.visible = cz < -32.0;
 
       // Track Key/Chamber Lighting & Petal Rain along the walk corridor
       keyLight.position.set(3.2, 5.2, targetLookZ + 5.6);

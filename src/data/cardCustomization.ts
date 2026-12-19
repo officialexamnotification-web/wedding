@@ -82,6 +82,7 @@ export interface CardCustomization {
   dateLabel: string;
   dateLabelHi?: string;
   targetIsoDate: string;
+  kavadPropNames?: Record<string, string>;
   departureCode?: string;
   destinationCode?: string;
   cityLabel: string;
@@ -994,6 +995,9 @@ export function encodeShareUrl(
       assignIfChanged('gph', custom.groomParentsHi, base.groomParentsHi);
       assignIfChanged('bpe', custom.brideParentsEn, base.brideParentsEn);
       assignIfChanged('bph', custom.brideParentsHi, base.brideParentsHi);
+      if (theme.id === 'kavad-e-ishq' && custom.kavadPropNames && Object.keys(custom.kavadPropNames).length) {
+        diff.kpn = custom.kavadPropNames;
+      }
       assignIfChanged('ht', custom.weddingHashtag, base.weddingHashtag);
       assignIfChanged('k1e', custom.littleOnesLineEn, base.littleOnesLineEn);
       assignIfChanged('k1h', custom.littleOnesLineHi, base.littleOnesLineHi);
@@ -1207,6 +1211,11 @@ export function resolveLocationState(): DecodedLocationState | null {
       if (data.gph !== undefined) decodedCustom.groomParentsHi = data.gph;
       if (data.bpe !== undefined) decodedCustom.brideParentsEn = data.bpe;
       if (data.bph !== undefined) decodedCustom.brideParentsHi = data.bph;
+      if (resolvedTheme.id === 'kavad-e-ishq' && data.kpn && typeof data.kpn === 'object') {
+        decodedCustom.kavadPropNames = Object.fromEntries(Object.entries(data.kpn).filter(
+          (entry): entry is [string, string] => /^\w+_(en|hi)$/.test(entry[0]) && typeof entry[1] === 'string'
+        ));
+      }
       if (data.ht !== undefined) decodedCustom.weddingHashtag = data.ht;
       if (data.k1e !== undefined) decodedCustom.littleOnesLineEn = data.k1e;
       if (data.k1h !== undefined) decodedCustom.littleOnesLineHi = data.k1h;

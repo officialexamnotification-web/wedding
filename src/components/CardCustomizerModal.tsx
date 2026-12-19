@@ -1,3 +1,4 @@
+import { kavadProps } from '../data/kavadProps';
 import { shortInvite } from '../utils/shortInvite';
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -1512,6 +1513,35 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
 
                 {activeTab === 'details' && (
                   <>
+                    {theme.id === 'kavad-e-ishq' && (
+                      <details className="rounded-xl border border-[#D8C8AA] bg-white p-4">
+                        <summary className="cursor-pointer text-sm font-semibold text-[#842626]">3D Characters &amp; Props</summary>
+                        <p className="my-2 text-xs">Tap a character or object to see its name. Couple and parent names follow family details. Clear both fields to restore defaults.</p>
+                        {['Haldi', 'Mehendi', 'Sangeet', 'Wedding'].map((scene, i) => (
+                          <details key={scene} className="border-t border-[#eadbc6] py-2">
+                            <summary className="cursor-pointer text-sm font-semibold">{i+1} · {scene}</summary>
+                            {kavadProps.filter(item => item.stage === i+1).map(item => (
+                              <fieldset key={item.id} className="mt-3 grid min-w-0 grid-cols-2 gap-2">
+                                <legend className="text-xs font-medium">{item.label}</legend>
+                                {(['en','hi'] as const).map(lang => {
+                                  const key = item.id + '_' + lang;
+                                  const names = customization.kavadPropNames || {};
+                                  return <label key={key} className="min-w-0 text-xs">{lang === 'en' ? 'English' : 'हिन्दी'}
+                                    <input className="mt-1 w-full rounded-lg border border-[#C8B493] p-2" maxLength={48}
+                                      placeholder={names[item.id + (lang === 'hi' ? '_en' : '_hi')] || item[lang]} value={names[key] ?? ''}
+                                      onChange={e => {
+                                        const next = { ...names, [key]: e.target.value };
+                                        if (!next[key].trim()) delete next[key];
+                                        updateField('kavadPropNames', next);
+                                      }} />
+                                  </label>;
+                                })}
+                              </fieldset>
+                            ))}
+                          </details>
+                        ))}
+                      </details>
+                    )}
                     {theme.id === 'shahi-shaadi-express' && (
                       <fieldset className="rounded-xl border border-[#D8C8AA] bg-white p-4">
                         <legend className="px-1 text-sm font-semibold text-[#103b2c]">Boarding pass route</legend>
