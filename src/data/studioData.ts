@@ -65,6 +65,27 @@ export interface InviteTheme {
 
 const STUDIO_THEME_DATA: InviteTheme[] = [
   {
+    accentHex: '#761d17', panoramicBgHex: '#fff6da', panoramicBorderHex: '#c68f34',
+    id: 'kavad-e-ishq', slug: 'invites/kavad-e-ishq', indexLabel: '44',
+    name: 'Kavad-e-Ishq', nameHi: 'कावड़-ए-इश्क़', regionLabel: 'Udaipur · Mewar Kavad',
+    category: 'royal', tradition: 'hindu', celebrationType: 'wedding', tier: 'Royal Studio',
+    originalPrice: '₹2,699', priceNote: 'FREE · 100% Free Forever',
+    gestureLabel: 'Scroll to unfold the Kavad',
+    tagline: 'Open the painted doors of a Rajasthani Kavad to discover a wedding in Udaipur.',
+    description: 'Each folding panel reveals a celebration, from the Haldi courtyard to the wedding mandap. Open the Patrika for family blessings, ceremony times and the farewell gathering.',
+    image: 'https://kavad44.wedding-media-3ks.pages.dev/assets/cover_kavad.jpg', coverPosterUrl: 'https://kavad44.wedding-media-3ks.pages.dev/assets/cover_kavad.jpg',
+    imageAlt: 'Painted doors of a traditional Rajasthani Kavad wedding invitation',
+    standalonePagePath: '/cards/kavad-e-ishq/',
+    deliverables: [
+      'Interactive 3D folding doors and automatic walkthrough',
+      'Four ceremony chambers and a farewell gathering',
+      'Personalized keepsake pass with PNG download',
+      'Scratch to reveal the wedding date and live countdown',
+      'English and Hindi invitation with map, calendar and WhatsApp RSVP',
+    ],
+    featured: true,
+  },
+  {
     id: 'shahi-shaadi-express',
     slug: 'invites/shahi-shaadi-express',
     indexLabel: '43',

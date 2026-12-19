@@ -55,6 +55,7 @@ export interface MonogramStyleMeta {
     | 'ocean-pearl'
     | 'patrika-katha-crest'
     | 'meenakari-medallion'
+    | 'kavad-arch'
     | 'shahi-express-crest'
     | 'utsav-pustika-crest'
     | 'ram-bow-lotus';
@@ -73,6 +74,13 @@ export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
     darkStroke: '#F0D69A',
     darkAccent: '#FFF4DF',
     geometryKind: 'lotus',
+  },
+  'kavad-e-ishq': {
+    themeId: 'kavad-e-ishq', styleName: 'Mewar Kavad Arch',
+    motifSummary: 'Gold temple arch with twin initials on red lacquer',
+    layout: 'inline-serif', fontClass: 'font-display', canvasFont: 'Georgia, serif',
+    lightStroke: '#761d17', lightAccent: '#c68f34', darkStroke: '#fff6da', darkAccent: '#fad27e',
+    geometryKind: 'kavad-arch',
   },
   'shahi-shaadi-express': {
     themeId: 'shahi-shaadi-express',
@@ -642,6 +650,12 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
           ? 'w-32 h-36'
           : 'w-[72px] h-[84px]';
 
+  if (themeId === 'kavad-e-ishq') return (
+    <svg className={dimensions + ' ' + className} viewBox="0 0 100 100" aria-label="Kavad-e-Ishq" role="img">
+      <path d="M5 95V34H15Q15 20 38 15L50 4 62 15Q85 20 85 34H95V95Z" fill="#761d17" stroke="#fad27e" strokeWidth="3"/>
+      <text x="50" y="69" fill="#fff6da" fontFamily="Georgia, serif" fontSize="31" textAnchor="middle">{gChar}&amp;{bChar.toUpperCase()}</text>
+    </svg>
+  );
   if (themeId === 'shahi-shaadi-express') {
     return (
         <svg className={dimensions + ' ' + className} viewBox="0 0 140 112" fill="none" role="img" aria-label="Shahi Shaadi Express">

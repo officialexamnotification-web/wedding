@@ -249,6 +249,7 @@ export function defaultCountdownTarget(theme: InviteTheme): string {
     case 'shubho-drishti': return '2027-01-24T19:15';
     case 'tides-of-love-goa': return '2027-02-06T17:30';
     case 'vrindavan-mandir-walk-in': return '2027-02-14T19:00';
+    case 'kavad-e-ishq': return '2027-02-14T18:45';
     case 'shahi-shaadi-express':
     case 'utsav-pustika': return '2027-11-22T19:00';
     case 'devbhoomi-sangam': return '2027-11-22T09:30';
@@ -283,6 +284,13 @@ function getStandaloneThemeEvents(themeId: string): CustomEventItem[] | null {
     makeEvent('shubho-gaye-holud', 'Gaye Holud', 'গায়ে হলুদ', 'Turmeric blessings and a bright family welcome', '23 January 2027', '২৩ জানুয়ারি ২০২৭', '8:00 AM', 'Rajbari Bawali Courtyard', 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ', 'Yellow and ivory traditional attire', '#9A7B35', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-holud.jpg', 'Golden Gaye Holud celebration in a Bengali courtyard', ['#9A7B35', '#E3BB55', '#F7E9C8']),
     makeEvent('shubho-biye', 'Biye', 'শুভ বিবাহ', 'A traditional Bengali wedding beneath the chhadnatala', '24 January 2027', '২৪ জানুয়ারি ২০২৭', '7:15 PM', 'Rajbari Bawali Courtyard', 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ', 'Bengali wedding attire', '#9C1B24', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-biye.jpg', 'Bride and groom at a traditional Bengali wedding ceremony', ['#9C1B24', '#B8893A', '#F7E9C8']),
     makeEvent('shubho-bou-bhaat', 'Bou Bhaat', 'বউ ভাত', 'A warm reception hosted by the newlyweds’ family', '26 January 2027', '২৬ জানুয়ারি ২০২৭', '7:30 PM', 'The Banerjee Family Courtyard', 'ব্যানার্জী পরিবারের প্রাঙ্গণ', 'Festive Bengali attire', '#9E4B28', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-boubhaat.jpg', 'Bengali Bou Bhaat reception and family celebration', ['#9E4B28', '#D3A456', '#F7E9C8']),
+  ];
+  if (themeId === 'kavad-e-ishq') return [
+    { ...makeEvent("kavad-1", "Haldi & Kanku Tilak Courtyard", "हल्दी एवं कंकू तिलक आँगन", "Sunlit saffron urli bowls, marigold baskets & Rajasthani folk blessings", "Fri, 12 Feb 2027", "शुक्रवार, 12 फ़रवरी 2027", "11:00 AM Onwards", "Surya Chowk Courtyard, Udaipur", "सूर्य चौक आँगन, उदयपुर", "Turmeric Gold & Crimson", "#F4C636", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_1_haldi.jpg", "Haldi & Kanku Tilak Courtyard", ['#F4C636', '#D9481E', '#FFF3D6']), attireHi: "पीतांबरी हल्दी एवं सिंदूरी" },
+    { ...makeEvent("kavad-2", "Mehendi & Floral Jhoola", "मेहंदी एवं पुष्प झूला उत्सव", "Emerald lattice courtyard, henna artistry & swaying marigold swing", "Sat, 13 Feb 2027", "शनिवार, 13 फ़रवरी 2027", "1:30 PM to 4:30 PM", "Bageecha Jal Mahal Lawn", "बगीचा जल महल प्रांगण", "Malachite Emerald & Rose", "#1E6B47", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_2_mehendi.jpg", "Mehendi & Floral Jhoola", ['#1E6B47', '#F285AC', '#F5CF74']), attireHi: "पन्ना हरा एवं गुलाबी" },
+    { ...makeEvent("kavad-3", "Sangeet & Ravanhatha Night", "संगीत एवं रावणहत्था महफ़िल", "Starlit Mewar court with bowed Ravanhatha fiddle, dholak & Kalbeliya dance", "Sat, 13 Feb 2027", "शनिवार, 13 फ़रवरी 2027", "7:30 PM Onwards", "Chandra Darbar Hall, Udaipur", "चंद्र दरबार हॉल, उदयपुर", "Peacock Indigo & Zari Gold", "#182E66", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_3_sangeet.jpg", "Sangeet & Ravanhatha Night", ['#182E66', '#E5B349', '#A81E49']), attireHi: "मयूर नीला एवं सुनहरी ज़री" },
+    { ...makeEvent("kavad-4", "Sacred Vivah Mandap & Saat Phere", "पावन विवाह मंडप एवं सप्तपदी फेरे", "Glowing havan fire, brass temple bell, saat phere & rose-petal blessings", "Sun, 14 Feb 2027", "रविवार, 14 फ़रवरी 2027", "6:45 PM Muhurat", "Garbhagriha Sandstone Mandap", "गर्भगृह लाल पाषाण मंडप", "Bridal Crimson & Royal Ivory", "#8F1E18", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_4_vivah.jpg", "Sacred Vivah Mandap & Saat Phere", ['#8F1E18', '#FAF1DE', '#E6B84C']), attireHi: "राजसी लाल एवं स्वर्ण आइवरी" },
+    { ...makeEvent("kavad-5", "Sunrise Aashirwad & Vidai", "प्रातःकालीन आशीर्वाद एवं विदाई", "Morning prayers, blessings from elders & royal farewell feast", "Mon, 15 Feb 2027", "सोमवार, 15 फ़रवरी 2027", "8:30 AM Sunrise", "Aravalli Palace Terrace", "अरावली महल छत", "Ivory Silk & Pastels", "#FAF1DE", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_5_aashirwad.jpg", "Sunrise Aashirwad & Vidai", ['#FAF1DE', '#DFB356', '#9D6F22']), attireHi: "आइवरी सिल्क एवं हल्के रंग" },
   ];
   if (themeId === 'shahi-shaadi-express') return [
     makeEvent('express-swagat', 'Swagat Junction · Welcome & Tilak', 'स्वागत जंक्शन · तिलक उत्सव', 'Marigold garlands, brass aarti thali & warm Jaipur hospitality on arrival', '20 November 2027', '20 नवंबर 2027', '4:00 PM Onwards', 'Swagat Courtyard, Chandra Mahal Palace', 'स्वागत प्रांगण, चंद्र महल पैलेस', 'Pastel silks & festive Jaipur accents', '#8E1B2B', 'https://express43.wedding-media-3ks.pages.dev/assets/station_1_swagat.jpg', 'Jaipur pink sandstone railway station platform decorated with marigold garlands for royal wedding welcome', ['#8E1B2B', '#C89D48', '#FAF2E0']),
@@ -687,6 +695,16 @@ export function getDefaultCustomization(
     cardLangMode: 'both',
     editorInputLang: 'en',
     enabledSections,
+    ...(theme.id === 'kavad-e-ishq' ? {
+      dateLabel: '14 February 2027', dateLabelHi: '14 फ़रवरी 2027',
+      cityLabel: 'Udaipur', cityLabelHi: 'उदयपुर',
+      venueName: 'Jagmandir Kavad Haveli', venueNameHi: 'जगमंदिर कावड़ हवेली',
+      directionsNote: '', directionsNoteHi: '', venueMapUrl: '',
+      rsvpDeadline: '1 February 2027', rsvpDeadlineHi: '1 फ़रवरी 2027',
+      songTitle: '',
+      personalNoteEn: 'As the painted doors open, we invite you to join our families in Udaipur and bless our first steps together.',
+      personalNoteHi: 'कावड़ के पट खुलते ही उदयपुर में हमारे विवाहोत्सव का निमंत्रण स्वीकार करें और हमें अपना आशीर्वाद दें।',
+    } : {}),
     ... (theme.id === 'shahi-shaadi-express' ? {
       departureCode: 'DEL', destinationCode: 'JPR',
       dateLabel: '20 – 22 November 2027', dateLabelHi: '20 – 22 नवंबर 2027',

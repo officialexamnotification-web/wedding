@@ -71,7 +71,7 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
       switch (event.data?.type) {
         case 'nimantran:rsvp-submit': {
           const reply = event.data.payload;
-          if (!['devbhoomi-sangam','utsav-pustika','shahi-shaadi-express'].includes(theme.id) || !reply?.guestName) return;
+          if (!['devbhoomi-sangam','kavad-e-ishq','utsav-pustika','shahi-shaadi-express'].includes(theme.id) || !reply?.guestName) return;
           void onSubmitRsvp?.({
             guestName: reply.guestName, guestPhone: reply.phone, guestCount: reply.guestCount,
             attendanceStatus: reply.attending ? 'attending' : 'declined', blessingNote: reply.message,

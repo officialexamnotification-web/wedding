@@ -1,0 +1,3455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kavad-e-Ishq — Interactive 3D Rajasthani Wooden Shrine Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Corinthia:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Italiana&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --geru-950: #1b0605;
+      --geru-900: #350c0a;
+      --geru-800: #661713;
+      --crimson: #8f1e18;
+      --cream: #faf1de;
+      --ink: #26140e;
+      --ink-soft: #634636;
+      --gold: #dfb356;
+      --gold-bright: #f7dc8d;
+      --gold-deep: #9d6f22;
+
+      /* Shahi Mohar (Ivory Suite) Patrika tokens */
+      --sm-paper: #f3ede2;
+      --sm-card: #faf7f0;
+      --sm-alt: #eae1d2;
+      --sm-ink: #2a1e1b;
+      --sm-muted: #69564e;
+      --sm-accent: #8c1d28;
+      --sm-gold: #b8924a;
+
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --display: 'Cinzel', Georgia, serif;
+      --italiana: 'Italiana', 'Cormorant Garamond', Georgia, serif;
+      --script: 'Corinthia', 'Cormorant Garamond', cursive;
+      --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+      --hindi: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #190605;
+      color: var(--cream);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar, body::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    body.lang-hi .font-hi, body.lang-hi h1, body.lang-hi h2, body.lang-hi h3, body.lang-hi p {
+      font-family: var(--hindi), var(--serif);
+    }
+
+    /* 5-Layer Continuous Synced Chittorgarh Backdrop */
+    .stage-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #190605;
+    }
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      will-change: opacity, transform;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+    .bg-layer.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .bg-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+      filter: brightness(0.96) saturate(1.08) contrast(1.04);
+    }
+    .stage-bg-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(16, 5, 4, 0.72) 0%,
+        rgba(16, 5, 4, 0.24) 22%,
+        rgba(14, 4, 3, 0.0) 68%,
+        rgba(14, 4, 3, 0.36) 86%,
+        rgba(10, 3, 2, 0.78) 100%
+      );
+      transition: background 0.6s ease;
+    }
+
+    /* Full-Viewport WebGL Stage */
+    #kavadViewport {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      touch-action: none;
+      cursor: grab;
+    }
+    #kavadViewport:active {
+      cursor: grabbing;
+    }
+
+    /* ── Unified Top HUD Stack (Matches Shahi Shaadi & Shahi Shikara) ── */
+    .hud-top {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 12;
+      padding: max(12px, env(safe-area-inset-top)) 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+    .hud-brand {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .hud-kicker {
+      display: none;
+    }
+    .hud-couple {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #5b1812 0%, #2a0907 72%, #190403 100%);
+      border: 1.5px solid #e6c16d;
+      box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 236, 179, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      color: #fff3d2;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .hud-couple::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      border: 0.75px solid rgba(230, 193, 109, 0.5);
+      pointer-events: none;
+    }
+    .mono-letter {
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+    }
+    .mono-amp {
+      font-style: italic;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #f3ce74;
+      line-height: 1;
+      margin: 0 -0.5px;
+      transform: translateY(0.5px);
+    }
+    .hud-actions {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(247, 220, 141, 0.36);
+      background: rgba(24, 6, 5, 0.82);
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .icon-btn:hover {
+      background: rgba(94, 21, 16, 0.92);
+      border-color: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+    .icon-btn.active {
+      background: var(--gold);
+      color: #210805;
+      border-color: var(--gold-bright);
+    }
+
+    /* Standard Borderless Top Plate Header (Matches Shahi Shaadi & Shahi Shikara) */
+    .stage-caption {
+      pointer-events: none;
+      align-self: flex-start;
+      text-align: left;
+      width: 100%;
+      max-width: 340px;
+      padding: 2px 2px 0;
+      background: none;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .stage-caption-overline {
+      font-family: var(--sans);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      opacity: 0.96;
+      margin-bottom: 2px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stage-caption-title {
+      margin: 0;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(22px, 5.2vw, 30px);
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.06;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 1px 4px rgba(0, 0, 0, 0.85);
+      text-wrap: balance;
+    }
+    body.lang-hi .stage-caption-title {
+      font-style: normal;
+      font-size: clamp(19px, 4.6vw, 25px);
+      line-height: 1.2;
+    }
+    .stage-caption-sub {
+      margin-top: 3px;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      color: rgba(248, 241, 226, 0.92);
+      line-height: 1.3;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.9);
+    }
+
+    body.is-embed .hud-top {
+      padding: 40px 10px 0;
+      gap: 6px;
+    }
+    body.is-embed .hud-bar {
+      gap: 6px;
+    }
+    body.is-embed .hud-couple {
+      width: 40px;
+      height: 40px;
+    }
+    body.is-embed .hud-couple::before {
+      inset: 2.5px;
+    }
+    body.is-embed .mono-letter {
+      font-size: 12.5px;
+    }
+    body.is-embed .mono-amp {
+      font-size: 9px;
+      margin: 0 -0.5px;
+    }
+    body.is-embed .hud-actions {
+      gap: 4px;
+    }
+    body.is-embed .icon-btn {
+      height: 28px;
+      min-width: 28px;
+      padding: 0 7px;
+      font-size: 10.5px;
+    }
+    body.is-embed .stage-caption {
+      max-width: 320px;
+      padding: 2px 2px 0;
+    }
+    body.is-embed .stage-caption-overline {
+      font-size: 8.5px;
+    }
+    body.is-embed .stage-caption-title {
+      font-size: 20px;
+    }
+    body.is-embed .stage-caption-sub {
+      font-size: 10px;
+      line-height: 1.28;
+    }
+
+    /* Clean Bottom Dock Only (Center & Floor unobstructed) */
+    .hud-bottom {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 12px;
+      pointer-events: none;
+    }
+    .dock {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 12px;
+      background: rgba(20, 5, 4, 0.9);
+      border: 1px solid rgba(247, 220, 141, 0.34);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52);
+      max-width: 96vw;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .dock::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    .dock-step {
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: rgba(250, 241, 222, 0.76);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .dock-step:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .dock-step.active {
+      background: linear-gradient(135deg, #f3ce73, #c8912d);
+      color: #210705;
+      font-weight: 700;
+    }
+    .dock-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(247, 220, 141, 0.24);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+    .dock-action {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(247, 220, 141, 0.42);
+      background: rgba(143, 30, 24, 0.85);
+      color: #fff7e8;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dock-action:hover {
+      background: #a8241d;
+    }
+
+    body.is-embed .hud-bottom {
+      bottom: 8px;
+      padding: 0 8px;
+    }
+    body.is-embed .dock {
+      padding: 3px 4px;
+      gap: 2px;
+      max-width: 100%;
+    }
+    body.is-embed .dock-step, body.is-embed .dock-action {
+      padding: 5px 6.5px;
+      font-size: 10px;
+    }
+
+    /* ── Custom Handcrafted Royal Thought Bubble Cloud ("Kon Kya Hai") ── */
+    .prop-notify {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      z-index: 24;
+      width: max-content;
+      min-width: 112px;
+      max-width: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      cursor: pointer;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-26px, calc(-100% - 14px)) scale(0.7);
+      transform-origin: 26px calc(100% + 14px);
+      transition: opacity 0.2s ease, transform 0.28s cubic-bezier(0.22, 1.18, 0.36, 1);
+      filter: drop-shadow(0 8px 18px rgba(18, 6, 3, 0.44));
+    }
+    .prop-notify.flip-right {
+      align-items: flex-end;
+      transform: translate(calc(-100% + 26px), calc(-100% - 14px)) scale(0.7);
+      transform-origin: calc(100% - 26px) calc(100% + 14px);
+    }
+    .prop-notify.show {
+      opacity: 1;
+      transform: translate(-26px, calc(-100% - 14px)) scale(1);
+      pointer-events: auto;
+    }
+    .prop-notify.flip-right.show {
+      transform: translate(calc(-100% + 26px), calc(-100% - 14px)) scale(1);
+    }
+    .prop-cloud {
+      position: relative;
+      padding: 10px 18px 11px;
+      min-width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    /* Scalloped cloud silhouette: outer gold border layer + seamless inner ivory fill layer */
+    .prop-cloud-border,
+    .prop-cloud-fill {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .prop-cloud-border {
+      border-radius: 999px;
+      background: #c28f3a;
+      z-index: 0;
+    }
+    .prop-cloud-fill {
+      z-index: 1;
+    }
+    .prop-cloud-fill::before {
+      content: '';
+      position: absolute;
+      inset: 1.8px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f6e7c7 100%);
+      box-shadow: inset 0 -3px 8px rgba(168, 122, 46, 0.14);
+    }
+    /* Cloud puff lobes (same origin, exact 1.8px radial inset = crisp even gold outline, zero inner seams) */
+    .prop-puff {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .prop-puff-a { width: 32px; height: 32px; top: -10px; left: 22%; transform: translateX(-50%); }
+    .prop-puff-b { width: 40px; height: 40px; top: -14px; left: 50%; transform: translateX(-50%); }
+    .prop-puff-c { width: 30px; height: 30px; top: -8px; left: 78%; transform: translateX(-50%); }
+    .prop-cloud-border .prop-puff {
+      background: #c28f3a;
+    }
+    .prop-cloud-fill .prop-puff {
+      background: #fffdf8;
+    }
+    .prop-cloud-fill .prop-puff-a { width: 28.4px; height: 28.4px; top: -8.2px; }
+    .prop-cloud-fill .prop-puff-b { width: 36.4px; height: 36.4px; top: -12.2px; }
+    .prop-cloud-fill .prop-puff-c { width: 26.4px; height: 26.4px; top: -6.2px; }
+    /* Trailing thought-bubble dots */
+    .prop-cloud::before,
+    .prop-cloud::after {
+      content: '';
+      position: absolute;
+      background: radial-gradient(circle at 35% 32%, #fffdf8 0%, #f3e0b8 100%);
+      border: 1.7px solid #c28f3a;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .prop-cloud::before {
+      width: 11px;
+      height: 11px;
+      bottom: -12px;
+      left: 24px;
+    }
+    .prop-cloud::after {
+      width: 6.5px;
+      height: 6.5px;
+      bottom: -21px;
+      left: 16px;
+    }
+    .prop-notify.flip-right .prop-cloud::before {
+      left: auto;
+      right: 24px;
+    }
+    .prop-notify.flip-right .prop-cloud::after {
+      left: auto;
+      right: 16px;
+    }
+    .prop-notify-body {
+      position: relative;
+      z-index: 3;
+      min-width: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .prop-notify-head {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      max-width: 100%;
+    }
+    .prop-notify-icon {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #a16b1c;
+    }
+    .prop-notify-icon svg {
+      width: 12px;
+      height: 12px;
+      display: block;
+    }
+    .prop-notify-rel {
+      font-family: var(--sans);
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #8f1e18;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .prop-notify-rule {
+      width: 66%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(194, 143, 58, 0.72) 50%, transparent 100%);
+      margin: 1px 0;
+    }
+    .prop-notify-name {
+      font-family: var(--serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #210b07;
+      line-height: 1.15;
+      white-space: normal;
+      word-break: break-word;
+    }
+    body.lang-hi .prop-notify {
+      min-width: 118px;
+      max-width: 218px;
+    }
+    body.lang-hi .prop-cloud {
+      padding: 10px 18px 12px;
+    }
+    body.lang-hi .prop-notify-rel {
+      letter-spacing: 0.01em;
+      font-family: var(--hindi);
+      font-size: 9.2px;
+      line-height: 1.28;
+      text-transform: none;
+    }
+    body.lang-hi .prop-notify-name {
+      font-family: var(--hindi);
+      font-size: 12.8px;
+      line-height: 1.28;
+    }
+    body.is-embed .prop-notify {
+      min-width: 98px;
+      max-width: 176px;
+    }
+    body.is-embed .prop-cloud {
+      padding: 8px 14px 9px;
+    }
+    body.is-embed .prop-notify-name {
+      font-size: 13px;
+    }
+    body.is-embed .prop-notify-rel {
+      font-size: 8px;
+    }
+
+    /* ── Zero-Scroll Compact Single-Event Kavad Keepsake Pass Modal (`i`) ── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(12, 3, 2, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .pass-card {
+      width: 100%;
+      max-width: 400px;
+      max-height: calc(100vh - 28px);
+      background: linear-gradient(160deg, #fdf6e6 0%, #f4e5c3 100%);
+      color: var(--ink);
+      border-radius: 18px;
+      border: 2px solid #c69842;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .pass-head {
+      background: linear-gradient(135deg, #5d110d, #8d1e17);
+      color: var(--gold-bright);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pass-head-title {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .pass-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(247, 220, 141, 0.4);
+      background: rgba(0, 0, 0, 0.25);
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .pass-banner {
+      position: relative;
+      height: 116px;
+      overflow: hidden;
+      border-bottom: 2px solid #d5ab59;
+    }
+    .pass-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+    .pass-banner-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(25, 6, 5, 0.88), rgba(25, 6, 5, 0.1));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 10px 14px;
+    }
+    .pass-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+    .pass-event-title {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff9ec;
+      line-height: 1.1;
+    }
+    .pass-body {
+      padding: 11px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .pass-couple-line {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: #7c1813;
+      text-align: center;
+    }
+    .pass-desc {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      text-align: center;
+      line-height: 1.3;
+    }
+    .pass-grid {
+      border-top: 1px dashed rgba(141, 88, 36, 0.35);
+      border-bottom: 1px dashed rgba(141, 88, 36, 0.35);
+      padding: 8px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 10px;
+    }
+    .pass-cell label {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8c5e2c;
+    }
+    .pass-cell span {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pass-guest-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pass-guest-input {
+      flex: 1;
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: 1px solid rgba(141, 88, 36, 0.36);
+      background: rgba(255, 255, 255, 0.72);
+      font-size: 12px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pass-swatches {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid #6b1912;
+    }
+    .pass-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .pass-code {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #7b1a14;
+    }
+    .btn-primary {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: none;
+      background: var(--sm-accent);
+      color: #fffaf3;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       SHAHI MOHAR–STYLE FULL PATRIKA (Embossed Ivory Cotton-Rag Suite)
+       Exact order: formal -> timeline -> scratch -> swatches -> map
+                    -> note -> elders -> countdown -> song -> rsvp
+       Starts cleanly from the very top with full scrollable stationery.
+       ═══════════════════════════════════════════════════════════════════ */
+    .sm-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 48;
+      background: var(--sm-paper);
+      color: var(--sm-ink);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      background-image:
+        radial-gradient(rgba(184, 146, 74, 0.08) 1px, transparent 1px),
+        linear-gradient(180deg, #f6f0e6 0%, #f3ede2 52%, #eee5d6 100%);
+      background-size: 22px 22px, 100% 100%;
+    }
+    .sm-overlay.open {
+      display: flex;
+      animation: smFadeIn 0.24s ease;
+    }
+    @keyframes smFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sticky Top Stationery Header Bar */
+    .sm-topbar {
+      position: relative;
+      z-index: 5;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+      background: rgba(250, 247, 240, 0.96);
+      border-bottom: 1px solid rgba(184, 146, 74, 0.42);
+      box-shadow: 0 2px 12px rgba(42, 30, 27, 0.06);
+    }
+    body.is-embed .sm-topbar {
+      padding-top: 38px;
+    }
+    .sm-topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .sm-wax-seal {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: radial-gradient(circle at 35% 30%, #b82936, #7d1721 68%, #5b0f17 100%);
+      color: #f9ead0;
+      border: 1.5px solid rgba(184, 146, 74, 0.72);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.26), 0 2px 6px rgba(91, 15, 23, 0.35);
+      display: grid;
+      place-items: center;
+      font-family: var(--display);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .sm-topbar-copy {
+      min-width: 0;
+    }
+    .sm-topbar-kicker {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sm-accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sm-topbar-title {
+      font-family: var(--italiana);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--sm-ink);
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    body.lang-hi .sm-topbar-title {
+      font-family: var(--hindi);
+      font-size: 14.5px;
+    }
+    .sm-topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .sm-chip-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(184, 146, 74, 0.55);
+      background: var(--sm-card);
+      color: var(--sm-ink);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sm-chip-btn:hover {
+      background: var(--sm-alt);
+    }
+    .sm-close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(140, 29, 40, 0.35);
+      background: var(--sm-accent);
+      color: #fffaf3;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Scrollable Full-Page Patrika Content */
+    .sm-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      user-select: text;
+      padding: 16px 14px max(28px, env(safe-area-inset-bottom));
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .sm-scroll::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    .sm-inner {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Shared Shahi Mohar Card & Typography Helpers */
+    .sm-card {
+      background: var(--sm-card);
+      border: 1px solid rgba(184, 146, 74, 0.45);
+      border-radius: 18px;
+      padding: 16px 14px;
+      box-shadow: 0 4px 16px rgba(42, 30, 27, 0.05);
+    }
+    .sm-sec-head {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .sm-kicker {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--sm-accent);
+      margin: 0;
+    }
+    .sm-script-title {
+      font-family: var(--script);
+      font-size: 36px;
+      line-height: 1.02;
+      color: var(--sm-ink);
+      margin: 2px 0 0;
+      font-weight: 700;
+    }
+    body.lang-hi .sm-script-title {
+      font-family: var(--hindi);
+      font-size: 22px;
+      line-height: 1.3;
+    }
+    .sm-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 10px auto 0;
+    }
+    .sm-ornament span.line {
+      height: 1px;
+      width: 34px;
+      background: rgba(184, 146, 74, 0.62);
+    }
+    .sm-ornament span.gem {
+      width: 6px;
+      height: 6px;
+      transform: rotate(45deg);
+      background: var(--sm-accent);
+    }
+
+    /* 1. Scalloped Mughal Jharokha Arch Formal Invitation Card (Shahi Mohar Signature!) */
+    .sm-arch-wrap {
+      position: relative;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #faf7f0 0%, #eae1d2 100%);
+      border: 1px solid rgba(184, 146, 74, 0.55);
+      box-shadow: 0 12px 32px rgba(42, 30, 27, 0.12);
+      overflow: hidden;
+      padding: 6px;
+    }
+    .sm-arch-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .sm-arch-content {
+      position: relative;
+      z-index: 2;
+      padding: 80px 28px 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .sm-mantra {
+      font-family: var(--hindi);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--sm-accent);
+      letter-spacing: 0.03em;
+    }
+    .sm-crest {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      margin: 10px auto 12px;
+      border: 1.5px solid var(--sm-accent);
+      background: var(--sm-card);
+      box-shadow: inset 0 0 0 3px var(--sm-card), inset 0 0 0 4px rgba(184, 146, 74, 0.65);
+      display: grid;
+      place-items: center;
+      font-family: var(--italiana);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--sm-ink);
+      letter-spacing: 0.04em;
+    }
+    .sm-lineage {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sm-gold);
+      margin-top: 2px;
+    }
+    .sm-parents-line {
+      font-family: var(--serif);
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--sm-muted);
+      margin: 3px 0 5px;
+      white-space: pre-line;
+    }
+    body.lang-hi .sm-parents-line {
+      font-family: var(--hindi);
+      font-size: 11.5px;
+    }
+    .sm-formal-name {
+      font-family: var(--script);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 0.96;
+      color: var(--sm-accent);
+      margin: 2px 0;
+    }
+    body.lang-hi .sm-formal-name {
+      font-family: var(--hindi);
+      font-size: 23px;
+      line-height: 1.28;
+      margin: 3px 0;
+    }
+    .sm-weds-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 72%;
+      margin: 8px 0;
+    }
+    .sm-weds-row span.rule {
+      flex: 1;
+      height: 1px;
+      background: rgba(184, 146, 74, 0.52);
+    }
+    .sm-weds-row span.word {
+      font-family: var(--display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sm-ink);
+    }
+    .sm-cordially {
+      margin: 12px 0 8px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--sm-muted);
+      max-width: 260px;
+    }
+    body.lang-hi .sm-cordially {
+      font-family: var(--hindi);
+      font-style: normal;
+      font-size: 12px;
+    }
+    .sm-arch-date {
+      font-family: var(--italiana);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--sm-ink);
+      margin-top: 2px;
+    }
+    body.lang-hi .sm-arch-date {
+      font-family: var(--hindi);
+      font-size: 15px;
+    }
+    .sm-arch-venue {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--sm-muted);
+      margin-top: 3px;
+    }
+
+    /* 2. Alternating 2-Column Celebrations Timeline */
+    .sm-timeline {
+      position: relative;
+      padding: 6px 0;
+    }
+    .sm-timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(184, 146, 74, 0.7) 10%, rgba(184, 146, 74, 0.7) 90%, transparent);
+      transform: translateX(-50%);
+    }
+    .sm-tl-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      align-items: center;
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+    .sm-tl-item:last-child {
+      margin-bottom: 0;
+    }
+    .sm-tl-node {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--sm-paper);
+      border: 2px solid var(--sm-accent);
+      box-shadow: 0 0 0 3px var(--sm-paper);
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+    .sm-tl-art {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(184, 146, 74, 0.5);
+      box-shadow: 0 4px 12px rgba(42, 30, 27, 0.08);
+      aspect-ratio: 4 / 3;
+      background: var(--sm-alt);
+    }
+    .sm-tl-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .sm-tl-item:hover .sm-tl-art img {
+      transform: scale(1.04);
+    }
+    .sm-tl-info {
+      min-width: 0;
+    }
+    .sm-tl-info.align-right {
+      text-align: right;
+    }
+    .sm-tl-day {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sm-accent);
+    }
+    .sm-tl-title {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--sm-ink);
+      line-height: 1.15;
+      margin: 2px 0;
+    }
+    body.lang-hi .sm-tl-title {
+      font-family: var(--hindi);
+      font-size: 13.5px;
+    }
+    .sm-tl-meta {
+      font-size: 10px;
+      color: var(--sm-muted);
+      line-height: 1.32;
+    }
+    .sm-tl-tap {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sm-accent);
+      border-bottom: 1px solid rgba(140, 29, 40, 0.35);
+    }
+
+    /* 3. Interactive Gold-Foil Scratch Save-the-Date */
+    .sm-scratch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .sm-scratch-slot {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--sm-alt);
+      border: 1px solid rgba(184, 146, 74, 0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.07);
+    }
+    .sm-scratch-lbl {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sm-muted);
+    }
+    .sm-scratch-val {
+      font-family: var(--italiana);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--sm-accent);
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+    body.lang-hi .sm-scratch-val {
+      font-family: var(--hindi);
+      font-size: 19px;
+    }
+    .sm-scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.45s ease;
+    }
+    .sm-scratch-slot.revealed .sm-scratch-canvas {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .sm-scratch-foot {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      color: var(--sm-muted);
+    }
+    .sm-link-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--sm-accent);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* 4. Dress Code Swatches Grid */
+    .sm-swatch-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 8px;
+    }
+    .sm-swatch-card {
+      background: var(--sm-card);
+      border: 1px solid rgba(184, 146, 74, 0.45);
+      border-radius: 14px;
+      padding: 10px 10px 9px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .sm-swatch-event {
+      font-family: var(--serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--sm-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sm-swatch-dots {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .sm-swatch-dot {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+    }
+    .sm-swatch-label {
+      font-size: 9.5px;
+      color: var(--sm-muted);
+      margin-top: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 5. Venue Map & Quick Actions */
+    .sm-map-preview {
+      border-radius: 12px;
+      overflow: hidden;
+      height: 112px;
+      position: relative;
+      border: 1px solid rgba(184, 146, 74, 0.42);
+      margin-bottom: 10px;
+    }
+    .sm-map-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+    .sm-map-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(32, 14, 11, 0.84), rgba(32, 14, 11, 0.12));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 10px 12px;
+      color: #fff9ef;
+    }
+    .sm-map-title {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .sm-map-sub {
+      font-size: 10px;
+      color: rgba(255, 244, 224, 0.86);
+      margin-top: 2px;
+    }
+    .sm-map-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .sm-outline-btn {
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(140, 29, 40, 0.36);
+      background: transparent;
+      color: var(--sm-accent);
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .sm-outline-btn:hover {
+      background: rgba(140, 29, 40, 0.06);
+    }
+
+    /* 6. Note & 7. Elders Blessings */
+    .sm-quote {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.48;
+      color: var(--sm-ink);
+      text-align: center;
+      margin: 6px 0 0;
+    }
+    body.lang-hi .sm-quote {
+      font-family: var(--hindi);
+      font-style: normal;
+      font-size: 14px;
+    }
+    .sm-elders-text {
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--sm-muted);
+      text-align: center;
+      margin: 6px 0 0;
+    }
+
+    /* 8. Live Wedding Countdown */
+    .sm-cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .sm-cd-cell {
+      background: var(--sm-alt);
+      border: 1px solid rgba(184, 146, 74, 0.48);
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+    }
+    .sm-cd-num {
+      font-family: var(--italiana);
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--sm-accent);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .sm-cd-lbl {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sm-muted);
+      margin-top: 4px;
+    }
+
+    /* 9. Wedding Melody Bar */
+    .sm-song-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+    }
+    .sm-song-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .sm-disc {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--sm-accent);
+      color: #faf6ee;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .sm-disc.spinning {
+      animation: smSpin 5s linear infinite;
+    }
+    @keyframes smSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .sm-song-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sm-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 10. Full RSVP Form (Matching Shahi Mohar) */
+    .sm-field {
+      margin-bottom: 10px;
+    }
+    .sm-field label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sm-muted);
+      margin-bottom: 4px;
+    }
+    .sm-input, .sm-textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(184, 146, 74, 0.55);
+      background: #fffdf9;
+      color: var(--sm-ink);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .sm-input:focus, .sm-textarea:focus {
+      border-color: var(--sm-accent);
+      box-shadow: 0 0 0 2px rgba(140, 29, 40, 0.12);
+    }
+    .sm-textarea {
+      min-height: 62px;
+      resize: vertical;
+    }
+    .sm-seg-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .sm-seg-row.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .sm-seg-btn {
+      padding: 7px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(184, 146, 74, 0.55);
+      background: var(--sm-paper);
+      color: var(--sm-ink);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sm-seg-btn.active {
+      background: var(--sm-accent);
+      border-color: var(--sm-accent);
+      color: #fffaf3;
+    }
+    .sm-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(184, 146, 74, 0.55);
+      background: #fffdf9;
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    .sm-stepper button {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: var(--sm-alt);
+      color: var(--sm-ink);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .sm-stepper span {
+      min-width: 20px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--sm-ink);
+    }
+    .sm-ev-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sm-ev-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(184, 146, 74, 0.58);
+      background: #fffdf9;
+      color: var(--sm-muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sm-ev-chip.active {
+      background: rgba(140, 29, 40, 0.1);
+      border-color: var(--sm-accent);
+      color: var(--sm-accent);
+    }
+    .sm-rsvp-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .sm-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 10px;
+      border-radius: 999px;
+      background: #1b6a44;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    #rsvpStatus {
+      margin-top: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #1b6a44;
+      min-height: 15px;
+      text-align: center;
+    }
+
+    /* 11. Royal Closing Footer */
+    .sm-footer {
+      text-align: center;
+      padding: 8px 12px 18px;
+    }
+    .sm-footer-names {
+      font-family: var(--script);
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--sm-accent);
+      line-height: 1;
+      margin: 8px 0 4px;
+    }
+    body.lang-hi .sm-footer-names {
+      font-family: var(--hindi);
+      font-size: 22px;
+    }
+    .sm-hashtag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--sm-gold);
+      letter-spacing: 0.06em;
+    }
+    .sm-footer-note {
+      font-size: 10.5px;
+      color: var(--sm-muted);
+      margin-top: 6px;
+    }
+  </style>
+<link rel="stylesheet" href="/cards/invite-tools.css">
+<style>
+body .hud-top,body.is-embed .hud-top{padding:max(50px,calc(env(safe-area-inset-top) + 48px)) 4.5% 0}
+body:has(#passModal.open,#patrikaSheet.open) .invite-tools{visibility:hidden}
+html body .invite-tools button{width:min(9%,38px)!important;display:flex!important}
+html body .invite-tools #btnLang{font-size:12px!important}
+#hudCouple{background:none;border:none;box-shadow:none;transform:none}
+#hudCouple:before,#hudCouple:after{display:none}
+#hudCouple svg{width:100%;height:100%;display:block}
+#smScroll{scrollbar-width:none;overflow-wrap:anywhere}
+#smScroll::-webkit-scrollbar{display:none}
+#portrait[hidden]{display:none}#portrait{display:block;width:83%;aspect-ratio:4/5;object-fit:cover;margin:16px auto;border-radius:48% 48% 14px 14px;outline:1px solid #c68f34;outline-offset:5px}
+#kids{text-align:center;margin:18px 8%;white-space:pre-line}
+
+body .dock-sep{display:none}
+body .dock .dock-step{min-width:0;flex:1 1 auto;padding-inline:1.5vw;font-size:clamp(9px,3.1vw,12px);overflow:hidden;text-overflow:ellipsis}
+body .hud-bottom .dock{width:min(100%,420px)}
+#btnAutoPlay{font-size:11px;padding:7px 9px}
+</style></head>
+<body>
+  <!-- 5-Layer Atmospheric Chittorgarh Courtyard Backdrop -->
+  <div class="stage-bg" aria-hidden="true">
+    <div class="bg-layer active" data-layer="0"><img src="https://kavad44.wedding-media-3ks.pages.dev/assets/cover_kavad.jpg" alt="Closed Chittorgarh Kavad Shrine" /></div>
+    <div class="bg-layer" data-layer="1"><img src="https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_1_haldi.jpg" alt="Mewar Haldi Courtyard" /></div>
+    <div class="bg-layer" data-layer="2"><img src="https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_2_mehendi.jpg" alt="Udaipur Mehendi Courtyard" /></div>
+    <div class="bg-layer" data-layer="3"><img src="https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_3_sangeet.jpg" alt="Starlit Sangeet Darbar" /></div>
+    <div class="bg-layer" data-layer="4"><img src="https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_4_vivah.jpg" alt="Sacred Mandap Sanctum" /></div>
+    <div class="stage-bg-scrim"></div>
+  </div>
+
+  <!-- Interactive Three.js 3D Unfolding Kavad Shrine -->
+  <div id="kavadViewport"></div>
+
+  <!-- Unified Top HUD Stack (Brand Bar + Top Stage Caption Box, matching other cards) -->
+  <header class="hud-top">
+    <div class="hud-bar">
+      <div class="hud-brand">
+        <div class="hud-couple" id="hudCouple" aria-label="Couple monogram"><svg viewBox="0 0 100 100"><path d="M5 95V34H15Q15 20 38 15L50 4 62 15Q85 20 85 34H95V95Z" fill="#761d17" stroke="#fad27e" stroke-width="3"/><text x="50" y="69" fill="#fff6da" font-family="Georgia, serif" font-size="31" text-anchor="middle"><tspan id="monoG">A</tspan>&amp;<tspan id="monoB">M</tspan></text></svg></div>
+      </div>
+      <div class="hud-actions">
+        <button class="icon-btn" id="btnSound" type="button" title="Sound Effects On / Off">🔊</button>
+        <button class="icon-btn" id="btnLang" type="button" title="Toggle Hindi / English">हिन्दी</button>
+        <button class="icon-btn" id="btnPass" type="button" title="Open Kavad Keepsake Pass">i</button>
+        <button class="icon-btn" id="btnPatrika" type="button" title="Open Formal Patrika & RSVP">Patrika</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Clean Bottom Chapter Dock Only -->
+  <footer class="hud-bottom">
+    <div class="dock" role="toolbar" aria-label="Kavad Shrine Chambers">
+      <button class="dock-step active" data-stage="0" type="button">Seal</button>
+      <button class="dock-step" data-stage="1" type="button">Haldi</button>
+      <button class="dock-step" data-stage="2" type="button">Mehendi</button>
+      <button class="dock-step" data-stage="3" type="button">Sangeet</button>
+      <button class="dock-step" data-stage="4" type="button">Vivah</button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="dock-action" id="btnAutoPlay" type="button">Unfold</button>
+    </div>
+  </footer>
+
+  <!-- Custom Handcrafted Royal Thought-Bubble Cloud Callout ("Kon Kya Hai") -->
+  <div class="prop-notify" id="propNotify" role="status" aria-live="polite">
+    <div class="prop-cloud">
+      <div class="prop-cloud-border" aria-hidden="true">
+        <span class="prop-puff prop-puff-a"></span>
+        <span class="prop-puff prop-puff-b"></span>
+        <span class="prop-puff prop-puff-c"></span>
+      </div>
+      <div class="prop-cloud-fill" aria-hidden="true">
+        <span class="prop-puff prop-puff-a"></span>
+        <span class="prop-puff prop-puff-b"></span>
+        <span class="prop-puff prop-puff-c"></span>
+      </div>
+      <div class="prop-notify-body">
+        <div class="prop-notify-head">
+          <span class="prop-notify-icon" id="propNotifyIcon" aria-hidden="true"></span>
+          <div class="prop-notify-rel" id="propNotifyRel">Groom</div>
+        </div>
+        <div class="prop-notify-rule" aria-hidden="true"></div>
+        <div class="prop-notify-name" id="propNotifyName">Aarav</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zero-Scroll Single-Event Kavad Keepsake Pass Modal -->
+  <div class="modal-backdrop" id="passModal" role="dialog" aria-modal="true" aria-labelledby="passEventTitle">
+    <div class="pass-card">
+      <div class="pass-head">
+        <div class="pass-head-title" id="passHeadTitle">CHITTORGARH KAVAD PATRIKA PASS</div>
+        <button class="pass-close" id="btnClosePass" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="pass-banner">
+        <img id="passImg" src="https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_1_haldi.jpg" alt="Active Ceremony Chamber" />
+        <div class="pass-banner-scrim">
+          <div class="pass-badge" id="passBadge">PANEL 01 · OUTER DOORS</div>
+          <div class="pass-event-title" id="passEventTitle">Haldi &amp; Kanku Tilak</div>
+        </div>
+      </div>
+      <div class="pass-body">
+        <div class="pass-couple-line" id="passCoupleLine">Aarav &amp; Meera</div>
+        <div class="pass-desc" id="passDesc">Sunlit saffron courtyard, haldi urlis &amp; folk songs as the first wooden doors open.</div>
+        <div class="pass-grid">
+          <div class="pass-cell"><label id="lblDate">Date</label><span id="passDate">Fri, 12 Feb 2027</span></div>
+          <div class="pass-cell"><label id="lblTime">Time</label><span id="passTime">11:00 AM Onwards</span></div>
+          <div class="pass-cell"><label id="lblVenue">Courtyard</label><span id="passVenue">Chittorgarh Haveli, Udaipur</span></div>
+          <div class="pass-cell"><label id="lblDress">Attire</label><span id="passDress">Turmeric Gold &amp; Crimson</span></div>
+        </div>
+        <div class="pass-guest-row">
+          <input class="pass-guest-input" id="passGuestInput" type="text" placeholder="Enter your name for pass..." value="Honoured Family Patron" />
+          <div class="pass-swatches" id="passSwatches"></div>
+        </div>
+        <div class="pass-footer-bar">
+          <span class="pass-code" id="passCode">BASSI · CHITTOR-108</span>
+          <button class="btn-primary" id="btnDownloadPng" type="button">Download 9:16 PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SHAHI MOHAR–STYLE FULL ROYAL PATRIKA (Full Content Suite)
+       Starts cleanly from the top with Ivory Cotton-Rag Styling
+       ═══════════════════════════════════════════════════════════ -->
+  <div class="sm-overlay" id="patrikaSheet" role="dialog" aria-modal="true" aria-labelledby="smArchCouple">
+    <div class="sm-topbar">
+      <div class="sm-topbar-brand">
+        <div class="sm-wax-seal" id="smWaxCrest">A·M</div>
+        <div class="sm-topbar-copy">
+          <div class="sm-topbar-kicker" id="smTopKicker">Shahi Patrika · Kavad-e-Ishq</div>
+          <div class="sm-topbar-title" id="smTopTitle">Aarav &amp; Meera</div>
+        </div>
+      </div>
+      <div class="sm-topbar-actions">
+        <button class="sm-chip-btn" id="btnPatrikaLang" type="button">हिन्दी</button>
+        <button class="sm-close-btn" id="btnClosePatrika" type="button" aria-label="Close Patrika">×</button>
+      </div>
+    </div>
+
+    <div class="sm-scroll" id="smScroll">
+      <div class="sm-inner">
+
+        <!-- 1. Scalloped Mughal Jharokha Arch Formal Invitation Card -->
+        <section class="sm-arch-wrap" data-section="formal" aria-label="Formal Wedding Invitation">
+          <svg class="sm-arch-svg" viewBox="0 0 380 560" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="smArchBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FAF7F0" />
+                <stop offset="100%" stop-color="#EAE1D2" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="380" height="560" fill="url(#smArchBg)" />
+            <path d="M 24 544 L 24 190 C 14 176, 20 154, 42 152 C 38 124, 56 108, 80 110 C 78 84, 98 70, 122 74 C 122 52, 142 40, 164 46 C 164 26, 177 16, 190 10 C 203 16, 216 26, 216 46 C 238 40, 258 52, 258 74 C 282 70, 302 84, 300 110 C 324 108, 342 124, 338 152 C 360 154, 366 176, 356 190 L 356 544 Z" fill="#FAF7F0" stroke="#B8924A" stroke-width="2" />
+            <path d="M 32 536 L 32 194 C 24 182, 28 162, 48 160 C 44 134, 60 118, 84 120 C 82 96, 100 82, 124 86 C 124 64, 144 52, 166 58 C 166 40, 178 28, 190 22 C 202 28, 214 40, 214 58 C 236 52, 256 64, 256 86 C 280 82, 298 96, 296 120 C 320 118, 336 134, 332 160 C 352 162, 356 182, 348 194 L 348 536 Z" fill="none" stroke="rgba(184,146,74,0.48)" stroke-width="1" />
+          </svg>
+          <div class="sm-arch-content">
+            <div class="sm-mantra" id="smMantra">॥ श्री गणेशाय नमः ॥</div>
+            <div class="sm-crest" id="smArchCrest">A·M</div>
+
+            <div class="sm-lineage" id="smLblSonOf">SON OF</div>
+            <p class="sm-parents-line" id="smGroomParents">Smt. Padmavati &amp;\nShri Suryavanshi Rathore</p>
+            <h2 class="sm-formal-name" id="smArchCouple">Aarav Rathore</h2>
+
+            <div class="sm-weds-row">
+              <span class="rule"></span>
+              <span class="word" id="smWedsWord">weds</span>
+              <span class="rule"></span>
+            </div>
+
+            <div class="sm-lineage" id="smLblDaughterOf">DAUGHTER OF</div>
+            <p class="sm-parents-line" id="smBrideParents">Smt. Vasundhara &amp;\nShri Vikram Singhania</p>
+            <div class="sm-formal-name" id="smArchBride">Meera Singhania</div>
+
+            <p class="sm-cordially" id="smCordially">
+              With the blessings of our elders, we cordially invite you to grace the sacred wedding celebrations of our beloved children.
+            </p>
+            <div class="sm-arch-date" id="smArchDate">Sunday, 14 February 2027</div>
+            <div class="sm-arch-venue" id="smArchVenue">Jagmandir Kavad Haveli, Udaipur</div>
+          </div>
+        </section>
+
+        <!-- 2. Gold-Foil Scratch Save-the-Date (Before Events) -->
+        <section data-section="formal"><img id="portrait" alt="Wedding portrait" hidden><p id="kids"></p></section>
+        <section class="sm-card" data-section="scratch">
+          <div class="sm-sec-head" style="margin-bottom:10px;">
+            <p class="sm-kicker" id="smScratchKicker">Save The Date</p>
+            <h3 class="sm-script-title" id="smScratchTitle">Reveal Our Muhurat</h3>
+          </div>
+          <div class="sm-scratch-grid" id="smScratchGrid">
+            <div class="sm-scratch-slot" data-slot="day">
+              <span class="sm-scratch-lbl" id="smLblDay">Day</span>
+              <span class="sm-scratch-val" id="smValDay">14</span>
+              <canvas class="sm-scratch-canvas" data-idx="0"></canvas>
+            </div>
+            <div class="sm-scratch-slot" data-slot="month">
+              <span class="sm-scratch-lbl" id="smLblMonth">Month</span>
+              <span class="sm-scratch-val" id="smValMonth">Feb</span>
+              <canvas class="sm-scratch-canvas" data-idx="1"></canvas>
+            </div>
+            <div class="sm-scratch-slot" data-slot="year">
+              <span class="sm-scratch-lbl" id="smLblYear">Year</span>
+              <span class="sm-scratch-val" id="smValYear">2027</span>
+              <canvas class="sm-scratch-canvas" data-idx="2"></canvas>
+            </div>
+          </div>
+          <div class="sm-scratch-foot">
+            <span id="smScratchHint">Scratch the gold foil to reveal</span>
+            <button type="button" class="sm-link-btn" id="btnRevealDate">Reveal All</button>
+          </div>
+        </section>
+
+        <!-- 3. The Celebrations — Alternating 2-Column Timeline -->
+        <section data-section="timeline">
+          <div class="sm-sec-head">
+            <p class="sm-kicker" id="smTlKicker">The Celebrations</p>
+            <h3 class="sm-script-title" id="smTlTitle">Shubh Vivah Programme</h3>
+            <div class="sm-ornament"><span class="line"></span><span class="gem"></span><span class="line"></span></div>
+          </div>
+          <div class="sm-timeline" id="sheetEventsGrid"></div>
+        </section>
+
+        <!-- 4. Dress Code & Attire Color Palette Swatches -->
+        <section data-section="swatches">
+          <div class="sm-sec-head" style="margin-bottom:10px;">
+            <p class="sm-kicker" id="smSwatchKicker">Attire Palette</p>
+            <h3 class="sm-script-title" id="smSwatchTitle">What to Wear</h3>
+          </div>
+          <div class="sm-swatch-grid" id="smSwatchGrid"></div>
+        </section>
+
+        <!-- 5. Venue Map, Directions & Calendar -->
+        <section class="sm-card" data-section="map">
+          <div class="sm-sec-head" style="margin-bottom:10px;">
+            <p class="sm-kicker" id="smMapKicker">The Haveli</p>
+            <h3 class="sm-script-title" id="smMapTitle">Venue &amp; Directions</h3>
+          </div>
+          <div class="sm-map-preview">
+            <img src="https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_4_vivah.jpg" alt="Wedding Venue Courtyard" />
+            <div class="sm-map-scrim">
+              <div class="sm-map-title" id="smMapVenue">Jagmandir Kavad Haveli, Udaipur</div>
+              <div class="sm-map-sub" id="smMapCoords">Chittorgarh Heritage Corridor · 24.5764° N, 73.6835° E</div>
+            </div>
+          </div>
+          <div class="sm-map-actions">
+            <a class="sm-outline-btn" id="btnOpenDirections" href="https://maps.google.com/?q=Jagmandir+Udaipur" target="_blank" rel="noopener noreferrer">Open Map ↗</a>
+            <button class="btn-primary" id="btnSaveCalendar" type="button">Add to Calendar</button>
+          </div>
+          <button class="sm-outline-btn" id="btnOpenPassFromPatrika" type="button" style="width:100%;margin-top:8px;">Open 9:16 Keepsake Pass (i)</button>
+        </section>
+
+        <!-- 6. Personal Family Invitation Note -->
+        <section class="sm-card" data-section="note">
+          <p class="sm-kicker" style="text-align:center;" id="smNoteKicker">From Our Hearts</p>
+          <p class="sm-quote" id="smPersonalNote">
+            “With understated warmth and family blessings, we request the honour of your company as we open our sacred Kavad shrine and begin our life together in Udaipur.”
+          </p>
+          <div class="sm-ornament"><span class="line"></span><span class="gem"></span><span class="line"></span></div>
+        </section>
+
+        <!-- 7. With Elders' Blessings -->
+        <section class="sm-card" data-section="elders">
+          <p class="sm-kicker" style="text-align:center;" id="smEldersKicker">With Elders’ Blessings</p>
+          <p class="sm-elders-text" id="smEldersText">
+            Dada-Dadi, Nana-Nani &amp; the entire Rathore and Singhania families warmly await your presence and heartfelt blessings on this auspicious occasion.
+          </p>
+        </section>
+
+        <!-- 8. Live Wedding Countdown -->
+        <section class="sm-card" data-section="countdown">
+          <div class="sm-sec-head" style="margin-bottom:10px;">
+            <p class="sm-kicker" id="smCdKicker">Counting Down</p>
+            <h3 class="sm-script-title" id="smCdTitle">Until the Pheras</h3>
+          </div>
+          <div class="sm-cd-grid">
+            <div class="sm-cd-cell"><div class="sm-cd-num" id="cdDays">00</div><div class="sm-cd-lbl" id="lblCdDays">Days</div></div>
+            <div class="sm-cd-cell"><div class="sm-cd-num" id="cdHours">00</div><div class="sm-cd-lbl" id="lblCdHours">Hours</div></div>
+            <div class="sm-cd-cell"><div class="sm-cd-num" id="cdMins">00</div><div class="sm-cd-lbl" id="lblCdMins">Mins</div></div>
+            <div class="sm-cd-cell"><div class="sm-cd-num" id="cdSecs">00</div><div class="sm-cd-lbl" id="lblCdSecs">Secs</div></div>
+          </div>
+        </section>
+
+        <!-- 9. Sound Effects Toggle Bar -->
+        <section class="sm-card sm-song-card" data-section="song">
+          <div class="sm-song-left">
+            <div class="sm-disc" id="smSongDisc">♪</div>
+            <div style="min-width:0;">
+              <div class="sm-kicker" id="smSongKicker">Sound Effects</div>
+              <div class="sm-song-name" id="smSongName">Door, Bell &amp; Dholak SFX</div>
+            </div>
+          </div>
+          <button class="btn-primary" id="btnPatrikaSong" type="button" style="flex-shrink:0;">Play</button>
+        </section>
+
+        <!-- 10. Full RSVP Form (Matching Shahi Mohar) -->
+        <section class="sm-card" id="smRsvpSection" data-section="rsvp">
+          <div class="sm-sec-head" style="margin-bottom:10px;">
+            <p class="sm-kicker" id="smRsvpKicker">Kindly Respond</p>
+            <h3 class="sm-script-title" id="smRsvpTitle">Blessings &amp; RSVP</h3>
+            <p id="smRsvpDeadline" style="margin:6px 0 0;font-size:11px;letter-spacing:0.06em;color:#8a6b35;display:none;"></p>
+          </div>
+
+          <div class="sm-field">
+            <label for="rsvpName" id="lblRsvpName">Your Full Name / Family</label>
+            <input class="sm-input" id="rsvpName" type="text" placeholder="e.g., Shri Rajesh & Sunita Sharma" />
+          </div>
+
+          <div class="sm-field">
+            <label for="rsvpContact" id="lblRsvpContact">WhatsApp / Phone Number</label>
+            <input class="sm-input" id="rsvpContact" type="tel" placeholder="+91 98XXX XXXXX" />
+          </div>
+
+          <div class="sm-field">
+            <label id="lblRsvpSide">Family Side</label>
+            <div class="sm-seg-row" id="segSide">
+              <button type="button" class="sm-seg-btn active" data-side="bride">Bride’s Family</button>
+              <button type="button" class="sm-seg-btn" data-side="groom">Groom’s Family</button>
+            </div>
+          </div>
+
+          <div class="sm-field">
+            <label id="lblRsvpAttend">Will You Join Us?</label>
+            <div class="sm-seg-row" id="segAttend">
+              <button type="button" class="sm-seg-btn active" data-attend="attending">Joyfully Attending</button>
+              <button type="button" class="sm-seg-btn" data-attend="declined">Sending Blessings</button>
+            </div>
+          </div>
+
+          <div id="rsvpAttendingExtras">
+            <div class="sm-field" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <label style="margin:0;" id="lblRsvpGuests">Number of Guests</label>
+              <div class="sm-stepper">
+                <button type="button" id="btnGuestMinus">−</button>
+                <span id="rsvpGuestVal">2</span>
+                <button type="button" id="btnGuestPlus">+</button>
+              </div>
+            </div>
+
+            <div class="sm-field">
+              <label id="lblRsvpDiet">Meal Preference</label>
+              <div class="sm-seg-row cols-3" id="segDiet">
+                <button type="button" class="sm-seg-btn active" data-diet="veg">Vegetarian</button>
+                <button type="button" class="sm-seg-btn" data-diet="jain">Jain</button>
+                <button type="button" class="sm-seg-btn" data-diet="none">Any</button>
+              </div>
+            </div>
+
+            <div class="sm-field">
+              <label id="lblRsvpEvents">Functions Attending</label>
+              <div class="sm-ev-checks" id="rsvpEventChips"></div>
+            </div>
+
+            <div class="sm-field">
+              <label for="rsvpArrival" id="lblRsvpArrival">Arrival / Stay Note (Optional)</label>
+              <input class="sm-input" id="rsvpArrival" type="text" placeholder="e.g., Arriving 12 Feb morning" />
+            </div>
+          </div>
+
+          <div class="sm-field" style="margin-bottom:0;">
+            <label for="rsvpNote" id="lblRsvpNote">Blessings or Wishes</label>
+            <textarea class="sm-textarea" id="rsvpNote" placeholder="Write a warm blessing for the couple..."></textarea>
+          </div>
+
+          <div class="sm-rsvp-actions">
+            <button class="btn-primary" id="btnSubmitRsvp" type="button">Confirm RSVP ✦</button>
+            <a class="sm-wa-btn" id="btnWhatsappRsvp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp RSVP</a>
+          </div>
+          <div id="rsvpStatus"></div>
+        </section>
+
+        <!-- 11. Royal Closing Footer -->
+        <footer class="sm-footer">
+          <div class="sm-ornament"><span class="line"></span><span class="gem"></span><span class="line"></span></div>
+          <div class="sm-footer-names" id="smFooterNames">Aarav &amp; Meera</div>
+          <div class="sm-hashtag" id="smHashtag">#AaravWedsMeera</div>
+          <div class="sm-footer-note" id="smFooterNote">Padharo Mhare Des · With love from both families</div>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="/cards/utsav-pustika/lib/three.iife.min.js"></script>
+  <script src="/cards/kavad-e-ishq/audio.js?v=67"></script>
+  <script src="/cards/kavad-e-ishq/ticketPng.js?v=60"></script>
+  <script src="/cards/kavad-e-ishq/scene.js?v=67"></script>
+  <script>
+    (function () {
+      if (window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === '1') {
+        document.body.classList.add('is-embed');
+      }
+
+      const qs = new URLSearchParams(window.location.search);
+      const guestFromUrl = qs.get('to') || qs.get('guest') || '';
+      const isEmbed = qs.get('embed') === '1' || window.self !== window.top;
+
+      const send = (action,payload) => { if(isEmbed) parent.postMessage({type:'nimantran:'+action,themeId:'kavad-e-ishq',payload},location.origin) };
+      const bar=document.createElement('div');
+      bar.className='invite-tools';
+      document.body.append(bar);
+      document.querySelector('.hud-actions').prepend(document.getElementById('btnAutoPlay'));
+      bar.append(document.getElementById('btnLang'),document.getElementById('btnSound'));
+      if(isEmbed && !qs.has('editor')) for(const [action,label] of [['close-card-preview','Close'],['open-customizer','Customize'],['open-share-suite','Share']]){
+        if(label!=='Close'&&!qs.has('studio')) continue;
+        const button=document.createElement('button');
+        button.setAttribute('aria-label',label);
+
+        button.onclick=()=>send(action);
+        bar.append(button);
+      }
+
+      document.getElementById('btnSound').classList.add('invite-sound');
+      const escapeText=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+      const customAudio=new Audio();
+      customAudio.loop=true;
+      function setTrack(url){
+        if(!/^(https?:|blob:|data:audio)/i.test(url||''))url='';
+        if((customAudio.getAttribute('src')||'')===url)return;
+        customAudio.pause();
+        if(url){customAudio.src=url;window.KavadAudio?.setMuted(true)}
+        else customAudio.removeAttribute('src');
+      }
+      const STAGE_PROGRESS = [0.0, 0.25, 0.5, 0.75, 1.0];
+      const STATE = {
+        lang: new URLSearchParams(window.location.search).get('lang') === 'hi' ? 'hi' : 'en',
+        groom: 'Aarav',
+        bride: 'Meera',
+        groomHi: 'आरव',
+        brideHi: 'मीरा',
+        weddingDate: 'Sunday, 14 February 2027',
+        weddingDateHi: 'रविवार, 14 फ़रवरी 2027',
+        targetIso: '2027-02-14T18:45:00+05:30',
+        venue: 'Jagmandir Kavad Haveli, Udaipur',
+        venueHi: 'जगमंदिर कावड़ हवेली, उदयपुर',
+        city: 'Udaipur',
+        cityHi: 'उदयपुर',
+        venueMapUrl: 'https://maps.google.com/?q=Jagmandir+Udaipur',
+        directionsNoteEn: '',
+        directionsNoteHi: '',
+        brideParents: 'Smt. Vasundhara &\nShri Vikram Singhania',
+        brideParentsHi: 'श्रीमती वसुंधरा एवं श्री विक्रम सिंघानिया',
+        groomParents: 'Smt. Padmavati &\nShri Suryavanshi Rathore',
+        groomParentsHi: 'श्रीमती पद्मावती एवं श्री सूर्यवंशी राठौड़',
+        eldersBlessingEn: '',
+        eldersBlessingHi: '',
+        personalNoteEn: '',
+        personalNoteHi: '',
+        hashtag: '#AaravWedsMeera',
+        songTitle: '',
+        rsvpDeadlineEn: '',
+        rsvpDeadlineHi: '',
+        rsvpWhatsapp: '',
+        familySide: 'groom-first',
+        enabledSections: {
+          formal: true,
+          scratch: true,
+          timeline: true,
+          swatches: true,
+          map: true,
+          note: true,
+          elders: true,
+          countdown: true,
+          song: true,
+          rsvp: true,
+        },
+        rsvpSide: 'bride',
+        rsvpAttend: 'attending',
+        rsvpGuests: 2,
+        rsvpDiet: 'veg',
+        rsvpSelectedEvents: [0, 1, 2, 3, 4],
+        scratchRevealed: [false, false, false],
+        activeStage: 0,
+        progress: 0,
+        autoPlaying: false,
+        soundOn: false,
+        userMuted: false,
+        panels: [
+          {
+            badgeEn: 'CHITTORGARH KAVAD · SEALED SHRINE',
+            badgeHi: 'चित्तौड़गढ़ कावड़ · बंद देव-पिटारी',
+            titleEn: 'Tap Brass Latch or Doors to Step Inside',
+            titleHi: 'कावड़ के भीतर प्रवेश हेतु पीतल की कुंडी पर टैप करें',
+            descEn: 'Open the painted Bassi shrine to walk chamber-by-chamber through every ceremony',
+            descHi: 'पवित्र कावड़ खोलकर एक-एक उत्सव कक्ष के भीतर प्रवेश करें',
+            dateEn: '12 – 14 Feb 2027',
+            dateHi: '12 – 14 फ़रवरी 2027',
+            timeEn: '3-Day Royal Celebration',
+            timeHi: 'त्रि-दिवसीय शाही उत्सव',
+            venueEn: 'Jagmandir Kavad Haveli, Udaipur',
+            venueHi: 'जगमंदिर कावड़ हवेली, उदयपुर',
+            dressEn: 'Mewari Silk & Heritage',
+            dressHi: 'मेवाड़ी सिल्क एवं पारंपरिक',
+            bg: 'https://kavad44.wedding-media-3ks.pages.dev/assets/cover_kavad.jpg',
+            swatches: ['#8D1E16', '#E8BE5E', '#1F5F42'],
+          },
+          {
+            badgeEn: 'CHAMBER 01 · OUTER PAINTED DOORS',
+            badgeHi: 'कक्ष 01 · बाहरी चित्रित द्वार',
+            titleEn: 'Haldi & Kanku Tilak Courtyard',
+            titleHi: 'हल्दी एवं कंकू तिलक आँगन',
+            descEn: 'Sunlit saffron urli bowls, marigold baskets & Rajasthani folk blessings',
+            descHi: 'केसर-हल्दी की उरली, गेंदे के फूल और मारवाड़ी लोकगीतों की रौनक',
+            dateEn: 'Fri, 12 Feb 2027',
+            dateHi: 'शुक्रवार, 12 फ़रवरी 2027',
+            timeEn: '11:00 AM Onwards',
+            timeHi: 'प्रातः 11:00 बजे से',
+            venueEn: 'Surya Chowk Courtyard, Udaipur',
+            venueHi: 'सूर्य चौक आँगन, उदयपुर',
+            dressEn: 'Turmeric Gold & Crimson',
+            dressHi: 'पीतांबरी हल्दी एवं सिंदूरी',
+            bg: 'https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_1_haldi.jpg',
+            swatches: ['#F4C636', '#D9481E', '#FFF3D6'],
+          },
+          {
+            badgeEn: 'CHAMBER 02 · EMERALD FOLDING WING',
+            badgeHi: 'कक्ष 02 · पन्ना हरित पट',
+            titleEn: 'Mehendi & Floral Jhoola',
+            titleHi: 'मेहंदी एवं पुष्प झूला उत्सव',
+            descEn: 'Emerald lattice courtyard, henna artistry & swaying marigold swing',
+            descHi: 'जालियों से सजे हरित प्रांगण में रचती मेहंदी और फूलों का झूला',
+            dateEn: 'Sat, 13 Feb 2027',
+            dateHi: 'शनिवार, 13 फ़रवरी 2027',
+            timeEn: '1:30 PM to 4:30 PM',
+            timeHi: 'दोपहर 1:30 से 4:30 बजे तक',
+            venueEn: 'Bageecha Jal Mahal Lawn',
+            venueHi: 'बगीचा जल महल प्रांगण',
+            dressEn: 'Malachite Emerald & Rose',
+            dressHi: 'पन्ना हरा एवं गुलाबी',
+            bg: 'https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_2_mehendi.jpg',
+            swatches: ['#1E6B47', '#F285AC', '#F5CF74'],
+          },
+          {
+            badgeEn: 'CHAMBER 03 · INDIGO DARBAR WINGS',
+            badgeHi: 'कक्ष 03 · नील दरबार कक्ष',
+            titleEn: 'Sangeet & Ravanhatha Night',
+            titleHi: 'संगीत एवं रावणहत्था महफ़िल',
+            descEn: 'Starlit Mewar court with bowed Ravanhatha fiddle, dholak & Kalbeliya dance',
+            descHi: 'सितारों भरे दरबार में रावणहत्था की धुन, ढोलक और कालबेलिया नृत्य',
+            dateEn: 'Sat, 13 Feb 2027',
+            dateHi: 'शनिवार, 13 फ़रवरी 2027',
+            timeEn: '7:30 PM Onwards',
+            timeHi: 'रात्रि 7:30 बजे से',
+            venueEn: 'Chandra Darbar Hall, Udaipur',
+            venueHi: 'चंद्र दरबार हॉल, उदयपुर',
+            dressEn: 'Peacock Indigo & Zari Gold',
+            dressHi: 'मयूर नीला एवं सुनहरी ज़री',
+            bg: 'https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_3_sangeet.jpg',
+            swatches: ['#182E66', '#E5B349', '#A81E49'],
+          },
+          {
+            badgeEn: 'CHAMBER 04 · INNER GARBHAGRIHA SANCTUM',
+            badgeHi: 'कक्ष 04 · मुख्य गर्भगृह मंडप',
+            titleEn: 'Sacred Vivah Mandap & Saat Phere',
+            titleHi: 'पावन विवाह मंडप एवं सप्तपदी फेरे',
+            descEn: 'Glowing havan fire, brass temple bell, saat phere & rose-petal blessings',
+            descHi: 'प्रज्वलित हवन कुंड, मंदिर की घंटी, सप्तपदी फेरे और पुष्प-वर्षा आशीर्वाद',
+            dateEn: 'Sun, 14 Feb 2027',
+            dateHi: 'रविवार, 14 फ़रवरी 2027',
+            timeEn: '6:45 PM Muhurat',
+            timeHi: 'सायं 6:45 शुभ मुहूर्त',
+            venueEn: 'Garbhagriha Sandstone Mandap',
+            venueHi: 'गर्भगृह लाल पाषाण मंडप',
+            dressEn: 'Bridal Crimson & Royal Ivory',
+            dressHi: 'राजसी लाल एवं स्वर्ण आइवरी',
+            bg: 'https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_4_vivah.jpg',
+            swatches: ['#8F1E18', '#FAF1DE', '#E6B84C'],
+          },
+        ],
+      };
+
+      const originalPanels=STATE.panels.slice();
+      const EXTRA_AASHIRWAD = {
+        titleEn: 'Sunrise Aashirwad & Vidai',
+        titleHi: 'प्रातःकालीन आशीर्वाद एवं विदाई',
+        descEn: 'Morning prayers, blessings from elders & royal farewell feast',
+        descHi: 'प्रातःकालीन मंगल आशीर्वाद एवं राजसी विदाई भोज',
+        dateEn: 'Mon, 15 Feb 2027',
+        dateHi: 'सोमवार, 15 फ़रवरी 2027',
+        timeEn: '8:30 AM Sunrise',
+        timeHi: 'प्रातः 8:30 बजे',
+        venueEn: 'Aravalli Palace Terrace',
+        venueHi: 'अरावली महल छत',
+        dressEn: 'Ivory Silk & Pastels',
+        dressHi: 'आइवरी सिल्क एवं हल्के रंग',
+        bg: 'https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_5_aashirwad.jpg',
+        swatches: ['#FAF1DE', '#DFB356', '#9D6F22'],
+      };
+
+      STATE.extraEvents = [EXTRA_AASHIRWAD];
+
+      function getAllEvents() {
+        return STATE.panels.slice(1).concat(STATE.extraEvents || []);
+      }
+
+      function mergeVenueCity(venueStr, cityStr) {
+        const v = String(venueStr || '').trim();
+        const c = String(cityStr || '').trim();
+        if (!v) return c;
+        if (!c) return v;
+        return v.toLowerCase().includes(c.toLowerCase()) ? v : `${v}, ${c}`;
+      }
+
+      function initialsPair() {
+        const g = (STATE.groom || 'A').trim()[0] || 'A';
+        const b = (STATE.bride || 'M').trim()[0] || 'M';
+        return `${g.toUpperCase()}·${b.toUpperCase()}`;
+      }
+
+      function formatFullName(first, parents, fallbackSurname) {
+        const f = String(first || '').trim();
+        if (!f) return '';
+        if (f.includes(' ')) return f;
+        const tokens = String(parents || '').replace(/[.,&|\n]/g, ' ').trim().split(/\s+/).filter(Boolean);
+        const last = tokens[tokens.length - 1] || fallbackSurname;
+        return last && last !== f ? `${f} ${last}` : f;
+      }
+
+      function ensureAudioActive() {
+        if (customAudio.src || !window.KavadAudio) return;
+        window.KavadAudio.unlock();
+        if (!STATE.userMuted && !STATE.soundOn) {
+          STATE.soundOn = true;
+          window.KavadAudio.setMuted(false);
+          updateSoundButtons();
+        }
+      }
+
+      function updateSoundButtons() {
+        const isMuted = customAudio.src ? customAudio.paused : !!STATE.userMuted;
+        const btn = document.getElementById('btnSound');
+        if (btn) {
+          btn.setAttribute('aria-pressed',String(!isMuted));
+          btn.textContent = isMuted ? '🔇' : '🔊';
+          btn.title = isMuted ? 'Sound Effects Off (Tap to enable)' : 'Sound Effects On';
+          btn.setAttribute('aria-label', btn.title);
+        }
+        const pBtn = document.getElementById('btnPatrikaSong');
+        const disc = document.getElementById('smSongDisc');
+        const hi = STATE.lang === 'hi';
+        if (pBtn) pBtn.textContent = isMuted ? (hi ? 'सुनें' : 'Play') : (hi ? 'रोकें' : 'Mute');
+        if (disc) disc.classList.toggle('spinning', !isMuted && STATE.soundOn);
+      }
+
+      const bgLayers = Array.from(document.querySelectorAll('.bg-layer'));
+      const stageScrim = document.querySelector('.stage-bg-scrim');
+      const SCRIMS = [
+        'linear-gradient(to bottom, rgba(16,4,4,0.74) 0%, rgba(16,4,4,0.22) 24%, rgba(12,3,3,0.04) 68%, rgba(8,2,2,0.76) 100%)',
+        'linear-gradient(to bottom, rgba(32,16,4,0.56) 0%, rgba(32,16,4,0.14) 22%, rgba(28,14,4,0.0) 72%, rgba(20,10,4,0.68) 100%)',
+        'linear-gradient(to bottom, rgba(8,26,20,0.56) 0%, rgba(8,26,20,0.14) 22%, rgba(6,22,16,0.0) 72%, rgba(4,16,12,0.70) 100%)',
+        'linear-gradient(to bottom, rgba(4,8,24,0.60) 0%, rgba(4,8,24,0.16) 22%, rgba(4,8,24,0.0) 70%, rgba(3,5,18,0.76) 100%)',
+        'linear-gradient(to bottom, rgba(16,5,3,0.60) 0%, rgba(16,5,3,0.16) 22%, rgba(14,4,2,0.0) 70%, rgba(6,2,1,0.78) 100%)',
+      ];
+      let lastScrimIdx = -1;
+
+      function syncBackdropLayers(progress, contStage, ptrX = 0, ptrY = 0) {
+        const idxA = Math.min(3, Math.floor(contStage));
+        const idxB = Math.min(4, idxA + 1);
+        const rawT = Math.max(0, Math.min(1, contStage - idxA));
+        const blend = rawT * rawT * (3 - 2 * rawT);
+        bgLayers.forEach((el) => {
+          const i = Number(el.dataset.layer);
+          let op = 0;
+          let sc = 1.0;
+          if (i === idxA) {
+            op = 1 - blend;
+            sc = 1.0 + blend * 0.11;
+          } else if (i === idxB) {
+            op = blend;
+            sc = 0.98 + blend * 0.025;
+          } else {
+            sc = i < idxA ? 1.12 : 0.98;
+          }
+          el.style.opacity = op.toFixed(3);
+          const tx = (-ptrX * 12).toFixed(1);
+          const ty = (ptrY * 8).toFixed(1);
+          el.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${sc.toFixed(4)})`;
+        });
+        const nearest = Math.round(contStage);
+        if (nearest !== lastScrimIdx && stageScrim) {
+          lastScrimIdx = nearest;
+          stageScrim.style.background = SCRIMS[nearest] || SCRIMS[0];
+        }
+      }
+
+      function buildEventDetailsPayload() {
+        return {
+          lang: STATE.lang,
+          groom: STATE.groom,
+          bride: STATE.bride,
+          groomHi: STATE.groomHi,
+          brideHi: STATE.brideHi,
+          events: STATE.panels.slice(1).map((p) => ({
+            titleEn: p.titleEn,
+            titleHi: p.titleHi,
+            dateEn: p.dateEn,
+            dateHi: p.dateHi,
+            timeEn: p.timeEn,
+            timeHi: p.timeHi,
+            venueEn: p.venueEn,
+            venueHi: p.venueHi,
+          })),
+        };
+      }
+
+      function parseParentPair(raw) {
+        const cleaned = String(raw || '').replace(/\r/g, '').replace(/\n/g, ' ').trim();
+        if (!cleaned) return { mother: '', father: '' };
+        const parts = cleaned.split(/\s*(?:&|एवं|और|\band\b|\bwith\b)\s*/i).map((s) => s.trim()).filter(Boolean);
+        if (parts.length < 2) {
+          const single = parts[0] || '';
+          const isFem = /(?:^|[\s,.])(smt\.?|mrs\.?|ms\.?|shrimati|श्रीमती|सुश्री)(?=$|[\s,.])/i.test(single);
+          return isFem ? { mother: single, father: '' } : { mother: '', father: single };
+        }
+        const femRe = /(?:^|[\s,.])(smt\.?|mrs\.?|ms\.?|shrimati|श्रीमती|सुश्री)(?=$|[\s,.])/i;
+        const maleRe = /(?:^|[\s,.])(shri|mr\.?|sri|dr\.?|pt\.?|pandit|prof\.?|श्री|डॉ\.?|पं\.?)(?=$|[\s,.])/i;
+        const p0Fem = femRe.test(parts[0]);
+        const p1Fem = femRe.test(parts[1]);
+        const p0Male = maleRe.test(parts[0]) && !p0Fem;
+        const p1Male = maleRe.test(parts[1]) && !p1Fem;
+
+        if ((p0Male && p1Fem) || (p1Fem && !p0Fem)) {
+          return { mother: parts[1], father: parts[0] };
+        }
+        if ((p0Fem && p1Male) || (p0Fem && !p1Fem)) {
+          return { mother: parts[0], father: parts[1] };
+        }
+        return { mother: parts[0], father: parts[1] };
+      }
+
+      let notifyTimer = null;
+      const propNotifyEl = document.getElementById('propNotify');
+      function hidePropNotify() {
+        if (propNotifyEl) propNotifyEl.classList.remove('show');
+        if (notifyTimer) {
+          clearTimeout(notifyTimer);
+          notifyTimer = null;
+        }
+      }
+      if (propNotifyEl) {
+        propNotifyEl.addEventListener('click', hidePropNotify);
+      }
+
+      function shortRelationLabel(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return '';
+        if (s.includes('·')) return s.split('·').pop().trim();
+        if (s.includes('(')) return s.replace(/\s*\([^)]*\)/g, '').trim();
+        return s;
+      }
+
+      function shortDisplayName(raw) {
+        const s = String(raw || '').trim();
+        return s.replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
+      function showPropNotify(meta, pt) {
+        if (!meta || !propNotifyEl) return;
+        const hi = STATE.lang === 'hi';
+        const gName = hi ? (STATE.groomHi || STATE.groom) : STATE.groom;
+        const bName = hi ? (STATE.brideHi || STATE.bride) : STATE.bride;
+        const gParents = parseParentPair(hi ? STATE.groomParentsHi : STATE.groomParents);
+        const bParents = parseParentPair(hi ? STATE.brideParentsHi : STATE.brideParents);
+
+        let name = shortDisplayName(hi ? (meta.nameHi || meta.nameEn) : (meta.nameEn || meta.nameHi));
+        let rel = shortRelationLabel(hi ? (meta.relationHi || meta.relationEn) : (meta.relationEn || meta.relationHi));
+
+        if (meta.roleKey === 'groom') {
+          name = gName;
+          rel = hi ? 'वर (दूल्हा)' : 'Groom';
+        } else if (meta.roleKey === 'bride') {
+          name = bName;
+          rel = hi ? 'वधू (दुल्हन)' : 'Bride';
+        } else if (meta.roleKey === 'groomMother' && gParents.mother) {
+          name = gParents.mother;
+          rel = hi ? 'वर की माताजी' : 'Maataji';
+        } else if (meta.roleKey === 'groomFather' && gParents.father) {
+          name = gParents.father;
+          rel = hi ? 'वर के पिताजी' : 'Pitaji';
+        } else if (meta.roleKey === 'brideMother' && bParents.mother) {
+          name = bParents.mother;
+          rel = hi ? 'वधू की माताजी' : 'Maataji';
+        } else if (meta.roleKey === 'brideFather' && bParents.father) {
+          name = bParents.father;
+          rel = hi ? 'वधू के पिताजी' : 'Pitaji';
+        } else if (meta.roleKey === 'pandit') {
+          rel = hi ? 'पंडितजी' : 'Pandit Ji';
+        } else if (meta.roleKey === 'banner') {
+          const panel = STATE.panels[meta.stage];
+          if (panel) {
+            name = hi ? panel.titleHi : panel.titleEn;
+            rel = hi ? `${panel.dateHi} · ${panel.timeHi}` : `${panel.dateEn} · ${panel.timeEn}`;
+          }
+        }
+
+        const ROLE_ICONS = {
+          crown: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l1-10-6 4-4-7-4 7-6-4 1 10zm2 2h14v1.5H5V20z"/></svg>',
+          lotus: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4c1.6 2.8 2.6 5.2 2.6 7.4 0 2.3-1.2 4.1-2.6 5.1-1.4-1-2.6-2.8-2.6-5.1C9.4 9.2 10.4 6.8 12 4zm-5.2 4.6c2.2 1.1 3.7 2.8 4.1 5.1-2.2.2-4.2-.6-5.8-2.3.5-1.1 1-2 1.7-2.8zm10.4 0c.7.8 1.2 1.7 1.7 2.8-1.6 1.7-3.6 2.5-5.8 2.3.4-2.3 1.9-4 4.1-5.1zM4 17c2.4-.5 5.2-.1 8 1.4 2.8-1.5 5.6-1.9 8-1.4-1.5 2-4.3 3-8 3s-6.5-1-8-3z"/></svg>',
+          lamp: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c1.9 2.4 3 4.3 3 6.2a3 3 0 1 1-6 0C9 7.3 10.1 5.4 12 3zm-7 11h14c-.6 3.3-3.5 5.5-7 5.5S5.6 17.3 5 14zm3 6.5h8V22H8v-1.5z"/></svg>',
+          music: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 4v10.2a3.2 3.2 0 1 0 2 3V8.2l6-1.4v6.4a3.2 3.2 0 1 0 2 3V4l-10 2.3V4z"/></svg>',
+          spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>',
+        };
+        let iconKey = 'spark';
+        if (meta.roleKey === 'groom' || meta.roleKey === 'bride') iconKey = 'crown';
+        else if (/Mother|Father/.test(meta.roleKey || '') || /dadi|nani|bua|mausi|chacha|mama|elder|maa|pitaji|दादी|नानी|बुआ|मौसी|माता|पिता/i.test(`${rel} ${name}`)) iconKey = 'lotus';
+        else if (meta.roleKey === 'pandit') iconKey = 'lamp';
+        else if (/ustad|tabla|dhol|ravanhatha|maestro|artist|संगीत|तबला|ढोल/i.test(`${rel} ${name}`)) iconKey = 'music';
+
+        const iconEl = document.getElementById('propNotifyIcon');
+        if (iconEl) iconEl.innerHTML = ROLE_ICONS[iconKey] || ROLE_ICONS.spark;
+        document.getElementById('propNotifyRel').textContent = rel || '';
+        document.getElementById('propNotifyName').textContent = name || '';
+
+        const vw = window.innerWidth || 390;
+        const vh = window.innerHeight || 844;
+        const rawX = pt && typeof pt.x === 'number' ? pt.x : vw * 0.5;
+        const rawY = pt && typeof pt.y === 'number' ? pt.y : vh * 0.58;
+        const flipRight = rawX > vw * 0.56;
+        propNotifyEl.classList.toggle('flip-right', flipRight);
+
+        const bubbleW = Math.max(112, propNotifyEl.offsetWidth || 140);
+        const minX = flipRight ? Math.max(40, bubbleW - 14) : 38;
+        const maxX = flipRight ? vw - 38 : Math.max(38, vw - bubbleW + 14);
+        const clampedX = Math.max(minX, Math.min(maxX, rawX));
+        const clampedY = Math.max(166, Math.min(vh - 98, rawY - 12));
+        propNotifyEl.style.left = `${Math.round(clampedX)}px`;
+        propNotifyEl.style.top = `${Math.round(clampedY)}px`;
+
+        propNotifyEl.classList.add('show');
+        if (notifyTimer) clearTimeout(notifyTimer);
+        notifyTimer = setTimeout(hidePropNotify, 4200);
+      }
+
+      let engine = null;
+      try {
+        const viewportEl = document.getElementById('kavadViewport');
+        if (window.Kavad3DEngine && typeof window.Kavad3DEngine.createEngine === 'function') {
+          engine = window.Kavad3DEngine.createEngine(viewportEl, {
+            initialEventDetails: buildEventDetailsPayload(),
+            onInteract: () => {
+              ensureAudioActive();
+            },
+            onProgressFrame: (prog, contStage, ptrX, ptrY) => {
+              syncBackdropLayers(prog, contStage, ptrX, ptrY);
+            },
+            onStageChange: (st) => {
+              STATE.activeStage = st;
+              hidePropNotify();
+              updateUI();
+            },
+            onStageSelect: (st) => {
+              jumpToStage(st);
+            },
+            onPropSelect: (meta, pt) => {
+              ensureAudioActive();
+              showPropNotify(meta, pt);
+            },
+            onManualScrub: (nextP) => {
+              ensureAudioActive();
+              STATE.autoPlaying = false;
+              STATE.progress = Math.max(0, Math.min(1, nextP));
+              if (engine) engine.setProgress(STATE.progress);
+              updatePlayBtn();
+            },
+          });
+          const cvs = viewportEl?.querySelector('canvas');
+          if (cvs) {
+            cvs.addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); });
+          }
+        }
+      } catch (err) {
+        console.error('Kavad3DEngine init error:', err);
+      }
+
+      function stageFromProgress(p) {
+        if (p < 0.12) return 0;
+        if (p < 0.37) return 1;
+        if (p < 0.62) return 2;
+        if (p < 0.87) return 3;
+        return 4;
+      }
+
+      function syncEngineProgress(p) {
+        STATE.progress = Math.max(0, Math.min(1, p));
+        if (engine) {
+          engine.setProgress(STATE.progress);
+        } else {
+          syncBackdropLayers(STATE.progress, Math.max(0, Math.min(4, STATE.progress / 0.248)), 0, 0);
+          const st = stageFromProgress(STATE.progress);
+          if (st !== STATE.activeStage) {
+            STATE.activeStage = st;
+            updateUI();
+          }
+        }
+      }
+
+      function updatePlayBtn() {
+        const b = document.getElementById('btnAutoPlay');
+        const hi = STATE.lang === 'hi';
+        b.textContent = STATE.autoPlaying ? (hi ? 'रोकें' : 'Pause') : (hi ? 'कथा' : 'Unfold');
+      }
+
+      function jumpToStage(st) {
+        const clampedSt = Math.max(0, Math.min(4, st));
+        STATE.autoPlaying = false;
+        updatePlayBtn();
+        STATE.activeStage = clampedSt;
+        ensureAudioActive();
+        syncEngineProgress(STAGE_PROGRESS[clampedSt]);
+        updateUI();
+      }
+
+      function getInitialLetter(raw, fallback) {
+        const clean = String(raw || '').trim();
+        if (!clean) return fallback;
+        if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+          const seg = Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(clean))[0];
+          if (seg && seg.segment) return seg.segment.toUpperCase();
+        }
+        return Array.from(clean)[0].toUpperCase();
+      }
+
+      function updateUI() {
+        const hi = STATE.lang === 'hi';
+        document.body.classList.toggle('lang-hi', hi);
+        const gInit = getInitialLetter(STATE.groom || STATE.groomHi, 'A');
+        const bInit = getInitialLetter(STATE.bride || STATE.brideHi, 'M');
+        const monoG = document.getElementById('monoG');
+        const monoB = document.getElementById('monoB');
+        const hudCoupleEl = document.getElementById('hudCouple');
+        if (monoG && monoB) {
+          monoG.textContent = gInit;
+          monoB.textContent = bInit;
+        } else if (hudCoupleEl) {
+          hudCoupleEl.textContent = `${gInit}&${bInit}`;
+        }
+        if (hudCoupleEl) hudCoupleEl.setAttribute('aria-label', `${gInit} & ${bInit}`);
+        document.getElementById('btnLang').textContent = hi ? 'EN' : 'हिं';
+        document.getElementById('btnPatrikaLang').textContent = hi ? 'EN' : 'हिन्दी';
+        document.getElementById('btnPatrika').textContent = hi ? 'पत्रिका' : 'Patrika';
+        updateSoundButtons();
+
+        const p = STATE.panels[STATE.activeStage] || STATE.panels[0];
+        const capOv = document.getElementById('capOverline');
+        const capTi = document.getElementById('capTitle');
+        const capSu = document.getElementById('capSub');
+        if (capOv) capOv.textContent = hi ? p.badgeHi : p.badgeEn;
+        if (capTi) capTi.textContent = hi ? p.titleHi : p.titleEn;
+        if (capSu) {
+          capSu.textContent = hi
+            ? `${p.dateHi} · ${p.timeHi} · ${p.venueHi}`
+            : `${p.dateEn} · ${p.timeEn} · ${p.venueEn}`;
+        }
+
+        if (!engine) {
+          syncBackdropLayers(STATE.progress, STATE.activeStage, 0, 0);
+        }
+
+        const isCompact = document.body.classList.contains('is-embed') || window.innerWidth < 460;
+        const stepLabelsEn = isCompact
+          ? ['Seal', 'Haldi', 'Mehendi', 'Sangeet', 'Vivah']
+          : ['00 · Seal', '01 · Haldi', '02 · Mehendi', '03 · Sangeet', '04 · Sanctum'];
+        const stepLabelsHi = isCompact
+          ? ['कुंडी', 'हल्दी', 'मेहंदी', 'संगीत', 'विवाह']
+          : ['00 · कुंडी', '01 · हल्दी', '02 · मेहंदी', '03 · संगीत', '04 · मंडप'];
+        document.querySelectorAll('.dock-step').forEach((btn) => {
+          const idx = Number(btn.dataset.stage);
+          const label = hi ? STATE.panels[idx].titleHi : STATE.panels[idx].titleEn;
+          btn.title=label;
+          btn.textContent = idx && label !== (hi ? originalPanels[idx].titleHi : originalPanels[idx].titleEn) ? label.split(' ')[0] : (hi ? stepLabelsHi : stepLabelsEn)[idx];
+          btn.classList.toggle('active', idx === STATE.activeStage);
+        });
+        updatePlayBtn();
+        renderPassModal();
+        if (engine && typeof engine.updateEventDetails === 'function') {
+          engine.updateEventDetails(buildEventDetailsPayload());
+        }
+      }
+      window.addEventListener('resize', () => { updateUI(); });
+
+      function renderPassModal() {
+        const hi = STATE.lang === 'hi';
+        const showIdx = STATE.activeStage > 0 ? STATE.activeStage : 1;
+        const p = STATE.panels[showIdx] || STATE.panels[1];
+        document.getElementById('passHeadTitle').textContent = hi
+          ? 'चित्तौड़गढ़ कावड़ निमंत्रण पत्रिका'
+          : 'CHITTORGARH KAVAD PATRIKA PASS';
+        document.getElementById('passImg').src = p.bg;
+        document.getElementById('passBadge').textContent = hi ? p.badgeHi : p.badgeEn;
+        document.getElementById('passEventTitle').textContent = hi ? p.titleHi : p.titleEn;
+        const gName = hi ? (STATE.groomHi || STATE.groom) : STATE.groom;
+        const bName = hi ? (STATE.brideHi || STATE.bride) : STATE.bride;
+        document.getElementById('passCoupleLine').textContent = `${gName} & ${bName}`;
+        document.getElementById('passDesc').textContent = hi ? p.descHi : p.descEn;
+        document.getElementById('lblDate').textContent = hi ? 'तिथि' : 'Date';
+        document.getElementById('lblTime').textContent = hi ? 'समय' : 'Time';
+        document.getElementById('lblVenue').textContent = hi ? 'स्थल' : 'Courtyard';
+        document.getElementById('lblDress').textContent = hi ? 'वेशभूषा' : 'Attire';
+        document.getElementById('passDate').textContent = hi ? p.dateHi : p.dateEn;
+        document.getElementById('passTime').textContent = hi ? p.timeHi : p.timeEn;
+        document.getElementById('passVenue').textContent = hi ? p.venueHi : p.venueEn;
+        document.getElementById('passDress').textContent = hi ? p.dressHi : p.dressEn;
+        document.getElementById('passCode').textContent = `BASSI · PANEL 0${showIdx}`;
+        document.getElementById('btnDownloadPng').textContent = hi ? '9:16 पास डाउनलोड' : 'Download 9:16 PNG';
+
+        const swWrap = document.getElementById('passSwatches');
+        swWrap.innerHTML = '';
+        (p.swatches || []).forEach((hex) => {
+          const d = document.createElement('span');
+          d.className = 'swatch-dot';
+          d.style.background = hex;
+          swWrap.appendChild(d);
+        });
+      }
+
+      /* ── Gold Foil Scratch Save-the-Date Canvas Setup ── */
+      function initScratchCards() {
+        const hi = STATE.lang === 'hi';
+        const slots = document.querySelectorAll('.sm-scratch-slot');
+        slots.forEach((slot, idx) => {
+          const canvas = slot.querySelector('.sm-scratch-canvas');
+          if (!canvas) return;
+          slot.classList.toggle('revealed', Boolean(STATE.scratchRevealed[idx]));
+          if (STATE.scratchRevealed[idx]) return;
+
+          const rect = slot.getBoundingClientRect();
+          const w = Math.max(rect.width || 96, 84);
+          const h = Math.max(rect.height || 96, 84);
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.globalCompositeOperation = 'source-over';
+
+          const g = ctx.createLinearGradient(0, 0, w, h);
+          g.addColorStop(0, '#E9CA7C');
+          g.addColorStop(0.3, '#F9E6AC');
+          g.addColorStop(0.55, '#C2933F');
+          g.addColorStop(0.82, '#EED286');
+          g.addColorStop(1, '#B8832E');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.strokeStyle = 'rgba(255,250,232,0.28)';
+          ctx.lineWidth = 0.8;
+          for (let i = -h; i < w + h; i += 6) {
+            ctx.beginPath();
+            ctx.moveTo(i, 0);
+            ctx.lineTo(i + h * 0.55, h);
+            ctx.stroke();
+          }
+          ctx.strokeStyle = 'rgba(130,86,22,0.42)';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(4, 4, w - 8, h - 8);
+          ctx.fillStyle = 'rgba(67,42,12,0.85)';
+          ctx.font = '700 9.5px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(hi ? 'खुरचें' : 'SCRATCH', w / 2, h / 2 + 4);
+
+          let drawing = false;
+          let strokes = 0;
+          const scratch = (cx, cy) => {
+            if (STATE.scratchRevealed[idx]) return;
+            const r = canvas.getBoundingClientRect();
+            const x = cx - r.left;
+            const y = cy - r.top;
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(x, y, 16, 0, Math.PI * 2);
+            ctx.fill();
+            strokes += 1;
+            if (strokes >= 7) {
+              STATE.scratchRevealed[idx] = true;
+              slot.classList.add('revealed');
+              if (window.KavadAudio && typeof window.KavadAudio.playMandapBell === 'function') {
+                window.KavadAudio.playMandapBell();
+              }
+            }
+          };
+          canvas.onpointerdown = (e) => { drawing = true; scratch(e.clientX, e.clientY); };
+          canvas.onpointermove = (e) => { if (drawing) scratch(e.clientX, e.clientY); };
+          canvas.onpointerup = () => { drawing = false; };
+          canvas.onpointerleave = () => { drawing = false; };
+        });
+      }
+
+      /* ── Live Countdown Updater ── */
+      function updateCountdown() {
+        const target = new Date(STATE.targetIso).getTime();
+        const diff = Math.max(0, (isNaN(target) ? Date.now() + 86400000 * 30 : target) - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        const pad = (n) => String(n).padStart(2, '0');
+        document.getElementById('cdDays').textContent = pad(d);
+        document.getElementById('cdHours').textContent = pad(h);
+        document.getElementById('cdMins').textContent = pad(m);
+        document.getElementById('cdSecs').textContent = pad(s);
+      }
+      setInterval(updateCountdown, 1000);
+
+      function updateWhatsappHref() {
+        const events = getAllEvents();
+        const name = document.getElementById('rsvpName').value.trim() || 'Honoured Guest';
+        const note = document.getElementById('rsvpNote').value.trim();
+        const arrival = document.getElementById('rsvpArrival').value.trim();
+        const sideLabel = STATE.rsvpSide === 'bride' ? "Bride's Family" : "Groom's Family";
+        const selectedNames = STATE.rsvpSelectedEvents
+          .map((i) => events[i]?.titleEn)
+          .filter(Boolean)
+          .join(', ');
+        const msg = STATE.rsvpAttend === 'declined'
+          ? `Namaste! Sending warm blessings for ${STATE.groom} & ${STATE.bride}'s wedding from ${name} (${sideLabel}).${note ? '\nBlessing: ' + note : ''}`
+          : `Namaste! RSVP for ${STATE.groom} & ${STATE.bride}'s Kavad-e-Ishq Wedding:\nGuest: ${name} (${sideLabel})\nGuests: ${STATE.rsvpGuests} (${STATE.rsvpDiet.toUpperCase()})\nFunctions: ${selectedNames || 'All Events'}${arrival ? '\nArrival: ' + arrival : ''}${note ? '\nNote: ' + note : ''}`;
+        const digits = String(STATE.rsvpWhatsapp || '').replace(/\D/g, '');
+        const base = digits.length >= 10 ? `https://wa.me/${digits}` : 'https://wa.me/';
+        document.getElementById('btnWhatsappRsvp').href = `${base}?text=${encodeURIComponent(msg)}`;
+      }
+
+      /* ── Render Complete Shahi Mohar–Style Patrika ── */
+      function renderPatrikaSheet() {
+        const hi = STATE.lang === 'hi';
+        const gName = hi ? (STATE.groomHi || STATE.groom) : STATE.groom;
+        const bName = hi ? (STATE.brideHi || STATE.bride) : STATE.bride;
+        const gParents = hi ? STATE.groomParentsHi : STATE.groomParents;
+        const bParents = hi ? STATE.brideParentsHi : STATE.brideParents;
+        const gFull = hi ? formatFullName(gName, gParents, 'राठौड़') : formatFullName(gName, gParents, 'Rathore');
+        const bFull = hi ? formatFullName(bName, bParents, 'सिंघानिया') : formatFullName(bName, bParents, 'Singhania');
+
+        // Top Bar
+        document.getElementById('smWaxCrest').textContent = initialsPair();
+        document.getElementById('smTopKicker').textContent = hi
+          ? 'शाही मोहर पत्रिका · कावड़-ए-इश्क़'
+          : 'Shahi Patrika · Kavad-e-Ishq';
+        document.getElementById('smTopTitle').textContent = `${gName} & ${bName}`;
+        document.getElementById('btnPatrikaLang').textContent = hi ? 'EN' : 'हिन्दी';
+
+        // Section visibility toggles from customizer
+        const kids = document.getElementById('kids');
+        kids.textContent=[hi?STATE.littleOnesLineHi:STATE.littleOnesLineEn,hi?STATE.littleOnesNamesHi:STATE.littleOnesNamesEn].filter(Boolean).join('\n');
+        const secCfg = STATE.enabledSections || {};
+        document.querySelectorAll('#smScroll [data-section]').forEach((el) => {
+          const key = el.dataset.section;
+          el.style.display = secCfg[key] === false ? 'none' : '';
+        });
+
+        // 1. Formal Scalloped Mughal Jharokha Arch Card (respects familySide order)
+        const brideFirst = STATE.familySide === 'bride-first';
+        document.getElementById('smArchCrest').textContent = brideFirst
+          ? `${(STATE.bride || 'M').trim()[0].toUpperCase()}·${(STATE.groom || 'A').trim()[0].toUpperCase()}`
+          : initialsPair();
+        document.getElementById('smLblSonOf').textContent = brideFirst
+          ? (hi ? 'सुपुत्री' : 'DAUGHTER OF')
+          : (hi ? 'सुपुत्र' : 'SON OF');
+        document.getElementById('smGroomParents').textContent = brideFirst ? bParents : gParents;
+        document.getElementById('smArchCouple').textContent = brideFirst ? bFull : gFull;
+        document.getElementById('smWedsWord').textContent = hi ? 'संग' : 'weds';
+        document.getElementById('smLblDaughterOf').textContent = brideFirst
+          ? (hi ? 'सुपुत्र' : 'SON OF')
+          : (hi ? 'सुपुत्री' : 'DAUGHTER OF');
+        document.getElementById('smBrideParents').textContent = brideFirst ? gParents : bParents;
+        document.getElementById('smArchBride').textContent = brideFirst ? gFull : bFull;
+        document.getElementById('smCordially').textContent = hi
+          ? 'परिवार एवं बुजुर्गों के शुभाशीर्वाद से, हमारी प्यारी संतानों के पावन परिणय उत्सव में सपरिवार पधारने का सस्नेह निमंत्रण है।'
+          : 'With the blessings of our elders, we cordially invite you to grace the sacred wedding celebrations of our beloved children.';
+        document.getElementById('smArchDate').textContent = hi ? STATE.weddingDateHi : STATE.weddingDate;
+        document.getElementById('smArchVenue').textContent = hi ? STATE.venueHi : STATE.venue;
+
+        // 2. Alternating 2-Column Celebrations Timeline
+        document.getElementById('smTlKicker').textContent = hi ? 'मांगलिक कार्यक्रम' : 'The Celebrations';
+        document.getElementById('smTlTitle').textContent = hi ? 'शुभ विवाह उत्सव क्रम' : 'Shubh Vivah Programme';
+        const grid = document.getElementById('sheetEventsGrid');
+        grid.innerHTML = '';
+        const events = getAllEvents();
+        events.forEach((ev, idx) => {
+          const item = document.createElement('div');
+          item.className = 'sm-tl-item';
+          const artHtml = `<div class="sm-tl-art"><img src="${escapeText(ev.bg)}" alt="${escapeText(hi ? ev.titleHi : ev.titleEn)}" /></div>`;
+          const infoHtml = `
+            <div class="sm-tl-info ${idx % 2 === 1 ? 'align-right' : ''}">
+              <div class="sm-tl-day">0${idx + 1} · ${escapeText(hi ? ev.dateHi : ev.dateEn)}</div>
+              <div class="sm-tl-title">${escapeText(hi ? ev.titleHi : ev.titleEn)}</div>
+              <div class="sm-tl-meta">${escapeText(hi ? ev.timeHi : ev.timeEn)}<br/>${escapeText(hi ? ev.venueHi : ev.venueEn)}</div>
+              <span class="sm-tl-tap">${hi ? 'कक्ष देखें →' : 'View Chamber →'}</span>
+            </div>
+          `;
+          item.innerHTML = (idx % 2 === 0 ? artHtml + infoHtml : infoHtml + artHtml) + '<span class="sm-tl-node" aria-hidden="true"></span>';
+          if(idx>=4){item.querySelector('.sm-tl-tap').remove();item.style.cursor='default'}
+          else item.addEventListener('click', () => {
+            document.getElementById('patrikaSheet').classList.remove('open');
+            jumpToStage(idx + 1);
+          });
+          grid.appendChild(item);
+        });
+
+        // 3. Scratch Date labels
+        document.getElementById('smScratchKicker').textContent = hi ? 'तिथि सुरक्षित रखें' : 'Save The Date';
+        document.getElementById('smScratchTitle').textContent = hi ? 'शुभ मुहूर्त जानें' : 'Reveal Our Muhurat';
+        document.getElementById('smLblDay').textContent = hi ? 'दिन' : 'Day';
+        document.getElementById('smLblMonth').textContent = hi ? 'माह' : 'Month';
+        document.getElementById('smLblYear').textContent = hi ? 'वर्ष' : 'Year';
+        const dObj = new Date(Date.parse(STATE.targetIso)+19800000);
+        const dayStr = isNaN(dObj.getTime()) ? '14' : String(dObj.getUTCDate()).padStart(2, '0');
+        const monthEn = isNaN(dObj.getTime()) ? 'Feb' : dObj.toLocaleString('en-US', { timeZone:'UTC', month: 'short' });
+        const monthHiMap = { Jan: 'जन.', Feb: 'फ़र.', Mar: 'मार्च', Apr: 'अप्रै.', May: 'मई', Jun: 'जून', Jul: 'जुला.', Aug: 'अग.', Sep: 'सित.', Oct: 'अक्तू.', Nov: 'नवं.', Dec: 'दिसं.' };
+        const yearStr = isNaN(dObj.getTime()) ? '2027' : String(dObj.getUTCFullYear());
+        document.getElementById('smValDay').textContent = dayStr;
+        document.getElementById('smValMonth').textContent = hi ? (monthHiMap[monthEn] || monthEn) : monthEn;
+        document.getElementById('smValYear').textContent = yearStr;
+        document.getElementById('smScratchHint').textContent = hi ? 'तारीख देखने के लिए सुनहरी परत खुरचें' : 'Scratch the gold foil to reveal';
+        document.getElementById('btnRevealDate').textContent = hi ? 'तारीख देखें' : 'Reveal All';
+        requestAnimationFrame(initScratchCards);
+
+        // 4. Attire Color Swatches
+        document.getElementById('smSwatchKicker').textContent = hi ? 'वेशभूषा रंग' : 'Attire Palette';
+        document.getElementById('smSwatchTitle').textContent = hi ? 'परिधान सुझाव' : 'What to Wear';
+        const swGrid = document.getElementById('smSwatchGrid');
+        swGrid.innerHTML = '';
+        events.forEach((ev) => {
+          const card = document.createElement('div');
+          card.className = 'sm-swatch-card';
+          const dots = (ev.swatches || []).map((c) => `<span class="sm-swatch-dot" style="background:${c}"></span>`).join('');
+          card.innerHTML = `
+            <div class="sm-swatch-event">${escapeText(hi ? ev.titleHi : ev.titleEn)}</div>
+            <div class="sm-swatch-dots">${dots}</div>
+            <div class="sm-swatch-label">${escapeText(hi ? ev.dressHi : ev.dressEn)}</div>
+          `;
+          swGrid.appendChild(card);
+        });
+
+        // 5. Venue Map & Quick Actions
+        document.getElementById('smMapKicker').textContent = hi ? 'विवाह स्थल' : 'The Haveli';
+        document.getElementById('smMapTitle').textContent = hi ? 'स्थान एवं मार्ग' : 'Venue & Directions';
+        document.getElementById('smMapVenue').textContent = hi ? STATE.venueHi : STATE.venue;
+        const mapDirEl = document.getElementById('smMapCoords');
+        if (mapDirEl) {
+          const dirText = hi
+            ? (STATE.directionsNoteHi || STATE.directionsNoteEn)
+            : (STATE.directionsNoteEn || STATE.directionsNoteHi);
+          mapDirEl.textContent = dirText || (hi
+            ? 'चित्तौड़गढ़ हेरिटेज कॉरिडोर · 24.5764° N, 73.6835° E'
+            : 'Chittorgarh Heritage Corridor · 24.5764° N, 73.6835° E');
+        }
+        document.getElementById('btnOpenDirections').href = STATE.venueMapUrl || 'https://maps.google.com/?q=Jagmandir+Udaipur';
+        document.getElementById('btnOpenDirections').textContent = hi ? 'मैप खोलें ↗' : 'Open Map ↗';
+        document.getElementById('btnSaveCalendar').textContent = hi ? 'कैलेंडर में जोड़ें' : 'Add to Calendar';
+        document.getElementById('btnOpenPassFromPatrika').textContent = hi ? '9:16 कीपसेक पास खोलें (i)' : 'Open 9:16 Keepsake Pass (i)';
+
+        // 6. Personal Family Note & 7. Elders' Blessings
+        document.getElementById('smNoteKicker').textContent = hi ? 'स्नेह निमंत्रण' : 'From Our Hearts';
+        document.getElementById('smPersonalNote').textContent = hi
+          ? `“${STATE.personalNoteHi || 'सस्नेह एवं विनम्र निवेदन के साथ, उदयपुर में हमारे पावन कावड़ परिणय उत्सव में आपकी गरिमामयी उपस्थिति की अभिलाषा है।'}”`
+          : `“${STATE.personalNoteEn || 'With understated warmth and family blessings, we request the honour of your company as we open our sacred Kavad shrine and begin our life together in Udaipur.'}”`;
+        document.getElementById('smEldersKicker').textContent = hi ? 'स्नेहिल आशीर्वाद' : 'With Elders’ Blessings';
+        document.getElementById('smEldersText').textContent = hi
+          ? (STATE.eldersBlessingHi || 'दादा-दादी, नाना-नानी तथा समस्त राठौड़ व सिंघानिया परिवार आपके शुभागमन एवं आशीर्वाद की प्रतीक्षा कर रहे हैं।')
+          : (STATE.eldersBlessingEn || 'Dada-Dadi, Nana-Nani & the entire Rathore and Singhania families warmly await your presence and heartfelt blessings on this auspicious occasion.');
+
+        // 8. Countdown labels
+        document.getElementById('smCdKicker').textContent = hi ? 'शुभ घड़ी की प्रतीक्षा' : 'Counting Down';
+        document.getElementById('smCdTitle').textContent = hi ? 'पावन फेरों तक' : 'Until the Pheras';
+        document.getElementById('lblCdDays').textContent = hi ? 'दिन' : 'Days';
+        document.getElementById('lblCdHours').textContent = hi ? 'घंटे' : 'Hours';
+        document.getElementById('lblCdMins').textContent = hi ? 'मिनट' : 'Mins';
+        document.getElementById('lblCdSecs').textContent = hi ? 'सेकंड' : 'Secs';
+        updateCountdown();
+
+        // 9. Sound Effects toggle bar
+        document.getElementById('smSongKicker').textContent = hi ? 'ध्वनि प्रभाव' : 'Sound Effects';
+        document.getElementById('smSongName').textContent = STATE.songTitle
+          || (hi ? 'द्वार, घंटी एवं ढोलक प्रभाव' : 'Door, Bell & Dholak SFX');
+        updateSoundButtons();
+
+        // 10. RSVP labels & event chips
+        document.getElementById('smRsvpKicker').textContent = hi ? 'कृपया उत्तर दें' : 'Kindly Respond';
+        document.getElementById('smRsvpTitle').textContent = hi ? 'आशीर्वाद एवं RSVP' : 'Blessings & RSVP';
+        const dlEl = document.getElementById('smRsvpDeadline');
+        if (dlEl) {
+          const dlText = hi
+            ? (STATE.rsvpDeadlineHi || STATE.rsvpDeadlineEn)
+            : (STATE.rsvpDeadlineEn || STATE.rsvpDeadlineHi);
+          if (dlText) {
+            dlEl.textContent = hi ? `कृपया ${dlText} तक पुष्टि करें` : `Kindly respond by ${dlText}`;
+            dlEl.style.display = 'block';
+          } else {
+            dlEl.style.display = 'none';
+          }
+        }
+        document.getElementById('lblRsvpName').textContent = hi ? 'आपका शुभ नाम / परिवार' : 'Your Full Name / Family';
+        document.getElementById('lblRsvpContact').textContent = hi ? 'व्हाट्सएप / फ़ोन नंबर' : 'WhatsApp / Phone Number';
+        document.getElementById('lblRsvpSide').textContent = hi ? 'परिवार पक्ष' : 'Family Side';
+        document.getElementById('lblRsvpAttend').textContent = hi ? 'उपस्थिति की पुष्टि' : 'Will You Join Us?';
+        document.getElementById('lblRsvpGuests').textContent = hi ? 'अतिथियों की संख्या' : 'Number of Guests';
+        document.getElementById('lblRsvpDiet').textContent = hi ? 'भोजन प्राथमिकता' : 'Meal Preference';
+        document.getElementById('lblRsvpEvents').textContent = hi ? 'समारोह जिनमें पधारेंगे' : 'Functions Attending';
+        document.getElementById('lblRsvpArrival').textContent = hi ? 'आगमन / प्रवास टिप्पणी' : 'Arrival / Stay Note (Optional)';
+        document.getElementById('lblRsvpNote').textContent = hi ? 'शुभकामना संदेश' : 'Blessings or Wishes';
+        document.getElementById('btnSubmitRsvp').textContent = hi ? 'पुष्टि करें ✦' : 'Confirm RSVP ✦';
+        document.getElementById('btnWhatsappRsvp').textContent = hi ? 'व्हाट्सएप RSVP' : 'WhatsApp RSVP';
+
+        document.querySelectorAll('#segSide .sm-seg-btn').forEach((b) => {
+          const s = b.dataset.side;
+          b.textContent = s === 'bride' ? (hi ? 'वधू पक्ष' : 'Bride’s Family') : (hi ? 'वर पक्ष' : 'Groom’s Family');
+          b.classList.toggle('active', STATE.rsvpSide === s);
+        });
+        document.querySelectorAll('#segAttend .sm-seg-btn').forEach((b) => {
+          const a = b.dataset.attend;
+          b.textContent = a === 'attending' ? (hi ? 'सहर्ष पधारेंगे' : 'Joyfully Attending') : (hi ? 'हार्दिक शुभकामनाएँ' : 'Sending Blessings');
+          b.classList.toggle('active', STATE.rsvpAttend === a);
+        });
+        document.getElementById('rsvpAttendingExtras').style.display = STATE.rsvpAttend === 'attending' ? 'block' : 'none';
+        document.getElementById('rsvpGuestVal').textContent = String(STATE.rsvpGuests);
+        document.querySelectorAll('#segDiet .sm-seg-btn').forEach((b) => {
+          const d = b.dataset.diet;
+          b.textContent = d === 'veg' ? (hi ? 'शाकाहारी' : 'Vegetarian') : d === 'jain' ? (hi ? 'जैन' : 'Jain') : (hi ? 'कोई भी' : 'Any');
+          b.classList.toggle('active', STATE.rsvpDiet === d);
+        });
+
+        const chipsWrap = document.getElementById('rsvpEventChips');
+        chipsWrap.innerHTML = '';
+        events.forEach((ev, idx) => {
+          const c = document.createElement('button');
+          c.type = 'button';
+          c.className = 'sm-ev-chip' + (STATE.rsvpSelectedEvents.includes(idx) ? ' active' : '');
+          c.textContent = (hi ? ev.titleHi : ev.titleEn).split('&')[0].trim();
+          c.addEventListener('click', () => {
+            if (STATE.rsvpSelectedEvents.includes(idx)) {
+              STATE.rsvpSelectedEvents = STATE.rsvpSelectedEvents.filter((x) => x !== idx);
+            } else {
+              STATE.rsvpSelectedEvents.push(idx);
+            }
+            c.classList.toggle('active');
+            updateWhatsappHref();
+          });
+          chipsWrap.appendChild(c);
+        });
+
+        // 11. Closing Footer
+        document.getElementById('smFooterNames').textContent = `${gName} & ${bName}`;
+        document.getElementById('smHashtag').textContent = STATE.hashtag || `#${STATE.groom}Weds${STATE.bride}`;
+        document.getElementById('smFooterNote').textContent = hi
+          ? 'पधारो म्हारे देश · दोनों परिवारों की ओर से स्नेहिल आमंत्रण'
+          : 'Padharo Mhare Des · With love from both families';
+
+        updateWhatsappHref();
+      }
+
+      // ── Continuous Auto-Unfold Loop & Wheel Scrubbing ──
+      let lastTick = performance.now();
+      function animLoop(now) {
+        const dt = Math.min(0.05, (now - lastTick) / 1000);
+        lastTick = now;
+        if (STATE.autoPlaying) {
+          STATE.progress += dt * 0.072;
+          if (STATE.progress >= 1) {
+            STATE.progress = 1;
+            STATE.autoPlaying = false;
+            updatePlayBtn();
+          }
+          syncEngineProgress(STATE.progress);
+        }
+        requestAnimationFrame(animLoop);
+      }
+      requestAnimationFrame(animLoop);
+
+      window.addEventListener('wheel', (e) => {
+        if (document.getElementById('passModal').classList.contains('open') ||
+            document.getElementById('patrikaSheet').classList.contains('open')) return;
+        e.preventDefault();
+        STATE.autoPlaying = false;
+        updatePlayBtn();
+        ensureAudioActive();
+        syncEngineProgress(STATE.progress + e.deltaY * 0.00075);
+      }, { passive: false });
+
+      window.addEventListener('keydown', (e) => {
+        if (document.getElementById('passModal').classList.contains('open') ||
+            document.getElementById('patrikaSheet').classList.contains('open')) {
+          if (e.key === 'Escape') {
+            document.getElementById('passModal').classList.remove('open');
+            document.getElementById('patrikaSheet').classList.remove('open');
+          }
+          return;
+        }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          jumpToStage(STATE.activeStage + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          jumpToStage(STATE.activeStage - 1);
+        }
+      });
+
+      // ── Button Wiring ──
+      // Unlock sound effects cleanly on the very first user gesture anywhere
+      ['pointerdown', 'touchstart', 'keydown'].forEach((evtName) => {
+        window.addEventListener(evtName, () => {
+          if (!STATE.userMuted) ensureAudioActive();
+        }, { passive: true });
+      });
+
+      function toggleSound() {
+        if(customAudio.src){
+          if(customAudio.paused) customAudio.play().catch(()=>{STATE.userMuted=true;updateSoundButtons()});
+          else customAudio.pause();
+          STATE.userMuted=customAudio.paused;
+          STATE.soundOn=!STATE.userMuted;
+          window.KavadAudio?.setMuted(true);
+          updateSoundButtons();
+          return;
+        }
+        if (window.KavadAudio) {
+          window.KavadAudio.unlock();
+          const enable = !!STATE.userMuted;
+          STATE.userMuted = !enable;
+          STATE.soundOn = enable;
+          window.KavadAudio.setMuted(!enable);
+          if (enable) {
+            if (typeof window.KavadAudio.playMandapBell === 'function') {
+              window.KavadAudio.playMandapBell();
+            } else if (typeof window.KavadAudio.scheduleStageAmbience === 'function') {
+              window.KavadAudio.scheduleStageAmbience(STATE.activeStage);
+            }
+          }
+        }
+        updateSoundButtons();
+      }
+
+      document.querySelectorAll('.dock-step').forEach((btn) => {
+        btn.addEventListener('click', () => jumpToStage(Number(btn.dataset.stage)));
+      });
+      document.getElementById('btnAutoPlay').addEventListener('click', () => {
+        if (STATE.progress >= 0.98) syncEngineProgress(0);
+        STATE.autoPlaying = !STATE.autoPlaying;
+        ensureAudioActive();
+        updateUI();
+      });
+      document.getElementById('btnSound').addEventListener('click', toggleSound);
+      document.getElementById('btnPatrikaSong').addEventListener('click', toggleSound);
+
+      function toggleLang() {
+        STATE.lang = STATE.lang === 'en' ? 'hi' : 'en';
+        updateUI();
+        if (document.getElementById('patrikaSheet').classList.contains('open')) renderPatrikaSheet();
+      }
+      document.getElementById('btnLang').addEventListener('click', toggleLang);
+      document.getElementById('btnPatrikaLang').addEventListener('click', toggleLang);
+
+      document.getElementById('btnPass').addEventListener('click', () => {
+        renderPassModal();
+        document.getElementById('passModal').classList.add('open');
+      });
+      document.getElementById('btnClosePass').addEventListener('click', () => {
+        document.getElementById('passModal').classList.remove('open');
+      });
+      document.getElementById('passModal').addEventListener('click', (e) => {
+        if (e.target.id === 'passModal') document.getElementById('passModal').classList.remove('open');
+      });
+      document.getElementById('btnDownloadPng').addEventListener('click', () => {
+        const hi = STATE.lang === 'hi';
+        window.downloadKavadPassPng({
+          lang: STATE.lang,
+          groom: hi ? (STATE.groomHi || STATE.groom) : STATE.groom,
+          bride: hi ? (STATE.brideHi || STATE.bride) : STATE.bride,
+          weddingDate: hi ? (STATE.weddingDateHi || STATE.weddingDate) : STATE.weddingDate,
+          venue: hi ? (STATE.venueHi || STATE.venue) : STATE.venue,
+          guestName: document.getElementById('passGuestInput').value.trim(),
+          activeIndex: STATE.activeStage > 0 ? STATE.activeStage : 1,
+          panels: STATE.panels,
+        });
+      });
+
+      document.getElementById('btnPatrika').addEventListener('click', () => {
+        renderPatrikaSheet();
+        const sheet = document.getElementById('patrikaSheet');
+        sheet.classList.add('open');
+        const sc = document.getElementById('smScroll');
+        if (sc) sc.scrollTop = 0;
+      });
+      document.getElementById('btnClosePatrika').addEventListener('click', () => {
+        document.getElementById('patrikaSheet').classList.remove('open');
+      });
+      document.getElementById('btnOpenPassFromPatrika').addEventListener('click', () => {
+        document.getElementById('patrikaSheet').classList.remove('open');
+        renderPassModal();
+        document.getElementById('passModal').classList.add('open');
+      });
+      document.getElementById('btnRevealDate').addEventListener('click', () => {
+        STATE.scratchRevealed = [true, true, true];
+        document.querySelectorAll('.sm-scratch-slot').forEach((s) => s.classList.add('revealed'));
+        if (window.KavadAudio && typeof window.KavadAudio.playMandapBell === 'function') {
+          window.KavadAudio.playMandapBell();
+        }
+      });
+
+      document.getElementById('btnSaveCalendar').addEventListener('click', () => {
+        const parsed = new Date(STATE.targetIso);
+        const startDate = isNaN(parsed.getTime()) ? new Date('2027-02-14T18:45:00+05:30') : parsed;
+        const endDate = new Date(startDate.getTime() + 4 * 3600 * 1000);
+        const fmtIcs = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'BEGIN:VEVENT',
+          `DTSTART:${fmtIcs(startDate)}`,
+          `DTEND:${fmtIcs(endDate)}`,
+          `SUMMARY:${STATE.groom} & ${STATE.bride} — Kavad-e-Ishq Wedding`,
+          `LOCATION:${STATE.venue}`,
+          'END:VEVENT',
+          'END:VCALENDAR',
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'kavad-e-ishq-wedding.ics';
+        a.click();
+      });
+
+      // RSVP interactive controls
+      document.querySelectorAll('#segSide .sm-seg-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          STATE.rsvpSide = b.dataset.side;
+          document.querySelectorAll('#segSide .sm-seg-btn').forEach((x) => x.classList.toggle('active', x === b));
+          updateWhatsappHref();
+        });
+      });
+      document.querySelectorAll('#segAttend .sm-seg-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          STATE.rsvpAttend = b.dataset.attend;
+          document.querySelectorAll('#segAttend .sm-seg-btn').forEach((x) => x.classList.toggle('active', x === b));
+          document.getElementById('rsvpAttendingExtras').style.display = STATE.rsvpAttend === 'attending' ? 'block' : 'none';
+          updateWhatsappHref();
+        });
+      });
+      document.querySelectorAll('#segDiet .sm-seg-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          STATE.rsvpDiet = b.dataset.diet;
+          document.querySelectorAll('#segDiet .sm-seg-btn').forEach((x) => x.classList.toggle('active', x === b));
+          updateWhatsappHref();
+        });
+      });
+      document.getElementById('btnGuestMinus').addEventListener('click', () => {
+        STATE.rsvpGuests = Math.max(1, STATE.rsvpGuests - 1);
+        document.getElementById('rsvpGuestVal').textContent = String(STATE.rsvpGuests);
+        updateWhatsappHref();
+      });
+      document.getElementById('btnGuestPlus').addEventListener('click', () => {
+        STATE.rsvpGuests = Math.min(12, STATE.rsvpGuests + 1);
+        document.getElementById('rsvpGuestVal').textContent = String(STATE.rsvpGuests);
+        updateWhatsappHref();
+      });
+      ['rsvpName', 'rsvpContact', 'rsvpArrival', 'rsvpNote'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateWhatsappHref);
+      });
+
+      document.getElementById('btnSubmitRsvp').addEventListener('click', () => {
+        const name = document.getElementById('rsvpName').value.trim() || 'Honoured Guest';
+        send('rsvp-submit',{guestName:name,phone:document.getElementById('rsvpContact').value.trim(),attending:STATE.rsvpAttend==='attending',guestCount:STATE.rsvpGuests,message:document.getElementById('rsvpNote').value.trim()});
+        updateWhatsappHref();
+        document.getElementById('rsvpStatus').textContent =
+          STATE.lang === 'hi'
+            ? (STATE.rsvpAttend === 'declined'
+                ? `धन्यवाद ${name} जी! आपके शुभाशीष सादर स्वीकार हुए।`
+                : `पधारो म्हारे देश! ${name} जी (${STATE.rsvpGuests} अतिथि) की पुष्टि स्वीकार हुई।`)
+            : (STATE.rsvpAttend === 'declined'
+                ? `Thank you, ${name}! Your warm blessings mean the world to us.`
+                : `Padharo Mhare Des! RSVP confirmed for ${name} (${STATE.rsvpGuests} guests).`);
+        if (engine) engine.burstCelebration();
+        if (window.KavadAudio && typeof window.KavadAudio.playMandapBell === 'function') {
+          window.KavadAudio.playMandapBell();
+        }
+      });
+
+      // ── Live Studio Customization Bridge ──
+      function normalizeCustomEvent(ev, base) {
+        const out = Object.assign({}, base);
+        if (!ev || typeof ev !== 'object') return out;
+        const tEn = ev.titleEn || ev.title || ev.name;
+        const tHi = ev.titleHi;
+        const dEn = ev.dateEn || ev.date;
+        const dHi = ev.dateHi;
+        const tmEn = ev.time || ev.timeEn;
+        const tmHi = ev.timeHi;
+        const vEn = ev.venueEn || ev.venue || ev.location;
+        const vHi = ev.venueHi;
+        const drEn = ev.attireEn || ev.attire || ev.dressCode;
+        const drHi = ev.attireHi;
+        const dsEn = ev.subtitleEn || ev.note || ev.description || ev.subtitle;
+        const dsHi = ev.subtitleHi || ev.noteHi || ev.descriptionHi;
+        const sw = Array.isArray(ev.swatchColors) && ev.swatchColors.length
+          ? ev.swatchColors
+          : (Array.isArray(ev.swatches) && ev.swatches.length ? ev.swatches : null);
+        if (tEn) out.titleEn = String(tEn).trim();
+        if (tHi) out.titleHi = String(tHi).trim();
+        if (dEn) out.dateEn = String(dEn).trim();
+        if (dHi) out.dateHi = String(dHi).trim();
+        if (tmEn) out.timeEn = String(tmEn).trim();
+        if (tmHi) out.timeHi = String(tmHi).trim();
+        else if (tmEn) out.timeHi = String(tmEn).trim();
+        if (vEn) out.venueEn = String(vEn).trim();
+        if (vHi) out.venueHi = String(vHi).trim();
+        if (drEn) out.dressEn = String(drEn).trim();
+        if (drHi) out.dressHi = String(drHi).trim();
+        if (dsEn) out.descEn = String(dsEn).trim();
+        if (dsHi) out.descHi = String(dsHi).trim();
+        if (sw) out.swatches = sw.map(String).filter(c=>/^#[a-f0-9]{6}$/i.test(c));
+        if (ev.image && typeof ev.image === 'string' && ev.image.trim()) {
+          out.bg = ev.image.trim();
+        }
+        return out;
+      }
+
+      function applyCustomData(data) {
+        if (!data || typeof data !== 'object') return;
+        for(const key of ['littleOnesLineEn','littleOnesLineHi','littleOnesNamesEn','littleOnesNamesHi'])STATE[key]=data[key]||'';
+        const portrait=document.getElementById('portrait');
+        portrait.hidden=!data.couplePhotoUrl;
+        if(data.couplePhotoUrl)portrait.src=data.couplePhotoUrl;
+        if(data.guestName)document.getElementById('passGuestInput').value=data.guestName;
+        if(!data.songAudioKey)setTrack(data.songUrl);
+        const gEn = data.primaryName || data.groomName;
+        const bEn = data.partnerName || data.brideName;
+        const gHi = data.primaryNameHi || data.groomNameHi;
+        const bHi = data.partnerNameHi || data.brideNameHi;
+        if (gEn) STATE.groom = String(gEn).trim();
+        if (bEn) STATE.bride = String(bEn).trim();
+        if (gHi) STATE.groomHi = String(gHi).trim();
+        if (bHi) STATE.brideHi = String(bHi).trim();
+
+        if (data.dateLabel || data.weddingDate) {
+          STATE.weddingDate = String(data.dateLabel || data.weddingDate).trim();
+          STATE.panels[0].dateEn = STATE.weddingDate;
+        }
+        if (data.dateLabelHi) {
+          STATE.weddingDateHi = String(data.dateLabelHi).trim();
+          STATE.panels[0].dateHi = STATE.weddingDateHi;
+        }
+        if (data.targetIsoDate) STATE.targetIso = String(data.targetIsoDate).trim().replace(/^(\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?)$/, '$1+05:30');
+
+        if (data.cityLabel || data.city) STATE.city = String(data.cityLabel || data.city).trim();
+        if (data.cityLabelHi) STATE.cityHi = String(data.cityLabelHi).trim();
+        const rawVenueEn = data.venueName || data.venue;
+        const rawVenueHi = data.venueNameHi;
+        if (rawVenueEn || data.cityLabel || data.city) {
+          STATE.venue = mergeVenueCity(rawVenueEn || STATE.venue, data.cityLabel || data.city || STATE.city);
+          STATE.panels[0].venueEn = STATE.venue;
+        }
+        if (rawVenueHi || data.cityLabelHi) {
+          STATE.venueHi = mergeVenueCity(rawVenueHi || STATE.venueHi, data.cityLabelHi || STATE.cityHi);
+          STATE.panels[0].venueHi = STATE.venueHi;
+        }
+        STATE.venueMapUrl = /^https?:\/\//i.test(data.venueMapUrl) ? data.venueMapUrl : 'https://maps.google.com/?q='+encodeURIComponent(STATE.venue);
+        if (data.directionsNote !== undefined) STATE.directionsNoteEn = String(data.directionsNote || '').trim();
+        if (data.directionsNoteHi !== undefined) STATE.directionsNoteHi = String(data.directionsNoteHi || '').trim();
+
+        if (data.brideParentsEn || data.brideParents) STATE.brideParents = String(data.brideParentsEn || data.brideParents).trim();
+        if (data.brideParentsHi) STATE.brideParentsHi = String(data.brideParentsHi).trim();
+        if (data.groomParentsEn || data.groomParents) STATE.groomParents = String(data.groomParentsEn || data.groomParents).trim();
+        if (data.groomParentsHi) STATE.groomParentsHi = String(data.groomParentsHi).trim();
+
+        if (data.parentsBlessingIsDefault === true) {
+          STATE.eldersBlessingEn = '';
+          STATE.eldersBlessingHi = '';
+        } else {
+          if (data.parentsBlessingEn !== undefined) STATE.eldersBlessingEn = String(data.parentsBlessingEn || '').trim();
+          if (data.parentsBlessingHi !== undefined) STATE.eldersBlessingHi = String(data.parentsBlessingHi || '').trim();
+        }
+        if (data.personalNoteEn !== undefined) STATE.personalNoteEn = String(data.personalNoteEn || '').trim();
+        if (data.personalNoteHi !== undefined) STATE.personalNoteHi = String(data.personalNoteHi || '').trim();
+
+        if (data.weddingHashtag) {
+          const tag = String(data.weddingHashtag).trim();
+          STATE.hashtag = tag.startsWith('#') ? tag : `#${tag}`;
+        }
+        if (data.songTitle !== undefined) STATE.songTitle = String(data.songTitle || '').trim();
+        if (data.rsvpDeadline !== undefined) STATE.rsvpDeadlineEn = String(data.rsvpDeadline || '').trim();
+        if (data.rsvpDeadlineHi !== undefined) STATE.rsvpDeadlineHi = String(data.rsvpDeadlineHi || '').trim();
+        if (data.rsvpWhatsapp !== undefined) STATE.rsvpWhatsapp = String(data.rsvpWhatsapp || '').trim();
+
+        if (data.familySide === 'bride-first' || data.familySide === 'groom-first') {
+          STATE.familySide = data.familySide;
+          STATE.rsvpSide = data.familySide === 'bride-first' ? 'bride' : 'groom';
+        }
+        if (data.enabledSections && typeof data.enabledSections === 'object') {
+          STATE.enabledSections = Object.assign({}, STATE.enabledSections, data.enabledSections);
+        }
+
+        if (Array.isArray(data.events) && data.events.length) {
+          data.events.slice(0, 4).forEach((ev, i) => {
+            if (!STATE.panels[i + 1] || !ev) return;
+            STATE.panels[i + 1] = normalizeCustomEvent(ev, originalPanels[i + 1]);
+            const art=bgLayers[i+1]?.querySelector('img');
+            if(art && art.src!==STATE.panels[i+1].bg)art.src=STATE.panels[i+1].bg;
+          });
+          if (data.events.length > 4) {
+            STATE.extraEvents = data.events.slice(4).map((ev) => normalizeCustomEvent(ev, EXTRA_AASHIRWAD));
+          } else {
+            STATE.extraEvents = [];
+          }
+          STATE.rsvpSelectedEvents = getAllEvents().map((_, i) => i);
+        }
+
+        if (data.cardLangMode === 'hi' || data.language === 'hi') STATE.lang = 'hi';
+        else if (data.cardLangMode === 'en' || data.language === 'en') STATE.lang = 'en';
+
+        updateUI();
+        updateCountdown();
+        if (document.getElementById('patrikaSheet').classList.contains('open')) renderPatrikaSheet();
+      }
+
+      window.addEventListener('message', (e) => {
+        if(e.origin!==location.origin || e.source!==parent)return;
+        const msg = e.data;
+        if(msg?.type==='nimantran:set-custom-audio')setTrack(msg.songAudioUrl);
+        if (!msg || typeof msg !== 'object') return;
+        if (
+          msg.type === 'nimantran:apply-customization' ||
+          msg.type === 'nimantran:customize' ||
+          msg.type === 'nimantran:update'
+        ) {
+          applyCustomData(msg.customization || msg.payload || msg.data || msg);
+        }
+        const nextLang = msg.language || msg.lang;
+        if (msg.type === 'nimantran:set-language' && (nextLang === 'en' || nextLang === 'hi')) {
+          STATE.lang = nextLang;
+          updateUI();
+          if (document.getElementById('patrikaSheet').classList.contains('open')) renderPatrikaSheet();
+        }
+      });
+
+      if (window.location.hash.startsWith('#custom=')) {
+        try {
+          applyCustomData(JSON.parse(decodeURIComponent(window.location.hash.slice(8))));
+        } catch (_) {}
+      } else if (window.location.hash.length > 1) {
+        try {
+          const hp = new URLSearchParams(window.location.hash.slice(1));
+          if (hp.get('g')) STATE.groom = hp.get('g').trim();
+          if (hp.get('b')) STATE.bride = hp.get('b').trim();
+          if (hp.get('d')) STATE.weddingDate = hp.get('d').trim();
+          if (hp.get('c')) STATE.venue = hp.get('c').trim();
+          if (hp.get('lang') === 'hi') STATE.lang = 'hi';
+        } catch (_) {}
+      }
+
+      updateUI();
+      updateCountdown();
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'nimantran:card-ready', themeId: 'kavad-e-ishq' }, window.location.origin);
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
