@@ -55,7 +55,7 @@ export interface MonogramStyleMeta {
     | 'ocean-pearl'
     | 'patrika-katha-crest'
     | 'meenakari-medallion'
-    | 'kavad-suka'
+    | 'kavad-shutters'
     | 'shahi-express-crest'
     | 'utsav-pustika-crest'
     | 'ram-bow-lotus';
@@ -76,11 +76,11 @@ export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
     geometryKind: 'lotus',
   },
   'kavad-e-ishq': {
-    themeId: 'kavad-e-ishq', styleName: 'Mewar Suka Milan',
-    motifSummary: 'A pair of green parrots framing a lotus bud and gold-edged red lacquer seal',
+    themeId: 'kavad-e-ishq', styleName: 'Mewar Kavad Jharokha',
+    motifSummary: 'Twin carved doors under a scalloped Mewar arch, with gold hinges and a floral latch',
     layout: 'inline-serif', fontClass: 'font-display', canvasFont: 'Georgia, serif',
     lightStroke: '#761d17', lightAccent: '#c68f34', darkStroke: '#fff6da', darkAccent: '#fad27e',
-    geometryKind: 'kavad-suka',
+    geometryKind: 'kavad-shutters',
   },
   'shahi-shaadi-express': {
     themeId: 'shahi-shaadi-express',
@@ -652,11 +652,13 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
 
   if (themeId === 'kavad-e-ishq') return (
     <svg className={dimensions + ' ' + className} viewBox="0 0 160 148" aria-label="Kavad-e-Ishq" role="img">
-      <image href="/cards/kavad-e-ishq/crest.svg" width="160" height="148"/>
-      <g fill="#fff2cd" fontFamily="Georgia,serif" fontWeight="400" textAnchor="middle" fontSize="41">
-      <text x="52" y="94">{Array.from(gChar)[0]}</text>
-      <text x="80" y="86" fill="#ffdb8c" fontSize="20" fontStyle="italic">&amp;</text>
-      <text x="108" y="94">{Array.from(bChar.toUpperCase())[0]}</text>
+      <g color={tone === 'ivory' || tone === 'gold' ? meta.darkStroke : meta.lightStroke}>
+        <use href="/cards/kavad-e-ishq/crest.svg?v=2#kavad" />
+        <g fill="currentColor" fontFamily="Georgia,serif" fontWeight="400" textAnchor="middle" fontSize="42">
+          <text x="51" y="93">{Array.from(gChar)[0]}</text>
+          <text x="80" y="86" fill="#ca943e" fontSize="22" fontStyle="italic">&amp;</text>
+          <text x="109" y="93">{Array.from(bChar.toUpperCase())[0]}</text>
+        </g>
       </g>
     </svg>
   );

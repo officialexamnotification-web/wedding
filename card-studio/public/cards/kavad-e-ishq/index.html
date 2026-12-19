@@ -1701,10 +1701,10 @@ body .hud-top,body.is-embed .hud-top{padding:max(50px,calc(env(safe-area-inset-t
 body:has(#passModal.open,#patrikaSheet.open) .invite-tools{visibility:hidden}
 html body .invite-tools button{width:min(9%,38px)!important;display:flex!important}
 html body .invite-tools #btnLang{font-size:12px!important}
-#hudCouple{background:none;border:none;box-shadow:none;transform:none}
+#hudCouple{color:#fff6da;filter:drop-shadow(0 1px 2px #200900);background:none;border:none;box-shadow:none;transform:none}
 #hudCouple:before,#hudCouple:after{display:none}
 #hudCouple{width:clamp(52px,16vw,68px);height:48px}
-#smArchCrest,#smWaxCrest{background:none;border:0;box-shadow:none;border-radius:0;letter-spacing:0}
+#smArchCrest,#smWaxCrest{color:#761d17;background:none;border:0;box-shadow:none;border-radius:0;letter-spacing:0}
 #smArchCrest{width:88px;height:82px}
 #smWaxCrest{width:42px;height:39px}
 :is(#hudCouple,#smArchCrest,#smWaxCrest) svg{width:100%;height:100%;display:block;letter-spacing:0}
@@ -1736,7 +1736,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
   <header class="hud-top">
     <div class="hud-bar">
       <div class="hud-brand">
-        <div class="hud-couple" id="hudCouple" aria-label="Couple monogram"><svg viewBox="0 0 160 148"><image href="/cards/kavad-e-ishq/crest.svg" width="160" height="148"/><g fill="#fff2cd" font-family="Georgia,serif" font-weight="400" text-anchor="middle" font-size="41"><text x="52" y="94" id="monoG">A</text><text x="80" y="86" fill="#ffdb8c" font-size="20" font-style="italic">&amp;</text><text x="108" y="94" id="monoB">M</text></g></svg></div>
+        <div class="hud-couple" id="hudCouple" aria-label="Couple monogram"><svg viewBox="0 0 160 148"><use href="/cards/kavad-e-ishq/crest.svg?v=2#kavad"/><g fill="currentColor" font-family="Georgia,serif" font-weight="400" text-anchor="middle" font-size="42"><text x="51" y="93" id="monoG">A</text><text x="80" y="86" fill="#ca943e" font-size="22" font-style="italic">&amp;</text><text x="109" y="93" id="monoB">M</text></g></svg></div>
       </div>
       <div class="hud-actions">
         <button class="icon-btn" id="btnSound" type="button" title="Sound Effects On / Off">🔊</button>
