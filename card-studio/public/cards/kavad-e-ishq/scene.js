@@ -13,25 +13,19 @@
     return arr[i] + (arr[i + 1] - arr[i]) * f;
   }
 
-  function createEngine(container, opts = {}) {
+  async function createEngine(container, opts = {}) {
+    const yieldForInput = () => global.scheduler?.yield?.() ?? new Promise(resolve => setTimeout(resolve, 0));
     const THREE = global.__UTSAV_THREE__ || global.THREE;
     if (!THREE || !container) return null;
 
     // ── Software WebGL Guard ──
-    const isSoftwareGl = (() => {
-      try {
-        const probe =
-          document.createElement('canvas').getContext('webgl2') ||
-          document.createElement('canvas').getContext('webgl');
-        if (!probe) return true;
-        const ext = probe.getExtension('WEBGL_debug_renderer_info');
-        const gpu = String(probe.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : probe.RENDERER) || '');
-        probe.getExtension('WEBGL_lose_context')?.loseContext();
-        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-      } catch (_) {
-        return false;
-      }
-    })();
+    const canvas = document.createElement('canvas');
+    const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' });
+    if (!context) return null;
+    const ext = context.getExtension('WEBGL_debug_renderer_info');
+    const gpu = context.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : context.RENDERER);
+    const isSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+    await yieldForInput();
 
     const scene = new THREE.Scene();
 
@@ -41,17 +35,25 @@
     camera.position.set(0, 0.14, w / h < 0.72 ? 6.9 : 4.5);
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: !isSoftwareGl,
+      canvas, context,
       alpha: true,
       powerPreference: 'high-performance',
     });
     renderer.setClearColor(0x000000, 0);
-    renderer.setSize(w, h);
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    // Supersample the fine jewellery, strings and painted relief even when
+    // desktop zoom reports a devicePixelRatio below 1. Bound GPU memory.
+    function sizeScene(width, height) {
+      const native = window.devicePixelRatio || 1;
+      const target = isSoftwareGl ? 1.5 : Math.max(width <= 400 ? 2.5 : 2, Math.min(3, native));
+      const budget = isSoftwareGl ? 900000 : 2800000;
+      const scale = Math.min(target, Math.max(1, Math.sqrt(budget / (width * height))));
+      renderer.setDrawingBufferSize(width, height, scale);
+    }
+    sizeScene(w, h);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.88;
-    renderer.shadowMap.enabled = !isSoftwareGl;
+    renderer.toneMappingExposure = 0.98;
+    renderer.shadowMap.enabled = !isSoftwareGl && w >= 480;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.width = '100%';
@@ -64,32 +66,9 @@
       ? Math.min(8, renderer.capabilities.getMaxAnisotropy())
       : 4;
 
-    // ── Studio Environment Map for Burnished Brass, Water & Carved Lacquer ──
-    let envRT = null;
-    try {
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      if (typeof THREE.RoomEnvironment === 'function') {
-        const roomEnv = new THREE.RoomEnvironment();
-        envRT = pmrem.fromScene(roomEnv, 0.04);
-        scene.environment = envRT.texture;
-        if ('environmentIntensity' in scene) scene.environmentIntensity = 0.34;
-        if (typeof roomEnv.dispose === 'function') roomEnv.dispose();
-      } else {
-        const envScene = new THREE.Scene();
-        envScene.background = new THREE.Color(0x28100b);
-        const keyCard = new THREE.Mesh(
-          new THREE.PlaneGeometry(10, 5),
-          new THREE.MeshBasicMaterial({ color: 0xffe2a8 })
-        );
-        keyCard.position.set(4, 5, 5);
-        keyCard.lookAt(0, 0, 0);
-        envScene.add(keyCard);
-        envRT = pmrem.fromScene(envScene, 0.04);
-        scene.environment = envRT.texture;
-        if ('environmentIntensity' in scene) scene.environmentIntensity = 0.34;
-      }
-      pmrem.dispose();
-    } catch (_) {}
+    // Direct lights keep the brass highlights without baking a reflection
+    // map and compiling the PMREM shaders on every invitation open.
+    scene.add(new THREE.AmbientLight(0xfff1e0, 0.39));
 
     // ── Tracking Courtyard Lighting (Moves along with viewer into every room!) ──
     const hemi = new THREE.HemisphereLight(0xffe7c2, 0x260c08, 0.36);
@@ -97,7 +76,7 @@
 
     const keyLight = new THREE.DirectionalLight(0xffdfb0, 1.52);
     keyLight.position.set(3.2, 5.2, 5.6);
-    keyLight.castShadow = !isSoftwareGl;
+    keyLight.castShadow = renderer.shadowMap.enabled;
     keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.camera.near = 1;
     keyLight.shadow.camera.far = 20;
@@ -589,11 +568,13 @@
       return tex;
     }
 
+    await yieldForInput();
     const woodBump = createFineWoodBump();
     const stoneBump = createStoneGrainBump();
     const waterRippleBump = createWaterRippleBump();
     const rosewoodAlbedo = createSheeshamGrainAlbedo('#3a160e', '#1f0905', 'rgba(135, 62, 30, 0.16)');
     const geruAlbedo = createSheeshamGrainAlbedo('#58130e', '#360a07', 'rgba(165, 50, 26, 0.14)');
+    await yieldForInput();
     const honeyStoneTex = createSandstoneAshlarTex('#ba8c59', 'rgba(84, 52, 24, 0.42)', '#c99b66', '#b1814d');
     const creamStoneTex = createSandstoneAshlarTex('#d1be9a', 'rgba(116, 96, 66, 0.35)', '#d9c7a6', '#c5b08c');
     const redTempleTex = createSandstoneAshlarTex('#743a24', 'rgba(42, 16, 9, 0.5)', '#82432a', '#65311e');
@@ -697,7 +678,19 @@
     // ── Exact Full-Resolution UV-Sliced cover_kavad.jpg Textures (Zero Blurry Downscale!) ──
     // One photograph, one texture. The frame and hinged panels share exact UV edges.
     let coverReady = false;
-    const paint = new THREE.TextureLoader().load('https://kavad44.wedding-media-3ks.pages.dev/assets/cover_kavad.jpg', () => { coverReady = true; });
+    const cover = document.querySelector('[data-layer="0"] img');
+    const paint = cover ? new THREE.Texture(cover) :
+      new THREE.TextureLoader().load('https://kavad44.wedding-media-3ks.pages.dev/assets/cover_kavad.jpg', () => { coverReady = true; });
+    if (cover) {
+      const useCover = () => {
+        if (cover.naturalWidth) {
+          paint.needsUpdate = true;
+          coverReady = true;
+        }
+      };
+      if (cover.complete) useCover();
+      else cover.addEventListener('load', useCover, {once:true});
+    }
     paint.colorSpace = THREE.SRGBColorSpace;
     paint.anisotropy = maxAniso;
     function cropFace(mesh, left, top, right, bottom) {
@@ -1111,6 +1104,7 @@
     shrineShell.position.set(0, FLOOR_Y + kH / 2 - kavadExterior.position.y, 0);
     kavadExterior.add(shrineShell);
 
+    await yieldForInput();
     const inner0L = createHeritageKavadWingTex({ woodHex: '#4F140E', nicheHex: '#691A12', accentHex: '#236647', motif: 'kalash', side: 'L' });
     const inner0R = createHeritageKavadWingTex({ woodHex: '#4F140E', nicheHex: '#691A12', accentHex: '#236647', motif: 'kalash', side: 'R' });
 
@@ -1198,6 +1192,7 @@
     scene.add(corridorGroup);
 
     // Painted Kavad Folding Wing & Courtyard Carpet Textures
+    await yieldForInput();
     const emeraldTexL = createHeritageKavadWingTex({ woodHex: '#103626', nicheHex: '#184F37', goldHex: '#E5B856', accentHex: '#94211D', motif: 'lotus', side: 'L' });
     const emeraldTexR = createHeritageKavadWingTex({ woodHex: '#103626', nicheHex: '#184F37', goldHex: '#E5B856', accentHex: '#94211D', motif: 'lotus', side: 'R' });
     const indigoTexL = createHeritageKavadWingTex({ woodHex: '#101E44', nicheHex: '#192C61', goldHex: '#F0C45C', accentHex: '#9E1E2E', motif: 'peacock', side: 'L' });
@@ -1205,6 +1200,7 @@
     const sanctumTexL = createHeritageKavadWingTex({ woodHex: '#4E0E13', nicheHex: '#6F141C', goldHex: '#F7D26F', accentHex: '#1F6342', motif: 'kalash', side: 'L' });
     const sanctumTexR = createHeritageKavadWingTex({ woodHex: '#4E0E13', nicheHex: '#6F141C', goldHex: '#F7D26F', accentHex: '#1F6342', motif: 'kalash', side: 'R' });
 
+    await yieldForInput();
     const haldiWalkTex = createCarpetTexture('#A84F0F', '#DFAA34', '#8B1A16');
     const mehendiWalkTex = createCarpetTexture('#164B34', '#DFAA34', '#9E1E2E');
     const sangeetWalkTex = createCarpetTexture('#5B0F1A', '#13224F', '#DFAC45');
@@ -1537,8 +1533,13 @@
 
     // Build Transition Double-Gates (Only summoned while stepping forward between ceremonies!)
     const gateH = 2.86;
-    const gateW = kW * (gateH - 0.08) / kH;
-    function makeCorridorDoubleGate(gateZ, frameCol, texL, texR, runnerTex) {
+    const gateW = (gateH - 0.08) * 9/16;
+    const gateTextures = [];
+    const gateLoader = new THREE.TextureLoader();
+    const gateBase = ['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+      ? '/cards/kavad-e-ishq/gates/'
+      : 'https://kavad-gates.wedding-media-3ks.pages.dev/';
+    function makeCorridorDoubleGate(gateZ, frameCol, texL, texR, runnerTex, artwork) {
       const gate = new THREE.Group();
       gate.position.set(0, FLOOR_Y + gateH * 0.5, gateZ);
 
@@ -1566,8 +1567,8 @@
       }
       trim(0,gateH/2+2,-0.08,10,4,0.14,frameMat);
       trim(0,gateH/2+0.16,0,10,0.035,0.24,goldTrimMat);
-      trim(0,floor-0.035,0,10,0.12,0.44,stone);
-      trim(0,floor+0.022,0.21,10,0.018,0.045,goldTrimMat);
+      trim(0,floor-0.055,0,10,0.12,0.44,stone);
+      trim(0,floor-0.006,0,10,0.018,0.045,goldTrimMat);
       trim(0,floor-0.11,0.13,10,0.04,0.74,shadow);
       trim(0,floor-0.18,0.18,10,0.11,0.95,stone);
       trim(0,floor-0.25,0.23,10,0.04,1.1,shadow);
@@ -1586,11 +1587,22 @@
         gate.add(post);
       });
 
-      // Match the painted entrance exactly. The casing stays fixed while
-      // the front and back of each solid leaf rotate around its jamb.
+      // The jambs and both leaves sample one continuous picture. Keep the
+      // original entrance visible as a fallback while the new JPEG loads.
       const height = gateH - 0.08;
-      const scale = height / kH;
       const faceZ = 0.072;
+      const inset = 0.014;
+      const span = 1 - 2*inset;
+      const frontMaterials = [];
+      const texture = gateLoader.load(gateBase + artwork + '.jpg', ready => {
+        for (const material of frontMaterials) {
+          material.map = ready;
+          material.color.set(0xf4e2ce);
+        }
+      });
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = maxAniso;
+      gateTextures.push(texture);
       function wing(left, innerTex) {
         const { pivot } = buildCarvedWoodDoor({
           wDoor: gateW / 2, hDoor: height, thick: 0.09,
@@ -1599,8 +1611,10 @@
         });
         pivot.position.set((left ? -1 : 1) * gateW / 2, 0, faceZ - 0.047);
         pivot.traverse(mesh => {
-          if (mesh.material?.map === paint)
-            cropFace(mesh, left ? jamb : 0.5, lintel, left ? 0.5 : 1-jamb, sill);
+          if (mesh.material?.map === paint) {
+            frontMaterials.push(mesh.material);
+            cropFace(mesh, left ? inset : 0.5, inset, left ? 0.5 : 1-inset, 1-inset);
+          }
         });
         gate.add(pivot);
         registerHit(pivot, 'door');
@@ -1609,16 +1623,17 @@
       const dL = wing(true, texL);
       const dR = wing(false, texR);
       function casing(l,t,r,b) {
-        const edge = new THREE.Mesh(new THREE.PlaneGeometry(imageW*scale*(r-l), imageH*scale*(b-t)),
+        const edge = new THREE.Mesh(new THREE.PlaneGeometry(gateW*(r-l)/span, height*(b-t)/span),
           new THREE.MeshBasicMaterial({map:paint, toneMapped:false}));
+        frontMaterials.push(edge.material);
         cropFace(edge,l,t,r,b);
-        edge.position.set(imageW*scale*((l+r)/2-0.5), imageH*scale*(lintel+sill-t-b)/2, 0.135);
+        edge.position.set(gateW*((l+r)/2-0.5)/span, height*(1-t-b)/(2*span), 0.135);
         gate.add(edge);
       }
-      casing(0,0,1,lintel);
-      casing(0,lintel,jamb,sill);
-      casing(1-jamb,lintel,1,sill);
-      casing(0,sill,1,sill+0.018);
+      casing(0,0,1,inset);
+      casing(0,inset,inset,1-inset);
+      casing(1-inset,inset,1,1-inset);
+      casing(0,1-inset,1,1);
 
       const runner = new THREE.Mesh(new THREE.PlaneGeometry(gateW, 12),
         new THREE.MeshStandardMaterial({map: runnerTex, roughness: 0.96}));
@@ -1631,9 +1646,9 @@
       return { gate, dL, dR, runner };
     }
 
-    const gate1 = makeCorridorDoubleGate(-13.8, 0x0f3223, emeraldTexL, emeraldTexR, mehendiWalkTex);
-    const gate2 = makeCorridorDoubleGate(-25.8, 0x0f1b3d, indigoTexL, indigoTexR, sangeetWalkTex);
-    const gate3 = makeCorridorDoubleGate(-37.8, 0x450c11, sanctumTexL, sanctumTexR, vivahWalkTex);
+    const gate1 = makeCorridorDoubleGate(-13.8, 0x0f3223, emeraldTexL, emeraldTexR, mehendiWalkTex, 'mehendi');
+    const gate2 = makeCorridorDoubleGate(-25.8, 0x0f1b3d, indigoTexL, indigoTexR, sangeetWalkTex, 'sangeet');
+    const gate3 = makeCorridorDoubleGate(-37.8, 0x450c11, sanctumTexL, sanctumTexR, vivahWalkTex, 'vivah');
 
     // ════════════════════════════════════════════════════════════════
     // 3D ARTISANAL RAJASTHANI CHARACTER BUILDER (Bride, Groom & 6-8 Family/Folk)
@@ -2150,6 +2165,48 @@
     };
 
     const eventBanners = [];
+    // At reading distance draw live text in CSS pixels, outside WebGL's mipmap
+    // and antialiasing passes. The painted face stays in place behind doors.
+    const projectionSize = new THREE.Vector2();
+    const corner = new THREE.Vector3();
+    const measure = document.createElement('canvas').getContext('2d');
+    function positionEventLabels() {
+      const stage = Math.round(currentProgress * 4);
+      const { x:vw, y:vh } = renderer.getSize(projectionSize);
+      for (const entry of eventBanners) {
+        const {label,face,stageIdx,width,height} = entry;
+        if (stage !== stageIdx || Math.abs(currentProgress * 4 - stage) > 0.28) {
+          if (!label.hidden) label.hidden = true;
+          continue;
+        }
+        const point = (x,y) => corner.set(x,y,0).applyMatrix4(face.matrixWorld).project(camera);
+        const top = (1-point(0,height/2).y)*vh/2;
+        const bottom = (1-point(0,-height/2).y)*vh/2;
+        const left = (1+point(-width/2,0).x)*vw/2;
+        const right = (1+point(width/2,0).x)*vw/2;
+        const w = Math.round((right-left)*0.91);
+        const h = Math.round((bottom-top)*0.84);
+        if (w < 80 || h < 32 || bottom < 0 || top > vh || w > vw*1.15) {
+          label.hidden = true;
+          continue;
+        }
+        label.hidden = false;
+        label.style.left = Math.round((left+right-w)/2)+'px';
+        label.style.top = Math.round((top+bottom-h)/2)+'px';
+        if (entry.size === w+'x'+h) continue;
+        entry.size = w+'x'+h;
+        label.style.width = w+'px';
+        label.style.height = h+'px';
+        const ratios = label.lang === 'hi' ? [0.112,0.192,0.145,0.128,0.128] : [0.115,0.218,0.159,0.137,0.137];
+        Array.from(label.children).forEach((line,i) => {
+          const family = i === 1 ? 'Georgia, serif' : 'Arial, sans-serif';
+          const weight = i === 4 ? 500 : 700;
+          measure.font = weight+' 100px '+family;
+          const fit = (w-12)*100/Math.max(1,measure.measureText(line.textContent).width);
+          line.style.font = weight+' '+Math.min(ratios[i]*h,fit).toFixed(2)+'px/1.1 '+family;
+        });
+      }
+    }
     function drawWeddingBanner(entry, info) {
       const { ctx, canvas, texture, theme, stageIdx } = entry;
       const W = canvas.width;
@@ -2244,7 +2301,7 @@
       ctx.textBaseline = 'middle';
 
       ctx.shadowColor = 'rgba(0,0,0,0.65)';
-      ctx.shadowBlur = 8;
+      ctx.shadowBlur = 2;
       ctx.shadowOffsetY = 2;
 
       ctx.fillStyle = theme.border;
@@ -2272,7 +2329,7 @@
 
       // Main Event Title
       ctx.shadowColor = 'rgba(0,0,0,0.75)';
-      ctx.shadowBlur = 12;
+      ctx.shadowBlur = 2;
       ctx.shadowOffsetY = 3;
       ctx.fillStyle = '#FFF9EC';
       ctx.font = `700 ${hi ? 52 : 56}px ${hi ? serifFont : '"Cormorant Garamond", Cinzel, Georgia, serif'}`;
@@ -2286,6 +2343,10 @@
 
       // Event Details Ribbon Strip (Date • Time • Venue)
       const detailParts = [dateStr, timeStr, venueStr].filter(Boolean);
+      const lines = [kicker,title,coupleLine,[dateStr,timeStr].filter(Boolean).join(' · '),venueStr];
+      entry.label.lang = hi ? 'hi' : 'en';
+      lines.forEach((value,i) => entry.label.children[i].textContent = value);
+      entry.size = '';
       const detailText = detailParts.join('  •  ');
       ctx.shadowBlur = 0;
       const ribW = W - 110;
@@ -2376,14 +2437,25 @@
         actionHi: `${theme.dateHi} · ${theme.timeHi} · ${theme.venueHi}`,
       });
 
-      const entry = { ctx, canvas, texture, theme, stageIdx, faceMat };
+      const label = document.createElement('div');
+      label.className = 'event-board';
+      label.hidden = true;
+      label.style.setProperty('--edge',theme.border);
+      label.style.background = 'linear-gradient('+theme.bgTop+', '+theme.bgMid+' 52%, '+theme.bgBot+')';
+      for (let i=0;i<5;i++) label.appendChild(document.createElement('span'));
+      container.appendChild(label);
+      const entry = { ctx, canvas, texture, theme, stageIdx, faceMat, label, face, width, height };
       drawWeddingBanner(entry, opts.initialEventDetails || null);
       eventBanners.push(entry);
       parentStage.add(grp);
       return entry;
     }
 
+    let bannerKey = JSON.stringify(opts.initialEventDetails);
     function updateEventDetails(payload) {
+      const nextKey = JSON.stringify(payload);
+      if (nextKey === bannerKey) return;
+      bannerKey = nextKey;
       const max = Math.min(1, payload.events.length / 4);
       currentProgress = Math.min(currentProgress,max);
       targetProgress = Math.min(targetProgress,max);
@@ -2393,6 +2465,7 @@
     }
 
     // ── CHAMBER 01 (-10.0): HALDI & KANKU TILAK COURTYARD ──
+    await yieldForInput();
     const chamber1 = new THREE.Group();
     chamber1.position.set(0, FLOOR_Y + 0.22, -10.0);
     attachCourtyardPlatform(chamber1, sandstoneMat, haldiWalkTex, inner0L, inner0R, 1.0, 'rug');
@@ -2705,6 +2778,7 @@
     );
 
     // ── CHAMBER 02 (-22.0): MEHENDI BAGH & MARBLE KUND JHOOLA ──
+    await yieldForInput();
     const chamber2 = new THREE.Group();
     chamber2.position.set(0, FLOOR_Y + 0.22, -22.0);
     attachCourtyardPlatform(chamber2, creamSandstoneMat, mehendiWalkTex, emeraldTexL, emeraldTexR, 1.0, 'water-edge');
@@ -3072,6 +3146,7 @@
     );
 
     // ── CHAMBER 03 (-34.0): STARLIT SANGEET SHAMIYANA DARBAR ──
+    await yieldForInput();
     const chamber3 = new THREE.Group();
     chamber3.position.set(0, FLOOR_Y + 0.20, -34.0);
     attachCourtyardPlatform(chamber3, darkMarbleMat, sangeetWalkTex, indigoTexL, indigoTexR, 1.0, 'sangeet');
@@ -3440,6 +3515,7 @@
     chamber3.add(shamiyanaGroup);
 
     // ── CHAMBER 04 (-46.0): INNER GARBHAGRIHA VIVAH MANDAP SANCTUM ──
+    await yieldForInput();
     const chamber4 = new THREE.Group();
     chamber4.position.set(0, FLOOR_Y + 0.20, -46.0);
     attachCourtyardPlatform(chamber4, redSandstoneMat, vivahWalkTex, sanctumTexL, sanctumTexR, 1.0, 'dark-marble');
@@ -4037,7 +4113,7 @@
       const rh = Math.max(160, container.clientHeight || window.innerHeight || 844);
       camera.aspect = rw / rh;
       camera.updateProjectionMatrix();
-      renderer.setSize(rw, rh);
+      sizeScene(rw, rh);
     }
     window.addEventListener('resize', onResize);
 
@@ -4115,24 +4191,22 @@
       }
 
       // Swing inward around fixed jambs. Reverse scroll retraces the same arc.
-      const swing = smoothstep(0.004, 0.122, currentProgress) * Math.PI / 2;
+      const swing = smoothstep(0.062, 0.148, currentProgress) * Math.PI / 2;
       door0LObj.pivot.rotation.y = swing;
       door0RObj.pivot.rotation.y = -swing;
-      latchPivot.visible = currentProgress < 0.005;
+      latchPivot.visible = currentProgress < 0.062;
       latchRingMat.opacity = 0.12 + Math.sin(elapsed * 3) * 0.08;
       corridorGroup.visible = currentProgress > 0.001;
-      [gate1, gate2, gate3].forEach((gate, i) => {
-        const angle = smoothstep(0.41, 0.73, contStage - i - 1) * Math.PI / 2;
-        gate.dL.rotation.y = angle;
-        gate.dR.rotation.y = -angle;
-      });
+
 
       // 2. First-Person Walk-Through Camera & Frustum Cleanup
       const isPortrait = camera.aspect < 0.72;
-      const walk = smoothstep(0.087, 0.25, currentProgress);
+      const walk = smoothstep(0.096, 0.25, currentProgress);
       const track = isPortrait ? CAM_Z_PORTRAIT : CAM_Z_LANDSCAPE;
       const startZ = 0.072 + (6.9 - 0.072) * Math.min(1, (768/1376) / camera.aspect);
-      const targetCamZ = contStage < 1 ? THREE.MathUtils.lerp(startZ, track[1], walk) : sampleSpline(track, contStage);
+      const approach = smoothstep(0, 0.055, currentProgress);
+      const entranceZ = 0.072 + 0.49 * Math.min(kH, kW/camera.aspect) / Math.tan(Math.PI/9);
+      const targetCamZ = contStage < 1 ? THREE.MathUtils.lerp(THREE.MathUtils.lerp(startZ, entranceZ, approach), track[1], walk) : sampleSpline(track, contStage);
       const targetLookZ = sampleSpline(LOOK_Z_STAGES, contStage);
 
       // Gentle subtle architectural stride cadence & threshold doorway lens breath while walking
@@ -4145,12 +4219,28 @@
         camera.updateProjectionMatrix();
       }
 
-      const eye = FLOOR_Y + kH/2 - imageH * (1-lintel-sill)/2;
+      const eye = FLOOR_Y + kH/2 - imageH * (1-lintel-sill)/2 * (1-approach);
       const targetCamY = THREE.MathUtils.lerp(eye, -0.2 + stepBob - pointerY * 0.12, walk);
       camera.position.z = targetCamZ;
-      camera.position.y = targetCamY;
-      camera.position.x = pointerX * 0.28 * walk;
-      camera.lookAt(pointerX * -0.04 * walk, THREE.MathUtils.lerp(eye, -0.36, walk), targetLookZ);
+      // Frame the closed gate before opening, including wide full previews.
+      // Camera distance drives the hinges in both scroll directions.
+      let align = contStage < 1 ? approach * (1-smoothstep(0, 0.68, walk)) : 0;
+      // Fit narrow cards without cutting off the outer relief on either leaf.
+      const frameWidth = Math.min(gateW, (gateH - 0.08) * Math.max(0.39, camera.aspect));
+      const fit = Math.min(gateH - 0.08, frameWidth / camera.aspect) /
+        (2 * Math.tan(camera.fov * Math.PI / 360));
+      for (const entry of [gate1,gate2,gate3]) {
+        entry.gate.scale.x = entry.runner.scale.x = frameWidth / gateW;
+        const distance = targetCamZ - entry.gate.position.z - 0.072;
+        const angle = (1 - smoothstep(0.09 * fit, 0.985 * fit, distance)) * Math.PI/2;
+        entry.dL.rotation.y = angle;
+        entry.dR.rotation.y = -angle;
+        align = Math.max(align, (1-smoothstep(fit,fit+1.6,distance))*smoothstep(-1.6,0,distance));
+      }
+      const gateEye = FLOOR_Y + (contStage < 1 ? kH : gateH)/2;
+      camera.position.y = THREE.MathUtils.lerp(targetCamY, gateEye, align);
+      camera.position.x = pointerX * 0.28 * walk * (1-align);
+      camera.lookAt(pointerX * -0.04 * walk * (1-align), THREE.MathUtils.lerp(THREE.MathUtils.lerp(eye, -0.36, walk), gateEye, align), targetLookZ);
 
       // Strict Room-by-Room Isolation:
       // 1) When settled in ANY event, NO closed/next gate photobombs the background!
@@ -4185,7 +4275,7 @@
       rimLight.target.updateMatrixWorld();
 
       chamberLight.position.set(0, 0.45, targetLookZ + 1.4);
-      chamberLight.intensity = 0.65 + (stage === 1 || stage === 2 ? 0.35 : 0.18);
+      chamberLight.intensity = 0.85 + (stage === 1 || stage === 2 ? 0.35 : 0.18);
 
       petalGroup.position.z = targetLookZ + 1.2;
 
@@ -4287,10 +4377,21 @@
       elapsedTime += dt;
       updateScene(dt, elapsedTime);
       renderer.render(scene, camera);
+      positionEventLabels();
       if (isSoftwareGl) afterSoftwareDraw(tick);
       else frameId = requestAnimationFrame(tick);
     }
 
+    if (renderer.compileAsync) {
+      // Compile the entrance and Haldi while the HTML cover remains interactive.
+      corridorGroup.visible = true;
+      chamber2.visible = chamber3.visible = chamber4.visible = false;
+      try {
+        await renderer.compileAsync(scene, camera);
+      } catch (error) {
+        console.warn('Kavad shader warmup skipped', error);
+      }
+    }
     tick();
 
     return {
@@ -4307,10 +4408,13 @@
         window.removeEventListener('pointerup', onPointerUp);
         window.removeEventListener('resize', onResize);
         eventBanners.forEach((b) => {
+          b.label.remove();
           b.texture.dispose();
           b.faceMat.dispose();
         });
-        if (envRT) envRT.dispose();
+
+        paint.dispose();
+        gateTextures.forEach(texture => texture.dispose());
         renderer.dispose();
         if (dom.parentNode) dom.parentNode.removeChild(dom);
       },

@@ -6,7 +6,7 @@
   <title>Kavad-e-Ishq — Interactive 3D Rajasthani Wooden Shrine Invitation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Corinthia:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Italiana&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Corinthia:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Italiana&family=JetBrains+Mono:wght@500;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <style>
     :root {
       --geru-950: #1b0605;
@@ -123,6 +123,26 @@
       z-index: 3;
       touch-action: none;
       cursor: grab;
+    }
+    .event-board {
+      position:absolute;
+      pointer-events:none;
+      text-align:center;
+      color:#fffdf5;
+      overflow:hidden;
+      box-shadow: inset 0 0 0 1px var(--edge);
+      background-color:#36120b;
+    }
+    .event-board:not([hidden]) {
+      display:grid;
+      grid-template-rows: 17% 27% 21% 18% 17%;
+      align-items:center;
+    }
+    .event-board span { white-space:nowrap; letter-spacing:normal; }
+    .event-board span:first-child,.event-board span:nth-child(3) {color:#ffe4a1;}
+    .event-board span:nth-child(n+4) {
+      background:rgba(0,0,0,.43);
+      align-self:stretch; display:grid; place-items:center;
     }
     #kavadViewport:active {
       cursor: grabbing;
@@ -1723,11 +1743,11 @@ body .hud-bottom .dock{width:min(100%,420px)}
 <body>
   <!-- 5-Layer Atmospheric Chittorgarh Courtyard Backdrop -->
   <div class="stage-bg" aria-hidden="true">
-    <div class="bg-layer active" data-layer="0"><img src="https://kavad44.wedding-media-3ks.pages.dev/assets/cover_kavad.jpg" alt="Closed Chittorgarh Kavad Shrine" /></div>
-    <div class="bg-layer" data-layer="1"><img src="https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_1_haldi.jpg" alt="Mewar Haldi Courtyard" /></div>
-    <div class="bg-layer" data-layer="2"><img src="https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_2_mehendi.jpg" alt="Udaipur Mehendi Courtyard" /></div>
-    <div class="bg-layer" data-layer="3"><img src="https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_3_sangeet.jpg" alt="Starlit Sangeet Darbar" /></div>
-    <div class="bg-layer" data-layer="4"><img src="https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_4_vivah.jpg" alt="Sacred Mandap Sanctum" /></div>
+    <div class="bg-layer active" data-layer="0"><img fetchpriority="high" crossorigin="anonymous" src="https://kavad44.wedding-media-3ks.pages.dev/assets/cover_kavad.jpg" alt="Closed Chittorgarh Kavad Shrine" /></div>
+    <div class="bg-layer" data-layer="1"><img fetchpriority="low" decoding="async" src="https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_1_haldi.jpg" alt="Mewar Haldi Courtyard" /></div>
+    <div class="bg-layer" data-layer="2"><img fetchpriority="low" decoding="async" src="https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_2_mehendi.jpg" alt="Udaipur Mehendi Courtyard" /></div>
+    <div class="bg-layer" data-layer="3"><img fetchpriority="low" decoding="async" src="https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_3_sangeet.jpg" alt="Starlit Sangeet Darbar" /></div>
+    <div class="bg-layer" data-layer="4"><img fetchpriority="low" decoding="async" src="https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_4_vivah.jpg" alt="Sacred Mandap Sanctum" /></div>
     <div class="stage-bg-scrim"></div>
   </div>
 
@@ -1738,7 +1758,17 @@ body .hud-bottom .dock{width:min(100%,420px)}
   <header class="hud-top">
     <div class="hud-bar">
       <div class="hud-brand">
-        <div class="hud-couple" id="hudCouple" aria-label="Couple monogram"><svg viewBox="0 0 160 148"><use href="/cards/kavad-e-ishq/crest.svg?v=2#kavad"/><g fill="currentColor" font-family="Georgia,serif" font-weight="400" text-anchor="middle" font-size="42"><text x="51" y="93" id="monoG">A</text><text x="80" y="86" fill="#ca943e" font-size="22" font-style="italic">&amp;</text><text x="109" y="93" id="monoB">M</text></g></svg></div>
+        <div class="hud-couple" id="hudCouple" aria-label="Couple monogram"><svg viewBox="0 0 160 148"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Paired carved shutters beneath a cusped Mewar arch -->
+    <path d="M21 121V56Q21 44 36 44Q34 30 51 30Q67 30 80 15Q93 30 109 30Q126 30 124 44Q139 44 139 56V121"/>
+    <path stroke-width="1.6" d="M28 116V58Q28 49 44 49Q40 37 53 37Q69 37 80 25Q91 37 107 37Q120 37 116 49Q132 49 132 58V116"/>
+    <g stroke="#ca943e">
+      <path d="M80 4l4 5-4 5-4-5zM80 30v25m0 45v17M13 122h134M24 128h40q10 0 16 12 6-12 16-12h40"/>
+      <path d="M80 53Q64 53 61 40Q75 41 80 53Q85 41 99 40Q96 53 80 53ZM80 102Q74 113 61 111Q66 101 80 102Q94 101 99 111Q86 113 80 102Z"/>
+      <path d="M15 65h12m-12 35h12m106-35h12m-12 35h12" stroke-width="4"/>
+      <circle cx="80" cy="129" r="2"/>
+    </g>
+  </g><g fill="currentColor" font-family="Georgia,serif" font-weight="400" text-anchor="middle" font-size="42"><text x="51" y="93" id="monoG">A</text><text x="80" y="86" fill="#ca943e" font-size="22" font-style="italic">&amp;</text><text x="109" y="93" id="monoB">M</text></g></svg></div>
       </div>
       <div class="hud-actions">
         <button class="icon-btn" id="btnSound" type="button" title="Sound Effects On / Off">🔊</button>
@@ -2085,7 +2115,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
   <script src="/cards/utsav-pustika/lib/three.iife.min.js"></script>
   <script src="/cards/kavad-e-ishq/audio.js?v=67"></script>
   <script src="/cards/kavad-e-ishq/ticketPng.js?v=61"></script>
-  <script src="/cards/kavad-e-ishq/scene.js?v=71"></script>
+  <script src="/cards/kavad-e-ishq/scene.js?v=77"></script>
   <script>
     (function () {
       if (window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === '1') {
@@ -2544,44 +2574,74 @@ body .hud-bottom .dock{width:min(100%,420px)}
       }
 
       let engine = null;
-      try {
-        const viewportEl = document.getElementById('kavadViewport');
-        if (window.Kavad3DEngine && typeof window.Kavad3DEngine.createEngine === 'function') {
-          engine = window.Kavad3DEngine.createEngine(viewportEl, {
-            initialEventDetails: buildEventDetailsPayload(),
-            onInteract: () => {
-              ensureAudioActive();
-            },
-            onProgressFrame: (prog, contStage, ptrX, ptrY, hasDoors) => {
-              syncBackdropLayers(prog, contStage, ptrX, ptrY, hasDoors);
-            },
-            onStageChange: (st) => {
-              STATE.activeStage = Math.min(st,STATE.panels.length-1);
-              hidePropNotify();
-              updateUI();
-            },
-            onStageSelect: (st) => {
-              jumpToStage(st);
-            },
-            onPropSelect: (meta, pt) => {
-              ensureAudioActive();
-              showPropNotify(meta, pt);
-            },
-            onManualScrub: (nextP) => {
-              ensureAudioActive();
-              STATE.autoPlaying = false;
-              STATE.progress = Math.max(0, Math.min(lastProgress(), nextP));
-              if (engine) engine.setProgress(STATE.progress);
-              updatePlayBtn();
-            },
-          });
-          const cvs = viewportEl?.querySelector('canvas');
-          if (cvs) {
-            cvs.addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); });
+      // Keep a gesture that begins before Three has bound the canvas.
+      const viewport = document.getElementById('kavadViewport');
+      let earlyDrag = null;
+      viewport.addEventListener('pointerdown', e => {
+        if (engine || !e.isPrimary) return;
+        e.stopPropagation();
+        earlyDrag = { id:e.pointerId, x:e.clientX, y:e.clientY, start:STATE.progress };
+        viewport.setPointerCapture(e.pointerId);
+      }, true);
+      viewport.addEventListener('pointermove', e => {
+        if (earlyDrag?.id !== e.pointerId) return;
+        const dx = e.clientX - earlyDrag.x, dy = earlyDrag.y - e.clientY;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) <= 6) return;
+        earlyDrag.moved = true;
+        STATE.autoPlaying = false;
+        updatePlayBtn();
+        syncEngineProgress(earlyDrag.start + (Math.abs(dy) >= Math.abs(dx) ? dy : dx)/320);
+      });
+      viewport.addEventListener('pointerup', e => {
+        if (earlyDrag?.id !== e.pointerId) return;
+        if (!earlyDrag.moved && STATE.activeStage === 0) jumpToStage(1);
+        earlyDrag = null;
+      });
+      viewport.addEventListener('lostpointercapture', () => { earlyDrag = null; });
+      async function startScene() {
+        try {
+          const viewportEl = document.getElementById('kavadViewport');
+          if (window.Kavad3DEngine && typeof window.Kavad3DEngine.createEngine === 'function') {
+            engine = await window.Kavad3DEngine.createEngine(viewportEl, {
+              initialEventDetails: buildEventDetailsPayload(),
+              onInteract: () => {
+                ensureAudioActive();
+              },
+              onProgressFrame: (prog, contStage, ptrX, ptrY, hasDoors) => {
+                syncBackdropLayers(prog, contStage, ptrX, ptrY, hasDoors);
+              },
+              onStageChange: (st) => {
+                STATE.activeStage = Math.min(st,STATE.panels.length-1);
+                hidePropNotify();
+                updateUI();
+              },
+              onStageSelect: (st) => {
+                jumpToStage(st);
+              },
+              onPropSelect: (meta, pt) => {
+                ensureAudioActive();
+                showPropNotify(meta, pt);
+              },
+              onManualScrub: (nextP) => {
+                ensureAudioActive();
+                STATE.autoPlaying = false;
+                STATE.progress = Math.max(0, Math.min(lastProgress(), nextP));
+                if (engine) engine.setProgress(STATE.progress);
+                updatePlayBtn();
+              },
+            });
+            if (engine) {
+              engine.updateEventDetails(buildEventDetailsPayload());
+              engine.setProgress(STATE.progress);
+            }
+            const cvs = viewportEl?.querySelector('canvas');
+            if (cvs) {
+              cvs.addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); });
+            }
           }
+        } catch (err) {
+          console.error('Kavad3DEngine init error:', err);
         }
-      } catch (err) {
-        console.error('Kavad3DEngine init error:', err);
       }
 
       function lastProgress() { return (STATE.panels.length-1)/4; }
@@ -3439,6 +3499,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
 
       updateUI();
       updateCountdown();
+      // Paint the complete invitation header before starting WebGL.
+      requestAnimationFrame(() => requestAnimationFrame(startScene));
       try {
         if (window.parent && window.parent !== window) {
           window.parent.postMessage({ type: 'nimantran:card-ready', themeId: 'kavad-e-ishq' }, window.location.origin);
