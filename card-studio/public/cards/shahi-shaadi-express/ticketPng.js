@@ -181,26 +181,26 @@
     const routeY = artY + artH + 72;
     ctx.textAlign = 'left';
     ctx.fillStyle = '#7E1725';
-    ctx.font = '700 48px Cinzel, Georgia, serif';
-    ctx.fillText(state.departureCode || 'DEL', cardX + 52, routeY, 200);
+    ctx.font = '700 38px Georgia, serif';
+    ctx.fillText(state.departureCode || 'DEL', cardX + 52, routeY, cardW * 0.32);
     ctx.fillStyle = '#6A5240';
     ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
     ctx.fillText(isHi ? 'प्रस्थान' : 'Home Departure', cardX + 52, routeY + 30);
 
     ctx.textAlign = 'right';
     ctx.fillStyle = '#7E1725';
-    ctx.font = '700 48px Cinzel, Georgia, serif';
-    ctx.fillText(state.destinationCode || 'JPR', cardX + cardW - 52, routeY, 200);
+    ctx.font = '700 38px Georgia, serif';
+    ctx.fillText(state.destinationCode || 'JPR', cardX + cardW - 52, routeY, cardW * 0.32);
     ctx.fillStyle = '#6A5240';
     ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText((isHi ? state.cityHi : state.cityEn) || 'Jaipur Palace', cardX + cardW - 52, routeY + 30);
+    ctx.fillText(isHi ? '\u0917\u0902\u0924\u0935\u094d\u092f' : 'Destination', cardX + cardW - 52, routeY + 30);
 
     ctx.strokeStyle = '#9C7330';
     ctx.setLineDash([10, 8]);
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(cardX + 210, routeY - 14);
-    ctx.lineTo(cardX + cardW - 210, routeY - 14);
+    ctx.moveTo(cardX + cardW * 0.4, routeY - 14);
+    ctx.lineTo(cardX + cardW * 0.6, routeY - 14);
     ctx.stroke();
     ctx.setLineDash([]);
 

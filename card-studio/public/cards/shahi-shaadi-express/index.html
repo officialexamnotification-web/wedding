@@ -540,12 +540,16 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .ticket-body { padding: 7px 10px 7px; flex-shrink: 0; }
-    .ticket-route { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-bottom: 6px; border-bottom: 1px dashed rgba(140, 96, 36, 0.35); }
-    .route-code { font-family: var(--display); font-size: 16px; font-weight: 700; color: var(--crimson); line-height: 1; }
-    .route-sub { font-size: 7.5px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 1px; white-space: nowrap; }
+    .ticket-route { display: grid; grid-template-columns: minmax(0,1fr) 24% minmax(0,1fr); align-items: center; justify-content: space-between; gap: 6px; padding-bottom: 6px; border-bottom: 1px dashed rgba(140, 96, 36, 0.35); }
+    .ticket-route > div:not(.route-mid) { min-width:0; overflow-wrap:anywhere; container-type:inline-size; }
+    .ticket-route.long-route { grid-template-columns: minmax(0,1fr) 12px minmax(0,1fr); }
+    .long-route .route-mid { padding:0; }
+    .long-route #ticketStopTrack { display:none; }
+    .route-code { font-family: var(--serif); font-size:13px; font-size:clamp(9.5px,calc(150cqw / var(--letters, 6)),14px); font-weight:700; color:var(--crimson); line-height:1.18; text-wrap:balance; }
+    .route-sub { font-size: clamp(6px,9cqw,7.5px); color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 1px; white-space: nowrap; }
     .route-mid { flex: 1; min-width: 0; text-align: center; padding: 0 5px; }
     .route-track { height: 2px; background: repeating-linear-gradient(90deg, #a6772c 0 5px, transparent 5px 9px); margin-bottom: 3px; }
-    .route-mid span { display: block; font-family: var(--display); font-size: 7.5px; font-weight: 700; letter-spacing: 0.08em; color: #825c20; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .route-mid span { display: block; font-family: var(--display); font-size: 7.5px; font-weight: 700; letter-spacing: 0.08em; color: #825c20; text-wrap: balance; }
     .ticket-event-card {
       margin-top: 7px;
       padding: 8px 9px;
@@ -1084,7 +1088,7 @@
   <!-- Local Bundled Three.js + Heritage Audio + 9:16 Ticket PNG + Scroll-Driven 3D Engine -->
   <script src="/cards/utsav-pustika/lib/three.iife.min.js"></script>
   <script src="/cards/shahi-shaadi-express/audio.js?v=41"></script>
-  <script src="/cards/shahi-shaadi-express/ticketPng.js?v=43"></script>
+  <script src="/cards/shahi-shaadi-express/ticketPng.js?v=44"></script>
   <script src="/cards/shahi-shaadi-express/scene.js?v=41"></script>
   <script>
     (function () {
@@ -1457,7 +1461,7 @@
         [letters[0].textContent, letters[2].textContent] = crest.split(String.fromCharCode(183));
         $('topCoupleName').textContent = coupleDisplay;
         $('ticketCouple').textContent = coupleDisplay;
-        $('ticketCity').textContent = compactVenueLabel(isHi ? STATE.cityHi : STATE.cityEn);
+        $('ticketCity').textContent = isHi ? '\u0917\u0902\u0924\u0935\u094d\u092f' : 'Destination';
         $('guestNameInput').value = STATE.guestName;
 
         const st = STATE.stations[STATE.currentPlate] || STATE.stations[0];
@@ -1527,9 +1531,12 @@
         $('patrikaKicker').textContent = isHi ? 'शाही शादी एक्सप्रेस · विवाह पत्रिका' : 'SHAHI SHAADI EXPRESS';
         $('patrikaScheduleTitle').textContent = isHi ? 'शाही रेल यात्रा कार्यक्रम' : 'Royal Train Itinerary';
         const fields=STATE.fields||{};
-        const stationCode = (value, fallback) => String(value || '').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5) || fallback;
-        $('departureCode').textContent = STATE.departureCode = stationCode(fields.departureCode,'DEL');
-        $('destinationCode').textContent = STATE.destinationCode = stationCode(fields.destinationCode,'JPR');
+        document.querySelector('.ticket-route').classList.toggle('long-route', [fields.departureCode, fields.destinationCode].some(city => String(city || '').length > 10));
+        for (const [key, fallback] of [['departureCode','DEL'],['destinationCode','JPR']]) {
+          const city = String(fields[key] || '').trim() || fallback;
+          $(key).textContent = STATE[key] = city;
+          $(key).style.setProperty('--letters', String(Math.max(1, Array.from(city).length)));
+        }
         const localized=key=>(isHi && fields[key+'Hi']) || fields[key+'En'] || fields[key] || '';
         $('rsvpTitle').textContent = [isHi?'उत्तर दें':'RSVP',localized('rsvpDeadline')].filter(Boolean).join(' · ');
         $('blessing').textContent=localized('parentsBlessing');
