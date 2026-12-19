@@ -1699,8 +1699,10 @@
 <style>
 body .hud-top,body.is-embed .hud-top{padding:max(50px,calc(env(safe-area-inset-top) + 48px)) 4.5% 0}
 body:has(#passModal.open,#patrikaSheet.open) .invite-tools{visibility:hidden}
+html body .invite-tools:has(#btnSound[hidden]) [aria-label="Customize"]{margin-left:auto!important}
 html body .invite-tools button{width:min(9%,38px)!important;display:flex!important}
 html body .invite-tools #btnLang{font-size:12px!important}
+html body .invite-tools [hidden],html body [hidden]{display:none!important}
 #hudCouple{color:#fff6da;filter:drop-shadow(0 1px 2px #200900);background:none;border:none;box-shadow:none;transform:none}
 #hudCouple:before,#hudCouple:after{display:none}
 #hudCouple{width:clamp(52px,16vw,68px);height:48px}
@@ -2082,8 +2084,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
 
   <script src="/cards/utsav-pustika/lib/three.iife.min.js"></script>
   <script src="/cards/kavad-e-ishq/audio.js?v=67"></script>
-  <script src="/cards/kavad-e-ishq/ticketPng.js?v=60"></script>
-  <script src="/cards/kavad-e-ishq/scene.js?v=68"></script>
+  <script src="/cards/kavad-e-ishq/ticketPng.js?v=61"></script>
+  <script src="/cards/kavad-e-ishq/scene.js?v=69"></script>
   <script>
     (function () {
       if (window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === '1') {
@@ -2118,7 +2120,10 @@ body .hud-bottom .dock{width:min(100%,420px)}
         if((customAudio.getAttribute('src')||'')===url)return;
         customAudio.pause();
         if(url){customAudio.src=url;window.KavadAudio?.setMuted(true)}
-        else customAudio.removeAttribute('src');
+        else {
+          customAudio.removeAttribute('src');
+          window.KavadAudio?.setMuted(!!STATE.userMuted);
+        }
       }
       const STAGE_PROGRESS = [0.0, 0.25, 0.5, 0.75, 1.0];
       const STATE = {
@@ -2312,17 +2317,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
         document.getElementById(id).replaceChildren(seal);
       }
 
-      function formatFullName(first, parents, fallbackSurname) {
-        const f = String(first || '').trim();
-        if (!f) return '';
-        if (f.includes(' ')) return f;
-        const tokens = String(parents || '').replace(/[.,&|\n]/g, ' ').trim().split(/\s+/).filter(Boolean);
-        const last = tokens[tokens.length - 1] || fallbackSurname;
-        return last && last !== f ? `${f} ${last}` : f;
-      }
-
       function ensureAudioActive() {
-        if (customAudio.src || !window.KavadAudio) return;
+        if (!STATE.enabledSections.song || customAudio.src || !window.KavadAudio) return;
         window.KavadAudio.unlock();
         if (!STATE.userMuted && !STATE.soundOn) {
           STATE.soundOn = true;
@@ -2481,17 +2477,17 @@ body .hud-bottom .dock{width:min(100%,420px)}
         } else if (meta.roleKey === 'bride') {
           name = bName;
           rel = hi ? 'वधू (दुल्हन)' : 'Bride';
-        } else if (meta.roleKey === 'groomMother' && gParents.mother) {
-          name = gParents.mother;
+        } else if (meta.roleKey === 'groomMother') {
+          name = gParents.mother || '';
           rel = hi ? 'वर की माताजी' : 'Maataji';
-        } else if (meta.roleKey === 'groomFather' && gParents.father) {
-          name = gParents.father;
+        } else if (meta.roleKey === 'groomFather') {
+          name = gParents.father || '';
           rel = hi ? 'वर के पिताजी' : 'Pitaji';
-        } else if (meta.roleKey === 'brideMother' && bParents.mother) {
-          name = bParents.mother;
+        } else if (meta.roleKey === 'brideMother') {
+          name = bParents.mother || '';
           rel = hi ? 'वधू की माताजी' : 'Maataji';
-        } else if (meta.roleKey === 'brideFather' && bParents.father) {
-          name = bParents.father;
+        } else if (meta.roleKey === 'brideFather') {
+          name = bParents.father || '';
           rel = hi ? 'वधू के पिताजी' : 'Pitaji';
         } else if (meta.roleKey === 'pandit') {
           rel = hi ? 'पंडितजी' : 'Pandit Ji';
@@ -2503,6 +2499,10 @@ body .hud-bottom .dock{width:min(100%,420px)}
           }
         }
 
+        if (['family','musician','pandit'].includes(meta.roleKey)) {
+          name = rel;
+          rel = '';
+        }
         const ROLE_ICONS = {
           crown: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l1-10-6 4-4-7-4 7-6-4 1 10zm2 2h14v1.5H5V20z"/></svg>',
           lotus: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4c1.6 2.8 2.6 5.2 2.6 7.4 0 2.3-1.2 4.1-2.6 5.1-1.4-1-2.6-2.8-2.6-5.1C9.4 9.2 10.4 6.8 12 4zm-5.2 4.6c2.2 1.1 3.7 2.8 4.1 5.1-2.2.2-4.2-.6-5.8-2.3.5-1.1 1-2 1.7-2.8zm10.4 0c.7.8 1.2 1.7 1.7 2.8-1.6 1.7-3.6 2.5-5.8 2.3.4-2.3 1.9-4 4.1-5.1zM4 17c2.4-.5 5.2-.1 8 1.4 2.8-1.5 5.6-1.9 8-1.4-1.5 2-4.3 3-8 3s-6.5-1-8-3z"/></svg>',
@@ -2554,7 +2554,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
               syncBackdropLayers(prog, contStage, ptrX, ptrY, hasDoors);
             },
             onStageChange: (st) => {
-              STATE.activeStage = st;
+              STATE.activeStage = Math.min(st,STATE.panels.length-1);
               hidePropNotify();
               updateUI();
             },
@@ -2568,7 +2568,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
             onManualScrub: (nextP) => {
               ensureAudioActive();
               STATE.autoPlaying = false;
-              STATE.progress = Math.max(0, Math.min(1, nextP));
+              STATE.progress = Math.max(0, Math.min(lastProgress(), nextP));
               if (engine) engine.setProgress(STATE.progress);
               updatePlayBtn();
             },
@@ -2582,6 +2582,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
         console.error('Kavad3DEngine init error:', err);
       }
 
+      function lastProgress() { return (STATE.panels.length-1)/4; }
+
       function stageFromProgress(p) {
         if (p < 0.12) return 0;
         if (p < 0.37) return 1;
@@ -2591,7 +2593,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
       }
 
       function syncEngineProgress(p) {
-        STATE.progress = Math.max(0, Math.min(1, p));
+        STATE.progress = Math.max(0, Math.min(lastProgress(), p));
         if (engine) {
           engine.setProgress(STATE.progress);
         } else {
@@ -2611,7 +2613,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
       }
 
       function jumpToStage(st) {
-        const clampedSt = Math.max(0, Math.min(4, st));
+        const clampedSt = Math.max(0, Math.min(STATE.panels.length-1, st));
         STATE.autoPlaying = false;
         updatePlayBtn();
         STATE.activeStage = clampedSt;
@@ -2633,8 +2635,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
       function updateUI() {
         const hi = STATE.lang === 'hi';
         document.body.classList.toggle('lang-hi', hi);
-        const gInit = getInitialLetter(STATE.groom || STATE.groomHi, 'A');
-        const bInit = getInitialLetter(STATE.bride || STATE.brideHi, 'M');
+        const gInit = getInitialLetter(STATE.groom || STATE.groomHi, '');
+        const bInit = getInitialLetter(STATE.bride || STATE.brideHi, '');
         const monoG = document.getElementById('monoG');
         const monoB = document.getElementById('monoB');
         const hudCoupleEl = document.getElementById('hudCouple');
@@ -2675,6 +2677,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
           : ['00 · कुंडी', '01 · हल्दी', '02 · मेहंदी', '03 · संगीत', '04 · मंडप'];
         document.querySelectorAll('.dock-step').forEach((btn) => {
           const idx = Number(btn.dataset.stage);
+          btn.hidden = !STATE.panels[idx];
+          if (btn.hidden) return;
           const label = hi ? STATE.panels[idx].titleHi : STATE.panels[idx].titleEn;
           btn.title=label;
           btn.textContent = idx && label !== (hi ? originalPanels[idx].titleHi : originalPanels[idx].titleEn) ? label.split(' ')[0] : (hi ? stepLabelsHi : stepLabelsEn)[idx];
@@ -2690,6 +2694,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
 
       function renderPassModal() {
         const hi = STATE.lang === 'hi';
+        if (STATE.panels.length < 2) return;
         const showIdx = STATE.activeStage > 0 ? STATE.activeStage : 1;
         const p = STATE.panels[showIdx] || STATE.panels[1];
         document.getElementById('passHeadTitle').textContent = hi
@@ -2700,7 +2705,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
         document.getElementById('passEventTitle').textContent = hi ? p.titleHi : p.titleEn;
         const gName = hi ? (STATE.groomHi || STATE.groom) : STATE.groom;
         const bName = hi ? (STATE.brideHi || STATE.bride) : STATE.bride;
-        document.getElementById('passCoupleLine').textContent = `${gName} & ${bName}`;
+        document.getElementById('passCoupleLine').textContent = (STATE.familySide==='bride-first' ? [bName,gName] : [gName,bName]).filter(Boolean).join(' & ');
         document.getElementById('passDesc').textContent = hi ? p.descHi : p.descEn;
         document.getElementById('lblDate').textContent = hi ? 'तिथि' : 'Date';
         document.getElementById('lblTime').textContent = hi ? 'समय' : 'Time';
@@ -2799,7 +2804,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
       /* ── Live Countdown Updater ── */
       function updateCountdown() {
         const target = new Date(STATE.targetIso).getTime();
-        const diff = Math.max(0, (isNaN(target) ? Date.now() + 86400000 * 30 : target) - Date.now());
+        const diff = Number.isFinite(target) ? Math.max(0, target - Date.now()) : 0;
         const d = Math.floor(diff / 86400000);
         const h = Math.floor((diff % 86400000) / 3600000);
         const m = Math.floor((diff % 3600000) / 60000);
@@ -2837,15 +2842,15 @@ body .hud-bottom .dock{width:min(100%,420px)}
         const bName = hi ? (STATE.brideHi || STATE.bride) : STATE.bride;
         const gParents = hi ? STATE.groomParentsHi : STATE.groomParents;
         const bParents = hi ? STATE.brideParentsHi : STATE.brideParents;
-        const gFull = hi ? formatFullName(gName, gParents, 'राठौड़') : formatFullName(gName, gParents, 'Rathore');
-        const bFull = hi ? formatFullName(bName, bParents, 'सिंघानिया') : formatFullName(bName, bParents, 'Singhania');
+        const gFull = gName;
+        const bFull = bName;
 
         // Top Bar
         renderSeal('smWaxCrest', STATE.familySide === 'bride-first');
         document.getElementById('smTopKicker').textContent = hi
           ? 'शाही मोहर पत्रिका · कावड़-ए-इश्क़'
           : 'Shahi Patrika · Kavad-e-Ishq';
-        document.getElementById('smTopTitle').textContent = `${gName} & ${bName}`;
+        document.getElementById('smTopTitle').textContent = (STATE.familySide==='bride-first' ? [bName,gName] : [gName,bName]).filter(Boolean).join(' & ');
         document.getElementById('btnPatrikaLang').textContent = hi ? 'EN' : 'हिन्दी';
 
         // Section visibility toggles from customizer
@@ -2854,9 +2859,14 @@ body .hud-bottom .dock{width:min(100%,420px)}
         const secCfg = STATE.enabledSections || {};
         document.querySelectorAll('#smScroll [data-section]').forEach((el) => {
           const key = el.dataset.section;
-          el.style.display = secCfg[key] === false ? 'none' : '';
+          el.style.display = secCfg[key] === false || (!getAllEvents().length && ['timeline','swatches'].includes(key)) ? 'none' : '';
         });
 
+        const hasDate=Number.isFinite(Date.parse(STATE.targetIso));
+        if (!hasDate) {
+          for (const key of ['countdown','scratch']) document.querySelector('[data-section="'+key+'"]').style.display='none';
+        }
+        document.getElementById('btnSaveCalendar').hidden=!hasDate;
         // 1. Formal Scalloped Mughal Jharokha Arch Card (respects familySide order)
         const brideFirst = STATE.familySide === 'bride-first';
         renderSeal('smArchCrest', brideFirst);
@@ -2911,10 +2921,10 @@ body .hud-bottom .dock{width:min(100%,420px)}
         document.getElementById('smLblMonth').textContent = hi ? 'माह' : 'Month';
         document.getElementById('smLblYear').textContent = hi ? 'वर्ष' : 'Year';
         const dObj = new Date(Date.parse(STATE.targetIso)+19800000);
-        const dayStr = isNaN(dObj.getTime()) ? '14' : String(dObj.getUTCDate()).padStart(2, '0');
-        const monthEn = isNaN(dObj.getTime()) ? 'Feb' : dObj.toLocaleString('en-US', { timeZone:'UTC', month: 'short' });
+        const dayStr = isNaN(dObj.getTime()) ? '—' : String(dObj.getUTCDate()).padStart(2, '0');
+        const monthEn = isNaN(dObj.getTime()) ? '—' : dObj.toLocaleString('en-US', { timeZone:'UTC', month: 'short' });
         const monthHiMap = { Jan: 'जन.', Feb: 'फ़र.', Mar: 'मार्च', Apr: 'अप्रै.', May: 'मई', Jun: 'जून', Jul: 'जुला.', Aug: 'अग.', Sep: 'सित.', Oct: 'अक्तू.', Nov: 'नवं.', Dec: 'दिसं.' };
-        const yearStr = isNaN(dObj.getTime()) ? '2027' : String(dObj.getUTCFullYear());
+        const yearStr = isNaN(dObj.getTime()) ? '—' : String(dObj.getUTCFullYear());
         document.getElementById('smValDay').textContent = dayStr;
         document.getElementById('smValMonth').textContent = hi ? (monthHiMap[monthEn] || monthEn) : monthEn;
         document.getElementById('smValYear').textContent = yearStr;
@@ -2942,30 +2952,33 @@ body .hud-bottom .dock{width:min(100%,420px)}
         // 5. Venue Map & Quick Actions
         document.getElementById('smMapKicker').textContent = hi ? 'विवाह स्थल' : 'The Haveli';
         document.getElementById('smMapTitle').textContent = hi ? 'स्थान एवं मार्ग' : 'Venue & Directions';
+        const venueArt=document.querySelector('[data-section="map"] img');
+        const wedding=events.find(ev=>ev.id==='kavad-4') || events.find(ev=>/wedding|vivah|phere/i.test(ev.titleEn));
+        venueArt.hidden=!wedding?.bg;
+        if (wedding?.bg) venueArt.src=wedding.bg;
         document.getElementById('smMapVenue').textContent = hi ? STATE.venueHi : STATE.venue;
         const mapDirEl = document.getElementById('smMapCoords');
         if (mapDirEl) {
           const dirText = hi
             ? (STATE.directionsNoteHi || STATE.directionsNoteEn)
             : (STATE.directionsNoteEn || STATE.directionsNoteHi);
-          mapDirEl.textContent = dirText || (hi
-            ? 'चित्तौड़गढ़ हेरिटेज कॉरिडोर · 24.5764° N, 73.6835° E'
-            : 'Chittorgarh Heritage Corridor · 24.5764° N, 73.6835° E');
+          mapDirEl.textContent = dirText;
+          mapDirEl.hidden = !dirText;
         }
-        document.getElementById('btnOpenDirections').href = STATE.venueMapUrl || 'https://maps.google.com/?q=Jagmandir+Udaipur';
+        document.getElementById('btnOpenDirections').href = STATE.venueMapUrl || 'https://maps.google.com/?q='+encodeURIComponent(STATE.venue);
         document.getElementById('btnOpenDirections').textContent = hi ? 'मैप खोलें ↗' : 'Open Map ↗';
         document.getElementById('btnSaveCalendar').textContent = hi ? 'कैलेंडर में जोड़ें' : 'Add to Calendar';
         document.getElementById('btnOpenPassFromPatrika').textContent = hi ? '9:16 कीपसेक पास खोलें (i)' : 'Open 9:16 Keepsake Pass (i)';
 
         // 6. Personal Family Note & 7. Elders' Blessings
         document.getElementById('smNoteKicker').textContent = hi ? 'स्नेह निमंत्रण' : 'From Our Hearts';
-        document.getElementById('smPersonalNote').textContent = hi
-          ? `“${STATE.personalNoteHi || 'सस्नेह एवं विनम्र निवेदन के साथ, उदयपुर में हमारे पावन कावड़ परिणय उत्सव में आपकी गरिमामयी उपस्थिति की अभिलाषा है।'}”`
-          : `“${STATE.personalNoteEn || 'With understated warmth and family blessings, we request the honour of your company as we open our sacred Kavad shrine and begin our life together in Udaipur.'}”`;
+        const note = hi ? STATE.personalNoteHi : STATE.personalNoteEn;
+        document.getElementById('smPersonalNote').textContent = note ? '“' + note + '”' : '';
         document.getElementById('smEldersKicker').textContent = hi ? 'स्नेहिल आशीर्वाद' : 'With Elders’ Blessings';
-        document.getElementById('smEldersText').textContent = hi
-          ? (STATE.eldersBlessingHi || 'दादा-दादी, नाना-नानी तथा समस्त राठौड़ व सिंघानिया परिवार आपके शुभागमन एवं आशीर्वाद की प्रतीक्षा कर रहे हैं।')
-          : (STATE.eldersBlessingEn || 'Dada-Dadi, Nana-Nani & the entire Rathore and Singhania families warmly await your presence and heartfelt blessings on this auspicious occasion.');
+        const blessing = hi ? STATE.eldersBlessingHi : STATE.eldersBlessingEn;
+        document.getElementById('smEldersText').textContent = blessing || '';
+        if (!note) document.querySelector('[data-section="note"]').style.display='none';
+        if (!blessing) document.querySelector('[data-section="elders"]').style.display='none';
 
         // 8. Countdown labels
         document.getElementById('smCdKicker').textContent = hi ? 'शुभ घड़ी की प्रतीक्षा' : 'Counting Down';
@@ -3047,8 +3060,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
         });
 
         // 11. Closing Footer
-        document.getElementById('smFooterNames').textContent = `${gName} & ${bName}`;
-        document.getElementById('smHashtag').textContent = STATE.hashtag || `#${STATE.groom}Weds${STATE.bride}`;
+        document.getElementById('smFooterNames').textContent = (STATE.familySide==='bride-first' ? [bName,gName] : [gName,bName]).filter(Boolean).join(' & ');
+        document.getElementById('smHashtag').textContent = STATE.hashtag || '';
         document.getElementById('smFooterNote').textContent = hi
           ? 'पधारो म्हारे देश · दोनों परिवारों की ओर से स्नेहिल आमंत्रण'
           : 'Padharo Mhare Des · With love from both families';
@@ -3063,8 +3076,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
         lastTick = now;
         if (STATE.autoPlaying) {
           STATE.progress += dt * 0.072;
-          if (STATE.progress >= 1) {
-            STATE.progress = 1;
+          if (STATE.progress >= lastProgress()) {
+            STATE.progress = lastProgress();
             STATE.autoPlaying = false;
             updatePlayBtn();
           }
@@ -3111,6 +3124,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
       });
 
       function toggleSound() {
+        if(!STATE.enabledSections.song)return;
         if(customAudio.src){
           if(customAudio.paused) customAudio.play().catch(()=>{STATE.userMuted=true;updateSoundButtons()});
           else customAudio.pause();
@@ -3141,7 +3155,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
         btn.addEventListener('click', () => jumpToStage(Number(btn.dataset.stage)));
       });
       document.getElementById('btnAutoPlay').addEventListener('click', () => {
-        if (STATE.progress >= 0.98) syncEngineProgress(0);
+        if (STATE.progress >= lastProgress() - 0.01) syncEngineProgress(0);
         STATE.autoPlaying = !STATE.autoPlaying;
         ensureAudioActive();
         updateUI();
@@ -3171,6 +3185,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
         const hi = STATE.lang === 'hi';
         window.downloadKavadPassPng({
           lang: STATE.lang,
+          familySide: STATE.familySide,
           groom: hi ? (STATE.groomHi || STATE.groom) : STATE.groom,
           bride: hi ? (STATE.brideHi || STATE.bride) : STATE.bride,
           weddingDate: hi ? (STATE.weddingDateHi || STATE.weddingDate) : STATE.weddingDate,
@@ -3284,105 +3299,63 @@ body .hud-bottom .dock{width:min(100%,420px)}
       });
 
       // ── Live Studio Customization Bridge ──
-      function normalizeCustomEvent(ev, base) {
-        const out = Object.assign({}, base);
-        if (!ev || typeof ev !== 'object') return out;
-        const tEn = ev.titleEn || ev.title || ev.name;
-        const tHi = ev.titleHi;
-        const dEn = ev.dateEn || ev.date;
-        const dHi = ev.dateHi;
-        const tmEn = ev.time || ev.timeEn;
-        const tmHi = ev.timeHi;
-        const vEn = ev.venueEn || ev.venue || ev.location;
-        const vHi = ev.venueHi;
-        const drEn = ev.attireEn || ev.attire || ev.dressCode;
-        const drHi = ev.attireHi;
-        const dsEn = ev.subtitleEn || ev.note || ev.description || ev.subtitle;
-        const dsHi = ev.subtitleHi || ev.noteHi || ev.descriptionHi;
-        const sw = Array.isArray(ev.swatchColors) && ev.swatchColors.length
-          ? ev.swatchColors
-          : (Array.isArray(ev.swatches) && ev.swatches.length ? ev.swatches : null);
-        if (tEn) out.titleEn = String(tEn).trim();
-        if (tHi) out.titleHi = String(tHi).trim();
-        if (dEn) out.dateEn = String(dEn).trim();
-        if (dHi) out.dateHi = String(dHi).trim();
-        if (tmEn) out.timeEn = String(tmEn).trim();
-        if (tmHi) out.timeHi = String(tmHi).trim();
-        else if (tmEn) out.timeHi = String(tmEn).trim();
-        if (vEn) out.venueEn = String(vEn).trim();
-        if (vHi) out.venueHi = String(vHi).trim();
-        if (drEn) out.dressEn = String(drEn).trim();
-        if (drHi) out.dressHi = String(drHi).trim();
-        if (dsEn) out.descEn = String(dsEn).trim();
-        if (dsHi) out.descHi = String(dsHi).trim();
-        if (sw) out.swatches = sw.map(String).filter(c=>/^#[a-f0-9]{6}$/i.test(c));
-        if (ev.image && typeof ev.image === 'string' && ev.image.trim()) {
-          out.bg = ev.image.trim();
+      function normalizeCustomEvent(ev, i) {
+        const base = originalPanels.find((_, idx) => ev.id === 'kavad-'+idx) || EXTRA_AASHIRWAD;
+        const text = value => String(value ?? '').trim();
+        const event = {
+          ...base, id: ev.id, titleEn: text(ev.titleEn), dateEn: text(ev.dateEn), timeEn: text(ev.time),
+          venueEn: text(ev.venueEn), descEn: text(ev.subtitleEn), dressEn: text(ev.attireEn),
+          bg: text(ev.image) || base.bg,
+          swatches: (ev.swatchColors || base.swatches).filter(c=>/^#[a-f0-9]{6}$/i.test(c)),
+          badgeEn: 'EVENT '+(i+1), badgeHi: 'कार्यक्रम '+(i+1)
+        };
+        for (const key of ['title','date','time','venue','dress','desc']) {
+          const prop = key==='dress' ? 'attire' : key==='desc' ? 'subtitle' : key;
+          event[key+'Hi'] = text(ev[prop+'Hi']) || event[key+'En'];
         }
-        return out;
+        return event;
       }
 
       function applyCustomData(data) {
         if (!data || typeof data !== 'object') return;
         for(const key of ['littleOnesLineEn','littleOnesLineHi','littleOnesNamesEn','littleOnesNamesHi'])STATE[key]=data[key]||'';
         const portrait=document.getElementById('portrait');
-        portrait.hidden=!data.couplePhotoUrl;
-        if(data.couplePhotoUrl)portrait.src=data.couplePhotoUrl;
+        portrait.hidden=false;
+        const photo=data.couplePhotoUrl || 'https://wedding-media-3ks.pages.dev/assets/images/royal_couple_portrait_1794923210425.jpg';
+        if(portrait.src!==photo)portrait.src=photo;
         if(data.guestName)document.getElementById('passGuestInput').value=data.guestName;
-        if(!data.songAudioKey)setTrack(data.songUrl);
-        const gEn = data.primaryName || data.groomName;
-        const bEn = data.partnerName || data.brideName;
-        const gHi = data.primaryNameHi || data.groomNameHi;
-        const bHi = data.partnerNameHi || data.brideNameHi;
-        if (gEn) STATE.groom = String(gEn).trim();
-        if (bEn) STATE.bride = String(bEn).trim();
-        if (gHi) STATE.groomHi = String(gHi).trim();
-        if (bHi) STATE.brideHi = String(bHi).trim();
-
-        if (data.dateLabel || data.weddingDate) {
-          STATE.weddingDate = String(data.dateLabel || data.weddingDate).trim();
-          STATE.panels[0].dateEn = STATE.weddingDate;
+        if ('songUrl' in data || 'songAudioKey' in data) {
+          if (!data.songAudioKey || data.songAudioKey !== STATE.songAudioKey) setTrack(data.songUrl);
+          STATE.songAudioKey=data.songAudioKey;
         }
-        if (data.dateLabelHi) {
-          STATE.weddingDateHi = String(data.dateLabelHi).trim();
-          STATE.panels[0].dateHi = STATE.weddingDateHi;
+        const fields = {
+          primaryName:'groom', partnerName:'bride', primaryNameHi:'groomHi', partnerNameHi:'brideHi',
+          cityLabel:'city', cityLabelHi:'cityHi', dateLabel:'weddingDate', dateLabelHi:'weddingDateHi',
+          brideParentsEn:'brideParents', groomParentsEn:'groomParents',
+          brideParentsHi:'brideParentsHi', groomParentsHi:'groomParentsHi'
+        };
+        for (const [key,field] of Object.entries(fields)) {
+          if(key in data) STATE[field]=String(data[key]??'').trim();
         }
+        const cover=STATE.panels[0];
+        cover.dateEn=STATE.weddingDate;
+        cover.dateHi=STATE.weddingDateHi;
+        if ('targetIsoDate' in data && !data.targetIsoDate) STATE.targetIso='';
         if (data.targetIsoDate) STATE.targetIso = String(data.targetIsoDate).trim().replace(/^(\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?)$/, '$1+05:30');
-
-        if (data.cityLabel || data.city) STATE.city = String(data.cityLabel || data.city).trim();
-        if (data.cityLabelHi) STATE.cityHi = String(data.cityLabelHi).trim();
-        const rawVenueEn = data.venueName || data.venue;
-        const rawVenueHi = data.venueNameHi;
-        if (rawVenueEn || data.cityLabel || data.city) {
-          STATE.venue = mergeVenueCity(rawVenueEn || STATE.venue, data.cityLabel || data.city || STATE.city);
-          STATE.panels[0].venueEn = STATE.venue;
-        }
-        if (rawVenueHi || data.cityLabelHi) {
-          STATE.venueHi = mergeVenueCity(rawVenueHi || STATE.venueHi, data.cityLabelHi || STATE.cityHi);
-          STATE.panels[0].venueHi = STATE.venueHi;
-        }
+        if ('venueName' in data || 'cityLabel' in data) cover.venueEn=STATE.venue=mergeVenueCity(data.venueName,STATE.city);
+        if ('venueNameHi' in data || 'cityLabelHi' in data) cover.venueHi=STATE.venueHi=mergeVenueCity(data.venueNameHi,STATE.cityHi);
         STATE.venueMapUrl = /^https?:\/\//i.test(data.venueMapUrl) ? data.venueMapUrl : 'https://maps.google.com/?q='+encodeURIComponent(STATE.venue);
         if (data.directionsNote !== undefined) STATE.directionsNoteEn = String(data.directionsNote || '').trim();
         if (data.directionsNoteHi !== undefined) STATE.directionsNoteHi = String(data.directionsNoteHi || '').trim();
 
-        if (data.brideParentsEn || data.brideParents) STATE.brideParents = String(data.brideParentsEn || data.brideParents).trim();
-        if (data.brideParentsHi) STATE.brideParentsHi = String(data.brideParentsHi).trim();
-        if (data.groomParentsEn || data.groomParents) STATE.groomParents = String(data.groomParentsEn || data.groomParents).trim();
-        if (data.groomParentsHi) STATE.groomParentsHi = String(data.groomParentsHi).trim();
-
-        if (data.parentsBlessingIsDefault === true) {
-          STATE.eldersBlessingEn = '';
-          STATE.eldersBlessingHi = '';
-        } else {
-          if (data.parentsBlessingEn !== undefined) STATE.eldersBlessingEn = String(data.parentsBlessingEn || '').trim();
-          if (data.parentsBlessingHi !== undefined) STATE.eldersBlessingHi = String(data.parentsBlessingHi || '').trim();
-        }
+        if (data.parentsBlessingEn !== undefined) STATE.eldersBlessingEn = String(data.parentsBlessingEn || '').trim();
+        if (data.parentsBlessingHi !== undefined) STATE.eldersBlessingHi = String(data.parentsBlessingHi || '').trim();
         if (data.personalNoteEn !== undefined) STATE.personalNoteEn = String(data.personalNoteEn || '').trim();
         if (data.personalNoteHi !== undefined) STATE.personalNoteHi = String(data.personalNoteHi || '').trim();
 
-        if (data.weddingHashtag) {
-          const tag = String(data.weddingHashtag).trim();
-          STATE.hashtag = tag.startsWith('#') ? tag : `#${tag}`;
+        if ('weddingHashtag' in data) {
+          const tag = String(data.weddingHashtag || '').trim().replace(/^#+/,'');
+          STATE.hashtag = tag ? '#' + tag : '';
         }
         if (data.songTitle !== undefined) STATE.songTitle = String(data.songTitle || '').trim();
         if (data.rsvpDeadline !== undefined) STATE.rsvpDeadlineEn = String(data.rsvpDeadline || '').trim();
@@ -3395,23 +3368,28 @@ body .hud-bottom .dock{width:min(100%,420px)}
         }
         if (data.enabledSections && typeof data.enabledSections === 'object') {
           STATE.enabledSections = Object.assign({}, STATE.enabledSections, data.enabledSections);
+          if (STATE.enabledSections.song === false) customAudio.pause();
+          document.getElementById('btnSound').hidden = STATE.enabledSections.song === false;
+          window.KavadAudio?.setMuted(!STATE.enabledSections.song || !!customAudio.src || STATE.userMuted);
         }
 
-        if (Array.isArray(data.events) && data.events.length) {
-          data.events.slice(0, 4).forEach((ev, i) => {
-            if (!STATE.panels[i + 1] || !ev) return;
-            STATE.panels[i + 1] = normalizeCustomEvent(ev, originalPanels[i + 1]);
-            const art=bgLayers[i+1]?.querySelector('img');
-            if(art && art.src!==STATE.panels[i+1].bg)art.src=STATE.panels[i+1].bg;
+        if (Array.isArray(data.events)) {
+          const events=data.events.map(normalizeCustomEvent);
+          STATE.panels=[STATE.panels[0], ...events.slice(0,4)];
+          if (!events.length) STATE.autoPlaying=false;
+          STATE.extraEvents=events.slice(4);
+          STATE.rsvpSelectedEvents=events.map((_,i)=>i);
+          STATE.panels.slice(1).forEach((event,i)=>{
+            const art=bgLayers[i+1].querySelector('img');
+            if (art.src!==event.bg) art.src=event.bg;
+            art.alt=event.titleEn;
           });
-          if (data.events.length > 4) {
-            STATE.extraEvents = data.events.slice(4).map((ev) => normalizeCustomEvent(ev, EXTRA_AASHIRWAD));
-          } else {
-            STATE.extraEvents = [];
-          }
-          STATE.rsvpSelectedEvents = getAllEvents().map((_, i) => i);
+          for (const id of ['btnPass','btnOpenPassFromPatrika','btnAutoPlay']) document.getElementById(id).hidden=!events.length;
+          if (!events.length) document.getElementById('passModal').classList.remove('open');
+          if (STATE.progress > lastProgress() || STATE.activeStage>=STATE.panels.length) jumpToStage(0);
         }
-
+        STATE.langMode=data.cardLangMode || STATE.langMode || 'both';
+        for(const id of ['btnLang','btnPatrikaLang']) document.getElementById(id).hidden=STATE.langMode!=='both';
         if (data.cardLangMode === 'hi' || data.language === 'hi') STATE.lang = 'hi';
         else if (data.cardLangMode === 'en' || data.language === 'en') STATE.lang = 'en';
 
@@ -3423,7 +3401,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
       window.addEventListener('message', (e) => {
         if(e.origin!==location.origin || e.source!==parent)return;
         const msg = e.data;
-        if(msg?.type==='nimantran:set-custom-audio')setTrack(msg.songAudioUrl);
+        if(msg?.type==='nimantran:set-custom-audio'){setTrack(msg.songAudioUrl);updateSoundButtons();}
         if (!msg || typeof msg !== 'object') return;
         if (
           msg.type === 'nimantran:apply-customization' ||
@@ -3433,7 +3411,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
           applyCustomData(msg.customization || msg.payload || msg.data || msg);
         }
         const nextLang = msg.language || msg.lang;
-        if (msg.type === 'nimantran:set-language' && (nextLang === 'en' || nextLang === 'hi')) {
+        if ((!STATE.langMode || STATE.langMode==='both') && msg.type === 'nimantran:set-language' && (nextLang === 'en' || nextLang === 'hi')) {
           STATE.lang = nextLang;
           updateUI();
           if (document.getElementById('patrikaSheet').classList.contains('open')) renderPatrikaSheet();

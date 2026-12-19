@@ -2805,8 +2805,6 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
 
                                   <button
                                     type="button"
-                                    disabled={theme.id === 'kavad-e-ishq' && idx < 4}
-                                    title={theme.id === 'kavad-e-ishq' && idx < 4 ? 'The four folding chambers are fixed. Edit their ceremony details here.' : undefined}
                                     onClick={() => removeEvent(idx)}
                                     aria-label={`Remove ${ev.titleEn}`}
                                     className="grid size-8 place-items-center rounded-lg border border-red-200 bg-red-50 text-red-700 hover:bg-red-600 hover:text-white cursor-pointer"

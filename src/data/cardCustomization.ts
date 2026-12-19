@@ -702,8 +702,10 @@ export function getDefaultCustomization(
       directionsNote: '', directionsNoteHi: '', venueMapUrl: '',
       rsvpDeadline: '1 February 2027', rsvpDeadlineHi: '1 फ़रवरी 2027',
       songTitle: '',
-      personalNoteEn: 'As the painted doors open, we invite you to join our families in Udaipur and bless our first steps together.',
-      personalNoteHi: 'कावड़ के पट खुलते ही उदयपुर में हमारे विवाहोत्सव का निमंत्रण स्वीकार करें और हमें अपना आशीर्वाद दें।',
+      parentsBlessingEn: 'With the love and blessings of our elders and families',
+      parentsBlessingHi: 'परिवार और बड़ों के स्नेह एवं आशीर्वाद सहित',
+      personalNoteEn: 'As the painted doors open, we invite you to join our families and bless our first steps together.',
+      personalNoteHi: 'कावड़ के पट खुलते ही हमारे विवाहोत्सव का निमंत्रण स्वीकार करें और हमें अपना आशीर्वाद दें।',
     } : {}),
     ... (theme.id === 'shahi-shaadi-express' ? {
       departureCode: 'DEL', destinationCode: 'JPR',

@@ -167,7 +167,7 @@
     ctx.fillStyle = '#7B1A14';
     ctx.font = '700 42px "Cormorant Garamond", Georgia, serif';
     ctx.fillText(
-      (state.groom || 'Aarav') + '  &  ' + (state.bride || 'Meera'),
+      (state.familySide === 'bride-first' ? [state.bride,state.groom] : [state.groom,state.bride]).filter(Boolean).join('  &  '),
       W / 2,
       curY
     );
@@ -193,10 +193,10 @@
     curY += 56;
     const rows = [
       [isHi ? 'अतिथि नाम' : 'HONOURED GUEST', state.guestName || (isHi ? 'सपरिवार पधारें' : 'Honoured Patron')],
-      [isHi ? 'शुभ तिथि' : 'CEREMONY DATE', (isHi ? pan.dateHi : pan.dateEn) || state.weddingDate || '22 Nov 2026'],
-      [isHi ? 'शुभ मुहूर्त' : 'AUSPICIOUS TIME', (isHi ? pan.timeHi : pan.timeEn) || '7:00 PM Onwards'],
-      [isHi ? 'स्थल / हवेली' : 'COURTYARD VENUE', (isHi ? pan.venueHi : pan.venueEn) || state.venue || 'Jagmandir Haveli, Udaipur'],
-      [isHi ? 'वेशभूषा' : 'ATTIRE PALETTE', (isHi ? pan.dressHi : pan.dressEn) || 'Mewari Silk & Gold'],
+      [isHi ? 'शुभ तिथि' : 'CEREMONY DATE', (isHi ? pan.dateHi : pan.dateEn) || state.weddingDate || ''],
+      [isHi ? 'शुभ मुहूर्त' : 'AUSPICIOUS TIME', (isHi ? pan.timeHi : pan.timeEn) || ''],
+      [isHi ? 'स्थल / हवेली' : 'COURTYARD VENUE', (isHi ? pan.venueHi : pan.venueEn) || state.venue || ''],
+      [isHi ? 'वेशभूषा' : 'ATTIRE PALETTE', (isHi ? pan.dressHi : pan.dressEn) || ''],
     ];
 
     rows.forEach(([k, v]) => {

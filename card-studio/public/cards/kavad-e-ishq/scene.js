@@ -2129,11 +2129,11 @@
 
       const groom = String((hi ? (info?.groomHi || info?.groom) : info?.groom) || (hi ? 'आरव' : 'Aarav')).trim();
       const bride = String((hi ? (info?.brideHi || info?.bride) : info?.bride) || (hi ? 'मीरा' : 'Meera')).trim();
-      const title = String((hi ? (ev?.titleHi || theme.titleHi) : (ev?.titleEn || theme.titleEn)) || '').trim();
-      const dateStr = String((hi ? (ev?.dateHi || theme.dateHi) : (ev?.dateEn || theme.dateEn)) || '').trim();
-      const timeStr = String((hi ? (ev?.timeHi || theme.timeHi) : (ev?.timeEn || theme.timeEn)) || '').trim();
-      const venueStr = String((hi ? (ev?.venueHi || theme.venueHi) : (ev?.venueEn || theme.venueEn)) || '').trim();
-      const kicker = hi ? theme.kickerHi : theme.kickerEn;
+      const title = String((hi ? (ev?.titleHi ?? theme.titleHi) : (ev?.titleEn ?? theme.titleEn)) || '').trim();
+      const dateStr = String((hi ? (ev?.dateHi ?? theme.dateHi) : (ev?.dateEn ?? theme.dateEn)) || '').trim();
+      const timeStr = String((hi ? (ev?.timeHi ?? theme.timeHi) : (ev?.timeEn ?? theme.timeEn)) || '').trim();
+      const venueStr = String((hi ? (ev?.venueHi ?? theme.venueHi) : (ev?.venueEn ?? theme.venueEn)) || '').trim();
+      const kicker = ev ? (hi ? 'कार्यक्रम ' : 'EVENT ') + stageIdx : (hi ? theme.kickerHi : theme.kickerEn);
 
       ctx.clearRect(0, 0, W, H);
 
@@ -2354,6 +2354,9 @@
     }
 
     function updateEventDetails(payload) {
+      const max = Math.min(1, payload.events.length / 4);
+      currentProgress = Math.min(currentProgress,max);
+      targetProgress = Math.min(targetProgress,max);
       for (let i = 0; i < eventBanners.length; i++) {
         drawWeddingBanner(eventBanners[i], payload);
       }
