@@ -1512,6 +1512,28 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
 
                 {activeTab === 'details' && (
                   <>
+                    {theme.id === 'shahi-shaadi-express' && (
+                      <fieldset className="rounded-xl border border-[#D8C8AA] bg-white p-4">
+                        <legend className="px-1 text-sm font-semibold text-[#103b2c]">Boarding pass codes</legend>
+                        <div className="grid grid-cols-2 gap-3">
+                          {(['departureCode', 'destinationCode'] as const).map(key => {
+                            const from = key === 'departureCode';
+                            const fallback = from ? 'DEL' : 'JPR';
+                            return (
+                              <label key={key} className="text-xs text-[#493426]">
+                                {from ? 'Departure code' : 'Destination code'}
+                                <input className="mt-1 w-full rounded-lg border border-[#C8B493] bg-white px-3 py-2 font-semibold tracking-widest"
+                                  maxLength={5} autoComplete="off" placeholder={fallback}
+                                  value={customization[key] ?? fallback}
+                                  onChange={e => updateField(key, e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
+                                  onBlur={e => { if (!e.target.value) updateField(key, fallback); }} />
+                              </label>
+                            );
+                          })}
+                        </div>
+                        <p className="mt-2 text-xs text-[#705843]">Use up to 5 letters or numbers. Tap the info button on the train to view your ticket.</p>
+                      </fieldset>
+                    )}
                     {/* Paan Palki has no framed couple-portrait slot; its photos are managed per event below. */}
                     {theme.id !== 'shubho-drishti' && (
                     <div className="rounded-xl border border-[#D8C8AA] bg-white p-4 space-y-3">

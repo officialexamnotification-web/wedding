@@ -82,6 +82,8 @@ export interface CardCustomization {
   dateLabel: string;
   dateLabelHi?: string;
   targetIsoDate: string;
+  departureCode?: string;
+  destinationCode?: string;
   cityLabel: string;
   cityLabelHi?: string;
   venueName: string;
@@ -686,6 +688,7 @@ export function getDefaultCustomization(
     editorInputLang: 'en',
     enabledSections,
     ... (theme.id === 'shahi-shaadi-express' ? {
+      departureCode: 'DEL', destinationCode: 'JPR',
       dateLabel: '20 – 22 November 2027', dateLabelHi: '20 – 22 नवंबर 2027',
       cityLabel: 'Jaipur', cityLabelHi: 'जयपुर',
       venueName: 'Chandra Mahal Palace', venueNameHi: 'चंद्र महल पैलेस',
@@ -951,6 +954,10 @@ export function encodeShareUrl(
       assignIfChanged('mh', custom.milestoneLabelHi, base.milestoneLabelHi);
       assignIfChanged('d', custom.dateLabel, base.dateLabel);
       assignIfChanged('dh', custom.dateLabelHi, base.dateLabelHi);
+      if (theme.id === 'shahi-shaadi-express') {
+        assignIfChanged('railFrom', custom.departureCode || 'DEL', 'DEL');
+        assignIfChanged('railTo', custom.destinationCode || 'JPR', 'JPR');
+      }
       assignIfChanged('iso', custom.targetIsoDate, base.targetIsoDate);
       assignIfChanged('c', custom.cityLabel, base.cityLabel);
       assignIfChanged('ch', custom.cityLabelHi, base.cityLabelHi);
@@ -1160,6 +1167,10 @@ export function resolveLocationState(): DecodedLocationState | null {
       if (data.mh !== undefined) decodedCustom.milestoneLabelHi = data.mh;
       if (data.d !== undefined) decodedCustom.dateLabel = data.d;
       if (data.dh !== undefined) decodedCustom.dateLabelHi = data.dh;
+      if (resolvedTheme.id === 'shahi-shaadi-express') {
+        if (typeof data.railFrom === 'string') decodedCustom.departureCode = data.railFrom;
+        if (typeof data.railTo === 'string') decodedCustom.destinationCode = data.railTo;
+      }
       if (data.iso !== undefined) decodedCustom.targetIsoDate = data.iso;
       if (data.c !== undefined) decodedCustom.cityLabel = data.c;
       if (data.ch !== undefined) decodedCustom.cityLabelHi = data.ch;

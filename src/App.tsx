@@ -251,7 +251,7 @@ export default function App() {
     setPageTheme(theme);
     setActiveRoute('jharokha-page');
     pushBrowserPath('jharokha-page', theme);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const handleOpenShareSuite = (theme: InviteTheme) => {

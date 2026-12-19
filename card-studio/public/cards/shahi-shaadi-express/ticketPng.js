@@ -182,7 +182,7 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = '#7E1725';
     ctx.font = '700 48px Cinzel, Georgia, serif';
-    ctx.fillText('DEL', cardX + 52, routeY);
+    ctx.fillText(state.departureCode || 'DEL', cardX + 52, routeY, 200);
     ctx.fillStyle = '#6A5240';
     ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
     ctx.fillText(isHi ? 'प्रस्थान' : 'Home Departure', cardX + 52, routeY + 30);
@@ -190,7 +190,7 @@
     ctx.textAlign = 'right';
     ctx.fillStyle = '#7E1725';
     ctx.font = '700 48px Cinzel, Georgia, serif';
-    ctx.fillText('JPR', cardX + cardW - 52, routeY);
+    ctx.fillText(state.destinationCode || 'JPR', cardX + cardW - 52, routeY, 200);
     ctx.fillStyle = '#6A5240';
     ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
     ctx.fillText((isHi ? state.cityHi : state.cityEn) || 'Jaipur Palace', cardX + cardW - 52, routeY + 30);

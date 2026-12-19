@@ -56,6 +56,7 @@ export function syncStandaloneCardCustomization(
     type: 'nimantran:apply-customization',
     customization: {
       familySide: customization.familySide, directionsNoteHi: customization.directionsNoteHi, primaryName, primaryNameHi, partnerName, partnerNameHi,
+      departureCode: customization.departureCode, destinationCode: customization.destinationCode,
       dateLabel, dateLabelHi, targetIsoDate, cityLabel, cityLabelHi,
       venueName, venueNameHi, venueMapUrl, directionsNote,
       personalNoteEn, personalNoteHi, parentsBlessingEn, parentsBlessingHi,

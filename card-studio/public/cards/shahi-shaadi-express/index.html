@@ -481,14 +481,16 @@
       color: var(--ink);
       border: 1.5px solid #c99a42;
       box-shadow: 0 22px 52px rgba(0, 0, 0, 0.68);
-      overflow: hidden;
+      overflow: hidden auto;
+      overscroll-behavior: contain;
+      scrollbar-width: none;
       position: relative;
       display: flex;
       flex-direction: column;
       animation: modalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes modalPop {
-      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      from { opacity: 0; transform: scale(0.99); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .ticket-head {
@@ -936,7 +938,7 @@
       <div class="ticket-body">
         <div class="ticket-route">
           <div>
-            <div class="route-code">DEL</div>
+            <div class="route-code" id="departureCode">DEL</div>
             <div class="route-sub" id="ticketFromLbl">Departure</div>
           </div>
           <div class="route-mid">
@@ -944,7 +946,7 @@
             <span id="ticketStopTrack">STOP 01 OF 05</span>
           </div>
           <div style="text-align:right">
-            <div class="route-code">JPR</div>
+            <div class="route-code" id="destinationCode">JPR</div>
             <div class="route-sub" id="ticketCity">Jaipur Palace</div>
           </div>
         </div>
@@ -1082,7 +1084,7 @@
   <!-- Local Bundled Three.js + Heritage Audio + 9:16 Ticket PNG + Scroll-Driven 3D Engine -->
   <script src="/cards/utsav-pustika/lib/three.iife.min.js"></script>
   <script src="/cards/shahi-shaadi-express/audio.js?v=41"></script>
-  <script src="/cards/shahi-shaadi-express/ticketPng.js?v=42"></script>
+  <script src="/cards/shahi-shaadi-express/ticketPng.js?v=43"></script>
   <script src="/cards/shahi-shaadi-express/scene.js?v=41"></script>
   <script>
     (function () {
@@ -1525,6 +1527,9 @@
         $('patrikaKicker').textContent = isHi ? 'शाही शादी एक्सप्रेस · विवाह पत्रिका' : 'SHAHI SHAADI EXPRESS';
         $('patrikaScheduleTitle').textContent = isHi ? 'शाही रेल यात्रा कार्यक्रम' : 'Royal Train Itinerary';
         const fields=STATE.fields||{};
+        const stationCode = (value, fallback) => String(value || '').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5) || fallback;
+        $('departureCode').textContent = STATE.departureCode = stationCode(fields.departureCode,'DEL');
+        $('destinationCode').textContent = STATE.destinationCode = stationCode(fields.destinationCode,'JPR');
         const localized=key=>(isHi && fields[key+'Hi']) || fields[key+'En'] || fields[key] || '';
         $('rsvpTitle').textContent = [isHi?'उत्तर दें':'RSVP',localized('rsvpDeadline')].filter(Boolean).join(' · ');
         $('blessing').textContent=localized('parentsBlessing');
@@ -1606,6 +1611,7 @@
         setAutoRide(false);
         $('ticketStub').classList.remove('torn');
         $('ticketModal').classList.add('open');
+        document.querySelector('.ticket-modal').scrollTop = 0;
         if (audio) audio.playStationBell();
       }
       function closeTicketModal() { $('ticketModal').classList.remove('open'); }
@@ -1964,6 +1970,7 @@
         if (hashParams.get('lang') === 'hi') STATE.lang = 'hi';
       } catch {}
 
+      vp.scrollTop = 0;
       renderUI();
       updateCountdown();
       syncScrollToEngine();
