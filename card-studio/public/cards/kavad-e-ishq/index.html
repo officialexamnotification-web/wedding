@@ -1742,17 +1742,20 @@ body .hud-bottom .dock{width:min(100%,420px)}
 
 #passModal{padding: max(9px,env(safe-area-inset-top)) 9px max(9px,env(safe-area-inset-bottom))}
 .pass-card{max-height:100%;min-width:0;overflow-wrap:anywhere}
-.pass-head{flex:none;padding:8px 12px}
+.pass-head{flex:none;padding:5px 11px}
+.pass-head-title{font-size:12px;letter-spacing:.05em}
+.pass-event-title{font-size:18px;line-height:1.18}
+.pass-couple-line{font-size:16px;line-height:1.25}
 .pass-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}
 .pass-scroll::-webkit-scrollbar{display:none}
-.pass-banner{height:auto;min-height:105px;display:grid}
+.pass-banner{height:auto;min-height:88px;display:grid}
 .pass-banner img{position:absolute;inset:0}
-.pass-banner-scrim{position:relative;background:linear-gradient(transparent,#230a05f5);padding-top:32px;gap:5px}
-.pass-body{gap:11px;padding:12px 14px 16px}
-.pass-desc{white-space:pre-line;font-size:13px;line-height:1.5}
-.pass-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 0}
+.pass-banner-scrim{position:relative;background:linear-gradient(transparent,#230a05f5);padding:24px 10px 8px;gap:3px}
+.pass-body{gap:7px;padding:9px 12px 11px}
+.pass-desc{white-space:pre-line;font-size:12px;line-height:1.4}
+.pass-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding:8px 0}
 .pass-cell:nth-child(n+3){grid-column:1/-1}
-.pass-cell span{white-space:normal;overflow:visible;font-size:13px;line-height:1.45}
+.pass-cell span{white-space:normal;overflow:visible;font-size:12px;line-height:1.4}
 .pass-guest-input{min-width:0;width:100%;font-size:16px}
 .pass-guest-row,.pass-footer-bar{flex-wrap:wrap}
 .pass-footer-bar button{width:100%;white-space:normal}
