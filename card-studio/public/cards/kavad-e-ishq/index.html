@@ -1761,6 +1761,11 @@ body .hud-bottom .dock{width:min(100%,420px)}
 .pass-footer-bar button{width:100%;white-space:normal}
 .pass-head button{flex:none;width:32px;height:32px}
 #passGuestLabel{font-size:11px;color:#79441e}
+#castHint{position:fixed;z-index:12;width:clamp(32px,10vw,42px);pointer-events:none;transform:translate(-23%,-15%);filter:drop-shadow(0 2px 3px #381900aa)}
+#castHint svg{display:block;transform-origin:23% 15%;animation:castTap 1.65s ease-in-out infinite}
+@keyframes castTap{0%,70%,100%{transform:translate(3px,6px) rotate(-8deg)}30%,43%{transform:scale(.91)}}
+@media(prefers-reduced-motion:reduce){#castHint svg{animation:none}}
+body:has(#passModal.open,#patrikaSheet.open) #castHint{visibility:hidden}
 </style></head>
 <body>
   <!-- 5-Layer Atmospheric Chittorgarh Courtyard Backdrop -->
@@ -1815,6 +1820,13 @@ body .hud-bottom .dock{width:min(100%,420px)}
   </footer>
 
   <!-- Custom Handcrafted Royal Thought-Bubble Cloud Callout ("Kon Kya Hai") -->
+  <div id="castHint" hidden aria-hidden="true">
+    <svg viewBox="0 0 48 52" fill="#fff6da" stroke="#754210" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M19 46 5 34Q2 30 6 28Q9 27 15 32L8 11C6 5 13 3 15 9L20 22C20 17 26 16 28 21C29 17 35 18 36 23C39 20 43 23 43 27L44 34Q44 39 40 44L39 47 22 50Z"/>
+      <path d="M20 22l2 6m6-7 2 6m6-4 1 5" stroke-linecap="round"/>
+      <path d="M20 46l19-4 1 6-18 3Z" fill="#ebba52"/>
+    </svg>
+  </div>
   <div class="prop-notify" id="propNotify" role="status" aria-live="polite">
     <div class="prop-cloud">
       <div class="prop-cloud-border" aria-hidden="true">
@@ -2136,7 +2148,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
   <script src="/cards/utsav-pustika/lib/three.iife.min.js"></script>
   <script src="/cards/kavad-e-ishq/audio.js?v=67"></script>
   <script src="/cards/kavad-e-ishq/ticketPng.js?v=63"></script>
-  <script src="/cards/kavad-e-ishq/scene.js?v=77"></script>
+  <script src="/cards/kavad-e-ishq/scene.js?v=78"></script>
   <script>
     (function () {
       if (window.self !== window.top || new URLSearchParams(window.location.search).get('embed') === '1') {

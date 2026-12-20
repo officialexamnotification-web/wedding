@@ -4085,6 +4085,8 @@
               anchorY = rect.top + (-topCenter.y * 0.5 + 0.5) * rect.height;
             }
           }
+          if (castHint) castHint.hidden = true;
+          hintDone = true;
           opts.onPropSelect(hit, { x: anchorX, y: anchorY });
         }
         triggerTapPulse(hit._anchorObj || obj);
@@ -4369,6 +4371,21 @@
       });
     }
 
+    const castHint = document.getElementById('castHint');
+    const hintPoint = new THREE.Vector3();
+    let hintDone = false;
+    function positionCastHint() {
+      if (!castHint || hintDone) return;
+      if (!chamber1.visible || Math.abs(currentProgress - .25) > .045) {
+        if (!castHint.hidden) castHint.hidden = true;
+        return;
+      }
+      haldiGroom.headGrp.getWorldPosition(hintPoint).project(camera);
+      castHint.style.left = ((1 + hintPoint.x) * 50).toFixed(2) + '%';
+      castHint.style.top = ((1 - hintPoint.y) * 50).toFixed(2) + '%';
+      if (castHint.hidden) castHint.hidden = false;
+    }
+
     function tick() {
       if (disposed) return;
       const nowMs = performance.now();
@@ -4378,6 +4395,7 @@
       updateScene(dt, elapsedTime);
       renderer.render(scene, camera);
       positionEventLabels();
+      positionCastHint();
       if (isSoftwareGl) afterSoftwareDraw(tick);
       else frameId = requestAnimationFrame(tick);
     }
