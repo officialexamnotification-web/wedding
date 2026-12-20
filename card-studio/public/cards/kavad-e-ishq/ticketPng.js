@@ -60,11 +60,14 @@
     ctx.fillStyle = '#F6DA8E';
     ctx.textAlign = 'center';
     ctx.font = '600 28px Cinzel, Georgia, serif';
-    ctx.fillText('CHITTORGARH ROYAL KAVAD PATRIKA', W / 2, 132);
+    const isHi = state.lang === 'hi';
+    const pan = state.wedding;
+    if (!pan) return;
+    ctx.fillText('KAVAD-E-ISHQ', W / 2, 132);
 
     ctx.fillStyle = 'rgba(250, 240, 218, 0.8)';
     ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('KAVAD-E-ISHQ  ·  BASSI WOODEN SHRINE INVITE', W / 2, 174);
+    ctx.fillText(isHi ? 'विवाह निमंत्रण' : 'WEDDING INVITATION', W / 2, 174);
 
     // 2. Main Ivory Cardstock Keepsake Pass
     const cardX = 88;
@@ -108,18 +111,13 @@
     ctx.fillText('KAVAD-E-ISHQ', cardX + 46, cardY + 66);
     ctx.fillStyle = 'rgba(250, 240, 218, 0.84)';
     ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('MEWAR SHRINE  ·  FOLDING WOODEN PATRIKA', cardX + 46, cardY + 102);
+    ctx.fillText(isHi?'कार्यक्रम विवरण':'EVENT DETAILS', cardX + 46, cardY + 102);
 
     ctx.textAlign = 'right';
     ctx.fillStyle = '#F6DA8E';
     ctx.font = '700 34px "JetBrains Mono", monospace';
-    ctx.fillText('#04', cardX + cardW - 46, cardY + 84);
 
     // Active Layer Photo Banner
-    const isHi = state.lang === 'hi';
-    const panels = state.panels || [];
-    const idx = Math.max(1, Math.min(panels.length - 1, state.activeIndex || 1));
-    const pan = panels[idx] || panels[0] || {};
     const imgPath = pan.bg || 'https://kavad44.wedding-media-3ks.pages.dev/assets/cover_kavad.jpg';
     const bannerX = cardX + 44;
     const bannerY = cardY + 170;
@@ -155,11 +153,10 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = '#F6DA8E';
     ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText((isHi ? pan.badgeHi : pan.badgeEn) || 'SACRED CEREMONY', bannerX + 26, bannerY + bannerH - 82);
 
     ctx.fillStyle = '#FFF7E8';
     ctx.font = '700 40px "Cormorant Garamond", Georgia, serif';
-    ctx.fillText((isHi ? pan.titleHi : pan.titleEn) || '', bannerX + 26, bannerY + bannerH - 34);
+    ctx.fillText((isHi ? pan.titleHi : pan.titleEn) || '', bannerX + 26, bannerY + bannerH - 34, bannerW-52);
 
     // Couple Line
     let curY = bannerY + bannerH + 62;
@@ -169,14 +166,28 @@
     ctx.fillText(
       (state.familySide === 'bride-first' ? [state.bride,state.groom] : [state.groom,state.bride]).filter(Boolean).join('  &  '),
       W / 2,
-      curY
+      curY, cardW-108
     );
 
     curY += 38;
     ctx.fillStyle = '#6A4E3B';
     ctx.font = '500 24px "Plus Jakarta Sans", sans-serif';
     const noteText = (isHi ? pan.descHi : pan.descEn) || '';
-    ctx.fillText(noteText.slice(0, 62), W / 2, curY);
+    function lines(text,width,limit){
+      const words=String(text).trim().split(/\s+/);
+      const result=[''];
+      for(const word of words){
+        const i=result.length-1;
+        const next=(result[i]+' '+word).trim();
+        if(i+1<limit && result[i] && ctx.measureText(next).width>width) result.push(word);
+        else result[i]=next;
+      }
+      return result;
+    }
+    lines(noteText,cardW-108,4).forEach((line,i)=>{
+      if(i) curY+=32;
+      ctx.fillText(line,W/2,curY,cardW-108);
+    });
 
     // Dotted perforation line
     curY += 46;
@@ -195,7 +206,7 @@
       [isHi ? 'अतिथि नाम' : 'HONOURED GUEST', state.guestName || (isHi ? 'सपरिवार पधारें' : 'Honoured Patron')],
       [isHi ? 'शुभ तिथि' : 'CEREMONY DATE', (isHi ? pan.dateHi : pan.dateEn) || state.weddingDate || ''],
       [isHi ? 'शुभ मुहूर्त' : 'AUSPICIOUS TIME', (isHi ? pan.timeHi : pan.timeEn) || ''],
-      [isHi ? 'स्थल / हवेली' : 'COURTYARD VENUE', (isHi ? pan.venueHi : pan.venueEn) || state.venue || ''],
+      [isHi ? 'स्थल / हवेली' : 'VENUE', (isHi ? pan.venueHi : pan.venueEn) || state.venue || ''],
       [isHi ? 'वेशभूषा' : 'ATTIRE PALETTE', (isHi ? pan.dressHi : pan.dressEn) || ''],
     ];
 
@@ -208,8 +219,12 @@
       ctx.textAlign = 'right';
       ctx.fillStyle = '#2A1811';
       ctx.font = '600 26px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText(String(v).slice(0, 36), cardX + cardW - 54, curY);
-      curY += 68;
+      const width=cardW-350;
+      lines(v,width,2).forEach((line,i)=>{
+        if(i) curY+=32;
+        ctx.fillText(line,cardX+cardW-54,curY,width);
+      });
+      curY += 52;
     });
 
     // Dress Swatches
@@ -231,20 +246,19 @@
     ctx.textAlign = 'left';
     ctx.fillStyle = '#7B1A14';
     ctx.font = '700 24px "JetBrains Mono", monospace';
-    ctx.fillText('BASSI · CHITTOR-108', cardX + 54, curY);
+    ctx.fillText('KAVAD-E-ISHQ', cardX + 54, curY);
 
     ctx.textAlign = 'right';
     ctx.fillStyle = '#6A4E3B';
     ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('PANEL 0' + idx + ' / 04', cardX + cardW - 54, curY);
 
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(246, 218, 142, 0.72)';
     ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('Tap Kavad wooden doors to unfold all four wedding chambers', W / 2, H - 102);
+    ctx.fillText(isHi?'सपरिवार पधारें':'We look forward to celebrating with you', W / 2, H - 102);
 
     const a = document.createElement('a');
-    a.download = 'kavad-e-ishq-patrika-panel-' + idx + '.png';
+    a.download = 'kavad-e-ishq-wedding.png';
     a.href = canvas.toDataURL('image/png');
     a.click();
   }

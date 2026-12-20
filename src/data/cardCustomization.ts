@@ -56,6 +56,7 @@ export interface CustomEventItem {
   titleEn: string;
   titleHi: string;
   subtitleEn: string;
+  subtitleHi?: string;
   dateEn: string;
   dateHi: string;
   time: string;
@@ -287,11 +288,11 @@ function getStandaloneThemeEvents(themeId: string): CustomEventItem[] | null {
     makeEvent('shubho-bou-bhaat', 'Bou Bhaat', 'বউ ভাত', 'A warm reception hosted by the newlyweds’ family', '26 January 2027', '২৬ জানুয়ারি ২০২৭', '7:30 PM', 'The Banerjee Family Courtyard', 'ব্যানার্জী পরিবারের প্রাঙ্গণ', 'Festive Bengali attire', '#9E4B28', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-boubhaat.jpg', 'Bengali Bou Bhaat reception and family celebration', ['#9E4B28', '#D3A456', '#F7E9C8']),
   ];
   if (themeId === 'kavad-e-ishq') return [
-    { ...makeEvent("kavad-1", "Haldi & Kanku Tilak Courtyard", "हल्दी एवं कंकू तिलक आँगन", "Sunlit saffron urli bowls, marigold baskets & Rajasthani folk blessings", "Fri, 12 Feb 2027", "शुक्रवार, 12 फ़रवरी 2027", "11:00 AM Onwards", "Surya Chowk Courtyard, Udaipur", "सूर्य चौक आँगन, उदयपुर", "Turmeric Gold & Crimson", "#F4C636", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_1_haldi.jpg", "Haldi & Kanku Tilak Courtyard", ['#F4C636', '#D9481E', '#FFF3D6']), attireHi: "पीतांबरी हल्दी एवं सिंदूरी" },
-    { ...makeEvent("kavad-2", "Mehendi & Floral Jhoola", "मेहंदी एवं पुष्प झूला उत्सव", "Emerald lattice courtyard, henna artistry & swaying marigold swing", "Sat, 13 Feb 2027", "शनिवार, 13 फ़रवरी 2027", "1:30 PM to 4:30 PM", "Bageecha Jal Mahal Lawn", "बगीचा जल महल प्रांगण", "Malachite Emerald & Rose", "#1E6B47", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_2_mehendi.jpg", "Mehendi & Floral Jhoola", ['#1E6B47', '#F285AC', '#F5CF74']), attireHi: "पन्ना हरा एवं गुलाबी" },
-    { ...makeEvent("kavad-3", "Sangeet & Ravanhatha Night", "संगीत एवं रावणहत्था महफ़िल", "Starlit Mewar court with bowed Ravanhatha fiddle, dholak & Kalbeliya dance", "Sat, 13 Feb 2027", "शनिवार, 13 फ़रवरी 2027", "7:30 PM Onwards", "Chandra Darbar Hall, Udaipur", "चंद्र दरबार हॉल, उदयपुर", "Peacock Indigo & Zari Gold", "#182E66", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_3_sangeet.jpg", "Sangeet & Ravanhatha Night", ['#182E66', '#E5B349', '#A81E49']), attireHi: "मयूर नीला एवं सुनहरी ज़री" },
-    { ...makeEvent("kavad-4", "Sacred Vivah Mandap & Saat Phere", "पावन विवाह मंडप एवं सप्तपदी फेरे", "Glowing havan fire, brass temple bell, saat phere & rose-petal blessings", "Sun, 14 Feb 2027", "रविवार, 14 फ़रवरी 2027", "6:45 PM Muhurat", "Garbhagriha Sandstone Mandap", "गर्भगृह लाल पाषाण मंडप", "Bridal Crimson & Royal Ivory", "#8F1E18", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_4_vivah.jpg", "Sacred Vivah Mandap & Saat Phere", ['#8F1E18', '#FAF1DE', '#E6B84C']), attireHi: "राजसी लाल एवं स्वर्ण आइवरी" },
-    { ...makeEvent("kavad-5", "Sunrise Aashirwad & Vidai", "प्रातःकालीन आशीर्वाद एवं विदाई", "Morning prayers, blessings from elders & royal farewell feast", "Mon, 15 Feb 2027", "सोमवार, 15 फ़रवरी 2027", "8:30 AM Sunrise", "Aravalli Palace Terrace", "अरावली महल छत", "Ivory Silk & Pastels", "#FAF1DE", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_5_aashirwad.jpg", "Sunrise Aashirwad & Vidai", ['#FAF1DE', '#DFB356', '#9D6F22']), attireHi: "आइवरी सिल्क एवं हल्के रंग" },
+    { ...makeEvent("kavad-1", "Haldi & Kanku Tilak Courtyard", "हल्दी एवं कंकू तिलक आँगन", "Join us for haldi and tilak. Please wear something you don’t mind getting turmeric on.", "Fri, 12 Feb 2027", "शुक्रवार, 12 फ़रवरी 2027", "11:00 AM Onwards", "Surya Chowk Courtyard, Udaipur", "सूर्य चौक आँगन, उदयपुर", "Turmeric Gold & Crimson", "#F4C636", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_1_haldi.jpg", "Haldi & Kanku Tilak Courtyard", ['#F4C636', '#D9481E', '#FFF3D6']), subtitleHi: "हल्दी और तिलक में ज़रूर आएँ। ऐसे कपड़े पहनें जिन पर हल्दी लगने की चिंता न हो।", attireHi: "पीतांबरी हल्दी एवं सिंदूरी" },
+    { ...makeEvent("kavad-2", "Mehendi & Floral Jhoola", "मेहंदी एवं पुष्प झूला उत्सव", "Come for mehendi and a turn on the flower swing. Allow time for your henna to dry.", "Sat, 13 Feb 2027", "शनिवार, 13 फ़रवरी 2027", "1:30 PM to 4:30 PM", "Bageecha Jal Mahal Lawn", "बगीचा जल महल प्रांगण", "Malachite Emerald & Rose", "#1E6B47", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_2_mehendi.jpg", "Mehendi & Floral Jhoola", ['#1E6B47', '#F285AC', '#F5CF74']), subtitleHi: "आइए मेहंदी लगवाएँ और फूलों के झूले का आनंद लें। मेहंदी सूखने के लिए समय रखें।", attireHi: "पन्ना हरा एवं गुलाबी" },
+    { ...makeEvent("kavad-3", "Sangeet & Ravanhatha Night", "संगीत एवं रावणहत्था महफ़िल", "Bring your dancing shoes and join both families on the dance floor.", "Sat, 13 Feb 2027", "शनिवार, 13 फ़रवरी 2027", "7:30 PM Onwards", "Chandra Darbar Hall, Udaipur", "चंद्र दरबार हॉल, उदयपुर", "Peacock Indigo & Zari Gold", "#182E66", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_3_sangeet.jpg", "Sangeet & Ravanhatha Night", ['#182E66', '#E5B349', '#A81E49']), subtitleHi: "संगीत की शाम दोनों परिवारों के साथ नाचने के लिए तैयार होकर आएँ।", attireHi: "मयूर नीला एवं सुनहरी ज़री" },
+    { ...makeEvent("kavad-4", "Sacred Vivah Mandap & Saat Phere", "पावन विवाह मंडप एवं सप्तपदी फेरे", "Please take your seat before the pheras so we can begin the ceremony together.", "Sun, 14 Feb 2027", "रविवार, 14 फ़रवरी 2027", "6:45 PM Muhurat", "Garbhagriha Sandstone Mandap", "गर्भगृह लाल पाषाण मंडप", "Bridal Crimson & Royal Ivory", "#8F1E18", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_4_vivah.jpg", "Sacred Vivah Mandap & Saat Phere", ['#8F1E18', '#FAF1DE', '#E6B84C']), subtitleHi: "कृपया फेरों से पहले अपना स्थान ग्रहण करें ताकि विवाह समय पर शुरू हो सके।", attireHi: "राजसी लाल एवं स्वर्ण आइवरी" },
+    { ...makeEvent("kavad-5", "Sunrise Aashirwad & Vidai", "प्रातःकालीन आशीर्वाद एवं विदाई", "Join us for morning blessings and a farewell to the newlyweds.", "Mon, 15 Feb 2027", "सोमवार, 15 फ़रवरी 2027", "8:30 AM Sunrise", "Aravalli Palace Terrace", "अरावली महल छत", "Ivory Silk & Pastels", "#FAF1DE", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_5_aashirwad.jpg", "Sunrise Aashirwad & Vidai", ['#FAF1DE', '#DFB356', '#9D6F22']), subtitleHi: "सुबह नवदंपती को आशीर्वाद देने और विदाई में शामिल होने ज़रूर आएँ।", attireHi: "आइवरी सिल्क एवं हल्के रंग" },
   ];
   if (themeId === 'shahi-shaadi-express') return [
     makeEvent('express-swagat', 'Swagat Junction · Welcome & Tilak', 'स्वागत जंक्शन · तिलक उत्सव', 'Marigold garlands, brass aarti thali & warm Jaipur hospitality on arrival', '20 November 2027', '20 नवंबर 2027', '4:00 PM Onwards', 'Swagat Courtyard, Chandra Mahal Palace', 'स्वागत प्रांगण, चंद्र महल पैलेस', 'Pastel silks & festive Jaipur accents', '#8E1B2B', 'https://express43.wedding-media-3ks.pages.dev/assets/station_1_swagat.jpg', 'Jaipur pink sandstone railway station platform decorated with marigold garlands for royal wedding welcome', ['#8E1B2B', '#C89D48', '#FAF2E0']),
@@ -1037,6 +1038,7 @@ export function encodeShareUrl(
             ev.titleEn !== b.titleEn ||
             ev.titleHi !== b.titleHi ||
             ev.subtitleEn !== b.subtitleEn ||
+            ev.subtitleHi !== b.subtitleHi ||
             ev.dateEn !== b.dateEn ||
             ev.dateHi !== b.dateHi ||
             ev.time !== b.time ||
@@ -1058,6 +1060,7 @@ export function encodeShareUrl(
           if (!b || ev.titleEn !== b.titleEn) patch.te = ev.titleEn;
           if (!b || ev.titleHi !== b.titleHi) patch.th = ev.titleHi;
           if (!b || ev.subtitleEn !== b.subtitleEn) patch.se = ev.subtitleEn;
+          if (ev.subtitleHi !== b?.subtitleHi) patch.sh = ev.subtitleHi ?? '';
           if (!b || ev.dateEn !== b.dateEn) patch.de = ev.dateEn;
           if (!b || ev.dateHi !== b.dateHi) patch.dh = ev.dateHi;
           if (!b || ev.time !== b.time) patch.tm = ev.time;
@@ -1248,6 +1251,7 @@ export function resolveLocationState(): DecodedLocationState | null {
             id: evId,
             titleEn: (rawEv.te ?? rawEv.titleEn ?? baseEv?.titleEn ?? 'Celebration') as string,
             titleHi: (rawEv.th ?? rawEv.titleHi ?? baseEv?.titleHi ?? 'उत्सव') as string,
+            subtitleHi: (rawEv.sh ?? rawEv.subtitleHi ?? baseEv?.subtitleHi) as string | undefined,
             subtitleEn: (rawEv.se ?? rawEv.subtitleEn ?? baseEv?.subtitleEn ?? '') as string,
             dateEn: (rawEv.de ?? rawEv.dateEn ?? baseEv?.dateEn ?? base.dateLabel) as string,
             dateHi: (rawEv.dh ?? rawEv.dateHi ?? baseEv?.dateHi ?? base.dateLabel) as string,

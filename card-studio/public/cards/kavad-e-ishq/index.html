@@ -652,7 +652,7 @@
       font-size: 8px;
     }
 
-    /* ── Zero-Scroll Compact Single-Event Kavad Keepsake Pass Modal (`i`) ── */
+    /* ── Responsive Single-Event Kavad Keepsake Pass Modal (`i`) ── */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1739,6 +1739,25 @@ body .dock-sep{display:none}
 body .dock .dock-step{min-width:0;flex:1 1 auto;padding-inline:1.5vw;font-size:clamp(9px,3.1vw,12px);overflow:hidden;text-overflow:ellipsis}
 body .hud-bottom .dock{width:min(100%,420px)}
 #btnAutoPlay{font-size:11px;padding:7px 9px}
+
+#passModal{padding: max(9px,env(safe-area-inset-top)) 9px max(9px,env(safe-area-inset-bottom))}
+.pass-card{max-height:100%;min-width:0;overflow-wrap:anywhere}
+.pass-head{flex:none;padding:8px 12px}
+.pass-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}
+.pass-scroll::-webkit-scrollbar{display:none}
+.pass-banner{height:auto;min-height:105px;display:grid}
+.pass-banner img{position:absolute;inset:0}
+.pass-banner-scrim{position:relative;background:linear-gradient(transparent,#230a05f5);padding-top:32px;gap:5px}
+.pass-body{gap:11px;padding:12px 14px 16px}
+.pass-desc{white-space:pre-line;font-size:13px;line-height:1.5}
+.pass-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 0}
+.pass-cell:nth-child(n+3){grid-column:1/-1}
+.pass-cell span{white-space:normal;overflow:visible;font-size:13px;line-height:1.45}
+.pass-guest-input{min-width:0;width:100%;font-size:16px}
+.pass-guest-row,.pass-footer-bar{flex-wrap:wrap}
+.pass-footer-bar button{width:100%;white-space:normal}
+.pass-head button{flex:none;width:32px;height:32px}
+#passGuestLabel{font-size:11px;color:#79441e}
 </style></head>
 <body>
   <!-- 5-Layer Atmospheric Chittorgarh Courtyard Backdrop -->
@@ -1823,10 +1842,9 @@ body .hud-bottom .dock{width:min(100%,420px)}
         <div class="pass-head-title" id="passHeadTitle">CHITTORGARH KAVAD PATRIKA PASS</div>
         <button class="pass-close" id="btnClosePass" type="button" aria-label="Close">×</button>
       </div>
-      <div class="pass-banner">
+      <div class="pass-scroll" tabindex="0"><div class="pass-banner">
         <img id="passImg" src="https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_1_haldi.jpg" alt="Active Ceremony Chamber" />
         <div class="pass-banner-scrim">
-          <div class="pass-badge" id="passBadge">PANEL 01 · OUTER DOORS</div>
           <div class="pass-event-title" id="passEventTitle">Haldi &amp; Kanku Tilak</div>
         </div>
       </div>
@@ -1839,13 +1857,13 @@ body .hud-bottom .dock{width:min(100%,420px)}
           <div class="pass-cell"><label id="lblVenue">Courtyard</label><span id="passVenue">Chittorgarh Haveli, Udaipur</span></div>
           <div class="pass-cell"><label id="lblDress">Attire</label><span id="passDress">Turmeric Gold &amp; Crimson</span></div>
         </div>
-        <div class="pass-guest-row">
-          <input class="pass-guest-input" id="passGuestInput" type="text" placeholder="Enter your name for pass..." value="Honoured Family Patron" />
+        <label id="passGuestLabel" for="passGuestInput"></label><div class="pass-guest-row">
+          <input class="pass-guest-input" id="passGuestInput" type="text" placeholder="Enter your name for pass..." value="" />
           <div class="pass-swatches" id="passSwatches"></div>
         </div>
         <div class="pass-footer-bar">
-          <span class="pass-code" id="passCode">BASSI · CHITTOR-108</span>
-          <button class="btn-primary" id="btnDownloadPng" type="button">Download 9:16 PNG</button>
+
+          <button class="btn-primary" id="btnDownloadPng" type="button">Download 9:16 PNG</button></div>
         </div>
       </div>
     </div>
@@ -2114,7 +2132,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
 
   <script src="/cards/utsav-pustika/lib/three.iife.min.js"></script>
   <script src="/cards/kavad-e-ishq/audio.js?v=67"></script>
-  <script src="/cards/kavad-e-ishq/ticketPng.js?v=61"></script>
+  <script src="/cards/kavad-e-ishq/ticketPng.js?v=63"></script>
   <script src="/cards/kavad-e-ishq/scene.js?v=77"></script>
   <script>
     (function () {
@@ -2233,8 +2251,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
             badgeHi: 'कक्ष 01 · बाहरी चित्रित द्वार',
             titleEn: 'Haldi & Kanku Tilak Courtyard',
             titleHi: 'हल्दी एवं कंकू तिलक आँगन',
-            descEn: 'Sunlit saffron urli bowls, marigold baskets & Rajasthani folk blessings',
-            descHi: 'केसर-हल्दी की उरली, गेंदे के फूल और मारवाड़ी लोकगीतों की रौनक',
+            descEn: 'Join us for haldi and tilak. Please wear something you don’t mind getting turmeric on.',
+            descHi: 'हल्दी और तिलक में ज़रूर आएँ। ऐसे कपड़े पहनें जिन पर हल्दी लगने की चिंता न हो।',
             dateEn: 'Fri, 12 Feb 2027',
             dateHi: 'शुक्रवार, 12 फ़रवरी 2027',
             timeEn: '11:00 AM Onwards',
@@ -2251,8 +2269,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
             badgeHi: 'कक्ष 02 · पन्ना हरित पट',
             titleEn: 'Mehendi & Floral Jhoola',
             titleHi: 'मेहंदी एवं पुष्प झूला उत्सव',
-            descEn: 'Emerald lattice courtyard, henna artistry & swaying marigold swing',
-            descHi: 'जालियों से सजे हरित प्रांगण में रचती मेहंदी और फूलों का झूला',
+            descEn: 'Come for mehendi and a turn on the flower swing. Allow time for your henna to dry.',
+            descHi: 'आइए मेहंदी लगवाएँ और फूलों के झूले का आनंद लें। मेहंदी सूखने के लिए समय रखें।',
             dateEn: 'Sat, 13 Feb 2027',
             dateHi: 'शनिवार, 13 फ़रवरी 2027',
             timeEn: '1:30 PM to 4:30 PM',
@@ -2269,8 +2287,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
             badgeHi: 'कक्ष 03 · नील दरबार कक्ष',
             titleEn: 'Sangeet & Ravanhatha Night',
             titleHi: 'संगीत एवं रावणहत्था महफ़िल',
-            descEn: 'Starlit Mewar court with bowed Ravanhatha fiddle, dholak & Kalbeliya dance',
-            descHi: 'सितारों भरे दरबार में रावणहत्था की धुन, ढोलक और कालबेलिया नृत्य',
+            descEn: 'Bring your dancing shoes and join both families on the dance floor.',
+            descHi: 'संगीत की शाम दोनों परिवारों के साथ नाचने के लिए तैयार होकर आएँ।',
             dateEn: 'Sat, 13 Feb 2027',
             dateHi: 'शनिवार, 13 फ़रवरी 2027',
             timeEn: '7:30 PM Onwards',
@@ -2287,8 +2305,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
             badgeHi: 'कक्ष 04 · मुख्य गर्भगृह मंडप',
             titleEn: 'Sacred Vivah Mandap & Saat Phere',
             titleHi: 'पावन विवाह मंडप एवं सप्तपदी फेरे',
-            descEn: 'Glowing havan fire, brass temple bell, saat phere & rose-petal blessings',
-            descHi: 'प्रज्वलित हवन कुंड, मंदिर की घंटी, सप्तपदी फेरे और पुष्प-वर्षा आशीर्वाद',
+            descEn: 'Please take your seat before the pheras so we can begin the ceremony together.',
+            descHi: 'कृपया फेरों से पहले अपना स्थान ग्रहण करें ताकि विवाह समय पर शुरू हो सके।',
             dateEn: 'Sun, 14 Feb 2027',
             dateHi: 'रविवार, 14 फ़रवरी 2027',
             timeEn: '6:45 PM Muhurat',
@@ -2307,8 +2325,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
       const EXTRA_AASHIRWAD = {
         titleEn: 'Sunrise Aashirwad & Vidai',
         titleHi: 'प्रातःकालीन आशीर्वाद एवं विदाई',
-        descEn: 'Morning prayers, blessings from elders & royal farewell feast',
-        descHi: 'प्रातःकालीन मंगल आशीर्वाद एवं राजसी विदाई भोज',
+        descEn: 'Join us for morning blessings and a farewell to the newlyweds.',
+        descHi: 'सुबह नवदंपती को आशीर्वाद देने और विदाई में शामिल होने ज़रूर आएँ।',
         dateEn: 'Mon, 15 Feb 2027',
         dateHi: 'सोमवार, 15 फ़रवरी 2027',
         timeEn: '8:30 AM Sunrise',
@@ -2754,16 +2772,29 @@ body .hud-bottom .dock{width:min(100%,420px)}
       }
       window.addEventListener('resize', () => { updateUI(); });
 
+      function mainWedding(){
+        const events=getAllEvents();
+        return events.find(ev=>ev.id==='kavad-4'||ev===originalPanels[4])
+          || events.find(ev=>/\b(wedding|vivah|phere|shaadi)\b|विवाह|फेरे|शादी/i.test(ev.titleEn+' '+ev.titleHi));
+      }
+      const passModal = document.getElementById('passModal');
+      function openPass(){
+        if(!mainWedding()) return;
+        STATE.autoPlaying=false;
+        updatePlayBtn();
+        renderPassModal();
+        passModal.classList.add('open');
+        passModal.querySelector('.pass-scroll').scrollTop=0;
+        document.getElementById('btnClosePass').focus({preventScroll:true});
+      }
       function renderPassModal() {
         const hi = STATE.lang === 'hi';
-        if (STATE.panels.length < 2) return;
-        const showIdx = STATE.activeStage > 0 ? STATE.activeStage : 1;
-        const p = STATE.panels[showIdx] || STATE.panels[1];
-        document.getElementById('passHeadTitle').textContent = hi
-          ? 'चित्तौड़गढ़ कावड़ निमंत्रण पत्रिका'
-          : 'CHITTORGARH KAVAD PATRIKA PASS';
+        const p=mainWedding();
+        if(!p) return;
+        document.getElementById('passHeadTitle').textContent=hi?'विवाह समारोह':'Wedding ceremony';
+        document.getElementById('passGuestLabel').textContent=hi?'पास पर अतिथि का नाम':'Guest name on pass';
+        document.getElementById('passGuestInput').placeholder=hi?'अपना नाम लिखें':'Enter your name';
         document.getElementById('passImg').src = p.bg;
-        document.getElementById('passBadge').textContent = hi ? p.badgeHi : p.badgeEn;
         document.getElementById('passEventTitle').textContent = hi ? p.titleHi : p.titleEn;
         const gName = hi ? (STATE.groomHi || STATE.groom) : STATE.groom;
         const bName = hi ? (STATE.brideHi || STATE.bride) : STATE.bride;
@@ -2771,13 +2802,13 @@ body .hud-bottom .dock{width:min(100%,420px)}
         document.getElementById('passDesc').textContent = hi ? p.descHi : p.descEn;
         document.getElementById('lblDate').textContent = hi ? 'तिथि' : 'Date';
         document.getElementById('lblTime').textContent = hi ? 'समय' : 'Time';
-        document.getElementById('lblVenue').textContent = hi ? 'स्थल' : 'Courtyard';
+        document.getElementById('lblVenue').textContent = hi ? 'स्थल' : 'Venue';
         document.getElementById('lblDress').textContent = hi ? 'वेशभूषा' : 'Attire';
         document.getElementById('passDate').textContent = hi ? p.dateHi : p.dateEn;
         document.getElementById('passTime').textContent = hi ? p.timeHi : p.timeEn;
         document.getElementById('passVenue').textContent = hi ? p.venueHi : p.venueEn;
         document.getElementById('passDress').textContent = hi ? p.dressHi : p.dressEn;
-        document.getElementById('passCode').textContent = `BASSI · PANEL 0${showIdx}`;
+        document.querySelectorAll('.pass-cell').forEach(cell=>cell.hidden=!cell.querySelector('span').textContent.trim());
         document.getElementById('btnDownloadPng').textContent = hi ? '9:16 पास डाउनलोड' : 'Download 9:16 PNG';
 
         const swWrap = document.getElementById('passSwatches');
@@ -3015,7 +3046,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
         document.getElementById('smMapKicker').textContent = hi ? 'विवाह स्थल' : 'The Haveli';
         document.getElementById('smMapTitle').textContent = hi ? 'स्थान एवं मार्ग' : 'Venue & Directions';
         const venueArt=document.querySelector('[data-section="map"] img');
-        const wedding=events.find(ev=>ev.id==='kavad-4') || events.find(ev=>/wedding|vivah|phere/i.test(ev.titleEn));
+        const wedding=mainWedding();
         venueArt.hidden=!wedding?.bg;
         if (wedding?.bg) venueArt.src=wedding.bg;
         document.getElementById('smMapVenue').textContent = hi ? STATE.venueHi : STATE.venue;
@@ -3234,8 +3265,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
       document.getElementById('btnPatrikaLang').addEventListener('click', toggleLang);
 
       document.getElementById('btnPass').addEventListener('click', () => {
-        renderPassModal();
-        document.getElementById('passModal').classList.add('open');
+        openPass();
       });
       document.getElementById('btnClosePass').addEventListener('click', () => {
         document.getElementById('passModal').classList.remove('open');
@@ -3253,8 +3283,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
           weddingDate: hi ? (STATE.weddingDateHi || STATE.weddingDate) : STATE.weddingDate,
           venue: hi ? (STATE.venueHi || STATE.venue) : STATE.venue,
           guestName: document.getElementById('passGuestInput').value.trim(),
-          activeIndex: STATE.activeStage > 0 ? STATE.activeStage : 1,
-          panels: STATE.panels,
+          wedding: mainWedding(),
         });
       });
 
@@ -3270,8 +3299,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
       });
       document.getElementById('btnOpenPassFromPatrika').addEventListener('click', () => {
         document.getElementById('patrikaSheet').classList.remove('open');
-        renderPassModal();
-        document.getElementById('passModal').classList.add('open');
+        openPass();
       });
       document.getElementById('btnRevealDate').addEventListener('click', () => {
         STATE.scratchRevealed = [true, true, true];
@@ -3385,7 +3413,7 @@ body .hud-bottom .dock{width:min(100%,420px)}
         portrait.hidden=false;
         const photo=data.couplePhotoUrl || 'https://wedding-media-3ks.pages.dev/assets/images/royal_couple_portrait_1794923210425.jpg';
         if(portrait.src!==photo)portrait.src=photo;
-        if(data.guestName)document.getElementById('passGuestInput').value=data.guestName;
+        if(data.guestName!==STATE.passGuest){STATE.passGuest=data.guestName;document.getElementById('passGuestInput').value=data.guestName||'';}
         if ('songUrl' in data || 'songAudioKey' in data) {
           if (!data.songAudioKey || data.songAudioKey !== STATE.songAudioKey) setTrack(data.songUrl);
           STATE.songAudioKey=data.songAudioKey;
@@ -3448,8 +3476,9 @@ body .hud-bottom .dock{width:min(100%,420px)}
             if (art.src!==event.bg) art.src=event.bg;
             art.alt=event.titleEn;
           });
-          for (const id of ['btnPass','btnOpenPassFromPatrika','btnAutoPlay']) document.getElementById(id).hidden=!events.length;
-          if (!events.length) document.getElementById('passModal').classList.remove('open');
+          document.getElementById('btnAutoPlay').hidden=!events.length;
+          for (const id of ['btnPass','btnOpenPassFromPatrika']) document.getElementById(id).hidden=!mainWedding();
+          if (!mainWedding()) document.getElementById('passModal').classList.remove('open');
           if (STATE.progress > lastProgress() || STATE.activeStage>=STATE.panels.length) jumpToStage(0);
         }
         STATE.langMode=data.cardLangMode || STATE.langMode || 'both';

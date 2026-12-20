@@ -2927,6 +2927,24 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                                       className="w-full rounded-lg border border-[#C8B493] bg-[#FAF6EE] px-2.5 py-1.5 text-xs text-[#231B15]"
                                     />
                                   </div>
+                                  {theme.id === 'kavad-e-ishq' && (
+                                    <div className="col-span-full space-y-2">
+                                      {(['en','hi'] as const).filter(lang => showBothManual || inputLang === lang).map(lang => (
+                                        <label key={lang} className="block text-xs font-medium text-[#4A3B2F]">
+                                          {lang === 'hi' ? 'ⓘ मेहमानों के लिए संदेश' : 'ⓘ Guest note on event pass'}
+                                          <textarea rows={3} className="mt-1 block w-full rounded-lg border border-[#C8B493] bg-[#FAF6EE] p-2"
+                                            value={lang === 'hi' ? ev.subtitleHi ?? '' : ev.subtitleEn}
+                                            placeholder={lang === 'hi' ? 'खाली रखने पर अंग्रेज़ी संदेश दिखेगा' : 'Arrival instructions or other details'}
+                                            onChange={e => updateEvent(idx, lang === 'hi' ? {subtitleHi:e.target.value} : {subtitleEn:e.target.value})}/>
+                                        </label>
+                                      ))}
+                                      <div className="flex items-center gap-2 text-xs">
+                                        {inputLang === 'hi' ? 'पोशाक के रंग' : 'Attire colours'}
+                                        {ev.swatchColors.map((color, n) => <input key={n} type="color" aria-label={'Attire colour '+(n+1)} value={color}
+                                          className="h-7 w-8" onChange={e => updateEvent(idx,{swatchColors:ev.swatchColors.map((c,j)=>j===n?e.target.value:c)})}/>)}
+                                      </div>
+                                    </div>
+                                  )}
                                   {(showBothManual || inputLang === 'en') && (
                                     <div>
                                       <label className="block text-[11px] font-medium text-[#4A3B2F] mb-1">
