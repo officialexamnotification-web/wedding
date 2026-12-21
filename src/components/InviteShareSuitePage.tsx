@@ -817,7 +817,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                 </div>
               </div>
 
-              {/* Shagun by UPI Quick Input */}
+              {customization.shagunEnabled === true && (
               <div className="pt-4 border-t border-[#F0E6DC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <span className="text-xs font-semibold text-[#2A1316] block">
@@ -840,7 +840,7 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                   placeholder="e.g. aarav@okaxis"
                   className="sm:w-56 rounded-lg border border-[#D8C8AA] bg-[#FAF6EE] px-3 py-2 text-xs font-mono text-[#2A1316] placeholder:text-[#896B6F] focus:border-[#9E2A2B] focus:outline-none"
                 />
-              </div>
+              </div>)}
             </section>
 
             {/* 2B. WHATSAPP RSVP & CATERER MANAGER (100% ZERO-LOGIN · NIMANTRAN.PAGE FLOW) */}
@@ -1889,10 +1889,10 @@ export const InviteShareSuitePage: React.FC<InviteShareSuitePageProps> = ({
                   <Music className="h-3.5 w-3.5 text-[#9E2A2B]" />
                   <span>Your song playing</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5">
+                {customization.shagunEnabled && customization.shagunUpi?.trim() && (<span className="inline-flex items-center gap-1.5">
                   <HeartHandshake className="h-3.5 w-3.5 text-[#9E2A2B]" />
                   <span>Shagun by UPI</span>
-                </span>
+                </span>)}
                 <span className="inline-flex items-center gap-1.5">
                   <Globe2 className="h-3.5 w-3.5 text-[#9E2A2B]" />
                   <span>Hindi &amp; English</span>

@@ -1,3 +1,4 @@
+import { ceremonyTarget } from './ceremonyDates';
 import { InviteTheme } from '../data/studioData';
 import { CardCustomization } from '../data/cardCustomization';
 import { COUPLE_DEFAULTS, Language } from '../data/weddingData';
@@ -52,6 +53,9 @@ export function syncStandaloneCardCustomization(
     enabledSections,
     cardLangMode,
   } = customization;
+  const cardEvents = customization.themeId === 'dilli-bioscope'
+    ? events.map(event => ({...event, calendarStart: ceremonyTarget(event.dateEn,event.time.split(/\s+(?:to|onwards)\b/i)[0])}))
+    : events;
   frame.contentWindow.postMessage({
     type: 'nimantran:apply-customization',
     customization: {
@@ -70,9 +74,10 @@ export function syncStandaloneCardCustomization(
       songTitle, songUrl, songAudioKey, hasCustomAudioKey: Boolean(songAudioKey), songPresetId: customization.songPresetId,
       rsvpDeadline, rsvpDeadlineHi, rsvpWhatsapp,
       guestName,
-      events: ['kavad-e-ishq','shahi-shaadi-express'].includes(customization.themeId) && allowedEventIds?.length
-        ? events.filter(event => allowedEventIds.includes(event.id)) : events,
+      events: ['dilli-bioscope','kavad-e-ishq','shahi-shaadi-express'].includes(customization.themeId) && allowedEventIds?.length
+        ? cardEvents.filter(event => allowedEventIds.includes(event.id)) : cardEvents,
       enabledSections, cardLangMode,
+      shagunUpi: customization.shagunEnabled === true ? customization.shagunUpi?.trim() || '' : '',
     },
   }, window.location.origin);
 
@@ -96,7 +101,7 @@ export function getStandaloneCardEmbedSrc(theme: InviteTheme) {
   if (!theme.standalonePagePath || typeof window === 'undefined') return null;
   const url = new URL(theme.standalonePagePath, window.location.origin);
   url.searchParams.set('embed', '1');
-  if (['kavad-e-ishq','utsav-pustika','shahi-shaadi-express'].includes(theme.id)) url.searchParams.set('editor','1');
+  if (['dilli-bioscope','kavad-e-ishq','utsav-pustika','shahi-shaadi-express'].includes(theme.id)) url.searchParams.set('editor','1');
   return url.toString();
 }
 
@@ -114,7 +119,7 @@ export function getStandaloneCardPreviewSrc(
   const url = new URL(theme.standalonePagePath, window.location.origin);
   url.searchParams.set('embed', '1');
 
-  if (studio && ['devbhoomi-sangam','kavad-e-ishq','utsav-pustika','shahi-shaadi-express'].includes(theme.id)) url.searchParams.set('studio', '1');
+  if (studio && ['devbhoomi-sangam','dilli-bioscope','kavad-e-ishq','utsav-pustika','shahi-shaadi-express'].includes(theme.id)) url.searchParams.set('studio', '1');
   const details = new URLSearchParams();
   if (groomName.trim()) details.set('g', groomName.trim());
   if (brideName.trim()) details.set('b', brideName.trim());
@@ -128,7 +133,7 @@ export function getStandaloneCardPreviewSrc(
     details.set(theme.id === 'tides-of-love-goa' ? 'dest' : 'c', cityLabel.trim());
   }
   if (
-    (theme.id === 'vrindavan-mandir-walk-in' || theme.id === 'tides-of-love-goa' || theme.id === 'shubho-drishti' || theme.id === 'kaagaz-paper-walk' || ['devbhoomi-sangam','kavad-e-ishq','utsav-pustika','shahi-shaadi-express'].includes(theme.id)) &&
+    (theme.id === 'vrindavan-mandir-walk-in' || theme.id === 'tides-of-love-goa' || theme.id === 'shubho-drishti' || theme.id === 'kaagaz-paper-walk' || ['devbhoomi-sangam','dilli-bioscope','kavad-e-ishq','utsav-pustika','shahi-shaadi-express'].includes(theme.id)) &&
     language === 'hi'
   ) {
     details.set('lang', 'hi');

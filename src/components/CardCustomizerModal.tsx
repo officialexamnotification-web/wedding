@@ -290,6 +290,18 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
       liveStandaloneFrameRef.current,
       customization?.cardLangMode === 'hi' ? 'hi' : customization?.cardLangMode === 'en' ? 'en' : previewLang,
     );
+    if (customization?.themeId !== 'dilli-bioscope') return;
+    const onReady = (event: MessageEvent) => {
+      if (event.origin !== location.origin || event.data?.type !== 'nimantran:card-ready') return;
+      if (![liveStandaloneFrameRef.current?.contentWindow].some(source => source && event.source === source)) return;
+      syncStandaloneCardCustomization(liveStandaloneFrameRef.current, customization || undefined);
+      syncStandaloneCardLanguage(
+        liveStandaloneFrameRef.current,
+        customization?.cardLangMode === 'hi' ? 'hi' : customization?.cardLangMode === 'en' ? 'en' : previewLang,
+      );
+    };
+    window.addEventListener('message', onReady);
+    return () => window.removeEventListener('message', onReady);
   }, [customization, previewLang, liveStandalonePreviewSrc]);
 
   useEffect(() => {
@@ -2494,7 +2506,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                           </div>
                         </div>
 
-                        {theme.id !== 'kavad-e-ishq' && theme.id !== 'shahi-shaadi-express' && !customization.songAudioKey && !customization.songUrl && (
+                        {theme.id !== 'dilli-bioscope' && theme.id !== 'kavad-e-ishq' && theme.id !== 'shahi-shaadi-express' && !customization.songAudioKey && !customization.songUrl && (
                           <div className="pt-1">
                             <span className="block text-[11px] font-medium text-[#6D5A49] mb-1.5">
                               Or choose a built-in acoustic chime style:
@@ -2580,18 +2592,7 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                           />
                         </div>
 
-                        <div className="sm:col-span-2">
-                          <label className="block text-xs font-medium text-[#4A3B2F] mb-1">
-                            Shagun by UPI ID (Optional — displays digital blessings card inside invite)
-                          </label>
-                          <input
-                            type="text"
-                            value={customization.shagunUpi || ''}
-                            onChange={(e) => updateField('shagunUpi', e.target.value)}
-                            placeholder="e.g. aarav@okaxis or meera@ybl"
-                            className="w-full rounded-lg border border-[#C8B493] bg-[#FAF6EE] px-3 py-2 text-sm font-mono text-[#231B15] focus:border-[#9E2A2B] focus:outline-none"
-                          />
-                        </div>
+
                       </div>
                     </div>
                   </>
@@ -2638,6 +2639,31 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="sm:col-span-2 rounded-xl border border-[#D8C8AA] bg-white p-3.5">
+                          <button type="button" role="switch" aria-checked={!!customization.shagunEnabled}
+                            onClick={() => updateField('shagunEnabled', !customization.shagunEnabled)}
+                            className="flex w-full cursor-pointer items-center justify-between gap-3 text-left">
+                            <span>
+                              <span className="block text-sm font-semibold text-[#231B15]">Shagun by UPI (Optional)</span>
+                              <span className="text-xs text-[#9E2A2B]">डिजिटल शगुन</span>
+                              <span className="block text-xs text-[#5C4B3D]">Show your UPI ID in the invitation. Presets leave this setting unchanged.</span>
+                            </span>
+                            <span className="flex shrink-0 flex-col items-center gap-1">
+                              <span className={'inline-flex h-6 w-11 items-center rounded-full '+(customization.shagunEnabled ? 'bg-[#9E2A2B]' : 'bg-[#C8B493]')}>
+                                <span className={'size-4.5 rounded-full bg-white shadow transition-transform '+(customization.shagunEnabled ? 'translate-x-5.5' : 'translate-x-1')} />
+                              </span>
+                              <span className="text-[10px] font-semibold uppercase">{customization.shagunEnabled ? 'Added' : 'Removed'}</span>
+                            </span>
+                          </button>
+                          {customization.shagunEnabled && (
+                            <label className="mt-3 block text-xs font-medium">UPI ID
+                              <input autoCapitalize="none" spellCheck={false} placeholder="name@bank"
+                                value={customization.shagunUpi || ''} onChange={e => updateField('shagunUpi', e.target.value)}
+                                className="mt-1 w-full rounded-lg border border-[#C8B493] bg-[#FAF6EE] px-3 py-2 font-mono" />
+                              {!customization.shagunUpi?.trim() && <span>Enter your ID to show Shagun in the card.</span>}
+                            </label>
+                          )}
+                        </div>
                       {applicableSections.map((sec) => {
                         const isOn = customization.enabledSections[sec.key];
                         return (
@@ -2927,11 +2953,11 @@ export const CardCustomizerModal: React.FC<CardCustomizerModalProps> = ({
                                       className="w-full rounded-lg border border-[#C8B493] bg-[#FAF6EE] px-2.5 py-1.5 text-xs text-[#231B15]"
                                     />
                                   </div>
-                                  {theme.id === 'kavad-e-ishq' && (
+                                  {['kavad-e-ishq','dilli-bioscope'].includes(theme.id) && (
                                     <div className="col-span-full space-y-2">
                                       {(['en','hi'] as const).filter(lang => showBothManual || inputLang === lang).map(lang => (
                                         <label key={lang} className="block text-xs font-medium text-[#4A3B2F]">
-                                          {lang === 'hi' ? 'ⓘ मेहमानों के लिए संदेश' : 'ⓘ Guest note on event pass'}
+                                          {lang === 'hi' ? 'ⓘ मेहमानों के लिए संदेश' : (theme.id==='dilli-bioscope'?'Event note in Patrika':'ⓘ Guest note on event pass')}
                                           <textarea rows={3} className="mt-1 block w-full rounded-lg border border-[#C8B493] bg-[#FAF6EE] p-2"
                                             value={lang === 'hi' ? ev.subtitleHi ?? '' : ev.subtitleEn}
                                             placeholder={lang === 'hi' ? 'खाली रखने पर अंग्रेज़ी संदेश दिखेगा' : 'Arrival instructions or other details'}

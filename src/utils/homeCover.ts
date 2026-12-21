@@ -5,7 +5,7 @@ import type { InviteTheme } from '../data/studioData';
 const origin = 'https://home-covers-v1.wedding-media-3ks.pages.dev';
 
 export function homeCover(theme: Pick<InviteTheme, 'id' | 'image' | 'coverPosterUrl'>) {
-  const base = origin + '/' + theme.id;
+  const base = (theme.id === 'dilli-bioscope' ? 'https://dilli45.wedding-media-3ks.pages.dev' : origin) + '/' + theme.id;
   const original = theme.coverPosterUrl || theme.image;
   return {
     src: base + '.webp',

@@ -6,7 +6,7 @@
     <script>
       // This shell also serves individual invites. Only prioritize the homepage cover here.
       if (location.pathname === '/' && !location.search && !location.hash) {
-        const origin = 'https://home-covers-v1.wedding-media-3ks.pages.dev';
+        const origin = 'https://dilli45.wedding-media-3ks.pages.dev';
         const connect = document.createElement('link');
         connect.rel = 'preconnect';
         connect.href = origin;
@@ -17,9 +17,9 @@
         cover.type = 'image/webp';
         cover.fetchPriority = 'high';
         cover.referrerPolicy = 'no-referrer';
-        cover.imageSrcset = origin + '/kavad-e-ishq-sm.webp 400w, ' + origin + '/kavad-e-ishq.webp 600w';
+        cover.imageSrcset = origin + '/dilli-bioscope-sm.webp 400w, ' + origin + '/dilli-bioscope.webp 600w';
         cover.imageSizes = '(max-width: 640px) 380px, 600px';
-        if (!('imageSrcset' in HTMLLinkElement.prototype)) cover.href = origin + '/kavad-e-ishq.webp';
+        if (!('imageSrcset' in HTMLLinkElement.prototype)) cover.href = origin + '/dilli-bioscope.webp';
         document.head.appendChild(cover);
       }
     </script>

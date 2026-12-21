@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 148"><g id="bioscope" fill="none" stroke="currentColor" stroke-width="3">
+<g stroke="#cd963c"><circle cx="58" cy="30" r="19"/><circle cx="102" cy="30" r="19"/>
+<path d="M58 18v24M46 30h24M102 18v24M90 30h24" stroke-width="6" stroke-linecap="round"/>
+<path d="M34 122h92M62 124l-13 16m49-16 13 16M80 123v20"/></g>
+<rect x="15" y="48" width="130" height="70" rx="16"/><rect x="21" y="54" width="118" height="58" rx="12" stroke="#ce9a48" stroke-width="1.6"/>
+<path d="M145 89h10V65h-4M33 42H17v-9M127 42h16v-9"/>
+</g></svg>

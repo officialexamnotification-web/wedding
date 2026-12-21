@@ -117,6 +117,7 @@ export interface CardCustomization {
   rsvpDeadlineHi?: string;
   rsvpWhatsapp: string;
   shagunUpi?: string;
+  shagunEnabled?: boolean;
   familySide?: 'groom-first' | 'bride-first';
   cardLangMode?: CardLanguageMode;
   editorInputLang?: 'en' | 'hi';
@@ -238,6 +239,7 @@ export function getBaseCeremoniesForTheme(theme: InviteTheme): CeremonyItem[] {
 }
 
 export function countdownEventId(theme: InviteTheme) {
+  if (theme.id === 'dilli-bioscope') return 'bio-vivah';
   if (theme.id === 'utsav-pustika') return 'swarna-vivah';
   if (theme.id === 'devbhoomi-sangam') return 'devbhoomi-wedding';
   if (theme.standalonePagePath) return null;
@@ -251,6 +253,7 @@ export function defaultCountdownTarget(theme: InviteTheme): string {
     case 'shubho-drishti': return '2027-01-24T19:15';
     case 'tides-of-love-goa': return '2027-02-06T17:30';
     case 'vrindavan-mandir-walk-in': return '2027-02-14T19:00';
+    case 'dilli-bioscope': return '2027-11-22T18:45';
     case 'kavad-e-ishq': return '2027-02-14T18:45';
     case 'shahi-shaadi-express':
     case 'utsav-pustika': return '2027-11-22T19:00';
@@ -286,6 +289,13 @@ function getStandaloneThemeEvents(themeId: string): CustomEventItem[] | null {
     makeEvent('shubho-gaye-holud', 'Gaye Holud', 'গায়ে হলুদ', 'Turmeric blessings and a bright family welcome', '23 January 2027', '২৩ জানুয়ারি ২০২৭', '8:00 AM', 'Rajbari Bawali Courtyard', 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ', 'Yellow and ivory traditional attire', '#9A7B35', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-holud.jpg', 'Golden Gaye Holud celebration in a Bengali courtyard', ['#9A7B35', '#E3BB55', '#F7E9C8']),
     makeEvent('shubho-biye', 'Biye', 'শুভ বিবাহ', 'A traditional Bengali wedding beneath the chhadnatala', '24 January 2027', '২৪ জানুয়ারি ২০২৭', '7:15 PM', 'Rajbari Bawali Courtyard', 'রাজবাড়ি বাওয়ালি প্রাঙ্গণ', 'Bengali wedding attire', '#9C1B24', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-biye.jpg', 'Bride and groom at a traditional Bengali wedding ceremony', ['#9C1B24', '#B8893A', '#F7E9C8']),
     makeEvent('shubho-bou-bhaat', 'Bou Bhaat', 'বউ ভাত', 'A warm reception hosted by the newlyweds’ family', '26 January 2027', '২৬ জানুয়ারি ২০২৭', '7:30 PM', 'The Banerjee Family Courtyard', 'ব্যানার্জী পরিবারের প্রাঙ্গণ', 'Festive Bengali attire', '#9E4B28', 'https://wedding-media-3ks.pages.dev/cards/shubho-drishti/assets/art-boubhaat.jpg', 'Bengali Bou Bhaat reception and family celebration', ['#9E4B28', '#D3A456', '#F7E9C8']),
+  ];
+  if (themeId === 'dilli-bioscope') return [
+    { ...makeEvent("bio-haldi", "Haldi & Kanku Tilak", "हल्दी एवं कंकू तिलक", "", "20 Nov 2027", "शनिवार, 20 नवंबर 2027", "11:00 AM Onwards", "Surya Chowk Haveli, Old Delhi", "सूर्य चौक हवेली, पुरानी दिल्ली", "Turmeric Gold & Crimson", "#E8A81E", "https://dilli45.wedding-media-3ks.pages.dev/assets/reel_1_haldi.jpg", "Haldi & Kanku Tilak", ["#E8A81E","#C9441E","#FCF1D5"]), attireHi: "हल्दी स्वर्ण एवं सिंदूरी" },
+    { ...makeEvent("bio-mehendi", "Mehendi & Floral Jhoola", "मेहंदी एवं पुष्प झूला", "", "21 Nov 2027", "रविवार, 21 नवंबर 2027", "1:30 PM to 4:30 PM", "Bageecha Emerald Lawn", "बगीचा पन्ना प्रांगण", "Emerald Green & Rose", "#1E6B47", "https://dilli45.wedding-media-3ks.pages.dev/assets/reel_2_mehendi.jpg", "Mehendi & Floral Jhoola", ["#1E6B47","#D85A82","#F0C765"]), attireHi: "पन्ना हरा एवं गुलाबी" },
+    { ...makeEvent("bio-sangeet", "Sangeet & Gramophone Night", "संगीत एवं ग्रामोफ़ोन महफ़िल", "", "21 Nov 2027", "रविवार, 21 नवंबर 2027", "7:30 PM Onwards", "Chandra Darbar Hall", "चंद्र दरबार हॉल", "Peacock Indigo & Zari Gold", "#1B2D63", "https://dilli45.wedding-media-3ks.pages.dev/assets/reel_3_sangeet.jpg", "Sangeet & Gramophone Night", ["#1B2D63","#D4A543","#8E1E36"]), attireHi: "मोर नीला एवं ज़री स्वर्ण" },
+    { ...makeEvent("bio-vivah", "Sacred Vivah & Saat Phere", "पावन विवाह एवं सप्तपदी फेरे", "", "22 Nov 2027", "सोमवार, 22 नवंबर 2027", "6:45 PM", "Garbhagriha Sandstone Mandap", "लाल पाषाण विवाह मंडप", "Bridal Crimson & Ivory", "#8A2018", "https://dilli45.wedding-media-3ks.pages.dev/assets/reel_4_vivah.jpg", "Sacred Vivah & Saat Phere", ["#8A2018","#F8EED9","#D9A84C"]), attireHi: "सिंदूरी लाल एवं हाथीदाँत" },
+    { ...makeEvent("bio-aashirwad", "Aashirwad & Twilight Terrace", "आशीर्वाद एवं संध्या विदाई", "", "22 Nov 2027", "सोमवार, 22 नवंबर 2027", "9:30 PM Onwards", "Shahjahanabad Dome Terrace", "शाहजहाँनाबाद गुंबद छत", "Royal Heritage Silks", "#292338", "https://dilli45.wedding-media-3ks.pages.dev/assets/reel_5_aashirwad.jpg", "Aashirwad & Twilight Terrace", ["#292338","#E2A748","#A53528"]), attireHi: "शाही पारंपरिक रेशम" },
   ];
   if (themeId === 'kavad-e-ishq') return [
     { ...makeEvent("kavad-1", "Haldi & Kanku Tilak Courtyard", "हल्दी एवं कंकू तिलक आँगन", "Join us for haldi and tilak. Please wear something you don’t mind getting turmeric on.", "Fri, 12 Feb 2027", "शुक्रवार, 12 फ़रवरी 2027", "11:00 AM Onwards", "Surya Chowk Courtyard, Udaipur", "सूर्य चौक आँगन, उदयपुर", "Turmeric Gold & Crimson", "#F4C636", "https://kavad44.wedding-media-3ks.pages.dev/assets/kavad_1_haldi.jpg", "Haldi & Kanku Tilak Courtyard", ['#F4C636', '#D9481E', '#FFF3D6']), subtitleHi: "हल्दी और तिलक में ज़रूर आएँ। ऐसे कपड़े पहनें जिन पर हल्दी लगने की चिंता न हो।", attireHi: "पीतांबरी हल्दी एवं सिंदूरी" },
@@ -693,10 +703,20 @@ export function getDefaultCustomization(
     rsvpDeadlineHi: isKaagazWalk ? '18 नवंबर 2027' : '01 फ़रवरी 2027',
     rsvpWhatsapp: '',
     shagunUpi: '',
+    shagunEnabled: false,
     familySide: 'groom-first',
     cardLangMode: 'both',
     editorInputLang: 'en',
     enabledSections,
+    ...(theme.id === 'dilli-bioscope' ? {
+      dateLabel:'20–22 November 2027',dateLabelHi:'20–22 नवंबर 2027',
+      cityLabel:'Old Delhi',cityLabelHi:'पुरानी दिल्ली',
+      venueName:'Surya Chowk Haveli',venueNameHi:'सूर्य चौक हवेली',
+      directionsNote:'',directionsNoteHi:'',venueMapUrl:'',songTitle:'',
+      rsvpDeadline:'10 November 2027',rsvpDeadlineHi:'10 नवंबर 2027',
+      personalNoteEn:'Between the lanes of Old Delhi and the lights of the haveli, our favourite scene will be the one with all of you in it.',
+      personalNoteHi:'पुरानी दिल्ली की गलियों और हवेली की रोशनी के बीच सबसे प्यारा दृश्य वही होगा जिसमें आप सब साथ हों।',
+    } : {}),
     ...(theme.id === 'kavad-e-ishq' ? {
       dateLabel: '14 February 2027', dateLabelHi: '14 फ़रवरी 2027',
       cityLabel: 'Udaipur', cityLabelHi: 'उदयपुर',
@@ -1011,7 +1031,10 @@ export function encodeShareUrl(
       assignIfChanged('rd', custom.rsvpDeadline, base.rsvpDeadline);
       assignIfChanged('rdh', custom.rsvpDeadlineHi, base.rsvpDeadlineHi);
       assignIfChanged('wa', custom.rsvpWhatsapp, base.rsvpWhatsapp);
-      assignIfChanged('upi', custom.shagunUpi, base.shagunUpi);
+      if (custom.shagunEnabled === true && custom.shagunUpi?.trim()) {
+        diff.upi = custom.shagunUpi.trim();
+        diff.shagunEnabled = true;
+      }
       assignIfChanged('lm', custom.cardLangMode, base.cardLangMode);
 
       const secDiff: Partial<Record<CardSectionKey, boolean>> = {};
@@ -1231,7 +1254,8 @@ export function resolveLocationState(): DecodedLocationState | null {
       if (data.rd !== undefined) decodedCustom.rsvpDeadline = data.rd;
       if (data.rdh !== undefined) decodedCustom.rsvpDeadlineHi = data.rdh;
       if (data.wa !== undefined) decodedCustom.rsvpWhatsapp = data.wa;
-      if (data.upi !== undefined) decodedCustom.shagunUpi = data.upi;
+      if (typeof data.upi === 'string') decodedCustom.shagunUpi = data.upi;
+      decodedCustom.shagunEnabled = data.shagunEnabled === true;
       if (data.lm === 'en' || data.lm === 'hi' || data.lm === 'both') {
         decodedCustom.cardLangMode = data.lm;
       }

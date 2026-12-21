@@ -1766,7 +1766,8 @@ body .hud-bottom .dock{width:min(100%,420px)}
 @keyframes castTap{0%,70%,100%{transform:translate(3px,6px) rotate(-8deg)}30%,43%{transform:scale(.91)}}
 @media(prefers-reduced-motion:reduce){#castHint svg{animation:none}}
 body:has(#passModal.open,#patrikaSheet.open) #castHint{visibility:hidden}
-</style></head>
+</style><script defer src="/cards/invite-shagun.js"></script>
+</head>
 <body>
   <!-- 5-Layer Atmospheric Chittorgarh Courtyard Backdrop -->
   <div class="stage-bg" aria-hidden="true">
@@ -2058,6 +2059,7 @@ body:has(#passModal.open,#patrikaSheet.open) #castHint{visibility:hidden}
         </section>
 
         <!-- 10. Full RSVP Form (Matching Shahi Mohar) -->
+        <div id="inviteShagun" hidden></div>
         <section class="sm-card" id="smRsvpSection" data-section="rsvp">
           <div class="sm-sec-head" style="margin-bottom:10px;">
             <p class="sm-kicker" id="smRsvpKicker">Kindly Respond</p>

@@ -1,0 +1,3608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Dilli Bioscope — Shaadi Ka Tamasha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Yatra+One&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-mahogany: #190605;
+      --bg-deep: #110403;
+      --brass: #d4a34c;
+      --brass-hi: #f4d387;
+      --brass-dk: #8b6021;
+      --crimson: #7f1b17;
+      --crimson-hi: #9e2923;
+      --parchment: #fbf0d3;
+      --parchment-dk: #e8d3a4;
+      --ink: #2c100a;
+      --muted-ivory: rgba(251, 240, 211, 0.78);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bot: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-mahogany);
+      color: var(--parchment);
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body.lang-hi {
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
+    }
+
+    /* ================= TOP CHROME ================= */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(14px + var(--safe-top)) 16px 10px;
+      pointer-events: none;
+    }
+
+    .top-bar > * {
+      pointer-events: auto;
+    }
+
+    .crest-btn {
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--brass);
+      background: radial-gradient(circle at 32% 28%, #5b1812 0%, #240705 78%);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55), inset 0 0 0 3px #1e0705, inset 0 0 0 4px rgba(244, 211, 135, 0.52);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #fff4d8;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .crest-btn:active { transform: scale(0.94); }
+
+    body.embed-mode .top-bar {
+      padding: calc(34px + var(--safe-top)) 10px 6px;
+    }
+
+    body.embed-mode .crest-btn {
+      width: 34px;
+      height: 34px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55), inset 0 0 0 2px #1e0705, inset 0 0 0 3px rgba(244, 211, 135, 0.52);
+    }
+
+    .crest-mono {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 0;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .crest-mono .m-ltr {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff5dd;
+    }
+
+    .crest-mono .m-amp {
+      font-size: 11px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--brass-hi);
+      margin: 0 -0.5px;
+      transform: translateY(-1px);
+    }
+
+    body.embed-mode .crest-mono .m-ltr { font-size: 12px; }
+    body.embed-mode .crest-mono .m-amp { font-size: 8.5px; }
+
+    .chrome-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    body.embed-mode .chrome-actions {
+      gap: 4px;
+    }
+
+    .chrome-btn {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 76, 0.55);
+      background: rgba(24, 7, 5, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--parchment);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .chrome-btn:hover {
+      border-color: var(--brass-hi);
+      background: rgba(58, 17, 12, 0.85);
+    }
+
+    .chrome-btn:active { transform: scale(0.95); }
+
+    .chrome-btn.icon-only {
+      width: 36px;
+      padding: 0;
+    }
+
+    .chrome-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    body.embed-mode .chrome-btn {
+      height: 28px;
+      min-width: 28px;
+      padding: 0 8px;
+      font-size: 10px;
+    }
+
+    body.embed-mode .chrome-btn.icon-only {
+      width: 28px;
+      padding: 0;
+    }
+
+    body.embed-mode .chrome-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ================= COVER STAGE ================= */
+    .cover-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: #140504;
+      overflow: hidden;
+      will-change: transform, opacity;
+      transform-origin: var(--peek-x, 50%) var(--peek-y, 41%);
+      transition: opacity 0.35s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s ease;
+    }
+
+    .cover-stage.hidden {
+      opacity: 0;
+      transform: scale(2.95);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-stage.entering {
+      pointer-events: none;
+      animation: bioscopeDive 0.85s cubic-bezier(0.55, 0.04, 0.22, 1) forwards;
+    }
+
+    .cover-stage.exiting {
+      pointer-events: none;
+      visibility: visible;
+      animation: bioscopePullOut 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes bioscopeDive {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      24% {
+        transform: scale(1.14);
+        opacity: 1;
+      }
+      62% {
+        transform: scale(2.25);
+        opacity: 0.72;
+      }
+      100% {
+        transform: scale(2.95);
+        opacity: 0;
+      }
+    }
+
+    @keyframes bioscopePullOut {
+      0% {
+        transform: scale(2.5);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Warm golden projector flash & expanding brass iris ring on entry */
+    .iris-portal {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle at var(--peek-x, 50%) var(--peek-y, 41%),
+        rgba(255, 240, 196, 0.72) 0%,
+        rgba(244, 190, 82, 0.42) 18%,
+        rgba(120, 48, 16, 0.16) 44%,
+        rgba(18, 5, 3, 0.0) 70%
+      );
+    }
+
+    .iris-portal.flash {
+      animation: irisFlash 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes irisFlash {
+      0% { opacity: 0; }
+      28% { opacity: 0.65; }
+      52% { opacity: 0.32; }
+      100% { opacity: 0; }
+    }
+
+    .iris-ring {
+      position: fixed;
+      left: var(--peek-x, 50%);
+      top: var(--peek-y, 41%);
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 228, 150, 0.92);
+      box-shadow: 0 0 26px rgba(244, 190, 82, 0.8), inset 0 0 22px rgba(255, 224, 148, 0.45);
+      transform: translate(-50%, -50%) scale(0.8);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 46;
+    }
+
+    .iris-ring.expand {
+      animation: irisRingExpand 0.86s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes irisRingExpand {
+      0% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.95; border-width: 3px; }
+      55% { opacity: 0.72; border-width: 2px; }
+      100% { transform: translate(-50%, -50%) scale(14.5); opacity: 0; border-width: 1px; }
+    }
+
+    .peek-lens.flare .peek-ring {
+      animation: none;
+      transform: scale(1.18);
+      border-color: #fff6d4;
+      box-shadow:
+        0 0 38px rgba(255, 214, 112, 0.98),
+        0 0 74px rgba(244, 178, 60, 0.72),
+        inset 0 0 28px rgba(255, 238, 178, 0.82);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.2s ease;
+    }
+
+    .cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 42%;
+      display: block;
+    }
+
+    .cover-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(16, 4, 3, 0.42) 0%, rgba(16, 4, 3, 0.0) 18%, rgba(16, 4, 3, 0.0) 100%);
+      pointer-events: none;
+    }
+
+    /* Exact image-projected glowing peephole trigger */
+    .peek-lens {
+      position: absolute;
+      left: 50%;
+      top: 40.8%;
+      width: 112px;
+      height: 112px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      z-index: 5;
+      outline: none;
+    }
+
+    .peek-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(248, 219, 142, 0.9);
+      box-shadow:
+        0 0 22px rgba(245, 190, 76, 0.7),
+        inset 0 0 18px rgba(245, 190, 76, 0.35);
+      animation: pulseRing 2.6s ease-in-out infinite;
+    }
+
+    .peek-ring::after {
+      content: '';
+      position: absolute;
+      inset: -11px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 211, 135, 0.42);
+      animation: rippleOut 2.6s ease-out infinite;
+    }
+
+    .peek-label {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff6df;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 18px rgba(24, 6, 3, 0.92);
+      pointer-events: none;
+    }
+
+    body.lang-hi .peek-label {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(0.98); opacity: 0.88; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+
+    @keyframes rippleOut {
+      0% { transform: scale(0.9); opacity: 0.65; }
+      100% { transform: scale(1.36); opacity: 0; }
+    }
+
+    .cover-copy {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(28px + var(--safe-bot));
+      z-index: 6;
+      text-align: center;
+      padding: 0 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cover-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--brass-hi);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+    }
+
+    .cover-couple {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 9.2vw, 44px);
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #fff6e1;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
+    }
+
+    body.lang-hi .cover-couple {
+      font-family: 'Yatra One', 'Noto Sans Devanagari', serif;
+      font-style: normal;
+      font-size: clamp(28px, 8vw, 38px);
+    }
+
+    .cover-sub {
+      max-width: 320px;
+      font-size: 13px;
+      line-height: 1.42;
+      color: rgba(251, 240, 211, 0.84);
+      margin-bottom: 10px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .start-cta {
+      height: 48px;
+      padding: 0 32px;
+      border-radius: 999px;
+      border: 1.5px solid var(--brass-hi);
+      background: linear-gradient(180deg, #a22d26 0%, #6d140f 100%);
+      color: #fff7e6;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 232, 180, 0.35);
+      cursor: pointer;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+
+    .start-cta:active { transform: scale(0.96); }
+
+    /* ================= VIEWER CHAMBER ================= */
+    .viewer-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(56px + var(--safe-top)) 4px calc(12px + var(--safe-bot));
+      background: radial-gradient(circle at 50% 38%, #4d1e12 0%, #220b07 58%, #100403 100%);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.06);
+      transform-origin: var(--peek-x, 50%) var(--peek-y, 41%);
+      transition:
+        opacity 0.55s ease,
+        transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+      gap: 6px;
+    }
+
+    body.embed-mode .viewer-stage {
+      padding: calc(68px + var(--safe-top)) 4px calc(10px + var(--safe-bot));
+      gap: 4px;
+    }
+
+    .viewer-stage.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .viewer-stage .brass-rim {
+      transform: scale(0.86) translateY(14px);
+      opacity: 0.4;
+      transition: transform 0.72s cubic-bezier(0.18, 0.92, 0.28, 1) 0.12s, opacity 0.48s ease 0.12s;
+    }
+
+    .viewer-stage.active .brass-rim {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .viewer-stage .reel-meta {
+      transform: translateY(14px);
+      opacity: 0;
+      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.28s, opacity 0.45s ease 0.28s;
+    }
+
+    .viewer-stage.active .reel-meta {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .viewer-stage .dock {
+      transform: translateY(18px);
+      opacity: 0;
+      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.36s, opacity 0.48s ease 0.36s;
+    }
+
+    .viewer-stage.active .dock {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .viewer-stage.active .projector-beam {
+      animation: beamWarmup 1.2s ease-out forwards;
+    }
+
+    @keyframes beamWarmup {
+      0% { opacity: 0.15; filter: brightness(0.6); }
+      35% { opacity: 0.95; filter: brightness(1.35); }
+      52% { opacity: 0.62; filter: brightness(0.95); }
+      100% { opacity: 1; filter: brightness(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cover-stage.entering,
+      .cover-stage.exiting,
+      .iris-portal.flash,
+      .iris-ring.expand,
+      .viewer-stage.active .projector-beam {
+        animation: none !important;
+      }
+      .viewer-stage {
+        clip-path: none !important;
+      }
+      .viewer-stage .brass-rim,
+      .viewer-stage .reel-meta,
+      .viewer-stage .dock {
+        transform: none !important;
+        transition: opacity 0.2s ease !important;
+      }
+    }
+
+    .ambient-backdrop {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .ambient-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(22px) saturate(1.38) brightness(0.6);
+      transform: scale(1.18);
+      transition: opacity 0.55s ease;
+      opacity: 0.85;
+    }
+
+    .projector-beam {
+      position: absolute;
+      top: -8%;
+      left: 50%;
+      width: 140%;
+      height: 82%;
+      transform: translateX(-50%);
+      background: conic-gradient(from 180deg at 50% 0%, transparent 146deg, rgba(244, 200, 108, 0.16) 173deg, rgba(255, 228, 158, 0.24) 180deg, rgba(244, 200, 108, 0.16) 187deg, transparent 214deg);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .ambient-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 42%, rgba(28, 10, 6, 0.05) 0%, rgba(16, 5, 4, 0.52) 68%, rgba(10, 3, 2, 0.82) 100%);
+    }
+
+    .dust-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .viewer-center {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 0;
+      width: 100%;
+    }
+
+    /* Brass Bezel Viewport — wide & tall hero cinema frame */
+    .brass-rim {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      padding: 5px 8px;
+      border-radius: 12px;
+      background: linear-gradient(155deg, #2b140d 0%, #160906 50%, #2d160d 100%);
+      border: 2px solid var(--brass);
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.74),
+        0 0 0 1px rgba(244, 211, 135, 0.24),
+        inset 0 0 0 1.5px #140705,
+        inset 0 0 18px rgba(0, 0, 0, 0.75);
+      cursor: pointer;
+    }
+
+    .rivet {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff0bd 0%, #b78128 65%, #5b3b0e 100%);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+      pointer-events: none;
+      z-index: 6;
+    }
+    .rivet.tl { top: 4px; left: 5px; }
+    .rivet.tr { top: 4px; right: 5px; }
+    .rivet.bl { bottom: 4px; left: 5px; }
+    .rivet.br { bottom: 4px; right: 5px; }
+
+    .sprocket-rail {
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      width: 6px;
+      background-image: repeating-linear-gradient(
+        180deg,
+        rgba(235, 198, 118, 0.24) 0px,
+        rgba(235, 198, 118, 0.24) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+      background-position-y: var(--sprocket-y, 0px);
+      pointer-events: none;
+      border-radius: 2px;
+    }
+    .sprocket-rail.left { left: 1px; }
+    .sprocket-rail.right { right: 1px; }
+
+    .lens-aperture {
+      position: relative;
+      width: 100%;
+      height: clamp(235px, 45vh, 460px);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0d0403;
+      border: 1.5px solid rgba(212, 163, 76, 0.65);
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.42);
+    }
+
+    .reel-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      isolation: isolate;
+    }
+
+    .reel-slide {
+      position: absolute;
+      inset: 0;
+      will-change: transform, opacity;
+      overflow: hidden;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+
+    .reel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 48%;
+      transform: scale(1.0);
+      display: block;
+    }
+
+    .reel-slide[data-trim="edge"] img {
+      transform: scale(1.035);
+    }
+
+    .reel-slide[data-focus="vivah"] img {
+      object-position: 54% 50%;
+    }
+
+    .reel-slide[data-focus="right"] img {
+      object-position: 64% 52%;
+    }
+
+    .lens-glass-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 32% 22%, rgba(255, 240, 200, 0.1) 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 50%, transparent 68%, rgba(16, 5, 2, 0.28) 100%);
+      z-index: 4;
+    }
+
+    .lens-flicker {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 224, 152, 0.14);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 0.08s linear;
+    }
+
+    .lens-tap-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      z-index: 6;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: rgba(255, 245, 220, 0.92);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+      pointer-events: none;
+    }
+
+    /* Event Meta (Compact & refined beneath the big Bioscope screen) */
+    .reel-meta {
+      text-align: center;
+      padding: 0 8px;
+      max-width: 390px;
+      width: 100%;
+    }
+
+    .reel-kicker {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brass-hi);
+      margin-bottom: 1px;
+    }
+
+    .reel-title {
+      margin: 0 0 2px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(17px, 4.5vw, 21px);
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.08;
+      color: #fff6e0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+    }
+
+    body.lang-hi .reel-title {
+      font-family: 'Yatra One', 'Noto Sans Devanagari', serif;
+      font-style: normal;
+      font-size: clamp(14px, 4vw, 18px);
+    }
+
+    .reel-datetime {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: rgba(251, 240, 211, 0.86);
+      line-height: 1.28;
+    }
+
+    .reel-venue {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: rgba(251, 240, 211, 0.88);
+      line-height: 1.28;
+      margin-top: 1px;
+    }
+
+    .reel-attire {
+      margin-top: 1px;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--brass-hi);
+      opacity: 0.9;
+    }
+
+    body.embed-mode .reel-meta {
+      padding: 0 4px;
+    }
+
+    body.embed-mode .reel-title {
+      font-size: clamp(15px, 5vw, 18px);
+    }
+
+    body.embed-mode .reel-datetime,
+    body.embed-mode .reel-venue {
+      font-size: 9.5px;
+    }
+
+    body.embed-mode .reel-attire {
+      font-size: 8.5px;
+    }
+
+    /* ================= BOTTOM CRANK DOCK ================= */
+    .dock {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 6px;
+      flex-shrink: 0;
+    }
+
+    .dock-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .dock-left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-width: 0;
+    }
+
+    .reel-dots {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      padding: 0 4px;
+    }
+
+    .reel-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 163, 76, 0.45);
+      background: rgba(26, 8, 5, 0.72);
+      color: rgba(251, 240, 211, 0.78);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .reel-dot.active {
+      background: linear-gradient(180deg, #f4d284 0%, #c89135 100%);
+      color: #240905;
+      border-color: #fff0be;
+      transform: scale(1.08);
+    }
+
+    .dock-pill {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 163, 76, 0.55);
+      background: rgba(26, 8, 5, 0.78);
+      color: var(--parchment);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: transform 0.14s ease, background 0.18s ease;
+    }
+
+    .dock-pill.primary {
+      background: linear-gradient(180deg, #9d2922 0%, #6b130f 100%);
+      border-color: var(--brass-hi);
+      color: #fff7e8;
+    }
+
+    .dock-pill.rolling {
+      background: linear-gradient(180deg, #c68e2e 0%, #8b5b15 100%);
+      color: #1d0804;
+      border-color: #fff0bf;
+    }
+
+    .dock-pill:active { transform: scale(0.95); }
+
+    .dock-right {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      min-width: 0;
+    }
+    .dock-controls .dock-pill { width: min(100%, 96px); padding-inline: 3px; }
+    .dock-left, .dock-right { padding-bottom: 14px; }
+    body:not(:has(#viewerStage.active)) #btnOpenPassDock { display: none; }
+
+    /* Physical Brass Crank Wheel */
+    .crank-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .crank-wheel {
+      width: 78px;
+      height: 78px;
+      position: relative;
+      touch-action: none;
+      cursor: grab;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.72));
+    }
+
+    .crank-progress-svg {
+      position: absolute;
+      inset: -6px;
+      width: calc(100% + 12px);
+      height: calc(100% + 12px);
+      pointer-events: none;
+      transform: rotate(-90deg);
+    }
+
+    .crank-progress-arc {
+      transition: stroke-dashoffset 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .crank-wheel.dragging .crank-progress-arc {
+      transition: none;
+    }
+
+    .crank-wheel:active { cursor: grabbing; }
+
+    .crank-rotor {
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .crank-caption {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244, 211, 135, 0.85);
+      white-space: nowrap;
+    }
+
+    body.lang-hi .crank-caption {
+      letter-spacing: 0.02em;
+      font-size: 10.5px;
+      text-transform: none;
+    }
+
+    @media (max-width: 340px) {
+      .dock { gap: 6px; padding: 0 4px; }
+      .dock-controls { gap: 4px; }
+      .reel-dots { gap: 3px; }
+      .reel-dot { width: 19px; height: 19px; font-size: 9px; }
+      .dock-pill { height: 26px; padding: 0 9px; font-size: 10px; }
+      .crank-wheel { width: 62px; height: 62px; }
+      .crank-progress-svg { inset: -5px; width: calc(100% + 10px); height: calc(100% + 10px); }
+      .crank-caption { font-size: 8px; letter-spacing: 0.07em; }
+    }
+
+    body.embed-mode .dock { gap: 5px; }
+    body.embed-mode .reel-dot { width: 19px; height: 19px; font-size: 9px; }
+    body.embed-mode .dock-pill { height: 26px; padding: 0 9px; font-size: 10px; }
+    body.embed-mode .crank-wheel { width: 60px; height: 60px; }
+    body.embed-mode .crank-progress-svg { inset: -5px; width: calc(100% + 10px); height: calc(100% + 10px); }
+    body.embed-mode .crank-caption { font-size: 8px; }
+
+    /* ================= TICKET PASS MODAL (COMPACT) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(12, 3, 2, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .ticket-card {
+      width: 100%;
+      max-width: 298px;
+      max-height: calc(100vh - 24px);
+      overflow-y: auto;
+      scrollbar-width: none;
+      border-radius: 15px;
+      background: var(--parchment);
+      color: var(--ink);
+      border: 1.5px solid var(--brass);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72);
+      transform: translateY(12px) scale(0.97);
+      transition: transform 0.25s ease;
+    }
+
+    .ticket-card::-webkit-scrollbar { display: none; }
+
+    .modal-backdrop.open .ticket-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .ticket-head {
+      background: linear-gradient(180deg, #741813 0%, #560f0b 100%);
+      color: var(--brass-hi);
+      padding: 7px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .ticket-head span {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ticket-close {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 211, 135, 0.55);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff4d8;
+      font-size: 14px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .ticket-photo-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 8;
+      background: #1a0705;
+      overflow: hidden;
+    }
+
+    .ticket-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.01);
+      display: block;
+    }
+
+    .ticket-body {
+      padding: 10px 12px 12px;
+    }
+
+    .ticket-title {
+      margin: 0 0 7px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #36100a;
+    }
+
+    body.lang-hi .ticket-title {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 15px;
+    }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 9px;
+      padding: 8px 0;
+      border-top: 1px dashed rgba(138, 86, 32, 0.35);
+      border-bottom: 1px dashed rgba(138, 86, 32, 0.35);
+      margin-bottom: 9px;
+    }
+
+    .tg-lbl {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #8f4e22;
+      margin-bottom: 1px;
+    }
+
+    .tg-val {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #2b0f0a;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .ticket-input {
+      width: 100%;
+      box-sizing: border-box;
+      height: 32px;
+      border-radius: 8px;
+      border: 1.2px solid rgba(154, 106, 40, 0.45);
+      background: #fffbf0;
+      padding: 0 9px;
+      font-family: inherit;
+      font-size: 11px;
+      color: #2c100a;
+      margin-bottom: 8px;
+    }
+
+    .ticket-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 7px;
+    }
+
+    .t-btn {
+      height: 32px;
+      border-radius: 8px;
+      border: 1.2px solid rgba(143, 78, 34, 0.45);
+      background: #fff9ec;
+      color: #4f1812;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .t-btn.primary {
+      background: linear-gradient(180deg, #8b201a 0%, #61110c 100%);
+      color: #fff6e1;
+      border-color: #61110c;
+    }
+
+    body.embed-mode .ticket-card { max-width: 230px; border-radius: 13px; }
+    body.embed-mode .ticket-head { padding: 6px 9px; font-size: 8px; }
+    body.embed-mode .ticket-body { padding: 8px 10px 10px; }
+    body.embed-mode .ticket-title { font-size: 16px; margin-bottom: 5px; }
+    body.embed-mode.lang-hi .ticket-title { font-size: 13px; }
+    body.embed-mode .ticket-grid { gap: 5px 7px; padding: 6px 0; margin-bottom: 7px; }
+    body.embed-mode .tg-lbl { font-size: 7.5px; }
+    body.embed-mode .tg-val { font-size: 9.5px; }
+    body.embed-mode .ticket-input { height: 28px; font-size: 10px; margin-bottom: 6px; }
+    body.embed-mode .t-btn { height: 29px; font-size: 10px; }
+
+    /* ================= FULL-PAGE PATRIKA (OPEN FROM TOP, NO SCROLLBAR) ================= */
+    .patrika-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #fbf1d7;
+      background-image:
+        radial-gradient(rgba(184, 132, 51, 0.085) 1px, transparent 1px),
+        linear-gradient(180deg, #fcf4df 0%, #f8ecd0 54%, #f2e1bc 100%);
+      background-size: 22px 22px, 100% 100%;
+      color: var(--ink);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .patrika-overlay.open {
+      display: flex;
+      animation: ptOpenFromTop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes ptOpenFromTop {
+      from { opacity: 0; transform: translateY(-14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .patrika-overlay.open { animation: none; }
+    }
+
+    .patrika-sheet {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .pt-header {
+      position: relative;
+      z-index: 5;
+      flex-shrink: 0;
+      padding: max(12px, var(--safe-top)) 16px 11px;
+      background: linear-gradient(180deg, #6b1510 0%, #4d0d09 100%);
+      border-bottom: 1.5px solid rgba(244, 211, 135, 0.45);
+      box-shadow: 0 3px 16px rgba(42, 12, 8, 0.24);
+      color: var(--brass-hi);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    body.embed-mode .pt-header {
+      padding: calc(34px + var(--safe-top)) 10px 9px;
+      gap: 6px;
+    }
+
+    .pt-header-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .pt-crest-seal {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: radial-gradient(circle at 35% 30%, #9b221a, #5c100b 75%);
+      border: 1.5px solid rgba(244, 211, 135, 0.8);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.2), 0 2px 6px rgba(22, 5, 3, 0.4);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      color: #fff2ce;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .pt-crest-seal .m-ltr { font-size: 12px; }
+    .pt-crest-seal .m-amp { font-size: 8.5px; margin: 0 0.5px; color: var(--brass-hi); font-style: italic; }
+
+    body.embed-mode .pt-crest-seal {
+      width: 26px;
+      height: 26px;
+    }
+    body.embed-mode .pt-crest-seal .m-ltr { font-size: 10px; }
+    body.embed-mode .pt-crest-seal .m-amp { font-size: 7px; }
+
+    .pt-header-copy {
+      min-width: 0;
+    }
+
+    .pt-header-kicker {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244, 211, 135, 0.8);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pt-header-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #fff4d8;
+      line-height: 1.08;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    body.lang-hi .pt-header-title {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 14px;
+    }
+
+    body.embed-mode .pt-header-kicker { font-size: 7.5px; letter-spacing: 0.1em; }
+    body.embed-mode .pt-header-title { font-size: 14px; }
+    body.embed-mode.lang-hi .pt-header-title { font-size: 12px; }
+
+    .pt-h-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pt-h-btn {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 135, 0.58);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff4d8;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pt-h-btn.pt-close-btn {
+      background: rgba(244, 211, 135, 0.18);
+      border-color: rgba(244, 211, 135, 0.78);
+    }
+
+    body.embed-mode .pt-h-btn {
+      height: 25px;
+      padding: 0 8px;
+      font-size: 10px;
+    }
+
+    .pt-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .pt-scroll::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    .pt-inner {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 18px calc(32px + var(--safe-bot));
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      box-sizing: border-box;
+    }
+
+    .pt-hero {
+      text-align: center;
+      padding: 4px 0 18px;
+      border-bottom: 1.5px solid rgba(184, 132, 51, 0.32);
+    }
+
+    .pt-invoc {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9e471a;
+      margin-bottom: 8px;
+    }
+
+    .pt-couple-photo {
+      width: clamp(108px, 32vw, 136px);
+      height: clamp(108px, 32vw, 136px);
+      margin: 0 auto 14px;
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f3d283 0%, #b88029 52%, #7c4f13 100%);
+      box-shadow: 0 8px 22px rgba(93, 18, 14, 0.2), inset 0 1px 2px rgba(255, 250, 224, 0.65);
+      box-sizing: border-box;
+    }
+
+    .pt-couple-photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #fbf1d7;
+      background: #1d0906;
+    }
+
+    .pt-couple-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% 32%;
+      display: block;
+    }
+
+    .pt-couple-photo.is-custom img {
+      object-position: center 22%;
+    }
+
+    .pt-couple {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(30px, 7.5vw, 44px);
+      font-style: italic;
+      font-weight: 700;
+      color: #5d120e;
+      line-height: 1.06;
+      margin-bottom: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    body.lang-hi .pt-couple {
+      font-family: 'Yatra One', 'Noto Sans Devanagari', serif;
+      font-style: normal;
+      font-size: clamp(24px, 6.2vw, 34px);
+    }
+
+    .pt-hero p {
+      margin: 0 auto 10px;
+      max-width: 440px;
+      font-size: 13.5px;
+      line-height: 1.52;
+      color: #4f2618;
+    }
+
+    .pt-date-chip {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(154, 102, 32, 0.11);
+      border: 1px solid rgba(184, 132, 51, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      color: #7c2214;
+      overflow-wrap: anywhere;
+    }
+
+    .pt-section {
+      min-width: 0;
+    }
+
+    .pt-section[hidden],
+    .pt-sound-bar[hidden],
+    .pt-couple-photo[hidden],
+    .pt-h-btn[hidden],
+    .chrome-btn[hidden],
+    .pt-rsvp-deadline[hidden] {
+      display: none !important;
+    }
+
+    .pt-section-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9e471a;
+      text-align: center;
+      margin-bottom: 2px;
+    }
+
+    .pt-section h3 {
+      margin: 0 0 12px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(23px, 5.2vw, 28px);
+      font-weight: 700;
+      color: #3f130d;
+      line-height: 1.12;
+    }
+
+    /* Scratch Card */
+    .scratch-box {
+      position: relative;
+      height: 112px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #fff9ea 0%, #f1dcb1 100%);
+      border: 2px solid var(--brass);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 12px;
+      box-shadow: inset 0 0 18px rgba(154, 102, 32, 0.16);
+    }
+
+    .scratch-date {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(24px, 6vw, 34px);
+      font-weight: 700;
+      color: #6b1510;
+      line-height: 1.08;
+      overflow-wrap: anywhere;
+    }
+
+    .scratch-city {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #7d451e;
+      margin-top: 4px;
+    }
+
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    /* Events Timeline */
+    .pt-events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .pt-ev-card {
+      display: grid;
+      grid-template-columns: 84px minmax(0, 1fr);
+      gap: 12px;
+      padding: 10px;
+      border-radius: 14px;
+      background: #fff9eb;
+      border: 1px solid rgba(184, 132, 51, 0.32);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .pt-ev-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(107, 21, 16, 0.08);
+    }
+
+    .pt-ev-thumb {
+      width: 84px;
+      height: 70px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #1d0906;
+    }
+
+    .pt-ev-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.01);
+      display: block;
+    }
+
+    .pt-ev-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #3f130d;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+
+    .pt-ev-sub {
+      font-size: 11px;
+      color: #8b5a34;
+      margin-top: 2px;
+      line-height: 1.32;
+    }
+
+    .pt-ev-meta {
+      font-size: 11.5px;
+      color: #6c3e22;
+      margin-top: 3px;
+      line-height: 1.38;
+      overflow-wrap: anywhere;
+    }
+
+    /* Swatches */
+    .pt-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pt-swatch-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff9eb;
+      border: 1px solid rgba(184, 132, 51, 0.28);
+      min-width: 0;
+    }
+
+    .pt-swatch-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #46170f;
+      margin-bottom: 6px;
+      overflow-wrap: anywhere;
+    }
+
+    .pt-swatch-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pt-swatch-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
+    }
+
+    /* Venue Card */
+    .pt-venue-card {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff9eb;
+      border: 1px solid rgba(184, 132, 51, 0.34);
+    }
+
+    .pt-venue-card img {
+      width: 100%;
+      height: 148px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pt-venue-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: #5b2e19;
+    }
+
+    .pt-venue-body strong {
+      font-size: 15px;
+      color: #3f130d;
+      overflow-wrap: anywhere;
+    }
+
+    .pt-venue-body a {
+      margin-top: 6px;
+      font-weight: 700;
+      color: #8b201a;
+      text-decoration: none;
+    }
+
+    .pt-note {
+      margin: 0 auto;
+      max-width: 520px;
+      text-align: center;
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #4d2215;
+    }
+
+    .pt-family-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #5c301b;
+    }
+
+    .pt-family-box {
+      padding: 12px 10px;
+      border-radius: 12px;
+      background: #fff9eb;
+      border: 1px solid rgba(184, 132, 51, 0.25);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .pt-family-box strong {
+      display: block;
+      font-size: 12px;
+      color: #7c2214;
+      margin-bottom: 4px;
+    }
+
+    /* Countdown */
+    .cd-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .cd-box {
+      padding: 10px 4px;
+      border-radius: 12px;
+      background: #6b1510;
+      color: #fff4d8;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(22px, 5.5vw, 30px);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brass-hi);
+      margin-top: 3px;
+    }
+
+    /* Sound bar */
+    .pt-sound-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #fff9eb;
+      border: 1px solid rgba(184, 132, 51, 0.32);
+      font-size: 12px;
+      color: #5c301b;
+    }
+
+    .pt-sound-bar strong {
+      display: block;
+      color: #3f130d;
+      font-size: 13px;
+    }
+
+    .pt-sound-bar .dock-pill {
+      background: #6b1510;
+      color: #fff4d8;
+      border-color: rgba(184, 132, 51, 0.55);
+      flex-shrink: 0;
+    }
+
+    /* RSVP */
+    .pt-rsvp-deadline {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #8f3c14;
+      margin: -6px 0 10px;
+    }
+
+    .pt-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pt-input, .pt-select {
+      width: 100%;
+      box-sizing: border-box;
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(154, 106, 40, 0.42);
+      background: #fffcf3;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: #2c100a;
+    }
+
+    .pt-rsvp-btn {
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(180deg, #8f221b 0%, #61110c 100%);
+      color: #fff6e1;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pt-ics-btn {
+      height: 40px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(143, 78, 34, 0.45);
+      background: #fff9ec;
+      color: #5c1912;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pt-hashtag {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #8f3c14;
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 600px) {
+      .pt-inner {
+        padding: 26px 26px 40px;
+        gap: 26px;
+      }
+      .pt-venue-card img {
+        height: 176px;
+      }
+      .pt-swatch-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 340px) {
+      .pt-inner {
+        padding: 14px 12px calc(24px + var(--safe-bot));
+        gap: 18px;
+      }
+      .pt-ev-card {
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 9px;
+        padding: 8px;
+      }
+      .pt-ev-thumb {
+        width: 64px;
+        height: 58px;
+      }
+      .pt-ev-title {
+        font-size: 16px;
+      }
+      .pt-family-grid {
+        grid-template-columns: 1fr;
+      }
+      .cd-row {
+        gap: 5px;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="/cards/invite-tools.css">
+<style>
+body .top-bar,body.embed-mode .top-bar{top:max(46px,calc(var(--safe-top) + 46px));padding:0 4.5%}
+body .top-bar .crest-btn,body.embed-mode .top-bar .crest-btn,.pt-crest-seal{width:49px;height:45px;border:0;background:none;box-shadow:none;color:#ffedbf;padding:0;filter:drop-shadow(0 1px 3px #190700)}
+body:has(#patrikaOverlay.open,#passModal.open) :is(.invite-tools,.top-bar){visibility:hidden}
+html body .invite-tools button{width:min(9%,38px)!important;display:flex!important}
+html body .invite-tools #btnLang{font-size:11px!important}
+html body [hidden]{display:none!important}
+html body .invite-tools:has(#btnSound[hidden]) [aria-label="Customize"]{margin-left:auto!important}
+.ticket-card{overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+#passModal :is(#passDate,#passTime,#passTitle,#passVenue,#passAttire),.pt-header-title{white-space:normal;overflow-wrap:anywhere;text-overflow:clip}
+#kidNote{margin:12px auto;text-align:center;line-height:1.5;font-size:13px;white-space:pre-line}
+
+body.embed-mode .viewer-stage,.viewer-stage{padding-top:calc(96px + var(--safe-top))}
+.viewer-center{gap:6px}
+.viewer-center .brass-rim{flex:1;min-height:80px;max-height:46vh}
+.viewer-center .lens-aperture{height:100%;min-height:0}
+.viewer-center .reel-meta{flex:none;max-height:26vh;overflow:auto;scrollbar-width:none;overflow-wrap:anywhere}
+.viewer-center .reel-meta>*{white-space:normal;overflow:visible}
+.dock{flex:none}
+.reel-dots{flex-wrap:wrap}
+.pt-scroll{overflow-wrap:anywhere}
+#kidNote{padding:0 16px}
+@media(max-height:490px){.viewer-stage.active{overflow-y:auto;scrollbar-width:none}.viewer-center{flex:none}.viewer-center .brass-rim{flex:none;height:145px}}
+</style></head>
+<body>
+  <!-- TOP CHROME -->
+  <header class="top-bar">
+    <button class="crest-btn" id="btnHome" type="button" aria-label="A &amp; M">
+      <svg viewBox="0 0 160 148" width="100%" height="100%" aria-hidden="true"><use href="/cards/dilli-bioscope/crest.svg#bioscope"/><g fill="currentColor" font-family="Georgia,serif" text-anchor="middle" font-size="40"><text x="47" y="97" id="monoG">A</text><text x="80" y="91" font-size="22" fill="#d8a34b">&amp;</text><text x="113" y="97" id="monoB">M</text></g></svg>
+    </button>
+    <div class="chrome-actions">
+      <button class="chrome-btn icon-only" id="btnSound" type="button" aria-label="Toggle sound effects"></button>
+      <button class="chrome-btn" id="btnLang" type="button">हिन्दी</button>
+      <button class="chrome-btn" id="btnOpenPassDock" type="button">Ticket</button>
+      <button class="chrome-btn" id="btnPatrika" type="button">Patrika</button>
+    </div>
+  </header>
+
+  <!-- COVER STAGE (Pure Box View — zero text overlay) -->
+  <section class="cover-stage" id="coverStage" aria-label="Dilli Bioscope Cover" style="cursor:pointer;">
+    <img class="cover-img" id="coverImg" src="https://dilli45.wedding-media-3ks.pages.dev/assets/cover_bioscope.jpg" alt="Antique carved wooden Old Delhi Bioscope viewing box with glowing amber peephole lens" />
+    <div class="cover-vignette"></div>
+
+    <button class="peek-lens" id="btnPeekLens" type="button" aria-label="Peek inside the Bioscope lens">
+      <span class="peek-ring"></span>
+    </button>
+  </section>
+
+  <!-- PEEP-THROUGH IRIS TRANSITION OVERLAY -->
+  <div class="iris-portal" id="irisPortal" aria-hidden="true"></div>
+  <div class="iris-ring" id="irisRing" aria-hidden="true"></div>
+
+  <!-- VIEWER CHAMBER -->
+  <main class="viewer-stage" id="viewerStage" aria-label="Bioscope Reel Viewer">
+    <div class="ambient-backdrop">
+      <img class="ambient-img" id="ambientImg" src="https://dilli45.wedding-media-3ks.pages.dev/assets/reel_1_haldi.jpg" alt="" />
+      <div class="projector-beam"></div>
+      <div class="ambient-scrim"></div>
+    </div>
+    <canvas class="dust-canvas" id="dustCanvas"></canvas>
+
+    <div class="viewer-center">
+      <div class="brass-rim" id="brassRim" role="button" tabindex="0" aria-label="Tap lens for show ticket and sound effect">
+        <span class="rivet tl"></span><span class="rivet tr"></span>
+        <span class="rivet bl"></span><span class="rivet br"></span>
+        <span class="sprocket-rail left"></span>
+        <span class="sprocket-rail right"></span>
+
+        <div class="lens-aperture" id="lensAperture">
+          <div class="reel-track" id="reelTrack"></div>
+          <div class="lens-glass-sheen"></div>
+          <div class="lens-flicker" id="lensFlicker"></div>
+        </div>
+      </div>
+
+      <div class="reel-meta">
+        <div class="reel-kicker" id="reelKicker">Reel 01 / 05</div>
+        <h2 class="reel-title" id="reelTitle">Haldi &amp; Kanku Tilak</h2>
+        <div class="reel-datetime" id="reelDatetime">Sat, 20 Nov 2027 · 11:00 AM Onwards</div>
+        <div class="reel-venue" id="reelVenue">Surya Chowk Haveli, Old Delhi</div>
+        <div class="reel-attire" id="reelAttire">Attire: Turmeric Gold &amp; Crimson</div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <div class="reel-dots" id="reelDots" role="tablist" aria-label="Jump to wedding reel"></div>
+
+      <div class="dock-controls">
+        <div class="dock-left">
+          <button class="dock-pill" id="btnBackCover" type="button">Box View</button>
+        </div>
+
+        <div class="crank-wrap">
+          <div class="crank-wheel" id="crankWheel" role="slider" tabindex="0" aria-label="Brass Bioscope crank wheel" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+            <svg class="crank-progress-svg" viewBox="0 0 112 112" aria-hidden="true">
+              <circle cx="56" cy="56" r="52" fill="none" stroke="rgba(244, 211, 135, 0.18)" stroke-width="2.5" />
+              <circle class="crank-progress-arc" id="crankProgressArc" cx="56" cy="56" r="52" fill="none" stroke="#f4d387" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" />
+            </svg>
+            <svg class="crank-rotor" id="crankRotor" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="brassRing" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f7da8f" />
+                  <stop offset="50%" stop-color="#c38d32" />
+                  <stop offset="100%" stop-color="#6c4610" />
+                </linearGradient>
+                <radialGradient id="woodKnob" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#9e3d28" />
+                  <stop offset="65%" stop-color="#4e160d" />
+                  <stop offset="100%" stop-color="#220704" />
+                </radialGradient>
+              </defs>
+              <circle cx="50" cy="50" r="42" fill="none" stroke="url(#brassRing)" stroke-width="8.5" />
+              <circle cx="50" cy="50" r="36" fill="none" stroke="rgba(42,16,6,0.55)" stroke-width="1.5" />
+              <path d="M50 50 C48 34, 58 22, 50 11" fill="none" stroke="url(#brassRing)" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M50 50 C65 56, 70 72, 83 71" fill="none" stroke="url(#brassRing)" stroke-width="6.5" stroke-linecap="round" />
+              <path d="M50 50 C34 56, 28 70, 17 70" fill="none" stroke="url(#brassRing)" stroke-width="6.5" stroke-linecap="round" />
+              <circle cx="50" cy="50" r="11" fill="url(#brassRing)" stroke="#3e2508" stroke-width="2" />
+              <circle cx="50" cy="50" r="4.2" fill="#3a170a" />
+              <circle cx="50" cy="14" r="9.5" fill="url(#woodKnob)" stroke="#f0c975" stroke-width="1.8" />
+            </svg>
+          </div>
+          <div class="crank-caption" id="crankCaption">Spin Handle</div>
+        </div>
+
+        <div class="dock-right">
+          <button class="dock-pill primary" id="btnAutoRoll" type="button">Auto Roll</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- TICKET PASS MODAL -->
+  <div class="modal-backdrop" id="passModal" role="dialog" aria-modal="true" aria-labelledby="passTitle">
+    <div class="ticket-card">
+      <div class="ticket-head">
+        <span id="passHeadLabel">BIOSCOPE SHOW PASS · ADMIT ONE</span>
+        <button class="ticket-close" id="btnClosePass" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="ticket-photo-wrap">
+        <img id="passImg" src="https://dilli45.wedding-media-3ks.pages.dev/assets/reel_1_haldi.jpg" alt="Selected ceremony reel" />
+      </div>
+      <div class="ticket-body">
+        <h3 class="ticket-title" id="passTitle">Haldi &amp; Kanku Tilak</h3>
+        <div class="ticket-grid">
+          <div><div class="tg-lbl" id="lblPassDate">Date</div><div class="tg-val" id="passDate"></div></div>
+          <div><div class="tg-lbl" id="lblPassTime">Showtime</div><div class="tg-val" id="passTime"></div></div>
+          <div><div class="tg-lbl" id="lblPassVenue">Venue</div><div class="tg-val" id="passVenue"></div></div>
+          <div><div class="tg-lbl" id="lblPassAttire">Attire</div><div class="tg-val" id="passAttire"></div></div>
+        </div>
+        <input class="ticket-input" id="passGuestInput" type="text" placeholder="Enter guest name for ticket pass" />
+        <div class="ticket-actions">
+          <button class="t-btn" id="btnPassIcs" type="button">Calendar</button>
+          <button class="t-btn primary" id="btnDownloadPass" type="button">Download PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL-PAGE PATRIKA (OPENS FROM TOP, NO VISIBLE SCROLLBAR) -->
+  <div class="patrika-overlay" id="patrikaOverlay" role="dialog" aria-modal="true" aria-label="Formal Wedding Invitation">
+    <div class="patrika-sheet" id="patrikaSheet">
+      <div class="pt-header">
+        <div class="pt-header-brand">
+          <span class="pt-crest-seal"><svg viewBox="0 0 160 148" width="100%" height="100%" aria-hidden="true"><use href="/cards/dilli-bioscope/crest.svg#bioscope"/><g fill="currentColor" font-family="Georgia,serif" text-anchor="middle" font-size="40"><text x="47" y="97" id="ptMonoG">A</text><text x="80" y="91" font-size="22" fill="#d8a34b">&amp;</text><text x="113" y="97" id="ptMonoB">M</text></g></svg></span>
+          <div class="pt-header-copy">
+            <div class="pt-header-kicker" id="ptHeaderKicker">Wedding Patrika</div>
+            <div class="pt-header-title" id="ptHeaderTitle">Aarav &amp; Meera</div>
+          </div>
+        </div>
+        <div class="pt-h-btns">
+          <button class="pt-h-btn" id="btnPtLang" type="button">हिन्दी</button>
+          <button class="pt-h-btn pt-close-btn" id="btnClosePatrika" type="button">Close</button>
+        </div>
+      </div>
+
+      <div class="pt-scroll" id="ptScroll">
+        <div class="pt-inner">
+          <div class="pt-hero" data-section="formal">
+            <div class="pt-invoc" id="ptInvoc">Shree Ganeshay Namah</div>
+            <div class="pt-couple-photo" id="ptCouplePhotoWrap">
+              <div class="pt-couple-photo-inner">
+                <img id="ptCouplePhoto" src="https://dilli45.wedding-media-3ks.pages.dev/assets/reel_4_vivah.jpg" alt="Bride and Groom portrait" />
+              </div>
+            </div>
+            <div class="pt-couple" id="ptCouple">Aarav &amp; Meera</div>
+            <p id="ptIntro">Please join us and our families as we begin our life together.</p>
+            <div class="pt-date-chip" id="ptDateChip">20–22 November 2027 · Old Delhi</div>
+          </div>
+
+          <!-- SAVE THE DATE SCRATCH CARD -->
+          <div data-section="formal" id="kidNote"></div><section class="pt-section" id="ptScratchSection" data-section="scratch">
+            <div class="pt-section-kicker" id="ptScratchKicker">Save The Date</div>
+            <h3 id="ptScratchHeading">Reveal Our Muhurat</h3>
+            <div class="scratch-box">
+              <div class="scratch-date" id="scratchDateText">20–22 November 2027</div>
+              <div class="scratch-city" id="scratchCityText">Old Delhi</div>
+              <canvas class="scratch-canvas" id="scratchCanvas" aria-label="Scratch to reveal wedding date"></canvas>
+            </div>
+          </section>
+
+          <!-- EVENTS TIMELINE -->
+          <section class="pt-section" id="ptEventsSection" data-section="timeline">
+            <div class="pt-section-kicker" id="ptEventsKicker">Bioscope Reels</div>
+            <h3 id="ptEventsHeading">Wedding Celebrations</h3>
+            <div class="pt-events-list" id="ptEventsList"></div>
+          </section>
+
+          <!-- WARDROBE SWATCHES -->
+          <section class="pt-section" id="ptSwatchesSection" data-section="swatches">
+            <div class="pt-section-kicker" id="ptSwatchKicker">Wardrobe Guide</div>
+            <h3 id="ptSwatchHeading">Show Colours</h3>
+            <div class="pt-swatch-grid" id="ptSwatchGrid"></div>
+          </section>
+
+          <!-- VENUE -->
+          <section class="pt-section" id="ptVenueSection" data-section="map">
+            <div class="pt-section-kicker" id="ptVenueKicker">Location</div>
+            <h3 id="ptVenueHeading">Find the Haveli</h3>
+            <div class="pt-venue-card">
+              <img id="ptVenueImg" src="https://dilli45.wedding-media-3ks.pages.dev/assets/reel_4_vivah.jpg" alt="Wedding venue" />
+              <div class="pt-venue-body">
+                <strong id="ptVenueName">Surya Chowk Haveli, Old Delhi</strong>
+                <span id="ptVenueNote">Valet parking available at Gate 2</span>
+                <a id="ptMapLink" href="https://maps.google.com/?q=Old+Delhi" target="_blank" rel="noopener noreferrer">Open in Google Maps →</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- NOTE -->
+          <section class="pt-section" id="ptNoteSection" data-section="note">
+            <div class="pt-section-kicker" id="ptNoteKicker">From Our Hearts</div>
+            <p class="pt-note" id="ptNoteText">Every reel holds a cherished memory — from sunlit turmeric laughter to twilight blessings beneath Old Delhi domes.</p>
+          </section>
+
+          <!-- BLESSINGS -->
+          <section class="pt-section" id="ptBlessingSection" data-section="elders">
+            <div class="pt-section-kicker" id="ptBlessKicker">With Blessings Of</div>
+            <p class="pt-note" id="ptBlessingText">With the loving blessings of grandparents, parents, and dear elders.</p>
+            <div class="pt-family-grid" id="ptFamilyGrid">
+              <div class="pt-family-box" id="ptGroomBox"><strong id="ptGroomSideLbl">Groom's Family</strong><span id="ptGroomParents">Shri Rajesh &amp; Smt. Sunita Sharma</span></div>
+              <div class="pt-family-box" id="ptBrideBox"><strong id="ptBrideSideLbl">Bride's Family</strong><span id="ptBrideParents">Shri Vikram &amp; Smt. Kavita Mehta</span></div>
+            </div>
+          </section>
+
+          <!-- COUNTDOWN -->
+          <section class="pt-section" id="ptCountdownSection" data-section="countdown">
+            <div class="pt-section-kicker" id="ptCdKicker">Curtain Rises In</div>
+            <div class="cd-row">
+              <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl" id="cdLblD">Days</div></div>
+              <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl" id="cdLblH">Hours</div></div>
+              <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl" id="cdLblM">Mins</div></div>
+              <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl" id="cdLblS">Secs</div></div>
+            </div>
+          </section>
+
+          <!-- SFX TEST BAR -->
+          <div class="pt-sound-bar" id="ptSoundBar" data-section="song">
+            <div>
+              <strong id="ptSfxTitle">Sound Effects</strong>
+              <span id="ptSfxSub">Crank Ratchet, Bell &amp; Dholak SFX</span>
+            </div>
+            <button class="dock-pill" id="btnPtSound" type="button">Test SFX</button>
+          </div>
+
+          <!-- RSVP -->
+          <section class="pt-section" id="ptShagun" hidden>
+            <div class="pt-section-kicker">UPI</div>
+            <h3 id="shagunTitle"></h3>
+            <p id="upiId" dir="ltr" style="user-select:text;overflow-wrap:anywhere;font-family:monospace"></p>
+            <a class="pt-ics-btn" style="display:inline-block;text-decoration:none" id="upiLink"></a>
+          </section>
+          <section class="pt-section" id="ptRsvpSection" data-section="rsvp">
+            <div class="pt-section-kicker" id="ptRsvpKicker">RSVP</div>
+            <h3 id="ptRsvpHeading">Save Your Seat</h3>
+            <div class="pt-rsvp-deadline" id="ptRsvpDeadline" hidden></div>
+            <div class="pt-form">
+              <input class="pt-input" id="rsvpName" type="text" placeholder="Your full name" />
+              <select class="pt-select" id="rsvpGuests">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5+">5+ Family</option>
+              </select>
+              <select class="pt-select" id="rsvpStatus">
+                <option value="attending" selected>Joyfully Attending</option>
+                <option value="blessing">Sending Blessings</option>
+              </select>
+              <button class="pt-rsvp-btn" id="btnSubmitRsvp" type="button">Confirm via WhatsApp</button>
+              <button class="pt-ics-btn" id="btnDownloadIcs" type="button">Add to Calendar (.ics)</button>
+            </div>
+            <div class="pt-hashtag" id="ptHashtag">#AaravWedsMeera</div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./ticketPng.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+
+      var params = new URLSearchParams(window.location.search);
+      const send=(action,payload)=>{if(parent!==window)parent.postMessage({type:'nimantran:'+action,themeId:'dilli-bioscope',payload},location.origin)};
+      const bar=document.createElement('div');
+      bar.className='invite-tools';
+      document.body.append(bar);
+      bar.append(el('btnLang'),el('btnSound'));
+      el('btnSound').classList.add('invite-sound');
+      if(parent!==window && !params.has('editor')) for(const [action,label] of [['close-card-preview','Close'],['open-customizer','Customize'],['open-share-suite','Share']]){
+        if(label!=='Close'&&!params.has('studio')) continue;
+        const button=document.createElement('button');
+        button.setAttribute('aria-label',label);
+        button.onclick=()=>send(action);
+        bar.append(button);
+      }
+      const song=new Audio();
+      song.loop=true;
+      song.volume=.43;
+      function startSong(){
+        if(song.getAttribute('src') && !BioscopeAudio.isMuted() && state.enabledSections.song!==false) song.play().catch(()=>{});
+      }
+      function setSong(url){
+        if((song.getAttribute('src')||'')===url)return;
+        song.pause();
+        if(url) song.src=url;
+        else song.removeAttribute('src');
+      }
+
+      if (params.get('embed') === '1') document.body.classList.add('embed-mode');
+
+      var lang = params.get('lang') === 'hi' ? 'hi' : 'en';
+      var activeReel = 0;
+      var continuousReel = 0;
+      var wheelAngle = 0;
+      var wheelVel = 0;
+      var isDragging = false;
+      var lastDragAngle = 0;
+      var lastClickAngle = 0;
+      var isViewerOpen = false;
+      var autoRollTimer = null;
+      var sprocketOffset = 0;
+      var rafId = null;
+
+      var DEFAULT_REELS = [
+        {
+          id: 'bio-haldi',
+          image: 'https://dilli45.wedding-media-3ks.pages.dev/assets/reel_1_haldi.jpg',
+          title: 'Haldi & Kanku Tilak',
+          titleHi: 'हल्दी एवं कंकू तिलक',
+          date: 'Sat, 20 Nov 2027',
+          dateHi: 'शनिवार, 20 नवंबर 2027',
+          time: '11:00 AM Onwards',
+          timeHi: 'प्रातः 11:00 बजे से',
+          venue: 'Surya Chowk Haveli, Old Delhi',
+          venueHi: 'सूर्य चौक हवेली, पुरानी दिल्ली',
+          attire: 'Turmeric Gold & Crimson',
+          attireHi: 'हल्दी स्वर्ण एवं सिंदूरी',
+          swatch: ['#E8A81E', '#C9441E', '#FCF1D5'],
+        },
+        {
+          id: 'bio-mehendi',
+          image: 'https://dilli45.wedding-media-3ks.pages.dev/assets/reel_2_mehendi.jpg',
+          title: 'Mehendi & Floral Jhoola',
+          titleHi: 'मेहंदी एवं पुष्प झूला',
+          date: 'Sun, 21 Nov 2027',
+          dateHi: 'रविवार, 21 नवंबर 2027',
+          time: '1:30 PM to 4:30 PM',
+          timeHi: 'दोपहर 1:30 से 4:30 बजे तक',
+          venue: 'Bageecha Emerald Lawn',
+          venueHi: 'बगीचा पन्ना प्रांगण',
+          attire: 'Emerald Green & Rose',
+          attireHi: 'पन्ना हरा एवं गुलाबी',
+          swatch: ['#1E6B47', '#D85A82', '#F0C765'],
+        },
+        {
+          id: 'bio-sangeet',
+          image: 'https://dilli45.wedding-media-3ks.pages.dev/assets/reel_3_sangeet.jpg',
+          title: 'Sangeet & Gramophone Night',
+          titleHi: 'संगीत एवं ग्रामोफ़ोन महफ़िल',
+          date: 'Sun, 21 Nov 2027',
+          dateHi: 'रविवार, 21 नवंबर 2027',
+          time: '7:30 PM Onwards',
+          timeHi: 'सायं 7:30 बजे से',
+          venue: 'Chandra Darbar Hall',
+          venueHi: 'चंद्र दरबार हॉल',
+          attire: 'Peacock Indigo & Zari Gold',
+          attireHi: 'मोर नीला एवं ज़री स्वर्ण',
+          swatch: ['#1B2D63', '#D4A543', '#8E1E36'],
+        },
+        {
+          id: 'bio-vivah',
+          image: 'https://dilli45.wedding-media-3ks.pages.dev/assets/reel_4_vivah.jpg',
+          title: 'Sacred Vivah & Saat Phere',
+          titleHi: 'पावन विवाह एवं सप्तपदी फेरे',
+          date: 'Mon, 22 Nov 2027',
+          dateHi: 'सोमवार, 22 नवंबर 2027',
+          time: '6:45 PM Onwards',
+          timeHi: 'सायं 6:45 बजे से',
+          venue: 'Garbhagriha Sandstone Mandap',
+          venueHi: 'लाल पाषाण विवाह मंडप',
+          attire: 'Bridal Crimson & Ivory',
+          attireHi: 'सिंदूरी लाल एवं हाथीदाँत',
+          swatch: ['#8A2018', '#F8EED9', '#D9A84C'],
+        },
+        {
+          id: 'bio-aashirwad',
+          image: 'https://dilli45.wedding-media-3ks.pages.dev/assets/reel_5_aashirwad.jpg',
+          title: 'Aashirwad & Twilight Terrace',
+          titleHi: 'आशीर्वाद एवं संध्या विदाई',
+          date: 'Mon, 22 Nov 2027',
+          dateHi: 'सोमवार, 22 नवंबर 2027',
+          time: '9:30 PM Onwards',
+          timeHi: 'रात्रि 9:30 बजे से',
+          venue: 'Shahjahanabad Dome Terrace',
+          venueHi: 'शाहजहाँनाबाद गुंबद छत',
+          attire: 'Royal Heritage Silks',
+          attireHi: 'शाही पारंपरिक रेशम',
+          swatch: ['#292338', '#E2A748', '#A53528'],
+        },
+      ];
+
+      var state = {
+        groom: 'Aarav',
+        groomHi: 'आरव',
+        bride: 'Meera',
+        brideHi: 'मीरा',
+        dateLabel: '20–22 November 2027',
+        dateLabelHi: '20–22 नवंबर 2027',
+        city: 'Old Delhi',
+        cityHi: 'पुरानी दिल्ली',
+        venueName: 'Surya Chowk Haveli, Old Delhi',
+        venueNameHi: 'सूर्य चौक हवेली, पुरानी दिल्ली',
+        venueNote: 'Valet parking available at Gate 2',
+        venueNoteHi: 'गेट 2 पर वैले पार्किंग उपलब्ध है',
+        venueMapUrl: 'https://maps.google.com/?q=Old+Delhi',
+        targetIso: '2027-11-22T18:45:00+05:30',
+        note: 'Every reel holds a cherished memory — from sunlit turmeric laughter to twilight blessings beneath Old Delhi domes.',
+        noteHi: 'हर रील में एक प्यारी याद बसी है — धूप खिली हल्दी की हँसी से लेकर पुरानी दिल्ली के गुंबदों तले आशीर्वाद तक।',
+        parentsBlessing: '',
+        parentsBlessingHi: '',
+        groomParents: 'Shri Rajesh & Smt. Sunita Sharma',
+        groomParentsHi: 'श्री राजेश एवं श्रीमती सुनीता शर्मा',
+        brideParents: 'Shri Vikram & Smt. Kavita Mehta',
+        brideParentsHi: 'श्री विक्रम एवं श्रीमती कविता मेहता',
+        hashtag: '#AaravWedsMeera',
+        hashtagIsCustom: false,
+        whatsapp: '',
+        rsvpDeadline: '',
+        rsvpDeadlineHi: '',
+        couplePhotoUrl: '',
+        closingPhotoUrl: '',
+        songTitle: '',
+        familySide: 'groom-first',
+        cardLangMode: 'both',
+        enabledSections: {
+          formal: true,
+          scratch: true,
+          timeline: true,
+          swatches: true,
+          map: true,
+          note: true,
+          elders: true,
+          countdown: true,
+          song: true,
+          rsvp: true,
+        },
+        reels: DEFAULT_REELS.map(function (r) { return Object.assign({}, r); }),
+      };
+
+      var UI_COPY = {
+        en: {
+          toggleLang: 'हिन्दी',
+          patrika: 'Patrika',
+          peek: 'Peek Inside',
+          coverKicker: 'Old Delhi Bioscope · Shaadi Ka Tamasha',
+          weds: 'weds',
+          coverSub: 'Look through the glowing brass lens and crank the wheel to roll our wedding reels',
+          start: 'Start the Show',
+          tapPass: 'Tap for pass',
+          reel: 'Reel',
+          attirePrefix: 'Attire: ',
+          boxView: 'Box View',
+          spinHandle: 'Spin Handle',
+          autoRoll: 'Auto Roll',
+          stopRoll: 'Stop',
+          ticket: 'Ticket',
+          passHead: 'BIOSCOPE SHOW PASS · ADMIT ONE',
+          date: 'Date',
+          time: 'Showtime',
+          venue: 'Venue',
+          attire: 'Attire',
+          guestPlaceholder: 'Enter guest name for ticket pass',
+          calendar: 'Calendar',
+          downloadPng: 'Download PNG',
+          ptHeader: 'Shaadi Ka Tamasha · Patrika',
+          close: 'Close',
+          invoc: 'Shree Ganeshay Namah',
+          intro: 'Please join us and our families as we begin our life together.',
+          scratchKicker: 'Save The Date',
+          scratchHeading: 'Reveal Our Muhurat',
+          eventsKicker: 'Bioscope Reels',
+          eventsHeading: 'Wedding Celebrations',
+          swatchKicker: 'Wardrobe Guide',
+          swatchHeading: 'Show Colours',
+          venueKicker: 'Location',
+          venueHeading: 'Find the Haveli',
+          mapLink: 'Open in Google Maps →',
+          noteKicker: 'From Our Hearts',
+          blessKicker: 'With Blessings Of',
+          blessText: 'With the loving blessings of grandparents, parents, and dear elders.',
+          groomSide: "Groom's Family",
+          brideSide: "Bride's Family",
+          cdKicker: 'Curtain Rises In',
+          days: 'Days', hours: 'Hours', mins: 'Mins', secs: 'Secs',
+          sfxTitle: 'Sound Effects',
+          sfxSub: 'Crank Ratchet, Bell & Dholak SFX',
+          testSfx: 'Test SFX',
+          rsvpKicker: 'RSVP',
+          rsvpHeading: 'Save Your Seat',
+          rsvpNamePh: 'Your full name',
+          rsvpSubmit: 'Confirm via WhatsApp',
+          icsBtn: 'Add to Calendar (.ics)',
+        },
+        hi: {
+          toggleLang: 'EN',
+          patrika: 'पत्रिका',
+          peek: 'अंदर झांकें',
+          coverKicker: 'पुरानी दिल्ली बायोस्कोप · शादी का तमाशा',
+          weds: 'संग',
+          coverSub: 'चमकते पीतल के लेंस में झांकें और हैंडल घुमाकर हमारे विवाह की रीलें देखें',
+          start: 'तमाशा शुरू करें',
+          tapPass: 'पास के लिए छुएं',
+          reel: 'रील',
+          attirePrefix: 'परिधान: ',
+          boxView: 'बॉक्स दृश्य',
+          spinHandle: 'हैंडल घुमाएं',
+          autoRoll: 'ऑटो चलाएं',
+          stopRoll: 'रोकें',
+          ticket: 'टिकट पास',
+          passHead: 'बायोस्कोप शो पास · सपरिवार प्रवेश',
+          date: 'दिनांक',
+          time: 'समय',
+          venue: 'स्थान',
+          attire: 'परिधान',
+          guestPlaceholder: 'अतिथि का नाम लिखें',
+          calendar: 'कैलेंडर',
+          downloadPng: 'डाउनलोड PNG',
+          ptHeader: 'शादी का तमाशा · पत्रिका',
+          close: 'बंद करें',
+          invoc: '॥ श्री गणेशाय नमः ॥',
+          intro: 'हमारे विवाह में आप सपरिवार पधारें और हमें अपना आशीर्वाद दें।',
+          scratchKicker: 'तिथि सुरक्षित करें',
+          scratchHeading: 'शुभ मुहूर्त खुरचें',
+          eventsKicker: 'बायोस्कोप रीलें',
+          eventsHeading: 'विवाह कार्यक्रम',
+          swatchKicker: 'परिधान रंग',
+          swatchHeading: 'उत्सव के रंग',
+          venueKicker: 'कार्यक्रम स्थल',
+          venueHeading: 'हवेली का पता',
+          mapLink: 'गूगल मैप्स में खोलें →',
+          noteKicker: 'हमारे दिल से',
+          blessKicker: 'आशीर्वाद सहित',
+          blessText: 'दादा-दादी, नाना-नानी और परिवार के सभी बड़ों के स्नेहपूर्ण आशीर्वाद सहित।',
+          groomSide: 'वर पक्ष',
+          brideSide: 'वधू पक्ष',
+          cdKicker: 'शुभारंभ में शेष समय',
+          days: 'दिन', hours: 'घंटे', mins: 'मिनट', secs: 'सेकंड',
+          sfxTitle: 'ध्वनि प्रभाव',
+          sfxSub: 'क्रैंक गरारी, घंटी एवं ढोलक ध्वनि',
+          testSfx: 'ध्वनि जांचें',
+          rsvpKicker: 'संदेश भेजें',
+          rsvpHeading: 'अपना स्थान पक्का करें',
+          rsvpNamePh: 'आपका पूरा नाम',
+          rsvpSubmit: 'व्हाट्सएप से पुष्टि करें',
+          icsBtn: 'कैलेंडर में जोड़ें (.ics)',
+        },
+      };
+
+      /* Crisp brass inline SVG icons for speaker */
+      var SVG_SOUND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="#f4d387" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.2a9 9 0 0 1 0 13.6"/></svg>';
+      var SVG_SOUND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="#d4a34c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>';
+
+      function el(id) { return document.getElementById(id); }
+
+      function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+      function updateSoundButton() {
+        var muted = window.BioscopeAudio ? window.BioscopeAudio.isMuted() : false;
+        el('btnSound').setAttribute('aria-pressed',String(!muted)); el('btnSound').innerHTML = muted ? SVG_SOUND_OFF : SVG_SOUND_ON;
+      }
+
+      /* Align the glowing peephole ring precisely onto the painted brass lens inside cover_bioscope.jpg at ANY viewport ratio */
+      function positionPeephole() {
+        var img = el('coverImg');
+        var stage = el('coverStage');
+        var lens = el('btnPeekLens');
+        if (!img || !stage || !lens) return;
+        var cw = stage.clientWidth;
+        var ch = stage.clientHeight;
+        var nw = img.naturalWidth || 9;
+        var nh = img.naturalHeight || 16;
+        if (!cw || !ch) return;
+
+        var scale = Math.max(cw / nw, ch / nh);
+        var rw = nw * scale;
+        var rh = nh * scale;
+        /* object-position: 50% 42% */
+        var ox = (cw - rw) * 0.5;
+        var oy = (ch - rh) * 0.42;
+
+        /* Peephole coordinates in bioscope_cover_1797771598747.jpg */
+        var px = ox + rw * 0.502;
+        var py = oy + rh * 0.409;
+        var diameter = Math.min(Math.max(rw * 0.23, 86), 132);
+
+        lens.style.left = px + 'px';
+        lens.style.top = py + 'px';
+        lens.style.width = diameter + 'px';
+        lens.style.height = diameter + 'px';
+
+        /* Anchor zoom dive, iris portal & golden ring exactly on the brass peephole */
+        document.documentElement.style.setProperty('--peek-x', px + 'px');
+        document.documentElement.style.setProperty('--peek-y', py + 'px');
+      }
+
+      function buildSlidesAndDots() {
+        var track = el('reelTrack');
+        var dots = el('reelDots');
+        track.innerHTML = '';
+        dots.innerHTML = '';
+
+        state.reels.forEach(function (r, idx) {
+          var slide = document.createElement('div');
+          slide.className = 'reel-slide';
+          if (r.image && (r.image.indexOf('reel_3_sangeet') !== -1 || r.image.indexOf('reel_5_aashirwad') !== -1)) {
+            slide.setAttribute('data-trim', 'edge');
+          }
+          if (r.image && r.image.indexOf('reel_4_vivah') !== -1) {
+            slide.setAttribute('data-focus', 'vivah');
+          }
+          if (r.image && r.image.indexOf('reel_5_aashirwad') !== -1) {
+            slide.setAttribute('data-focus', 'right');
+          }
+          const image=document.createElement('img'); image.src=r.image; image.alt=r.title; slide.append(image);
+          track.appendChild(slide);
+
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'reel-dot' + (idx === activeReel ? ' active' : '');
+          dot.textContent = String(idx + 1);
+          dot.setAttribute('aria-label', 'Reel ' + (idx + 1) + ': ' + r.title);
+          dot.addEventListener('click', function () {
+            stopAutoRoll();
+            goToReel(idx, true);
+          });
+          dots.appendChild(dot);
+        });
+        layoutSlides(continuousReel, true);
+      }
+
+      function layoutSlides(pos, instant) {
+        var slides = el('reelTrack').children;
+        for (var i = 0; i < slides.length; i++) {
+          var delta = i - pos;
+          slides[i].style.transition = instant ? 'none' : 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease';
+          slides[i].style.transform = 'translate3d(' + (delta * 102) + '%, 0, 0)';
+          slides[i].style.opacity = Math.abs(delta) < 1.25 ? '1' : '0';
+          slides[i].style.zIndex = Math.round(10 - Math.abs(delta) * 2);
+        }
+      }
+
+      function renderActiveMeta() { if(!state.reels.length)return;
+        var c = UI_COPY[lang];
+        var r = state.reels[activeReel] || state.reels[0];
+        var total = state.reels.length;
+        el('reelKicker').textContent = c.reel + ' ' + pad2(activeReel + 1) + ' / ' + pad2(total);
+        el('reelTitle').textContent = lang === 'hi' ? (r.titleHi || r.title) : r.title;
+        el('reelDatetime').textContent = (lang === 'hi' ? (r.dateHi || r.date) : r.date) + ' · ' + (lang === 'hi' ? (r.timeHi || r.time) : r.time);
+        el('reelVenue').textContent = lang === 'hi' ? (r.venueHi || r.venue) : r.venue;
+        el('reelAttire').textContent = c.attirePrefix + (lang === 'hi' ? (r.attireHi || r.attire) : r.attire);
+
+        var amb = el('ambientImg');
+        if (amb && amb.getAttribute('src') !== r.image) {
+          amb.style.opacity = '0.35';
+          setTimeout(function () {
+            amb.src = r.image;
+            amb.style.opacity = '0.72';
+          }, 120);
+        }
+
+        var dots = el('reelDots').children;
+        for (var i = 0; i < dots.length; i++) {
+          dots[i].classList.toggle('active', i === activeReel);
+        }
+        el('crankWheel').setAttribute('aria-valuemax', String(Math.max(1, state.reels.length)));
+        el('crankWheel').setAttribute('aria-valuenow', String(activeReel + 1));
+      }
+
+      function triggerFlicker() {
+        var fl = el('lensFlicker');
+        if (!fl) return;
+        fl.style.opacity = '0.7';
+        setTimeout(function () { fl.style.opacity = '0.15'; }, 60);
+        setTimeout(function () { fl.style.opacity = '0'; }, 140);
+      }
+
+      var DEG_PER_REEL = 72;
+      var ARC_CIRC = 2 * Math.PI * 52;
+      var autoRollDir = 1;
+      var hitStopSoundTime = 0;
+
+      function getMaxReel() {
+        return Math.max(0, state.reels.length - 1);
+      }
+
+      function syncCrankVisual(instant) {
+        var maxReel = getMaxReel();
+        var clamped = Math.max(0, Math.min(maxReel, continuousReel));
+        continuousReel = clamped;
+        wheelAngle = clamped * DEG_PER_REEL;
+        sprocketOffset = clamped * 42;
+
+        var rotor = el('crankRotor');
+        if (rotor) {
+          rotor.style.transition = instant ? 'none' : 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1)';
+          rotor.style.transform = 'rotate(' + wheelAngle + 'deg)';
+        }
+        var rim = el('brassRim');
+        if (rim) {
+          rim.style.setProperty('--sprocket-y', sprocketOffset + 'px');
+        }
+        var arc = el('crankProgressArc');
+        if (arc) {
+          var frac = maxReel > 0 ? clamped / maxReel : 1;
+          arc.setAttribute('stroke-dasharray', ARC_CIRC.toFixed(2));
+          arc.setAttribute('stroke-dashoffset', (ARC_CIRC * (1 - frac)).toFixed(2));
+        }
+      }
+
+      function goToReel(idx, playSound) {
+        var maxReel = getMaxReel();
+        var next = Math.max(0, Math.min(maxReel, idx));
+        activeReel = next;
+        continuousReel = next;
+        syncCrankVisual(false);
+        layoutSlides(continuousReel, false);
+        renderActiveMeta();
+        triggerFlicker();
+        burstSparks();
+        if (playSound && window.BioscopeAudio) {
+          window.BioscopeAudio.playReelCue(activeReel);
+        }
+      }
+
+      var isTransitioning = false;
+
+      function openViewer() { if(!state.reels.length)return openPatrika();
+        if (isViewerOpen || isTransitioning) return;
+        isTransitioning = true;
+        isViewerOpen = true;
+        positionPeephole();
+
+        var cover = el('coverStage');
+        var viewer = el('viewerStage');
+        var lens = el('btnPeekLens');
+        var portal = el('irisPortal');
+        var ring = el('irisRing');
+
+        if (window.BioscopeAudio) window.BioscopeAudio.playPeekOpen(); startSong();
+
+        /* Step 1: Instant lens flare + start rushing into the brass peephole */
+        if (lens) lens.classList.add('flare');
+        cover.classList.remove('hidden', 'exiting');
+        void cover.offsetWidth;
+        cover.classList.add('entering');
+
+        /* Step 2: Golden iris portal & expanding brass aperture ring */
+        if (portal) {
+          portal.classList.remove('flash');
+          void portal.offsetWidth;
+          portal.classList.add('flash');
+        }
+        if (ring) {
+          ring.classList.remove('expand');
+          void ring.offsetWidth;
+          ring.classList.add('expand');
+        }
+
+        /* Step 3: Reveal inner Bioscope cinema chamber cleanly right inside the lens */
+        setTimeout(function () {
+          viewer.classList.add('active');
+          syncCrankVisual(true);
+          renderActiveMeta();
+          triggerFlicker();
+          burstSparks();
+        }, 120);
+
+        /* Step 4: Welcoming mechanical crank kick inviting the user to spin */
+        setTimeout(function () {
+          var rotor = el('crankRotor');
+          if (rotor && !isDragging) {
+            rotor.style.transition = 'transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)';
+            rotor.style.transform = 'rotate(' + (wheelAngle + 26) + 'deg)';
+            if (window.BioscopeAudio) window.BioscopeAudio.playCrankClick(0.6);
+            setTimeout(function () {
+              if (!isDragging) {
+                rotor.style.transition = 'transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1)';
+                rotor.style.transform = 'rotate(' + wheelAngle + 'deg)';
+              }
+            }, 240);
+          }
+          triggerFlicker();
+        }, 680);
+
+        /* Step 5: Finalize cover state cleanly */
+        setTimeout(function () {
+          cover.classList.remove('entering');
+          cover.classList.add('hidden');
+          if (lens) lens.classList.remove('flare');
+          if (portal) portal.classList.remove('flash');
+          if (ring) ring.classList.remove('expand');
+          isTransitioning = false;
+        }, 900);
+      }
+
+      function closeViewer() {
+        if (!isViewerOpen || isTransitioning) return;
+        stopAutoRoll();
+        isTransitioning = true;
+        isViewerOpen = false;
+        positionPeephole();
+
+        var cover = el('coverStage');
+        var viewer = el('viewerStage');
+        if (window.BioscopeAudio) window.BioscopeAudio.playFrameSnap();
+
+        viewer.classList.remove('active');
+        cover.classList.remove('hidden', 'entering');
+        void cover.offsetWidth;
+        cover.classList.add('exiting');
+
+        setTimeout(function () {
+          cover.classList.remove('exiting');
+          isTransitioning = false;
+        }, 650);
+      }
+
+      function startAutoRoll() {
+        if (autoRollTimer) { stopAutoRoll(); return; }
+        var maxReel = getMaxReel();
+        if (maxReel <= 0) return;
+        autoRollDir = activeReel >= maxReel ? -1 : 1;
+        el('btnAutoRoll').textContent = UI_COPY[lang].stopRoll;
+        el('btnAutoRoll').classList.add('rolling');
+        autoRollTimer = setInterval(function () {
+          var m = getMaxReel();
+          if (m <= 0) { stopAutoRoll(); return; }
+          if (activeReel >= m) autoRollDir = -1;
+          else if (activeReel <= 0) autoRollDir = 1;
+          goToReel(activeReel + autoRollDir, true);
+        }, 2800);
+      }
+
+      function stopAutoRoll() {
+        if (autoRollTimer) {
+          clearInterval(autoRollTimer);
+          autoRollTimer = null;
+        }
+        el('btnAutoRoll').textContent = UI_COPY[lang].autoRoll;
+        el('btnAutoRoll').classList.remove('rolling');
+      }
+
+      /* ================= PHYSICAL ROTARY CRANK WHEEL ================= */
+      function getPointerAngle(e) {
+        var rect = el('crankWheel').getBoundingClientRect();
+        var cx = rect.left + rect.width / 2;
+        var cy = rect.top + rect.height / 2;
+        return Math.atan2(e.clientY - cy, e.clientX - cx) * (180 / Math.PI);
+      }
+
+      function setupCrank() {
+        var wheel = el('crankWheel');
+
+        wheel.addEventListener('pointerdown', function (e) {
+          e.preventDefault();
+          stopAutoRoll();
+          if (window.BioscopeAudio) window.BioscopeAudio.unlock();
+          isDragging = true;
+          wheel.classList.add('dragging');
+          wheelVel = 0;
+          lastDragAngle = getPointerAngle(e);
+          lastClickAngle = wheelAngle;
+          wheel.setPointerCapture(e.pointerId);
+        });
+
+        wheel.addEventListener('pointermove', function (e) {
+          if (!isDragging) return;
+          var ang = getPointerAngle(e);
+          var delta = ang - lastDragAngle;
+          if (delta > 180) delta -= 360;
+          if (delta < -180) delta += 360;
+          lastDragAngle = ang;
+
+          /* Hard mechanical stop tied strictly to current album count (state.reels.length) */
+          var maxReel = getMaxReel();
+          var prevCont = continuousReel;
+          var targetCont = Math.max(0, Math.min(maxReel, prevCont + delta / DEG_PER_REEL));
+          var appliedDelta = (targetCont - prevCont) * DEG_PER_REEL;
+
+          if (Math.abs(appliedDelta) < 0.01) {
+            /* Hit hard end stop at first or last album — do NOT free-rotate! */
+            wheelVel = 0;
+            var now = Date.now();
+            if (Math.abs(delta) > 4 && now - hitStopSoundTime > 260) {
+              hitStopSoundTime = now;
+              if (window.BioscopeAudio) window.BioscopeAudio.playFrameSnap();
+            }
+            return;
+          }
+
+          continuousReel = targetCont;
+          wheelVel = appliedDelta * 0.75;
+          syncCrankVisual(true);
+          layoutSlides(continuousReel, true);
+
+          if (Math.abs(wheelAngle - lastClickAngle) >= 18) {
+            lastClickAngle = wheelAngle;
+            if (window.BioscopeAudio) window.BioscopeAudio.playCrankClick(Math.min(1, Math.abs(appliedDelta) / 14 + 0.35));
+            triggerFlicker();
+          }
+
+          var nearest = Math.max(0, Math.min(maxReel, Math.round(continuousReel)));
+          if (nearest !== activeReel) {
+            activeReel = nearest;
+            renderActiveMeta();
+          }
+        });
+
+        function endDrag() {
+          if (!isDragging) return;
+          isDragging = false;
+          wheel.classList.remove('dragging');
+          var maxReel = getMaxReel();
+          var target = Math.max(0, Math.min(maxReel, Math.round(continuousReel + wheelVel * 0.03)));
+          goToReel(target, true);
+        }
+
+        wheel.addEventListener('pointerup', endDrag);
+        wheel.addEventListener('pointercancel', endDrag);
+
+        wheel.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goToReel(activeReel + 1, true);
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goToReel(activeReel - 1, true);
+        });
+      }
+
+      /* ================= SWIPE ON LENS ================= */
+      function setupLensSwipe() {
+        var rim = el('brassRim');
+        var sx = 0;
+        var sy = 0;
+        var moved = false;
+        rim.addEventListener('pointerdown', function (e) {
+          sx = e.clientX; sy = e.clientY; moved = false;
+        });
+        rim.addEventListener('pointermove', function (e) {
+          if (Math.abs(e.clientX - sx) > 12 || Math.abs(e.clientY - sy) > 12) moved = true;
+        });
+        rim.addEventListener('pointerup', function (e) {
+          var dx = e.clientX - sx;
+          if (moved && Math.abs(dx) > 42) {
+            stopAutoRoll();
+            goToReel(activeReel + (dx < 0 ? 1 : -1), true);
+          } else if (!moved) {
+            openPassModal();
+          }
+        });
+      }
+
+      /* ================= DUST MOTES & GOLDEN SPARKS ================= */
+      var motes = [];
+      var sparks = [];
+
+      function initDust() {
+        var canvas = el('dustCanvas');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        function resize() {
+          canvas.width = canvas.clientWidth * (window.devicePixelRatio || 1);
+          canvas.height = canvas.clientHeight * (window.devicePixelRatio || 1);
+          ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        motes = [];
+        for (var i = 0; i < 28; i++) {
+          motes.push({
+            x: Math.random() * 440,
+            y: Math.random() * 860,
+            r: 0.9 + Math.random() * 1.9,
+            vy: -0.14 - Math.random() * 0.25,
+            vx: (Math.random() - 0.5) * 0.16,
+            a: 0.18 + Math.random() * 0.42,
+          });
+        }
+
+        function tick() {
+          var w = canvas.clientWidth;
+          var h = canvas.clientHeight;
+          ctx.clearRect(0, 0, w, h);
+
+          motes.forEach(function (m) {
+            m.x += m.vx; m.y += m.vy;
+            if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+            if (m.x < -10) m.x = w + 10;
+            if (m.x > w + 10) m.x = -10;
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(248, 214, 134, ' + m.a + ')';
+            ctx.fill();
+          });
+
+          for (var i = sparks.length - 1; i >= 0; i--) {
+            var s = sparks[i];
+            s.x += s.vx; s.y += s.vy; s.vy += 0.06; s.life -= 0.025;
+            if (s.life <= 0) { sparks.splice(i, 1); continue; }
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 226, 150, ' + s.life + ')';
+            ctx.fill();
+          }
+          rafId = requestAnimationFrame(tick);
+        }
+        if (!rafId) tick();
+      }
+
+      function burstSparks() {
+        var c = el('dustCanvas');
+        if (!c) return;
+        var cx = c.clientWidth / 2;
+        var cy = c.clientHeight * 0.4;
+        for (var i = 0; i < 16; i++) {
+          var ang = Math.random() * Math.PI * 2;
+          var spd = 1.1 + Math.random() * 2.8;
+          sparks.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.8, r: 2.2 + Math.random() * 2.2, life: 0.95 });
+        }
+      }
+
+      /* ================= TICKET PASS MODAL ================= */
+      function openPassModal(refresh) { stopAutoRoll(); if(!state.reels.length)return;
+        var c = UI_COPY[lang];
+        var r = state.reels[activeReel] || state.reels[0];
+        el('passHeadLabel').textContent = c.passHead;
+        el('passImg').src = r.image;
+        el('passTitle').textContent = lang === 'hi' ? (r.titleHi || r.title) : r.title;
+        el('lblPassDate').textContent = c.date;
+        el('lblPassTime').textContent = c.time;
+        el('lblPassVenue').textContent = c.venue;
+        el('lblPassAttire').textContent = c.attire;
+        el('passDate').textContent = lang === 'hi' ? (r.dateHi || r.date) : r.date;
+        el('passTime').textContent = lang === 'hi' ? (r.timeHi || r.time) : r.time;
+        el('passVenue').textContent = lang === 'hi' ? (r.venueHi || r.venue) : r.venue;
+        el('passAttire').textContent = lang === 'hi' ? (r.attireHi || r.attire) : r.attire;
+        el('passGuestInput').placeholder = c.guestPlaceholder;
+        el('btnPassIcs').hidden=!r.calendarStart; el('btnPassIcs').textContent = c.calendar;
+        el('btnDownloadPass').textContent = c.downloadPng;
+        el('passModal').classList.add('open');
+        if (refresh!==true && window.BioscopeAudio) window.BioscopeAudio.playTicketCue();
+      }
+
+      function closePassModal() {
+        el('passModal').classList.remove('open');
+      }
+
+      function escHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeAssetUrl(url) {
+        if (!url || typeof url !== 'string') return '';
+        var u = url.trim();
+        if (!u) return '';
+        if (u.indexOf('/cards/dilli-bioscope/') === 0) {
+          return './' + u.slice('/cards/dilli-bioscope/'.length);
+        }
+        return u;
+      }
+
+      function safeUrl(url, fallback) {
+        var u = normalizeAssetUrl(url);
+        if (!u) return fallback || '';
+        if (/^(https?:|data:image\/|blob:|\.\/|\/)/i.test(u)) return u;
+        return fallback || '';
+      }
+
+      function buildDefaultHashtag(g, b) {
+        var gClean = String(g || 'Aarav').replace(/[^a-zA-Z0-9]/g, '');
+        var bClean = String(b || 'Meera').replace(/[^a-zA-Z0-9]/g, '');
+        if (!gClean && !bClean) return '#AaravWedsMeera';
+        return '#' + (gClean || 'Aarav') + 'Weds' + (bClean || 'Meera');
+      }
+
+      function formatIcsUtc(dateObj) {
+        return dateObj.getUTCFullYear() +
+          pad2(dateObj.getUTCMonth() + 1) +
+          pad2(dateObj.getUTCDate()) + 'T' +
+          pad2(dateObj.getUTCHours()) +
+          pad2(dateObj.getUTCMinutes()) +
+          pad2(dateObj.getUTCSeconds()) + 'Z';
+      }
+
+      function downloadCalendarIcs(event) {
+        const reel=event?.currentTarget===el('btnPassIcs')?state.reels[activeReel]:null;
+        var pair = getCouplePairText();
+        var title = pair + (lang === 'hi' ? ' विवाह' : ' Wedding');
+        if(reel) title=pair+' · '+(lang==='hi'?reel.titleHi:reel.title);
+        var parsedStart = new Date(reel?reel.calendarStart+'+05:30':state.targetIso);
+        if(isNaN(parsedStart.getTime()))return; var startDate=parsedStart;
+        var endDate = new Date(startDate.getTime() + 4.5 * 3600000);
+        var loc = (lang === 'hi' ? state.venueNameHi : state.venueName) || state.city || '';
+        if(reel)loc=lang==='hi'?reel.venueHi:reel.venue;
+        var lines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Dilli Bioscope//Wedding Invite//EN',
+          'BEGIN:VEVENT',
+          'UID:'+startDate.getTime()+'-'+(reel?.id||'wedding')+'@nimantrancards.in',
+          'DTSTAMP:'+formatIcsUtc(new Date()),
+          'SUMMARY:' + title.replace(/[\r\n]+/g, ' '),
+          'DTSTART:' + formatIcsUtc(startDate),
+          'DTEND:' + formatIcsUtc(endDate),
+          'LOCATION:' + loc.replace(/[\r\n]+/g, ' '),
+          'DESCRIPTION:' + ((lang === 'hi' ? state.noteHi : state.note) || 'Join us for the wedding celebrations.').replace(/[\r\n]+/g, ' '),
+          'END:VEVENT',
+          'END:VCALENDAR',
+        ];
+        var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'wedding-invitation.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      }
+
+      function getCouplePairText() {
+        var brideFirst = state.familySide === 'bride-first';
+        var first = lang === 'hi' ? (brideFirst ? state.brideHi : state.groomHi) : (brideFirst ? state.bride : state.groom);
+        var second = lang === 'hi' ? (brideFirst ? state.groomHi : state.brideHi) : (brideFirst ? state.groom : state.bride);
+        return lang === 'hi' ? (first + ' संग ' + second) : (first + ' & ' + second);
+      }
+
+      /* ================= SCRATCH CARD ================= */
+      var scratchReady = false;
+      var scratchListenersBound = false;
+      var scratchKey = '';
+
+      function initScratchCard(forceReset) {
+        var canvas = el('scratchCanvas');
+        if (!canvas) return;
+        var rect = canvas.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        var w = Math.round(rect.width);
+        var h = Math.round(rect.height);
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var currentKey = lang + '|' + (lang === 'hi' ? state.dateLabelHi : state.dateLabel) + '|' + (lang === 'hi' ? state.cityHi : state.city) + '|' + w + 'x' + h + '@' + dpr;
+        if (scratchReady && !forceReset && scratchKey === currentKey) return;
+
+        scratchReady = true;
+        scratchKey = currentKey;
+        var ctx = canvas.getContext('2d');
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.globalCompositeOperation = 'source-over';
+
+        var g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, '#c89235');
+        g.addColorStop(0.5, '#f2d07e');
+        g.addColorStop(1, '#9c681c');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = '#3c150c';
+        ctx.font = '700 13.5px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(lang === 'hi' ? 'मुहूर्त देखने के लिए यहाँ खुरचें' : 'Scratch to reveal the date', w / 2, h / 2 + 5);
+
+        if (!scratchListenersBound) {
+          scratchListenersBound = true;
+          var drawing = false;
+          function scratch(e) {
+            if (!drawing) return;
+            var r = canvas.getBoundingClientRect();
+            var x = e.clientX - r.left;
+            var y = e.clientY - r.top;
+            var c2 = canvas.getContext('2d');
+            c2.globalCompositeOperation = 'destination-out';
+            c2.beginPath();
+            c2.arc(x, y, 24, 0, Math.PI * 2);
+            c2.fill();
+          }
+          canvas.addEventListener('pointerdown', function (e) { drawing = true; scratch(e); });
+          canvas.addEventListener('pointermove', scratch);
+          window.addEventListener('pointerup', function () { drawing = false; });
+        }
+      }
+
+      /* ================= PATRIKA RENDER ================= */
+      function renderPatrika() {
+        var c = UI_COPY[lang];
+        var sec = state.enabledSections || {};
+        var isVisible = function (key) { return sec[key] !== false; };
+
+        var brideFirst = state.familySide === 'bride-first';
+        var monoFirst = (brideFirst ? state.bride : state.groom) || 'A';
+        var monoSecond = (brideFirst ? state.groom : state.bride) || 'M';
+        el('ptMonoG').textContent = monoFirst.charAt(0).toUpperCase();
+        el('ptMonoB').textContent = monoSecond.charAt(0).toUpperCase();
+        el('ptHeaderKicker').textContent = lang === 'hi' ? 'विवाह पत्रिका' : 'Wedding Patrika';
+        el('ptHeaderTitle').textContent = getCouplePairText();
+        el('btnPtLang').textContent = c.toggleLang;
+        el('btnPtLang').hidden = state.cardLangMode === 'en' || state.cardLangMode === 'hi';
+        el('btnClosePatrika').textContent = c.close;
+
+        /* Apply section visibility from Customizer */
+        const kids=state.kids||{};
+        el('kidNote').textContent=['littleOnesLine','littleOnesNames'].map(key=>kids[key+(lang==='hi'?'Hi':'En')]).filter(Boolean).join('\n');
+        var sectionNodes = el('patrikaOverlay').querySelectorAll('[data-section]');
+        for (var s = 0; s < sectionNodes.length; s++) {
+          var key = sectionNodes[s].getAttribute('data-section');
+          sectionNodes[s].hidden = !isVisible(key) || (!state.reels.length && ['timeline','swatches'].includes(key));
+        }
+
+        el('ptInvoc').textContent = c.invoc;
+        var coupleWrap = el('ptCouplePhotoWrap');
+        var coupleImg = el('ptCouplePhoto');
+        var defaultCouplePhoto = 'https://wedding-media-3ks.pages.dev/assets/images/royal_couple_portrait_1794923210425.jpg';
+        var coupleUrl = safeUrl(state.couplePhotoUrl, '');
+        coupleWrap.hidden = false;
+        coupleWrap.classList.toggle('is-custom', !!coupleUrl);
+        coupleImg.onerror = function () {
+          if (coupleImg.getAttribute('src') !== defaultCouplePhoto) {
+            coupleImg.src = defaultCouplePhoto;
+            coupleWrap.classList.remove('is-custom');
+          }
+        };
+        coupleImg.src = coupleUrl || defaultCouplePhoto;
+        coupleImg.alt = getCouplePairText();
+
+        el('ptCouple').textContent = getCouplePairText();
+        el('ptIntro').textContent = c.intro;
+        var activeDateLabel = lang === 'hi' ? state.dateLabelHi : state.dateLabel;
+        var activeCityLabel = lang === 'hi' ? state.cityHi : state.city;
+        el('ptDateChip').textContent = activeDateLabel + ' · ' + activeCityLabel;
+
+        el('ptScratchKicker').textContent = c.scratchKicker;
+        el('ptScratchHeading').textContent = c.scratchHeading;
+        el('scratchDateText').textContent = activeDateLabel;
+        el('scratchCityText').textContent = activeCityLabel;
+
+        el('ptEventsKicker').textContent = c.eventsKicker;
+        el('ptEventsHeading').textContent = c.eventsHeading;
+        var list = el('ptEventsList');
+        list.innerHTML = '';
+        var swatches = el('ptSwatchGrid');
+        swatches.innerHTML = '';
+
+        state.reels.forEach(function (r, idx) {
+          var card = document.createElement('div');
+          card.className = 'pt-ev-card';
+          var title = lang === 'hi' ? (r.titleHi || r.title) : r.title;
+          var sub = lang === 'hi' ? (r.subtitleHi || '') : (r.subtitle || '');
+          var dt = (lang === 'hi' ? (r.dateHi || r.date) : r.date) + ' · ' + (lang === 'hi' ? (r.timeHi || r.time) : r.time);
+          var v = lang === 'hi' ? (r.venueHi || r.venue) : r.venue;
+          var imgSrc = safeUrl(r.image, 'https://dilli45.wedding-media-3ks.pages.dev/assets/reel_1_haldi.jpg');
+          card.innerHTML =
+            '<div class="pt-ev-thumb"><img src="' + escHtml(imgSrc) + '" alt="' + escHtml(title) + '" /></div>' +
+            '<div><div class="pt-ev-title">' + escHtml(title) + '</div>' +
+            (sub ? '<div class="pt-ev-sub">' + escHtml(sub) + '</div>' : '') +
+            '<div class="pt-ev-meta">' + escHtml(dt) + '<br>' + escHtml(v) + '</div></div>';
+          card.addEventListener('click', function () {
+            closePatrika();
+            if (!isViewerOpen) openViewer();
+            goToReel(idx, true);
+          });
+          list.appendChild(card);
+
+          /* Render swatches for ALL events (including extra custom events) */
+          var sw = document.createElement('div');
+          sw.className = 'pt-swatch-item';
+          var dotsHtml = (r.swatch || ['#D4A34C', '#7F1B17', '#FBF0D3']).map(function (hex) {
+            return '<span class="pt-swatch-dot" style="background:' + escHtml(hex) + '"></span>';
+          }).join('');
+          sw.innerHTML = '<div class="pt-swatch-name">' + escHtml(title.split('&')[0].trim()) + '</div><div class="pt-swatch-dots">' + dotsHtml + '</div>';
+          swatches.appendChild(sw);
+        });
+
+        el('ptSwatchKicker').textContent = c.swatchKicker;
+        el('ptSwatchHeading').textContent = c.swatchHeading;
+        el('ptVenueKicker').textContent = c.venueKicker;
+        el('ptVenueHeading').textContent = c.venueHeading;
+        var venueImgUrl = safeUrl(state.closingPhotoUrl, '') || 'https://dilli45.wedding-media-3ks.pages.dev/assets/reel_4_vivah.jpg';
+        el('ptVenueImg').src = venueImgUrl;
+        el('ptVenueName').textContent = lang === 'hi' ? state.venueNameHi : state.venueName;
+        el('ptVenueNote').textContent = lang === 'hi' ? (state.venueNoteHi || state.venueNote) : state.venueNote;
+        el('ptMapLink').textContent = c.mapLink;
+        el('ptMapLink').href = /^https?:/.test(state.venueMapUrl)?state.venueMapUrl:'https://maps.google.com/?q='+encodeURIComponent(state.venueName+' '+state.city);
+
+        el('ptNoteKicker').textContent = c.noteKicker;
+        el('ptNoteText').textContent = lang === 'hi' ? state.noteHi : state.note;
+        el('ptBlessKicker').textContent = c.blessKicker;
+        var customBlessing = lang === 'hi' ? state.parentsBlessingHi : state.parentsBlessing;
+        el('ptBlessingText').textContent = customBlessing || c.blessText;
+
+        el('ptGroomSideLbl').textContent = c.groomSide;
+        el('ptBrideSideLbl').textContent = c.brideSide;
+        el('ptGroomParents').textContent = lang === 'hi' ? (state.groomParentsHi || state.groomParents) : state.groomParents;
+        el('ptBrideParents').textContent = lang === 'hi' ? (state.brideParentsHi || state.brideParents) : state.brideParents;
+        var famGrid = el('ptFamilyGrid');
+        var gBox = el('ptGroomBox');
+        var bBox = el('ptBrideBox');
+        if (famGrid && gBox && bBox) {
+          if (brideFirst) {
+            famGrid.insertBefore(bBox, gBox);
+          } else {
+            famGrid.insertBefore(gBox, bBox);
+          }
+        }
+
+        el('ptCdKicker').textContent = c.cdKicker;
+        el('cdLblD').textContent = c.days;
+        el('cdLblH').textContent = c.hours;
+        el('cdLblM').textContent = c.mins;
+        el('cdLblS').textContent = c.secs;
+
+        el('ptSfxTitle').textContent = c.sfxTitle;
+        el('ptSfxSub').textContent = state.songTitle ? state.songTitle : c.sfxSub;
+        el('btnPtSound').textContent = c.testSfx;
+
+        const upi = state.shagunUpi || '';
+        el('ptShagun').hidden = !upi;
+        el('shagunTitle').textContent = lang === 'hi' ? 'डिजिटल शगुन' : 'Wedding Shagun';
+        el('upiId').textContent = upi;
+        el('upiLink').textContent = lang === 'hi' ? 'UPI ऐप खोलें' : 'Open UPI app';
+        if (upi) el('upiLink').href = 'upi://pay?pa=' + encodeURIComponent(upi) + '&pn=' + encodeURIComponent(getCouplePairText());
+        else el('upiLink').removeAttribute('href');
+        el('ptRsvpKicker').textContent = c.rsvpKicker;
+        el('ptRsvpHeading').textContent = c.rsvpHeading;
+        var deadlineTxt = lang === 'hi' ? (state.rsvpDeadlineHi || state.rsvpDeadline) : state.rsvpDeadline;
+        var dlNode = el('ptRsvpDeadline');
+        if (deadlineTxt) {
+          dlNode.textContent = (lang === 'hi' ? 'कृपया उत्तर दें: ' : 'Kindly respond by ') + deadlineTxt;
+          dlNode.hidden = false;
+        } else {
+          dlNode.hidden = true;
+        }
+        el('rsvpName').placeholder = c.rsvpNamePh;
+        el('btnSubmitRsvp').textContent = c.rsvpSubmit;
+        el('btnDownloadIcs').textContent = c.icsBtn;
+        el('ptHashtag').textContent = state.hashtag || buildDefaultHashtag(state.groom, state.bride);
+
+        if (el('patrikaOverlay').classList.contains('open') && isVisible('scratch')) {
+          setTimeout(function () { initScratchCard(false); }, 60);
+        }
+      }
+
+      function openPatrika() {
+        stopAutoRoll();
+        renderPatrika();
+        var overlay = el('patrikaOverlay');
+        var scroller = el('ptScroll');
+        overlay.classList.add('open');
+        if (scroller) scroller.scrollTop = 0;
+        setTimeout(function () { initScratchCard(false); }, 140);
+      }
+
+      function closePatrika() {
+        el('patrikaOverlay').classList.remove('open');
+      }
+
+      function updateCountdown() {
+        var target = new Date(state.targetIso).getTime();
+        if(isNaN(target))target=Date.now();
+        var diff = Math.max(0, target - Date.now());
+        var d = Math.floor(diff / 86400000);
+        var h = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+        el('cdDays').textContent = pad2(d);
+        el('cdHours').textContent = pad2(h);
+        el('cdMins').textContent = pad2(m);
+        el('cdSecs').textContent = pad2(s);
+      }
+
+      function applyLanguage() {
+        if (state.cardLangMode === 'en') lang = 'en';
+        else if (state.cardLangMode === 'hi') lang = 'hi';
+
+        var c = UI_COPY[lang];
+        var hideLangToggle = state.cardLangMode === 'en' || state.cardLangMode === 'hi';
+        document.body.classList.toggle('lang-hi', lang === 'hi');
+        el('btnLang').textContent = lang==='hi'?'EN':'हिं';
+        el('btnLang').hidden = hideLangToggle;
+        el('btnPatrika').textContent = c.patrika;
+        el('btnBackCover').textContent = c.boxView;
+        el('crankCaption').textContent = c.spinHandle;
+        el('btnAutoRoll').textContent = autoRollTimer ? c.stopRoll : c.autoRoll;
+        el('btnOpenPassDock').textContent = c.ticket;
+
+        var brideFirst = state.familySide === 'bride-first';
+        var m1 = (brideFirst ? state.bride : state.groom) || 'A';
+        var m2 = (brideFirst ? state.groom : state.bride) || 'M';
+        el('monoG').textContent = m1.charAt(0).toUpperCase();
+        el('monoB').textContent = m2.charAt(0).toUpperCase();
+
+        renderActiveMeta();
+        if (el('patrikaOverlay').classList.contains('open')) renderPatrika();
+        if(el('passModal').classList.contains('open'))openPassModal(true);
+      }
+
+      function applyCustomization(data) {
+        if (!data || typeof data !== 'object') return;
+        if(data.language==='hi'||data.language==='en') lang=data.language;
+        if(!data.songAudioKey)setSong(/^https?:/.test(data.songUrl)?data.songUrl:'');
+        if(data.guestName!==state.guestName){
+          state.guestName=data.guestName;
+          el('passGuestInput').value=el('rsvpName').value=data.guestName||'';
+        }
+        state.kids=data;
+        state.shagunUpi = typeof data.shagunUpi === 'string' ? data.shagunUpi.trim() : '';
+        if('venueMapUrl' in data) state.venueMapUrl=data.venueMapUrl||'';
+        if('directionsNote' in data)state.venueNote=data.directionsNote||'';
+        if('directionsNoteHi' in data)state.venueNoteHi=data.directionsNoteHi||'';
+        var namesChanged = false;
+        var scratchChanged = false;
+
+        if (typeof data.primaryName === 'string' && data.primaryName.trim()) {
+          if (state.groom !== data.primaryName.trim()) namesChanged = true;
+          state.groom = data.primaryName.trim();
+        }
+        if (typeof data.primaryNameHi === 'string' && data.primaryNameHi.trim()) {
+          state.groomHi = data.primaryNameHi.trim();
+        } else if (namesChanged && !data.primaryNameHi) {
+          state.groomHi = state.groom;
+        }
+
+        if (typeof data.partnerName === 'string' && data.partnerName.trim()) {
+          if (state.bride !== data.partnerName.trim()) namesChanged = true;
+          state.bride = data.partnerName.trim();
+        }
+        if (typeof data.partnerNameHi === 'string' && data.partnerNameHi.trim()) {
+          state.brideHi = data.partnerNameHi.trim();
+        } else if (namesChanged && !data.partnerNameHi) {
+          state.brideHi = state.bride;
+        }
+
+        if (typeof data.dateLabel === 'string' && data.dateLabel.trim()) {
+          if (state.dateLabel !== data.dateLabel.trim()) scratchChanged = true;
+          state.dateLabel = data.dateLabel.trim();
+        }
+        if (typeof data.dateLabelHi === 'string' && data.dateLabelHi.trim()) {
+          if (state.dateLabelHi !== data.dateLabelHi.trim()) scratchChanged = true;
+          state.dateLabelHi = data.dateLabelHi.trim();
+        } else if (scratchChanged && !data.dateLabelHi) {
+          state.dateLabelHi = state.dateLabel;
+        }
+
+        if (typeof data.cityLabel === 'string' && data.cityLabel.trim()) {
+          if (state.city !== data.cityLabel.trim()) scratchChanged = true;
+          state.city = data.cityLabel.trim();
+        }
+        if (typeof data.cityLabelHi === 'string' && data.cityLabelHi.trim()) {
+          if (state.cityHi !== data.cityLabelHi.trim()) scratchChanged = true;
+          state.cityHi = data.cityLabelHi.trim();
+        } else if (scratchChanged && !data.cityLabelHi) {
+          state.cityHi = state.city;
+        }
+
+        if (typeof data.venueName === 'string') state.venueName = data.venueName.trim();
+        if (typeof data.venueNameHi === 'string') state.venueNameHi = data.venueNameHi.trim();
+        if (typeof data.directionsNote === 'string') state.venueNote = data.directionsNote.trim();
+        if (typeof data.directionsNoteHi === 'string') state.venueNoteHi = data.directionsNoteHi.trim();
+        if (typeof data.venueMapUrl === 'string') state.venueMapUrl = data.venueMapUrl.trim();
+        if(typeof data.targetIsoDate==='string')state.targetIso=data.targetIsoDate.trim().replace(/^(\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?)$/, '$1+05:30');
+
+        var noteEn = data.personalNoteEn != null ? data.personalNoteEn : data.personalNote;
+        if (typeof noteEn === 'string') state.note = noteEn.trim();
+        if (typeof data.personalNoteHi === 'string') state.noteHi = data.personalNoteHi.trim();
+
+        if (!data.parentsBlessingEn && !data.parentsBlessingHi) {
+          state.parentsBlessing = '';
+          state.parentsBlessingHi = '';
+        } else {
+          if (typeof data.parentsBlessingEn === 'string') state.parentsBlessing = data.parentsBlessingEn.trim();
+          if (typeof data.parentsBlessingHi === 'string') state.parentsBlessingHi = data.parentsBlessingHi.trim();
+        }
+
+        if (typeof data.groomParentsEn === 'string') state.groomParents = data.groomParentsEn.trim();
+        if (typeof data.groomParentsHi === 'string') state.groomParentsHi = data.groomParentsHi.trim();
+        if (typeof data.brideParentsEn === 'string') state.brideParents = data.brideParentsEn.trim();
+        if (typeof data.brideParentsHi === 'string') state.brideParentsHi = data.brideParentsHi.trim();
+
+        var ht = data.weddingHashtag != null ? data.weddingHashtag : data.hashtag;
+        if (typeof ht === 'string' && ht.trim()) {
+          state.hashtag = ht.trim().charAt(0) === '#' ? ht.trim() : '#' + ht.trim();
+          state.hashtagIsCustom = true;
+        } else if (namesChanged && !state.hashtagIsCustom) {
+          state.hashtag = buildDefaultHashtag(state.groom, state.bride);
+        }
+
+        var wa = data.rsvpWhatsapp != null ? data.rsvpWhatsapp : data.rsvpWhatsappNumber;
+        if (typeof wa === 'string') state.whatsapp = wa.trim();
+        if (typeof data.rsvpDeadline === 'string') state.rsvpDeadline = data.rsvpDeadline.trim();
+        if (typeof data.rsvpDeadlineHi === 'string') state.rsvpDeadlineHi = data.rsvpDeadlineHi.trim();
+
+        if (typeof data.couplePhotoUrl === 'string') state.couplePhotoUrl = data.couplePhotoUrl.trim();
+        if (typeof data.closingPhotoUrl === 'string') state.closingPhotoUrl = data.closingPhotoUrl.trim();
+        if (typeof data.songTitle === 'string') state.songTitle = data.songTitle.trim();
+        if (data.familySide === 'bride-first' || data.familySide === 'groom-first') {
+          state.familySide = data.familySide;
+        }
+        if (data.cardLangMode === 'en' || data.cardLangMode === 'hi' || data.cardLangMode === 'both') {
+          state.cardLangMode = data.cardLangMode;
+        }
+        if (data.enabledSections && typeof data.enabledSections === 'object') {
+          state.enabledSections = Object.assign({}, state.enabledSections, data.enabledSections);
+        }
+
+        const disabled=state.enabledSections.song===false;
+        if(disabled!==el('btnSound').hidden){
+          el('btnSound').hidden=disabled;
+          BioscopeAudio.setMuted(disabled);
+          if(disabled)song.pause();
+          updateSoundButton();
+        }
+        var incomingEvents = Array.isArray(data.events) ? data.events : (Array.isArray(data.ceremonies) ? data.ceremonies : null);
+        if(incomingEvents){
+          el('btnPeekLens').hidden=el('ptEventsSection').hidden=!incomingEvents.length;
+          if(!incomingEvents.length){
+            closeViewer();closePassModal();
+            state.reels=[];
+          }
+        }
+        if (incomingEvents && incomingEvents.length) {
+          const previous = state.reels;
+          state.reels = incomingEvents.map(function (ev, idx) {
+            var base = DEFAULT_REELS[idx % DEFAULT_REELS.length];
+            var evImg = safeUrl(ev.image || ev.imageUrl, base.image);
+            var evSwatches = Array.isArray(ev.swatchColors) && ev.swatchColors.length
+              ? ev.swatchColors
+              : (Array.isArray(ev.swatchHexes) && ev.swatchHexes.length ? ev.swatchHexes : base.swatch);
+            var evTitle = ev.titleEn ?? ev.title ?? base.title;
+            var evDate = ev.dateEn ?? ev.date ?? '';
+            var evVenue = ev.venueEn ?? ev.venue ?? '';
+            var evAttire = ev.attireEn ?? ev.attire ?? '';
+            return {
+              id: ev.id || (base.id + '-' + idx),
+              image: evImg, calendarStart:ev.calendarStart,
+              title: evTitle,
+              titleHi: ev.titleHi || evTitle || base.titleHi,
+              subtitle: ev.subtitleEn || ev.subtitle || '',
+              subtitleHi: ev.subtitleHi || ev.subtitleEn || '',
+              date: evDate,
+              dateHi: ev.dateHi || evDate || base.dateHi,
+              time: ev.time ?? '',
+              timeHi: ev.timeHi || ev.time || '',
+              venue: evVenue,
+              venueHi: ev.venueHi || evVenue || base.venueHi,
+              attire: evAttire,
+              attireHi: ev.attireHi || evAttire || base.attireHi,
+              swatch: evSwatches.filter(color=>/^#[a-f0-9]{6}$/i.test(color)),
+            };
+          });
+          if (activeReel >= state.reels.length) activeReel = Math.max(0, state.reels.length - 1);
+          continuousReel = activeReel;
+          if (previous.length !== state.reels.length || state.reels.some((item,i)=>item.image!==previous[i].image || item.id!==previous[i].id)) {
+            buildSlidesAndDots();
+          } else {
+            document.querySelectorAll('#reelTrack img').forEach((img,i)=>img.alt=state.reels[i].title);
+            document.querySelectorAll('.reel-dot').forEach((dot,i)=>dot.setAttribute('aria-label','Reel '+(i+1)+': '+state.reels[i].title));
+          }
+          syncCrankVisual(true);
+        }
+
+        if (scratchChanged) {
+          scratchReady = false;
+        }
+        updateCountdown();
+        applyLanguage();
+      }
+
+      /* Read #hash payload (supports both JSON #{...} and query params #g=&b=&d=&c=&lang=hi) */
+      try {
+        if (window.location.hash && window.location.hash.length > 1) {
+          var rawHash = window.location.hash.slice(1);
+          var decodedHash = decodeURIComponent(rawHash);
+          if (decodedHash.charAt(0) === '{') {
+            applyCustomization(JSON.parse(decodedHash));
+          } else {
+            var hp = new URLSearchParams(rawHash);
+            var hashPatch = {};
+            if (hp.get('g')) hashPatch.primaryName = hp.get('g');
+            if (hp.get('b')) hashPatch.partnerName = hp.get('b');
+            if (hp.get('d')) hashPatch.dateLabel = hp.get('d');
+            if (hp.get('c')) hashPatch.cityLabel = hp.get('c');
+            if (hp.get('v')) hashPatch.venueName = hp.get('v');
+            if (hp.get('lang') === 'hi') lang = 'hi';
+            else if (hp.get('lang') === 'en') lang = 'en';
+            if (Object.keys(hashPatch).length) applyCustomization(hashPatch);
+          }
+        }
+      } catch (e) {}
+
+      /* Parent iframe postMessage listeners (supports both app & legacy message types) */
+      window.addEventListener('message', function (ev) {
+        if(ev.origin!==location.origin || ev.source!==parent)return;
+        var msg = ev.data;
+        if(msg?.type==='nimantran:set-custom-audio' && /^blob:/.test(msg.songAudioUrl))setSong(msg.songAudioUrl);
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'nimantran:apply-customization' || msg.type === 'nimantran:set-customization') {
+          applyCustomization(msg.customization || msg.payload || msg.data);
+        } else if (msg.type === 'nimantran:set-language') {
+          if (state.cardLangMode === 'en' || state.cardLangMode === 'hi') return;
+          lang = msg.language === 'hi' || msg.lang === 'hi' ? 'hi' : 'en';
+          applyLanguage();
+        }
+      });
+
+      /* Wire UI buttons */
+      el('btnHome').addEventListener('click', function () { closePatrika(); closePassModal(); closeViewer(); });
+      el('btnSound').addEventListener('click', function () {
+        if (window.BioscopeAudio) {
+          var isMuted = window.BioscopeAudio.toggleMute();
+          updateSoundButton();
+          if(isMuted) song.pause(); else { startSong(); window.BioscopeAudio.playFrameSnap(); }
+        }
+      });
+      el('btnLang').addEventListener('click', function () {
+        if (state.cardLangMode === 'en' || state.cardLangMode === 'hi') return;
+        lang = lang === 'hi' ? 'en' : 'hi';
+        applyLanguage();
+      });
+      el('btnPtLang').addEventListener('click', function () {
+        if (state.cardLangMode === 'en' || state.cardLangMode === 'hi') return;
+        lang = lang === 'hi' ? 'en' : 'hi';
+        applyLanguage();
+      });
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && el('patrikaOverlay').classList.contains('open')) closePatrika();
+      });
+      el('coverStage').addEventListener('click', openViewer);
+      el('btnPeekLens').addEventListener('click', function (e) { e.stopPropagation(); openViewer(); });
+      el('btnBackCover').addEventListener('click', closeViewer);
+      el('btnAutoRoll').addEventListener('click', startAutoRoll);
+      el('btnOpenPassDock').addEventListener('click', openPassModal);
+      el('btnClosePass').addEventListener('click', closePassModal);
+      el('passModal').addEventListener('click', function (e) { if (e.target === el('passModal')) closePassModal(); });
+      el('btnPassIcs').addEventListener('click', downloadCalendarIcs);
+      el('btnDownloadPass').addEventListener('click', function () {
+        if (!window.BioscopeTicketPng) return;
+        var c = UI_COPY[lang];
+        var r = state.reels[activeReel] || state.reels[0];
+        window.BioscopeTicketPng.downloadTicketPng({
+          image: r.image,
+          kicker: c.passHead,
+          couple: lang === 'hi' ? (state.groomHi + ' ' + c.weds + ' ' + state.brideHi) : (state.groom + ' ' + c.weds + ' ' + state.bride),
+          reelLabel: c.reel.toUpperCase() + ' ' + pad2(activeReel + 1) + ' / ' + pad2(state.reels.length),
+          title: lang === 'hi' ? (r.titleHi || r.title) : r.title,
+          date: lang === 'hi' ? (r.dateHi || r.date) : r.date,
+          time: lang === 'hi' ? (r.timeHi || r.time) : r.time,
+          venue: lang === 'hi' ? (r.venueHi || r.venue) : r.venue,
+          attire: lang === 'hi' ? (r.attireHi || r.attire) : r.attire,
+          guestName: el('passGuestInput').value,
+          labels: { date: c.date, time: c.time, venue: c.venue, attire: c.attire, guest: lang === 'hi' ? 'अतिथि सम्मान' : 'RESERVED FOR' },
+        });
+      });
+
+      el('btnPatrika').addEventListener('click', openPatrika);
+      el('btnClosePatrika').addEventListener('click', closePatrika);
+      el('patrikaOverlay').addEventListener('click', function (e) { if (e.target === el('patrikaOverlay')) closePatrika(); });
+      el('btnPtSound').addEventListener('click', function () {
+        if (window.BioscopeAudio) {
+          window.BioscopeAudio.playTestSfx(); startSong();
+          updateSoundButton();
+        }
+      });
+      el('btnDownloadIcs').addEventListener('click', downloadCalendarIcs);
+      el('btnSubmitRsvp').addEventListener('click', function () {
+        var name = (el('rsvpName').value || '').trim() || 'Guest';
+        var guests = el('rsvpGuests').value;
+        send('rsvp-submit',{guestName:name,guestCount:Number(guests),attending:el('rsvpStatus').value==='attending',phone:'',message:''});
+        var st = el('rsvpStatus').value === 'attending' ? 'Joyfully Attending' : 'Sending Warm Blessings';
+        var text = 'RSVP for ' + state.groom + ' & ' + state.bride + ' Wedding:\nName: ' + name + '\nGuests: ' + guests + '\nStatus: ' + st;
+        var phone = (state.whatsapp || '').replace(/\D+/g, '');
+        var url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
+        var a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+
+      /* Boot */
+      el('coverImg').addEventListener('load', positionPeephole);
+      window.addEventListener('resize', function () {
+        positionPeephole();
+        if (el('patrikaOverlay').classList.contains('open')) initScratchCard(false);
+      });
+      buildSlidesAndDots();
+      updateSoundButton();
+      applyLanguage();
+      positionPeephole();
+      setupCrank();
+      setupLensSwipe();
+      initDust();
+      updateCountdown();
+      setInterval(updateCountdown, 1000); send('card-ready');
+    })();
+  </script>
+</body>
+</html>

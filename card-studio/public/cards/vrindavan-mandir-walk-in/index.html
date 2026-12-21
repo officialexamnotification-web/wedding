@@ -295,6 +295,7 @@
     }
   </style>
   <link rel="stylesheet" href="/cards/invite-tools.css">
+<script defer src="/cards/invite-shagun.js"></script>
 </head>
 <body>
   <div class="stage" id="stage">
@@ -513,6 +514,7 @@
         <audio id="vWeddingMelody" preload="none" src="/card-studio-assets/music/At_The_Palace_Gates.mp3"></audio>
         <button class="detail-action" id="vMelodyButton" type="button" onclick="toggleWeddingMelody()">▶ Play wedding melody</button>
 
+        <div id="inviteShagun" hidden></div>
         <div class="rsvp-card">
           <div class="detail-kicker" style="margin-top:0">Kindly Reply</div>
           <div class="detail-title">Your presence matters</div>
@@ -884,6 +886,7 @@
     }
     function setLanguage(hindi) {
       isHindi = hindi;
+      document.documentElement.lang = hindi ? 'hi' : 'en';
       document.getElementById('btnLang').textContent = isHindi ? 'EN' : 'हिं';
       document.getElementById('tInvited').textContent = isHindi ? 'सादर आमंत्रण' : "You're invited";
       document.getElementById('tStoryHead').textContent = isHindi ? 'हमारी कहानी' : 'Our story';

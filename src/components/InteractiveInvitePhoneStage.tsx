@@ -5782,7 +5782,7 @@ export const InteractiveInvitePhoneStage: React.FC<InteractiveInvitePhoneStagePr
 
           {formatSections}
 
-          {customization?.shagunUpi?.trim() && (
+          {customization?.shagunEnabled === true && customization.shagunUpi?.trim() && (
             <section
               style={{
                 backgroundColor: skin.cardHex,

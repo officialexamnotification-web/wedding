@@ -71,7 +71,7 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
       switch (event.data?.type) {
         case 'nimantran:rsvp-submit': {
           const reply = event.data.payload;
-          if (!['devbhoomi-sangam','kavad-e-ishq','utsav-pustika','shahi-shaadi-express'].includes(theme.id) || !reply?.guestName) return;
+          if (!['devbhoomi-sangam','dilli-bioscope','kavad-e-ishq','utsav-pustika','shahi-shaadi-express'].includes(theme.id) || !reply?.guestName) return;
           void onSubmitRsvp?.({
             guestName: reply.guestName, guestPhone: reply.phone, guestCount: reply.guestCount,
             attendanceStatus: reply.attending ? 'attending' : 'declined', blessingNote: reply.message,
@@ -114,6 +114,15 @@ export const CardOpenPreviewModal: React.FC<CardOpenPreviewModalProps> = ({
   useEffect(() => {
     syncStandaloneCardCustomization(fullPreviewFrameRef.current, customization, guestFamilyGreeting, allowedEventIds);
     syncStandaloneCardCustomization(cardPreviewFrameRef.current, customization, guestFamilyGreeting, allowedEventIds);
+    if (customization?.themeId !== 'dilli-bioscope') return;
+    const onReady = (event: MessageEvent) => {
+      if (event.origin !== location.origin || event.data?.type !== 'nimantran:card-ready') return;
+      if (![fullPreviewFrameRef.current?.contentWindow, cardPreviewFrameRef.current?.contentWindow].some(source => source && event.source === source)) return;
+      syncStandaloneCardCustomization(fullPreviewFrameRef.current, customization, guestFamilyGreeting, allowedEventIds);
+      syncStandaloneCardCustomization(cardPreviewFrameRef.current, customization, guestFamilyGreeting, allowedEventIds);
+    };
+    window.addEventListener('message', onReady);
+    return () => window.removeEventListener('message', onReady);
   }, [customization, previewUrl, guestFamilyGreeting, allowedEventIds]);
 
   return (

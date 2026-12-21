@@ -55,6 +55,7 @@ export interface MonogramStyleMeta {
     | 'ocean-pearl'
     | 'patrika-katha-crest'
     | 'meenakari-medallion'
+    | 'bioscope-reels'
     | 'kavad-shutters'
     | 'shahi-express-crest'
     | 'utsav-pustika-crest'
@@ -74,6 +75,10 @@ export const TEMPLATE_MONOGRAM_REGISTRY: Record<string, MonogramStyleMeta> = {
     darkStroke: '#F0D69A',
     darkAccent: '#FFF4DF',
     geometryKind: 'lotus',
+  },
+  'dilli-bioscope': {
+    themeId:'dilli-bioscope',styleName:'Chandni Chowk Twin Reels',motifSummary:'Twin brass film reels above a vintage cinema camera with a hand crank',
+    layout:'inline-serif',fontClass:'font-display',canvasFont:'Georgia, serif',lightStroke:'#782019',lightAccent:'#cd963c',darkStroke:'#fff4d9',darkAccent:'#edbd6b',geometryKind:'bioscope-reels',
   },
   'kavad-e-ishq': {
     themeId: 'kavad-e-ishq', styleName: 'Mewar Kavad Jharokha',
@@ -650,6 +655,11 @@ export const TemplateMonogram: React.FC<TemplateMonogramProps> = ({
           ? 'w-32 h-36'
           : 'w-[72px] h-[84px]';
 
+  if (themeId === 'dilli-bioscope') return (
+    <svg className={dimensions+' '+className} viewBox="0 0 160 148" aria-label="Dilli Bioscope" role="img" color={tone==='ivory'||tone==='gold'?meta.darkStroke:meta.lightStroke}>
+      <use href="/cards/dilli-bioscope/crest.svg#bioscope"/><g fill="currentColor" fontFamily="Georgia,serif" textAnchor="middle" fontSize="40"><text x="47" y="97">{Array.from(gChar)[0]}</text><text x="80" y="91" fontSize="22" fill="#d8a34b">&amp;</text><text x="113" y="97">{Array.from(bChar.toUpperCase())[0]}</text></g>
+    </svg>
+  );
   if (themeId === 'kavad-e-ishq') return (
     <svg className={dimensions + ' ' + className} viewBox="0 0 160 148" aria-label="Kavad-e-Ishq" role="img">
       <g color={tone === 'ivory' || tone === 'gold' ? meta.darkStroke : meta.lightStroke}>

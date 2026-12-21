@@ -65,6 +65,19 @@ export interface InviteTheme {
 
 const STUDIO_THEME_DATA: InviteTheme[] = [
   {
+    id:'dilli-bioscope',slug:'invites/dilli-bioscope',indexLabel:'45',
+    name:'Dilli Bioscope',nameHi:'दिल्ली बायोस्कोप',regionLabel:'Old Delhi · Hand-cranked cinema',
+    accentHex:'#822217',panoramicBgHex:'#fff6e2',panoramicBorderHex:'#bf8739',
+    category:'royal',tradition:'hindu',celebrationType:'wedding',tier:'Royal Studio',
+    originalPrice:'₹2,699',priceNote:'FREE · 100% Free Forever',
+    gestureLabel:'Tap the lens, then turn the brass wheel',
+    tagline:'Peek through an Old Delhi bioscope and turn the handle to see each celebration.',
+    description:'Step into a family wedding in Old Delhi. Turn the crank to move from Haldi to Aashirwad, save a souvenir ticket and open the Patrika for the complete invitation.',
+    image:'https://dilli45.wedding-media-3ks.pages.dev/assets/cover_bioscope.jpg',coverPosterUrl:'https://dilli45.wedding-media-3ks.pages.dev/assets/cover_bioscope.jpg',
+    imageAlt:'Carved Delhi bioscope with a glowing brass viewing lens',standalonePagePath:'/cards/dilli-bioscope/',
+    deliverables:['Hand-cranked wedding reels and Auto Roll','Brass clicks, bells and musical cues','Personalised ceremony tickets','Scratch date and live countdown','Hindi and English Patrika with directions and RSVP'],featured:true,
+  },
+  {
     accentHex: '#761d17', panoramicBgHex: '#fff6da', panoramicBorderHex: '#c68f34',
     id: 'kavad-e-ishq', slug: 'invites/kavad-e-ishq', indexLabel: '44',
     name: 'Kavad-e-Ishq', nameHi: 'कावड़-ए-इश्क़', regionLabel: 'Udaipur · Mewar Kavad',

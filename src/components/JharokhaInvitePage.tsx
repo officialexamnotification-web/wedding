@@ -148,7 +148,7 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
       switch (event.data?.type) {
         case 'nimantran:rsvp-submit': {
           const reply = event.data.payload;
-          if (!['devbhoomi-sangam','kavad-e-ishq','utsav-pustika','shahi-shaadi-express'].includes(activeTheme.id) || !reply?.guestName) return;
+          if (!['devbhoomi-sangam','dilli-bioscope','kavad-e-ishq','utsav-pustika','shahi-shaadi-express'].includes(activeTheme.id) || !reply?.guestName) return;
           void onSubmitRsvp?.({
             guestName: reply.guestName, guestPhone: reply.phone, guestCount: reply.guestCount,
             attendanceStatus: reply.attending ? 'attending' : 'declined', blessingNote: reply.message,
@@ -275,6 +275,14 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
   );
   useEffect(() => {
     syncStandaloneCardCustomization(standaloneFrameRef.current, customization, guestFamilyGreeting, allowedEventIds);
+    if (customization?.themeId !== 'dilli-bioscope') return;
+    const onReady = (event: MessageEvent) => {
+      if (event.origin !== location.origin || event.data?.type !== 'nimantran:card-ready') return;
+      if (![standaloneFrameRef.current?.contentWindow].some(source => source && event.source === source)) return;
+      syncStandaloneCardCustomization(standaloneFrameRef.current, customization, guestFamilyGreeting, allowedEventIds);
+    };
+    window.addEventListener('message', onReady);
+    return () => window.removeEventListener('message', onReady);
   }, [customization, standalonePreviewSrc, guestFamilyGreeting, allowedEventIds]);
   const groomInitial = cleanGroom[0].toUpperCase();
   const brideInitial = cleanBride[0].toUpperCase();
@@ -918,6 +926,8 @@ export const JharokhaInvitePage: React.FC<JharokhaInvitePageProps> = ({
                     surrounded by rolling wave lines and sea-glass details created for this card.
                   </p>
                 </>
+              ) : activeTheme.id === 'dilli-bioscope' ? (
+                <p>Tap the glowing lens to step into Old Delhi. Turn the brass handle one reel at a time or choose Auto Roll. Save your ticket and open Patrika for the wedding details.</p>
               ) : activeTheme.id === 'kavad-e-ishq' ? (
                 <p>{activeTheme.description}</p>
               ) : activeTheme.id === 'shahi-shaadi-express' ? (
